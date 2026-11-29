@@ -3378,9 +3378,12 @@
       "text_override": null,
       "image": "assets/images/hsk2-338.jpg",
       "scheduled_at": "2026-11-29T12:00:00+05:00",
-      "status": "Scheduled",
+      "status": "Published",
       "created_at": "2026-11-23T00:53:08+05:00",
-      "updated_at": "2026-11-23T00:53:08+05:00"
+      "updated_at": "2026-11-23T00:53:08+05:00",
+      "published_at": "2026-11-29T12:07:51+05:00",
+      "message_id": 155,
+      "status_updated_at": "2026-11-29T12:07:50+05:00"
     },
     {
       "id": "hsk1-046",

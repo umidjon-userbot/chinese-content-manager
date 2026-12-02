@@ -4,10 +4,11 @@ import {
   resetToServer, clearLocal, getPost, upsertPost, deletePost, exportPayload, backupPayload,
   restoreBackup, applyPublished,
 } from './storage.js';
-import { TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl } from './formatter.js';
+import { TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength } from './formatter.js';
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import * as U from './utils.js';
+import { getTg, setTg, clearTg, hasTg, testTg, sendDirect, messageLink, TOKEN_RE } from './telegram.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -177,6 +178,233 @@ async function sendNowDialog(id) {
     if (a === 'copy') { toast(await U.copyText(id) ? 'ID nusxa olindi' : "Nusxa olib bo'lmadi"); return; }
     if (e.target === m || a === 'close' || a === 'open') { m.hidden = true; m.innerHTML = ''; }
   };
+}
+
+/* ---------- Darhol jo'natish (bazaga saqlamasdan) ---------- */
+
+/** Bot token + kanal ID so'raydigan oyna. Saqlansa true qaytaradi */
+function tgCredsDialog() {
+  const cur = getTg();
+  return new Promise((resolve) => {
+    const m = $('#modal');
+    m.innerHTML = `<div class="modal-card send-now" role="dialog" aria-modal="true">
+      <h3>🔑 Telegram bot sozlamasi</h3>
+      <p class="muted">Darhol jo'natish uchun bot token va kanal kerak. Ular faqat <b>shu brauzerda</b> saqlanadi — repo'ga, eksportga va zaxira fayliga tushmaydi.</p>
+      <form id="tgForm" class="grid-form" autocomplete="off">
+        <label class="span-2">Bot token<input name="token" type="password" value="${U.esc(cur.token)}" placeholder="123456789:AA..." required></label>
+        <label class="span-2">Kanal (@username yoki -100… ID)<input name="chat" value="${U.esc(cur.chatId || '@xiaogou_hsk')}" required></label>
+        <div class="span-2 muted small" id="tgMsg">Token: @BotFather → /mybots → bot → API Token.</div>
+        <div class="span-2 row end">
+          <button type="button" class="btn ghost" data-a="no">Bekor qilish</button>
+          <button type="submit" class="btn primary">Tekshirish va saqlash</button>
+        </div>
+      </form></div>`;
+    m.hidden = false;
+    const close = (v) => { m.hidden = true; m.innerHTML = ''; m.onclick = null; resolve(v); };
+    m.onclick = (e) => { if (e.target === m || e.target.closest('[data-a="no"]')) close(false); };
+    $('#tgForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const token = String(fd.get('token')).trim();
+      const chat = String(fd.get('chat')).trim();
+      const msg = $('#tgMsg');
+      if (!TOKEN_RE.test(token)) { msg.innerHTML = '<span class="msg err">❌ Token formati noto\'g\'ri</span>'; return; }
+      msg.textContent = 'Tekshirilmoqda…';
+      try {
+        const r = await testTg(token, chat);
+        setTg(token, chat);
+        toast(`Saqlandi: @${r.bot} → ${r.chat}`);
+        close(true);
+      } catch (err) {
+        msg.innerHTML = `<span class="msg err">❌ ${U.esc(err.message)}</span>`;
+      }
+    });
+  });
+}
+
+/** Postni bazaga saqlamasdan darhol kanalga yuboradi */
+async function sendDirectNow(post, btn, files = []) {
+  const np = normalizePost(U.clone(post));
+  const v = validatePost(np);
+  if (v.errors.length) { toast('Xatolarni tuzating: ' + v.errors[0], 'bad'); return; }
+  if (!hasTg() && !(await tgCredsDialog())) return;
+  const what = np.hanzi || np.title_zh || 'post';
+  const fn = files.length ? ` (${files.length} ta rasm fayl bilan)` : '';
+  if (!(await confirmBox(`"${what}" hozir kanalga yuboriladi (${getTg().chatId})${fn}. Post bazaga saqlanmaydi. Davom etilsinmi?`, "🚀 Jo'natish"))) return;
+  const old = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Yuborilmoqda…'; }
+  try {
+    const msg = await sendDirect(formatPost(np), np.image, state.settings, files);
+    const link = messageLink(msg);
+    toast(link ? `✅ Kanalga yuborildi: ${link}` : '✅ Kanalga yuborildi');
+  } catch (err) {
+    toast(`❌ Yuborilmadi: ${err.message}`, 'bad');
+    if (/token/i.test(err.message)) clearTg();
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = old; }
+  }
+}
+
+/* ---------- Rasm fayl tanlash (qurilmadan) ---------- */
+
+const MAX_FILES = 10;
+const MAX_MB = 10;
+
+/** host ichiga rasm tanlash bloki: tugma, sudrab tashlash, Ctrl+V. onChange(files) */
+function imagePicker(host, onChange, { multiple = true } = {}) {
+  let files = [];
+  let urls = [];
+  host.classList.add('img-pick');
+  host.innerHTML = `<input type="file" accept="image/*" ${multiple ? 'multiple' : ''} hidden>
+    <div class="img-drop" tabindex="0">🖼 <b>Rasm tanlash</b> <span class="muted small">— yoki shu yerga sudrab tashlang / Ctrl+V${multiple ? ` (ko'pi bilan ${MAX_FILES} ta)` : ''}</span></div>
+    <div class="img-thumbs"></div>`;
+  const input = host.querySelector('input');
+  const drop = host.querySelector('.img-drop');
+  const thumbs = host.querySelector('.img-thumbs');
+  const draw = () => {
+    urls.forEach((u) => URL.revokeObjectURL(u));
+    urls = files.map((f) => URL.createObjectURL(f));
+    thumbs.innerHTML = files.map((f, i) => `<div class="img-thumb"><img src="${urls[i]}" alt=""><button type="button" data-rm="${i}" title="Olib tashlash">✕</button></div>`).join('');
+    onChange(files, urls);
+  };
+  const add = (list) => {
+    const imgs = [...list].filter((f) => f && f.type && f.type.startsWith('image/'));
+    if (!imgs.length) { if (list.length) toast('Faqat rasm fayllar', 'warn'); return; }
+    const big = imgs.filter((f) => f.size > MAX_MB * 1024 * 1024);
+    if (big.length) toast(`${MAX_MB} MB dan katta rasm qo'shilmadi`, 'warn');
+    const ok = imgs.filter((f) => f.size <= MAX_MB * 1024 * 1024);
+    files = multiple ? [...files, ...ok].slice(0, MAX_FILES) : ok.slice(0, 1);
+    draw();
+  };
+  drop.addEventListener('click', () => input.click());
+  drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  input.addEventListener('change', () => { add(input.files); input.value = ''; });
+  host.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+  host.addEventListener('dragleave', () => drop.classList.remove('over'));
+  host.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); add(e.dataTransfer.files); });
+  thumbs.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rm]');
+    if (!b) return;
+    files.splice(+b.dataset.rm, 1);
+    draw();
+  });
+  return {
+    get files() { return files; },
+    addFromPaste(e) {
+      const fl = [...(e.clipboardData?.files || [])];
+      if (fl.some((f) => f.type.startsWith('image/'))) { e.preventDefault(); add(fl); }
+    },
+    clear() { files = []; draw(); },
+  };
+}
+
+/* ---------- Tezkor post: yozish → rasm → jo'natish (bazaga saqlanmaydi) ---------- */
+
+function renderQuick(el) {
+  el.innerHTML = `
+  <div class="page-head"><div><h1>Tezkor post <span class="zh">快速发布</span></h1>
+    <p class="sub">Matn yozing, rasm qo'shing va darhol kanalga jo'nating. Post bazaga saqlanmaydi.</p></div>
+    <div class="row"><span class="pill ${hasTg() ? 'ok' : 'warn'}">${hasTg() ? `📡 ${U.esc(getTg().chatId)}` : '🔑 Bot ulanmagan'}</span></div></div>
+  <div class="editor">
+    <form class="card form" id="qform" autocomplete="off">
+      <label>Matn
+        <div class="toolbar">
+          <button type="button" data-wrap="b"><b>B</b></button>
+          <button type="button" data-wrap="i"><i>I</i></button>
+          <button type="button" data-wrap="u"><u>U</u></button>
+          <button type="button" data-wrap="s"><s>S</s></button>
+          <button type="button" data-wrap="code">&lt;/&gt;</button>
+          <button type="button" data-wrap="blockquote">❝ Iqtibos</button>
+          <button type="button" data-wrap="tg-spoiler">Spoiler</button>
+        </div>
+        <textarea name="text" rows="10" placeholder="Masalan: 今天学习一个新词 🐶&#10;&#10;努力 — nǔlì — harakat qilmoq"></textarea>
+      </label>
+      <div class="emoji-bar">${EMOJIS.map((e) => `<button type="button" class="emoji-btn" data-emoji="${e}">${e}</button>`).join('')}</div>
+      <div class="section-title">Rasmlar <span class="muted small">(ixtiyoriy · 2 tadan ko'p bo'lsa — albom)</span></div>
+      <div id="qpick"></div>
+      <label class="check"><input type="checkbox" name="footer" checked> Oxiriga kanal havolasini qo'shish</label>
+      <label class="check"><input type="checkbox" name="keep"> Jo'natilgandan keyin matnni tozalamaslik</label>
+      <div id="qinfo"></div>
+      <div class="actions-bar">
+        <button type="submit" class="btn send-direct big" id="qsend">🚀 Kanalga jo'natish</button>
+        <span class="muted small">Ctrl + Enter</span>
+        <button type="button" class="btn ghost" id="qclear">Tozalash</button>
+      </div>
+    </form>
+    <aside class="preview-col">
+      <div class="card preview-card">
+        <div class="tg-head"><span class="tg-avatar">中</span><div><b>Kanal</b><small>Telegram preview</small></div></div>
+        <div id="qimgs"></div><div class="tg-bubble" id="qprev"></div>
+        <div class="counter" id="qcount"></div>
+      </div>
+    </aside>
+  </div>`;
+
+  const form = $('#qform', el);
+  const ta = form.text;
+  let thumbUrls = [];
+  const build = () => {
+    const body = toTgHtml(ta.value.trim());
+    const foot = form.footer.checked ? footerLine() : '';
+    return [body, foot].filter(Boolean).join('\n\n');
+  };
+  const refresh = () => {
+    const text = build();
+    const n = picker.files.length;
+    $('#qprev', el).innerHTML = text ? renderTgPreview(text) : '<span class="muted">Matn yo\'q</span>';
+    $('#qimgs', el).innerHTML = thumbUrls.length
+      ? `<div class="tg-album n${Math.min(thumbUrls.length, 4)}">${thumbUrls.slice(0, 4).map((u) => `<img src="${u}" alt="">`).join('')}${thumbUrls.length > 4 ? `<span class="more">+${thumbUrls.length - 4}</span>` : ''}</div>` : '';
+    const len = tgLength(text);
+    const c = $('#qcount', el);
+    c.textContent = n ? `${len} belgi · ${n} ta rasm · ${len <= CAPTION_LIMIT ? 'matn rasm ostida' : 'matn alohida xabarda'}` : `${len} / ${TG_LIMIT} belgi`;
+    c.classList.toggle('over', len > TG_LIMIT);
+    $('#qinfo', el).innerHTML = len > TG_LIMIT ? `<div class="msg err">❌ Matn juda uzun (${len} > ${TG_LIMIT})</div>` : '';
+  };
+  const picker = imagePicker($('#qpick', el), (f, urls) => { thumbUrls = urls; refresh(); });
+
+  ta.addEventListener('input', refresh);
+  ta.addEventListener('paste', (e) => picker.addFromPaste(e));
+  form.footer.addEventListener('change', refresh);
+  $$('[data-wrap]', el).forEach((b) => b.addEventListener('click', () => {
+    const tag = b.dataset.wrap;
+    const s = ta.selectionStart; const e2 = ta.selectionEnd;
+    ta.setRangeText(`<${tag}>${ta.value.slice(s, e2)}</${tag}>`, s, e2, 'select');
+    ta.focus();
+    refresh();
+  }));
+  $$('.emoji-btn', el).forEach((b) => b.addEventListener('click', () => {
+    const s = ta.selectionStart ?? ta.value.length;
+    ta.setRangeText(b.dataset.emoji, s, ta.selectionEnd ?? s, 'end');
+    ta.focus();
+    refresh();
+  }));
+  ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); form.requestSubmit(); } });
+  $('#qclear', el).addEventListener('click', () => { ta.value = ''; picker.clear(); refresh(); ta.focus(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = build();
+    const files = picker.files;
+    if (!ta.value.trim() && !files.length) { toast('Matn yozing yoki rasm qo\'shing', 'warn'); ta.focus(); return; }
+    if (tgLength(text) > TG_LIMIT) { toast('Matn juda uzun', 'bad'); return; }
+    if (!hasTg() && !(await tgCredsDialog())) return;
+    if (!(await confirmBox(`Post hozir ${getTg().chatId} kanaliga yuboriladi${files.length ? ` (${files.length} ta rasm bilan)` : ''}. Davom etilsinmi?`, "🚀 Jo'natish"))) return;
+    const btn = $('#qsend', el);
+    btn.disabled = true; btn.textContent = 'Yuborilmoqda…';
+    try {
+      const msg = await sendDirect(text, null, state.settings, files);
+      const link = messageLink(msg);
+      toast(link ? `✅ Kanalga yuborildi: ${link}` : '✅ Kanalga yuborildi');
+      if (!form.keep.checked) { ta.value = ''; picker.clear(); }
+      refresh();
+    } catch (err) {
+      toast(`❌ Yuborilmadi: ${err.message}`, 'bad');
+    } finally {
+      btn.disabled = false; btn.textContent = "🚀 Kanalga jo'natish";
+    }
+  });
+  refresh();
+  ta.focus();
 }
 
 /* ---------- Dashboard ---------- */
@@ -467,6 +695,7 @@ function renderEditor(el, arg) {
         <label class="span-2">Teglar (vergul bilan)<input name="tags" value="${U.esc((p.tags || []).join(', '))}" placeholder="HSK3, so'zlar" ${dis}></label>
         <label class="span-2">Rasm (ixtiyoriy)<input name="image" value="${U.esc(p.image || '')}" placeholder="assets/images/rasm.jpg yoki https://..." ${dis}>
           <span class="muted small">Rasmni GitHub'dagi <code>assets/images</code> papkasiga yuklang va yo'lini yozing, yoki internetdagi rasm manzilini qo'ying.</span></label>
+        ${ro ? '' : `<div class="span-2"><div class="muted small">…yoki qurilmadan rasm fayl — faqat <b>🚀 Darhol jo'natish</b> uchun (bazaga saqlanmaydi):</div><div id="edPick"></div></div>`}
         <label>Sana<input type="date" name="date" value="${date}" ${dis}></label>
         <label>Vaqt<input type="time" name="time" value="${time}" list="slotTimes" ${dis}>
           <datalist id="slotTimes">${state.settings.slots.map((t) => `<option value="${t}">`).join('')}</datalist></label>
@@ -493,10 +722,11 @@ function renderEditor(el, arg) {
       <div id="validation"></div>
 
       <div class="actions-bar">
-        ${ro ? '<button type="button" class="btn" data-act="dup">⧉ Nusxa ko\'paytirish</button>' : `
+        ${ro ? '<button type="button" class="btn" data-act="dup">⧉ Nusxa ko\'paytirish</button><button type="button" class="btn send-direct" data-act="direct">🚀 Qayta jo\'natish</button>' : `
         <button type="button" class="btn ghost" data-act="draft">💾 Qoralama</button>
         <button type="button" class="btn" data-act="approve">✓ Tasdiqlash</button>
         <button type="button" class="btn primary" data-act="schedule">📅 Rejalashtirish</button>
+        <button type="button" class="btn send-direct" data-act="direct" title="Bazaga saqlamasdan hozir kanalga yuborish">🚀 Darhol jo'natish</button>
         ${isNew ? '' : '<button type="button" class="btn ghost" data-act="sendnow">⚡ Hozir yuborish</button><button type="button" class="btn ghost" data-act="dup">⧉ Nusxa</button><button type="button" class="btn danger ghost" data-act="delete">🗑 O\'chirish</button>'}`}
       </div>
     </form>
@@ -512,6 +742,8 @@ function renderEditor(el, arg) {
 
   const form = $('#form');
   const exBox = $('#examples');
+  let localFiles = [];
+  let localUrls = [];
   let lastFocused = null;
 
   const drawExamples = () => {
@@ -549,11 +781,11 @@ function renderEditor(el, arg) {
     $('#preview').innerHTML = renderTgPreview(text);
     const v = validatePost(p);
     const img = $('#previewImg');
-    const src = imageUrl(p.image);
+    const src = localUrls[0] || imageUrl(p.image);
     if (src) { if (img.getAttribute('src') !== src) img.src = src; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
     const c = $('#counter');
     c.textContent = src
-      ? `${v.length} belgi · rasm bilan: ${v.length <= CAPTION_LIMIT ? 'bitta xabar' : 'rasm + alohida matn'}`
+      ? `${v.length} belgi · ${localFiles.length > 1 ? `${localFiles.length} ta rasm (albom)` : 'rasm'} bilan: ${v.length <= CAPTION_LIMIT ? 'bitta xabar' : 'rasm + alohida matn'}`
       : `${v.length} / ${TG_LIMIT} belgi`;
     c.classList.toggle('over', v.length > TG_LIMIT);
     const dups = findDuplicates(p, state.posts, state.server.published.items);
@@ -576,6 +808,8 @@ function renderEditor(el, arg) {
   drawExamples();
   refresh();
   if (ro) return wireReadonly();
+  const edPicker = imagePicker($('#edPick'), (f, urls) => { localFiles = f; localUrls = urls; refresh(); });
+  form.addEventListener('paste', (e) => edPicker.addFromPaste(e));
 
   form.addEventListener('input', refresh);
   form.addEventListener('change', refresh);
@@ -637,6 +871,7 @@ function renderEditor(el, arg) {
   $$('[data-act]', el).forEach((b) => b.addEventListener('click', async () => {
     const act = b.dataset.act;
     if (act === 'sendnow') { sendNowDialog(p.id); return; }
+    if (act === 'direct') { collect(); sendDirectNow(p, b, localFiles); return; }
     if (act === 'dup') { collect(); duplicatePost(p.id); return; }
     if (act === 'delete') {
       if (await confirmBox("Post o'chirilsinmi?", "O'chirish", true)) {
@@ -671,6 +906,7 @@ function renderEditor(el, arg) {
 
   function wireReadonly() {
     $$('[data-act="dup"]', el).forEach((b) => b.addEventListener('click', () => duplicatePost(p.id)));
+    $$('[data-act="direct"]', el).forEach((b) => b.addEventListener('click', () => sendDirectNow(p, b)));
   }
 }
 
@@ -988,7 +1224,10 @@ function renderSettings(el) {
       <div class="row"><button class="btn primary" type="submit">Saqlash</button></div>
     </form>
     <div class="card">
-      <h3>Brauzer ma'lumotlari</h3>
+      <h3>🚀 Darhol jo'natish (Telegram)</h3>
+      <p class="muted small" id="tgState">${hasTg() ? `✅ Ulangan: <b>${U.esc(getTg().chatId)}</b>. Token faqat shu brauzerda saqlangan.` : "Ulanmagan. Editor'dagi «Darhol jo'natish» tugmasi uchun bot token va kanalni kiriting (faqat shu brauzerda saqlanadi)."}</p>
+      <div class="row"><button class="btn" id="tgSetup">🔑 ${hasTg() ? "O'zgartirish" : 'Ulash'}</button>${hasTg() ? '<button class="btn danger ghost" id="tgClear">Tokenni o\'chirish</button>' : ''}</div>
+      <h3 class="mt">Brauzer ma'lumotlari</h3>
       <p class="muted">Postlar shu brauzerning xotirasida (localStorage) saqlanadi va repo'ga eksport qilinmaguncha boshqa qurilmada ko'rinmaydi.</p>
       <button class="btn danger ghost" id="wipe">🧹 Brauzerdagi ma'lumotlarni tozalash</button>
       <h3 class="mt">Ilova haqida</h3>
@@ -1010,6 +1249,11 @@ function renderSettings(el) {
     saveSettings();
     applyTheme();
     toast('Saqlandi');
+  });
+  $('#tgSetup').addEventListener('click', async () => { if (await tgCredsDialog()) route(); });
+  $('#tgClear')?.addEventListener('click', async () => {
+    if (!await confirmBox("Bot token shu brauzerdan o'chirilsinmi?", "O'chirish", true)) return;
+    clearTg(); toast("Token o'chirildi"); route();
   });
   $('#wipe').addEventListener('click', async () => {
     if (!await confirmBox("Brauzerdagi barcha postlar va sozlamalar o'chadi (repo'dagi fayllarga ta'sir qilmaydi). Davom etilsinmi?", 'Tozalash', true)) return;
@@ -1137,6 +1381,7 @@ const VIEWS = {
   export: renderExport,
   settings: renderSettings,
   quiz: renderQuiz,
+  quick: renderQuick,
 };
 
 function route() {

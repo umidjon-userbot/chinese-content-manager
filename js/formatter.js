@@ -44,7 +44,7 @@ export function getConfig() {
   return CONFIG;
 }
 
-function footerLine() {
+export function footerLine() {
   const url = String(CONFIG.channel_link || '').trim();
   if (!url) return '';
   const text = String(CONFIG.footer_text || '').trim() || url;
@@ -146,6 +146,29 @@ export function renderTgPreview(text) {
       continue; // ruxsat etilmagan teg ko'rsatilmaydi
     }
     out += esc(unescapeEntities(part));
+  }
+  return out;
+}
+
+/** Erkin yozilgan matnni Telegram HTML'ga aylantiradi: ruxsat etilgan teglar qoladi, qolgan < > & escape qilinadi */
+export function toTgHtml(text) {
+  const parts = String(text ?? '').split(/(<\/?[a-zA-Z][a-zA-Z0-9-]*(?:\s[^<>]*)?>)/);
+  let out = '';
+  for (const part of parts) {
+    if (!part) continue;
+    const m = part.match(/^<(\/?)([a-zA-Z][a-zA-Z0-9-]*)(\s[^<>]*)?>$/);
+    if (m) {
+      const tag = m[2].toLowerCase();
+      if (tag === 'a') {
+        if (m[1]) { out += '</a>'; continue; }
+        const href = (m[3] || '').match(/href\s*=\s*"([^"]*)"/i);
+        if (href && /^https?:\/\//i.test(href[1])) { out += `<a href="${href[1].replace(/"/g, '&quot;')}">`; continue; }
+      } else if (ALLOWED.has(tag) && !m[3]) {
+        out += `<${m[1]}${tag}>`;
+        continue;
+      }
+    }
+    out += part.replace(/&(?!(#\d+|#x[0-9a-f]+|lt|gt|amp|quot);)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   return out;
 }

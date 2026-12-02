@@ -399,3 +399,28 @@ label.check { flex-direction: row; align-items: center; gap: 8px; color: var(--t
 .quiz-line a { text-decoration: none; }
 .small { font-size: 12px; }
 @media (max-width: 700px) { .quiz-li { grid-template-columns: 1fr; } }
+
+.btn.send-direct { background: #229ED9; border-color: #229ED9; color: #fff; }
+.btn.send-direct:hover { filter: brightness(1.08); }
+.btn.send-direct:disabled { opacity: .6; cursor: wait; }
+
+.btn.send-direct.big { padding: 12px 22px; font-size: 1rem; }
+.img-pick { margin: 6px 0 12px; }
+.img-drop { border: 2px dashed var(--border); border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; background: var(--surface-2); transition: border-color .15s, background .15s; }
+.img-drop:hover, .img-drop:focus, .img-drop.over { border-color: #229ED9; background: rgba(34, 158, 217, .08); outline: none; }
+.img-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.img-thumbs:empty { display: none; }
+.img-thumb { position: relative; width: 84px; height: 84px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+.img-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.img-thumb button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(0,0,0,.65); color: #fff; cursor: pointer; font-size: 12px; line-height: 22px; padding: 0; }
+.tg-album { display: grid; gap: 2px; border-radius: 14px 14px 4px 4px; overflow: hidden; margin-bottom: 2px; position: relative; }
+.tg-album.n2, .tg-album.n4 { grid-template-columns: 1fr 1fr; }
+.tg-album.n3 { grid-template-columns: 1fr 1fr; }
+.tg-album.n3 img:first-child { grid-column: span 2; }
+.tg-album img { width: 100%; height: 100%; max-height: 320px; aspect-ratio: auto; object-fit: cover; display: block; }
+.tg-album.n2 img, .tg-album.n3 img, .tg-album.n4 img { aspect-ratio: 1; }
+.tg-album .more { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.6); color: #fff; border-radius: 10px; padding: 2px 8px; font-weight: 600; }
+label.check { display: flex; align-items: center; gap: 8px; flex-direction: row; font-weight: 500; margin: 4px 0; cursor: pointer; }
+label.check input { width: auto; margin: 0; }
+.pill.ok { background: rgba(34, 158, 217, .14); color: #1b8ac0; }
+#qform .actions-bar { align-items: center; }

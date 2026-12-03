@@ -227,7 +227,20 @@ h3 { font-size: 1rem; font-weight: 600; margin-bottom: .75rem; }
 .li-meta { color: var(--muted); font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ---------- Jadval ---------- */
-.filters { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 12px; }
+.filters { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; margin-bottom: 12px; }
+.hanzi-cell { white-space: nowrap; }
+.lvl { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 7px; border-radius: 999px; color: #fff; background: var(--muted); }
+.lvl1 { background: #1E9E5A; } .lvl2 { background: #2F6FDE; } .lvl3 { background: #C98A00; }
+.lvl4 { background: #8E44AD; } .lvl5 { background: #D92D20; } .lvl6 { background: #17171A; }
+.day-tabs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.day-tabs .seg { flex-wrap: wrap; }
+.small { font-size: .82rem; }
+.table tr.day-row { cursor: default; }
+.table tr.day-row:hover { background: none; }
+.table tr.day-row td { background: var(--surface-2); font-weight: 700; font-size: .85rem; padding: 8px; position: sticky; top: 0; z-index: 1; }
+.table tr.day-row td span, .day-head span { color: var(--muted); font-weight: 500; margin-left: 6px; }
+.table tr.day-row.is-today td, .day-head.is-today { color: var(--red); }
+.day-head { list-style: none; font-weight: 700; font-size: .85rem; padding: 10px 4px 4px; border-bottom: 1px solid var(--border); }
 .bulk { display: flex; gap: 8px; align-items: center; padding: 8px 10px; margin-bottom: 10px; border-radius: 10px; background: var(--red-50); flex-wrap: wrap; }
 .table-wrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font-size: .9rem; }

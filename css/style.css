@@ -424,3 +424,14 @@ label.check { display: flex; align-items: center; gap: 8px; flex-direction: row;
 label.check input { width: auto; margin: 0; }
 .pill.ok { background: rgba(34, 158, 217, .14); color: #1b8ac0; }
 #qform .actions-bar { align-items: center; }
+
+body.locked .app, body.locked .toasts { display: none; }
+.lock-screen { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: linear-gradient(135deg, #2a0a10, #7a0f1f 60%, #C8102E); z-index: 1000; }
+.lock-card { background: var(--surface); color: var(--text); border-radius: 20px; padding: 28px 24px; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,.4); }
+.lock-card .seal { margin: 0 auto; width: 52px; height: 52px; font-size: 1.6rem; }
+.lock-card h2 { margin: 0; }
+.lock-card p { margin: 0; }
+.lock-card input[type=password] { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-size: 1rem; }
+.lock-card label.check { justify-content: center; }
+.lock-card .lock-msg { min-height: 1.2em; color: #c0392b; font-size: .9rem; }
+.lock-card .btn { justify-content: center; padding: 12px; }

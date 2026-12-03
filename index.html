@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="locked">
   <div id="app" class="app loading">
     <aside class="sidebar" aria-label="Asosiy menyu">
       <a class="brand" href="#dashboard">
@@ -46,6 +46,7 @@
         <div class="topbar-actions">
           <a class="pill warn" id="dirtyPill" href="#export" hidden title="Saqlanmagan o'zgarishlar bor">● Eksport kerak</a>
           <button class="icon-btn" id="refreshBtn" title="Serverdan yangilash" aria-label="Serverdan yangilash">↻</button>
+          <button class="icon-btn" id="lockBtn" title="Chiqish (qulflash)" aria-label="Chiqish">🔒</button>
           <button class="icon-btn" id="themeBtn" title="Yorug' / qorong'i" aria-label="Mavzuni almashtirish">◐</button>
         </div>
       </header>

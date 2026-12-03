@@ -8,6 +8,7 @@ import { TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPT
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import * as U from './utils.js';
+import { requireUnlock, lock } from './auth.js';
 import { getTg, setTg, clearTg, hasTg, testTg, sendDirect, messageLink, TOKEN_RE } from './telegram.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1415,6 +1416,8 @@ async function refreshServer() {
 async function init() {
   loadSettings();
   applyTheme();
+  await requireUnlock();
+  $('#lockBtn').addEventListener('click', lock);
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
   $('#themeBtn').addEventListener('click', () => {
     const cur = document.documentElement.dataset.theme;

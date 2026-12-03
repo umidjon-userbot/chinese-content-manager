@@ -209,6 +209,8 @@ def tg_call(token, method, payload):
         raise TgError(f"Tarmoq xatosi: {redact(e.reason)}") from None
     except TimeoutError:
         raise TgError("Telegram javob bermadi (timeout)") from None
+    except OSError as e:  # masalan, [Errno 104] Connection reset by peer javobni o'qish paytida
+        raise TgError(f"Tarmoq xatosi: {redact(str(e))}") from None
     if not body.get("ok"):
         params = body.get("parameters") or {}
         raise TgError(
@@ -303,6 +305,7 @@ def run(dry_run, post_id=None):
         due.append((dt, p))
     due.sort(key=lambda x: x[0])
     batch = due[:MAX_PER_RUN]
+    result["due_now"] = len(batch)
     log(f"Vaqt: {iso(t)} | navbatda: {len(due)} | bu safar: {len(batch)} | muddati o'tgan: {len(result['expired'])}")
 
     if not result["secrets_ok"]:
@@ -311,7 +314,7 @@ def run(dry_run, post_id=None):
         return result
 
     try:
-        me = tg_call(token, "getMe", {})
+        me = send_with_retry(token, "getMe", {})  # tarmoq uzilishida qayta urinadi
         result["bot_ok"] = True
         result["bot_username"] = me.get("username")
     except TgError as e:
@@ -321,7 +324,7 @@ def run(dry_run, post_id=None):
         return result
 
     try:
-        chat = tg_call(token, "getChat", {"chat_id": chat_id})
+        chat = send_with_retry(token, "getChat", {"chat_id": chat_id})
         result["channel_ok"] = True
         result["channel_title"] = chat.get("title") or chat.get("username")
     except TgError as e:
@@ -414,7 +417,11 @@ def apply_result(result):
 def alert_admin(result, prev_expired):
     """Muammo bo'lsa kanal egasiga shaxsiy xabar (notify.py)."""
     lines = []
-    if not result["secrets_ok"] or result["bot_ok"] is False or result["channel_ok"] is False:
+    # Bot/kanal tekshiruvi vaqtincha (tarmoq) xato bersa, lekin bu safar yuboriladigan post bo'lmasa —
+    # adminni bezovta qilmaymiz: keyingi tekshiruvda o'zi qayta urinadi.
+    check_failed = result["bot_ok"] is False or result["channel_ok"] is False
+    transient = "Tarmoq xatosi" in str(result.get("message")) or "timeout" in str(result.get("message"))
+    if not result["secrets_ok"] or (check_failed and (result.get("due_now") or not transient)):
         lines.append("❌ " + (result.get("message") or "Bot/kanal tekshiruvi o'tmadi"))
     for f in result["failed"]:
         lines.append(f"❌ {f['id']} yuborilmadi: {f['error'][:200]}")

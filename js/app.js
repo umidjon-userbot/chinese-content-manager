@@ -16,7 +16,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = () => $('#main');
 let timers = [];
 const ui = {
-  postsFilter: { status: 'all', type: 'all', q: '' },
+  postsFilter: { status: 'all', type: 'all', q: '', day: 'today', level: 'all' },
   cal: { mode: 'week', anchor: U.todayKey() },
   importReport: null,
 };
@@ -459,8 +459,8 @@ function renderDashboard(el) {
     <div class="card">
       <h3>Bugun</h3>
       ${todays.length ? `<ul class="list">${todays.map(rowItem).join('')}</ul>` : '<div class="empty">Bugunga post yo\'q.</div>'}
-      <h3 class="mt">Yaqin 7 kun</h3>
-      ${upcoming7.length ? `<ul class="list">${upcoming7.map(rowItem).join('')}</ul>` : '<div class="empty">Bo\'sh. <a href="#calendar">Kalendarni</a> oching.</div>'}
+      <h3 class="mt">Ertaga <a class="muted small" href="#posts" id="seeWeek">· 7 kunlik ro'yxat →</a></h3>
+      ${upcoming7.some((p) => U.postKey(p) === U.addDays(today, 1)) ? `<ul class="list">${upcoming7.filter((p) => U.postKey(p) === U.addDays(today, 1)).map(rowItem).join('')}</ul>` : '<div class="empty">Bo\'sh. <a href="#calendar">Kalendarni</a> oching.</div>'}
     </div>
     <div class="card">
       <h3>Oxirgi nashrlar</h3>
@@ -474,6 +474,8 @@ function renderDashboard(el) {
   $$('[data-open]', el).forEach((n) => n.addEventListener('click', () => {
     if (getPost(n.dataset.open)) go(`#editor/${encodeURIComponent(n.dataset.open)}`);
   }));
+  const sw = $('#seeWeek');
+  if (sw) sw.addEventListener('click', () => { ui.postsFilter.day = 'week'; });
   const cd = $('#countdown');
   if (cd) {
     const tick = () => {
@@ -488,7 +490,7 @@ function renderDashboard(el) {
 function rowItem(p) {
   return `<li class="li" data-open="${U.esc(p.id)}">
     <span class="li-time">${U.postTime(p) || '—'}</span>
-    <span class="li-hanzi">${U.esc(p.hanzi || '(matn)')}</span>
+    <span class="li-hanzi">${U.esc(p.hanzi || '(matn)')}${postLevel(p) ? ` <span class="lvl lvl${postLevel(p)}">HSK ${postLevel(p)}</span>` : ''}</span>
     <span class="li-meta">${TYPES[p.type]?.emoji || ''} ${U.esc(p.translation_uz || '')}</span>
     ${statusBadge(p.status)}</li>`;
 }
@@ -518,6 +520,47 @@ function tgStatusHTML() {
   </div></div>`;
 }
 
+/* ---------- Kunlar bo'yicha guruhlash ---------- */
+
+const DAY_TABS = [['yesterday', 'Kecha'], ['today', 'Bugun'], ['tomorrow', 'Ertaga'], ['week', '7 kun'], ['all', 'Hammasi']];
+
+function dayLabel(dk) {
+  if (!dk) return 'Vaqti belgilanmagan';
+  const t = U.todayKey();
+  const rel = dk === t ? 'Bugun' : dk === U.addDays(t, -1) ? 'Kecha' : dk === U.addDays(t, 1) ? 'Ertaga' : '';
+  const base = `${U.fmtDate(dk)}, ${U.DAYS_FULL[U.dowOf(dk)]}`;
+  return rel ? `${rel} · ${base}` : base;
+}
+
+function inDayRange(p, day) {
+  if (day === 'all') return true;
+  const k = U.postKey(p);
+  const t = U.todayKey();
+  if (day === 'today') return k === t;
+  if (day === 'yesterday') return k === U.addDays(t, -1);
+  if (day === 'tomorrow') return k === U.addDays(t, 1);
+  if (day === 'week') return !!k && k >= t && k <= U.addDays(t, 6);
+  return true;
+}
+
+function postLevel(p) {
+  if (p.hsk_level) return String(p.hsk_level);
+  const m = /^hsk(\d)-/.exec(p.id || '');
+  return m ? m[1] : '';
+}
+
+/* Ro'yxatni kunlarga bo'lib, har kun uchun sarlavha qo'yadi. */
+function groupByDay(rows) {
+  const groups = [];
+  let cur = null;
+  for (const p of rows) {
+    const k = U.postKey(p);
+    if (!cur || cur.key !== k) { cur = { key: k, items: [] }; groups.push(cur); }
+    cur.items.push(p);
+  }
+  return groups;
+}
+
 /* ---------- Postlar ro'yxati ---------- */
 
 function renderPosts(el) {
@@ -533,6 +576,11 @@ function renderPosts(el) {
       <input type="search" id="fq" placeholder="Qidirish: hanzi, pinyin, tarjima..." value="${U.esc(f.q)}">
       <select id="fs"><option value="all">Barcha statuslar</option>${STATUSES.map((s) => `<option value="${s}" ${f.status === s ? 'selected' : ''}>${STATUS_UZ[s]}</option>`).join('')}</select>
       <select id="ft"><option value="all">Barcha turlar</option>${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${f.type === k ? 'selected' : ''}>${t.emoji} ${t.uz}</option>`).join('')}</select>
+      <select id="fl"><option value="all">Barcha darajalar</option>${['1', '2', '3', '4', '5', '6'].map((l) => `<option value="${l}" ${f.level === l ? 'selected' : ''}>HSK ${l}</option>`).join('')}</select>
+    </div>
+    <div class="day-tabs">
+      <div class="seg" id="fday">${DAY_TABS.map(([k, t]) => `<button type="button" data-day="${k}" class="${f.day === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <span class="muted small" id="fcount"></span>
     </div>
     <div class="bulk" id="bulk" hidden>
       <span id="bulkCount"></span>
@@ -550,12 +598,15 @@ function renderPosts(el) {
     const q = f.q.trim().toLowerCase();
     const rows = state.posts.filter((p) => (f.status === 'all' || p.status === f.status)
       && (f.type === 'all' || p.type === f.type)
+      && (f.level === 'all' || postLevel(p) === f.level)
+      && (q || inDayRange(p, f.day))
       && (!q || [p.hanzi, p.pinyin, p.translation_uz, p.id, p.explanation_uz].some((x) => String(x || '').toLowerCase().includes(q))))
       .sort(U.byTime);
-    $('#tbody').innerHTML = rows.length ? rows.map((p) => `<tr data-id="${U.esc(p.id)}">
+    $('#fcount').textContent = `${rows.length} ta post${q ? ' (qidiruv barcha kunlar bo\'yicha)' : ''}`;
+    const tr = (p) => `<tr data-id="${U.esc(p.id)}">
       <td><input type="checkbox" class="sel" value="${U.esc(p.id)}" aria-label="Tanlash"></td>
       <td class="nowrap">${p.scheduled_at ? U.fmtDT(p.scheduled_at) : '<span class="muted">—</span>'}</td>
-      <td>${typeBadge(p.type)}</td>
+      <td class="nowrap">${typeBadge(p.type)}${postLevel(p) ? ` <span class="lvl lvl${postLevel(p)}">HSK ${postLevel(p)}</span>` : ''}</td>
       <td class="hanzi-cell">${U.esc(p.hanzi || '(matn)')}${p.image ? ' <span title="Rasm bor">🖼</span>' : ''}</td>
       <td class="hide-sm">${U.esc(p.pinyin)}</td>
       <td class="hide-sm">${U.esc(p.translation_uz)}</td>
@@ -565,7 +616,10 @@ function renderPosts(el) {
         ${p.status !== 'Published' ? `<button class="icon-btn" data-send="${U.esc(p.id)}" title="Hozir yuborish">⚡</button>` : ''}
         <button class="icon-btn" data-dup="${U.esc(p.id)}" title="Nusxa ko'paytirish">⧉</button>
         ${p.status !== 'Published' ? `<button class="icon-btn danger" data-del="${U.esc(p.id)}" title="O'chirish">🗑</button>` : ''}
-      </td></tr>`).join('') : '<tr><td colspan="8" class="empty">Post topilmadi. <a href="#import">Import</a> qiling yoki yangi post yarating.</td></tr>';
+      </td></tr>`;
+    $('#tbody').innerHTML = rows.length
+      ? groupByDay(rows).map((g) => `<tr class="day-row${g.key === U.todayKey() ? ' is-today' : ''}"><td colspan="8">${U.esc(dayLabel(g.key))} <span>${g.items.length} ta</span></td></tr>${g.items.map(tr).join('')}`).join('')
+      : `<tr><td colspan="8" class="empty">${f.day === 'all' || q ? 'Post topilmadi.' : 'Bu kunga post yo\'q.'} <a href="#import">Import</a> qiling yoki yangi post yarating.</td></tr>`;
     syncBulk();
   };
 
@@ -579,6 +633,14 @@ function renderPosts(el) {
   $('#fq').addEventListener('input', (e) => { f.q = e.target.value; draw(); });
   $('#fs').addEventListener('change', (e) => { f.status = e.target.value; draw(); });
   $('#ft').addEventListener('change', (e) => { f.type = e.target.value; draw(); });
+  $('#fl').addEventListener('change', (e) => { f.level = e.target.value; draw(); });
+  $('#fday').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-day]');
+    if (!b) return;
+    f.day = b.dataset.day;
+    $$('#fday button', el).forEach((x) => x.classList.toggle('on', x === b));
+    draw();
+  });
   $('#selAll').addEventListener('change', (e) => { $$('.sel', el).forEach((c) => { c.checked = e.target.checked; }); syncBulk(); });
   el.addEventListener('change', (e) => { if (e.target.classList.contains('sel')) syncBulk(); });
   el.addEventListener('click', async (e) => {

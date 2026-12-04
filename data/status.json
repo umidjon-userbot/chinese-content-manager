@@ -1,17 +1,17 @@
 {
-  "last_run": "2026-12-03T21:52:58+05:00",
-  "ok": false,
+  "last_run": "2026-12-04T08:07:56+05:00",
+  "ok": true,
   "dry_run": false,
   "secrets_ok": true,
-  "bot_ok": false,
-  "bot_username": null,
-  "channel_ok": null,
-  "channel_title": null,
+  "bot_ok": true,
+  "bot_username": "alreadytookbot",
+  "channel_ok": true,
+  "channel_title": "Daily Chinese with Doggy 🐶",
   "sent": [],
   "failed": [],
   "expired": [
     "2026-11-21-pm-grammar"
   ],
-  "message": "Bot tekshiruvi muvaffaqiyatsiz: Tarmoq xatosi: [Errno 104] Connection reset by peer",
+  "message": "",
   "last_sent_at": "2026-12-03T19:08:01+05:00"
 }

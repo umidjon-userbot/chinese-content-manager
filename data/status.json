@@ -1,6 +1,6 @@
 {
-  "last_run": "2026-12-06T17:52:53+05:00",
-  "ok": true,
+  "last_run": "2026-12-06T18:07:52+05:00",
+  "ok": false,
   "dry_run": false,
   "secrets_ok": true,
   "bot_ok": true,
@@ -8,10 +8,15 @@
   "channel_ok": true,
   "channel_title": "Daily Chinese with Doggy 🐶",
   "sent": [],
-  "failed": [],
+  "failed": [
+    {
+      "id": "hsk2-373",
+      "error": "Bad Request: failed to get HTTP URL content"
+    }
+  ],
   "expired": [
     "2026-11-21-pm-grammar"
   ],
-  "message": "",
+  "message": "1 ta post yuborilmadi",
   "last_sent_at": "2026-12-06T17:08:03+05:00"
 }

@@ -189,12 +189,29 @@ class TgError(Exception):
         self.retry_after = retry_after
 
 
-def tg_call(token, method, payload):
+def _multipart(payload, files):
+    """multipart/form-data tanasini yasaydi (rasm faylini to'g'ridan-to'g'ri yuklash uchun)."""
+    boundary = "----ccm" + os.urandom(12).hex()
+    parts = []
+    for k, v in payload.items():
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode("utf-8"))
+    for k, (name, data, ctype) in files.items():
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"; filename="{name}"\r\n'
+                     f'Content-Type: {ctype}\r\n\r\n'.encode("utf-8") + data + b"\r\n")
+    parts.append(f"--{boundary}--\r\n".encode("utf-8"))
+    return b"".join(parts), f"multipart/form-data; boundary={boundary}"
+
+
+def tg_call(token, method, payload, files=None):
     url = f"https://api.telegram.org/bot{token}/{method}"
+    if files:
+        body_bytes, ctype = _multipart(payload, files)
+    else:
+        body_bytes, ctype = json.dumps(payload).encode("utf-8"), "application/json"
     req = urllib.request.Request(
         url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        data=body_bytes,
+        headers={"Content-Type": ctype},
         method="POST",
     )
     try:
@@ -235,24 +252,46 @@ def image_url(image):
     return f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"
 
 
+def local_image(image):
+    """Rasm repoda bo'lsa, uning faylini qaytaradi (Telegram'ga to'g'ridan-to'g'ri yuklash uchun)."""
+    s = str(image or "").strip()
+    if not s or re.match(r"^https?://", s, re.I):
+        return None
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    path = os.path.normpath(os.path.join(root, s.lstrip("/")))
+    if not path.startswith(root + os.sep) or not os.path.isfile(path):
+        return None
+    return path
+
+
+def send_photo(token, chat_id, image, extra):
+    """Avval rasm faylini o'zini yuklaydi. Shunda Telegram GitHub'dan rasmni yuklab ololmay
+    qoladigan ("failed to get HTTP URL content") xato bo'lmaydi. Fayl topilmasa — havola orqali."""
+    path = local_image(image)
+    payload = {"chat_id": chat_id, **extra}
+    if path:
+        with open(path, "rb") as fh:
+            data = fh.read()
+        ctype = "image/png" if path.lower().endswith(".png") else "image/jpeg"
+        return send_with_retry(token, "sendPhoto", payload, files={"photo": (os.path.basename(path), data, ctype)})
+    return send_with_retry(token, "sendPhoto", {**payload, "photo": image_url(image)})
+
+
 def send_post(token, chat_id, text, image=None):
     """Rasm bo'lsa sendPhoto (matn sig'sa caption sifatida), aks holda sendMessage. Oxirgi xabarni qaytaradi."""
     if image:
-        url = image_url(image)
         if tg_length(text) <= CAPTION_LIMIT:
-            return send_with_retry(token, "sendPhoto", {
-                "chat_id": chat_id, "photo": url, "caption": text, "parse_mode": "HTML",
-            })
-        send_with_retry(token, "sendPhoto", {"chat_id": chat_id, "photo": url})
+            return send_photo(token, chat_id, image, {"caption": text, "parse_mode": "HTML"})
+        send_photo(token, chat_id, image, {})
     return send_with_retry(token, "sendMessage", {
         "chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True,
     })
 
 
-def send_with_retry(token, method, payload, attempts=3):
+def send_with_retry(token, method, payload, attempts=3, files=None):
     for i in range(attempts):
         try:
-            return tg_call(token, method, payload)
+            return tg_call(token, method, payload, files=files)
         except TgError as e:
             permanent = e.code in (400, 401, 403, 404)
             if permanent or i == attempts - 1:

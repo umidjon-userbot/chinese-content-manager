@@ -14,7 +14,10 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -288,6 +291,57 @@ def send_post(token, chat_id, text, image=None):
     })
 
 
+AUDIO_TYPES = {"hsk", "vocabulary"}
+AUDIO_VOICE = "zh-CN-XiaoxiaoNeural"
+AUDIO_RATE = "-20%"
+
+
+def audio_text(p):
+    """So'z ikki marta, keyin misollar — orasida pauza (。)."""
+    hanzi = str(p.get("hanzi") or "").strip()
+    if not hanzi:
+        return ""
+    parts = [hanzi, hanzi]
+    for x in (p.get("examples") or [])[:2]:
+        zh = str((x or {}).get("zh") or "").strip()
+        if zh:
+            parts.append(zh)
+    return "。".join(s.rstrip("。！？!?.") for s in parts) + "。"
+
+
+def send_audio(token, chat_id, p, reply_to):
+    """🔊 Post ostiga talaffuz audiosini (ovozli xabar) qo'shadi. Xato bo'lsa — post baribir chiqqan,
+    shuning uchun faqat ogohlantirish yoziladi. Edge TTS (bepul) + ffmpeg (OGG/Opus)."""
+    if p.get("type") not in AUDIO_TYPES or config().get("audio_enabled") is False:
+        return None
+    text = audio_text(p)
+    tts = shutil.which("edge-tts")
+    if not text or not tts:
+        if not tts:
+            log("::warning::edge-tts o'rnatilmagan — audio qo'shilmadi")
+        return None
+    with tempfile.TemporaryDirectory() as d:
+        mp3 = os.path.join(d, "a.mp3")
+        subprocess.run([tts, "--voice", AUDIO_VOICE, f"--rate={AUDIO_RATE}", "--text", text,
+                        "--write-media", mp3], check=True, timeout=90,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        payload = {
+            "chat_id": chat_id, "caption": f"🔊 {p.get('hanzi')} — talaffuz",
+            "disable_notification": "true",
+            "reply_parameters": json.dumps({"message_id": reply_to, "allow_sending_without_reply": True}),
+        }
+        ffmpeg = shutil.which("ffmpeg")
+        if ffmpeg:
+            ogg = os.path.join(d, "a.ogg")
+            subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", mp3, "-c:a", "libopus", "-b:a", "48k", ogg],
+                           check=True, timeout=60)
+            with open(ogg, "rb") as fh:
+                return send_with_retry(token, "sendVoice", payload, files={"voice": ("talaffuz.ogg", fh.read(), "audio/ogg")})
+        with open(mp3, "rb") as fh:
+            return send_with_retry(token, "sendAudio", {**payload, "title": str(p.get("hanzi")), "performer": "Doggy"},
+                                   files={"audio": ("talaffuz.mp3", fh.read(), "audio/mpeg")})
+
+
 def send_with_retry(token, method, payload, attempts=3, files=None):
     for i in range(attempts):
         try:
@@ -389,6 +443,12 @@ def run(dry_run, post_id=None):
                 "sent_at": iso(now()), "message_id": (msg or {}).get("message_id"),
             })
             log(f"✅ Yuborildi: {pid}")
+            if (msg or {}).get("message_id"):
+                try:
+                    if send_audio(token, chat_id, p, msg["message_id"]):
+                        log(f"🔊 Audio qo'shildi: {pid}")
+                except Exception as e:  # noqa — audio ixtiyoriy, post allaqachon chiqqan
+                    log(f"::warning::{pid} audio qo'shilmadi: {redact(str(e))[:200]}")
         except TgError as e:
             result["failed"].append({"id": pid, "error": redact(str(e))})
             log(f"::error::❌ {pid}: {e}")

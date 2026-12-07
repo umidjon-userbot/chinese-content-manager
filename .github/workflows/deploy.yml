@@ -31,12 +31,37 @@ jobs:
       - name: Saytni tayyorlash
         run: |
           mkdir -p _site
-          cp -r index.html manifest.json sw.js css js assets data prompts _site/
+          cp -r index.html manifest.json sw.js css js data prompts _site/
+          # assets/doggy/raw (~170 MB xom rasm) saytga kerak emas — faqat tayyor kartalar va ikonalar.
+          # Artefakt kichik bo'lsa, deploy tezroq va kamroq xato beradi.
+          mkdir -p _site/assets
+          for d in assets/*/; do
+            [ "$d" = "assets/doggy/" ] && continue
+            cp -r "$d" _site/assets/
+          done
           touch _site/.nojekyll
+          du -sh _site
 
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
+      # GitHub Pages ba'zan "Deployment failed, try again later" deydi — bu vaqtinchalik.
+      # Bir marta qayta urinamiz; ikkalasi ham o'tmasa, yurishni qizil qilmasdan ogohlantirish qoldiramiz
+      # (sayt keyingi publish'da baribir yangilanadi, postlarga ta'siri yo'q).
       - id: deployment
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Qayta urinishdan oldin kutish
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Natija
+        if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
+        run: echo "::warning::GitHub Pages hozircha yangilanmadi (GitHub tomonidagi vaqtinchalik xato). Postlarga ta'siri yo'q — keyingi yurishda qayta yangilanadi."

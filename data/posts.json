@@ -30625,7 +30625,7 @@
         "HSK3"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk3-924.jpg",
       "scheduled_at": "2027-04-23T15:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-03T14:14:53+05:00",
@@ -30817,7 +30817,7 @@
         "HSK3"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk3-930.jpg",
       "scheduled_at": "2027-04-25T15:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-03T14:14:53+05:00",
@@ -32097,7 +32097,7 @@
         "HSK3"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk3-970.jpg",
       "scheduled_at": "2027-05-08T19:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-03T14:14:53+05:00",

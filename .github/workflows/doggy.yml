@@ -15,6 +15,11 @@ on:
         description: "Bor rasmlarni ham qayta yasash"
         type: boolean
         default: false
+      provider:
+        description: "Qaysi AI: auto (Cloudflare, bo'lmasa Pollinations), pollinations, cloudflare"
+        type: choice
+        options: [auto, pollinations, cloudflare]
+        default: auto
 
 permissions:
   contents: write
@@ -33,12 +38,14 @@ jobs:
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
+          PROVIDER: ${{ inputs.provider || 'auto' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           IDS: ${{ inputs.ids }}
           RANGE: ${{ inputs.range }}
           FORCE: ${{ inputs.force }}
         run: |
-          ARGS=""
+          ARGS="--provider $PROVIDER"
           [ -n "$IDS" ] && ARGS="$ARGS --ids $IDS"
           [ -n "$RANGE" ] && ARGS="$ARGS --range $RANGE"
           [ "$FORCE" = "true" ] && ARGS="$ARGS --force"

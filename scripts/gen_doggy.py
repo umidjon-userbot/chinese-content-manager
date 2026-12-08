@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
-"""Cloudflare Workers AI (FLUX.1 schnell) orqali Doggy illyustratsiyalarini yasaydi.
+"""Doggy illyustratsiyalarini yasaydi: Cloudflare Workers AI yoki Pollinations.ai (ikkalasi ham FLUX).
 
 python3 scripts/gen_doggy.py --ids hsk1-005,hsk1-006   yoki   --range 5-14   yoki   --range hsk2:301-400
 Natija: assets/doggy/raw/<id>.jpg  (mavjud bo'lsa o'tkazib yuboriladi, --force bilan qayta yasaydi)
-Secrets: CF_ACCOUNT_ID, CF_API_TOKEN
+Secrets: CF_ACCOUNT_ID, CF_API_TOKEN, POLLINATIONS_API_KEY
+
+--provider auto (standart): avval Cloudflare; u kunlik limit yoki "NSFW" desa — o'sha rasm Pollinations'da yasaladi,
+                            limit tugagach qolganlari ham Pollinations'da davom etadi.
+--provider pollinations / cloudflare: faqat bittasi.
 """
-import argparse, base64, json, os, sys, time, urllib.request, urllib.error
+import argparse, base64, json, os, sys, time, urllib.parse, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACC = os.environ.get("CF_ACCOUNT_ID", "").strip()
 TOK = os.environ.get("CF_API_TOKEN", "").strip()
 MODEL = "@cf/black-forest-labs/flux-1-schnell"
+POLL_KEY = os.environ.get("POLLINATIONS_API_KEY", "").strip()
+POLL_URL = "https://gen.pollinations.ai/image/"
 
 STYLE = ("Cute cartoon white Shiba Inu puppy mascot with a curled fluffy tail, small triangle ears and rosy red cheeks. "
          "Simple hand-drawn black ink doodle line art, thick clean confident outlines, flat white fill, "
@@ -39,15 +45,53 @@ def run(prompt, seed):
             raise RuntimeError(f"HTTP {e.code}: {msg}")
 
 
+def run_pollinations(prompt, seed):
+    """Pollinations.ai (FLUX) — rasm baytlarini qaytaradi."""
+    q = urllib.parse.urlencode({"model": "flux", "width": 1024, "height": 1024, "seed": seed, "nologo": "true"})
+    url = POLL_URL + urllib.parse.quote(prompt, safe="") + "?" + q
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {POLL_KEY}", "User-Agent": "doggy-cards/1.0"})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                ctype = r.headers.get("Content-Type", "")
+                data = r.read()
+            if not ctype.startswith("image/") or len(data) < 5000:
+                raise RuntimeError(f"rasm emas ({ctype}): {data[:200]!r}")
+            return data
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors="ignore")[:300]
+            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(15 * (attempt + 1)); continue
+            raise RuntimeError(f"Pollinations HTTP {e.code}: {msg}")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt < 3:
+                time.sleep(15 * (attempt + 1)); continue
+            raise RuntimeError(f"Pollinations tarmoq xatosi: {e}")
+
+
+def is_limit(e):
+    s = str(e).lower()
+    return "10000" in s or "10,000" in s or "neuron" in s or "4006" in s
+
+
+def is_nsfw(e):
+    return "nsfw" in str(e).lower()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", default="")
     ap.add_argument("--range", default="")
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--max", type=int, default=150, help="bir ishga tushishda ko'pi bilan (kunlik bepul limit ~170)")
+    ap.add_argument("--max", type=int, default=0, help="bir ishga tushishda ko'pi bilan (0 = cloudflare'da 150, pollinations'da 400)")
+    ap.add_argument("--provider", default="auto", choices=["auto", "cloudflare", "pollinations"])
     a = ap.parse_args()
-    if not ACC or not TOK:
-        print("::error::CF_ACCOUNT_ID yoki CF_API_TOKEN yo'q"); sys.exit(1)
+    use_cf = a.provider in ("auto", "cloudflare") and ACC and TOK
+    use_poll = a.provider in ("auto", "pollinations") and POLL_KEY
+    if not use_cf and not use_poll:
+        print("::error::Kalitlar yo'q (CF_ACCOUNT_ID/CF_API_TOKEN yoki POLLINATIONS_API_KEY)"); sys.exit(1)
+    if not a.max:
+        a.max = 400 if use_poll else 150
     ids = [i.strip() for i in a.ids.split(",") if i.strip()]
     if a.range:
         pre, rng = a.range.split(":", 1) if ":" in a.range else ("hsk1", a.range)
@@ -73,6 +117,7 @@ def main():
     out = os.path.join(ROOT, "assets", "doggy", "raw"); os.makedirs(out, exist_ok=True)
     done = fail = 0
     limit_hit = False
+    by = {"cloudflare": 0, "pollinations": 0}
     for pid in ids:
         if done >= a.max:
             print("Limit yetdi, qolganlari keyingi safar"); break
@@ -82,20 +127,37 @@ def main():
         p = posts.get(pid, {})
         scene = scenes.get(pid) or f"happily acting out the meaning of the word '{(p.get('en') or pid).split(';')[0]}'"
         seed = int(pid.split("-")[-1]) * 7919 % 100000 if pid.split("-")[-1].isdigit() else 42
-        try:
-            data = run(STYLE.format(scene=scene), seed)
-            open(path, "wb").write(data); done += 1
-            print(f"✅ {pid}: {scene[:60]}")
-        except Exception as e:  # noqa
-            fail += 1; print(f"::warning::{pid}: {e}")
-            if "10000" in str(e) or "neuron" in str(e).lower() or "4006" in str(e):
-                print("Kunlik limit tugadi"); limit_hit = True; break
-    print(f"Tayyor: {done}, xato: {fail}")
+        prompt = STYLE.format(scene=scene)
+        data, who, err = None, None, None
+        if use_cf and not limit_hit:
+            try:
+                data, who = run(prompt, seed), "cloudflare"
+            except Exception as e:  # noqa
+                err = e
+                if is_limit(e):
+                    limit_hit = True
+                    print("Cloudflare kunlik limiti tugadi" + (" — Pollinations bilan davom etaman" if use_poll else ""))
+                elif not (use_poll and is_nsfw(e)):
+                    print(f"::warning::{pid}: {e}")
+        if data is None and use_poll:
+            try:
+                data, who = run_pollinations(prompt, seed), "pollinations"
+                time.sleep(2)
+            except Exception as e:  # noqa
+                err = e
+        if data is None:
+            fail += 1; print(f"::warning::{pid}: {err}")
+            if limit_hit and not use_poll:
+                break
+            continue
+        open(path, "wb").write(data); done += 1; by[who] += 1
+        print(f"✅ {pid} [{who}]: {scene[:60]}")
+    print(f"Tayyor: {done} (Cloudflare {by['cloudflare']}, Pollinations {by['pollinations']}), xato: {fail}")
     if fail:
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             from notify import notify
-            why = "Cloudflare kunlik bepul limiti tugagan" if limit_hit else f"{fail} ta rasmda xato"
+            why = "Cloudflare kunlik bepul limiti tugagan" if (limit_hit and not use_poll) else f"{fail} ta rasmda xato"
             notify(f"Doggy rasmlari: {done} ta tayyor, {why}. Qolganlari keyingi safar.")
         except Exception:  # noqa
             pass

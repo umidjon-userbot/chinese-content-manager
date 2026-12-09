@@ -64,7 +64,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/doggy/raw || true
+          git add assets/doggy/raw data/redo_images.json || true
           if git diff --cached --quiet; then echo "Yangi rasm yo'q"; exit 0; fi
           git commit -m "Doggy rasmlari [skip ci]"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
@@ -102,7 +102,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/images data/posts.json
+          git add assets/images data/posts.json data/redo_images.json
           if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
           git commit -m "Kartalar yangilandi [skip ci]"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done

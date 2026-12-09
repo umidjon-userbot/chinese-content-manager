@@ -2,6 +2,7 @@
 """Doggy illyustratsiyalarini yasaydi: Cloudflare Workers AI yoki Pollinations.ai (ikkalasi ham FLUX).
 
 python3 scripts/gen_doggy.py --ids hsk1-005,hsk1-006   yoki   --range 5-14   yoki   --range hsk2:301-400
+python3 scripts/gen_doggy.py --missing   — rasmi yo'q barcha HSK postlari (eng yaqin chiqadiganidan boshlab)
 Natija: assets/doggy/raw/<id>.jpg  (mavjud bo'lsa o'tkazib yuboriladi, --force bilan qayta yasaydi)
 Secrets: CF_ACCOUNT_ID, CF_API_TOKEN, POLLINATIONS_API_KEY
 
@@ -9,7 +10,7 @@ Secrets: CF_ACCOUNT_ID, CF_API_TOKEN, POLLINATIONS_API_KEY
                             limit tugagach qolganlari ham Pollinations'da davom etadi.
 --provider pollinations / cloudflare: faqat bittasi.
 """
-import argparse, base64, json, os, sys, time, urllib.parse, urllib.request, urllib.error
+import argparse, base64, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACC = os.environ.get("CF_ACCOUNT_ID", "").strip()
@@ -74,6 +75,23 @@ def is_limit(e):
     return "10000" in s or "10,000" in s or "neuron" in s or "4006" in s
 
 
+def is_poll_quota(e):
+    """Pollinations bepul balansi tugagan (402) — bu xato emas, ertaga davom etadi."""
+    s = str(e).lower()
+    return "http 402" in s or "balance" in s
+
+
+def missing_ids():
+    """posts.json dagi rasmi (assets/doggy/raw/<id>.jpg) yo'q HSK postlari, eng yaqin sanadan boshlab."""
+    data = json.load(open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8"))
+    raw = os.path.join(ROOT, "assets", "doggy", "raw")
+    have = set(os.listdir(raw)) if os.path.isdir(raw) else set()
+    ps = [p for p in data["posts"] if re.fullmatch(r"hsk\d-\d+", p.get("id", "")) and f"{p['id']}.jpg" not in have
+          and p.get("status") not in ("Published", "Failed")]
+    ps.sort(key=lambda p: p.get("scheduled_at") or "9999")
+    return [p["id"] for p in ps]
+
+
 def is_nsfw(e):
     return "nsfw" in str(e).lower()
 
@@ -83,6 +101,7 @@ def main():
     ap.add_argument("--ids", default="")
     ap.add_argument("--range", default="")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--missing", action="store_true", help="rasmi yo'q barcha HSK postlari")
     ap.add_argument("--max", type=int, default=0, help="bir ishga tushishda ko'pi bilan (0 = cloudflare'da 150, pollinations'da 400)")
     ap.add_argument("--provider", default="auto", choices=["auto", "cloudflare", "pollinations"])
     a = ap.parse_args()
@@ -97,6 +116,9 @@ def main():
         pre, rng = a.range.split(":", 1) if ":" in a.range else ("hsk1", a.range)
         lo, hi = (int(x) for x in rng.split("-"))
         ids += [f"{pre.strip()}-{n:03d}" for n in range(lo, hi + 1)]
+    if a.missing:
+        ids += [i for i in missing_ids() if i not in ids]
+        print(f"Rasmi yo'q postlar: {len(ids)} ta")
     cards_path = os.path.join(ROOT, "data", "cards.json")
     cards = json.load(open(cards_path, encoding="utf-8")) if os.path.exists(cards_path) else []
     cards = cards.get("cards", cards) if isinstance(cards, dict) else cards
@@ -117,6 +139,7 @@ def main():
     out = os.path.join(ROOT, "assets", "doggy", "raw"); os.makedirs(out, exist_ok=True)
     done = fail = 0
     limit_hit = False
+    poll_out = False
     by = {"cloudflare": 0, "pollinations": 0}
     for pid in ids:
         if done >= a.max:
@@ -139,12 +162,17 @@ def main():
                     print("Cloudflare kunlik limiti tugadi" + (" — Pollinations bilan davom etaman" if use_poll else ""))
                 elif not (use_poll and is_nsfw(e)):
                     print(f"::warning::{pid}: {e}")
-        if data is None and use_poll:
+        if data is None and use_poll and not poll_out:
             try:
                 data, who = run_pollinations(prompt, seed), "pollinations"
                 time.sleep(2)
             except Exception as e:  # noqa
                 err = e
+                if is_poll_quota(e):
+                    poll_out = True
+                    print("Pollinations bepul balansi tugadi — qolganlari keyingi safar")
+        if data is None and (limit_hit or not use_cf) and (poll_out or not use_poll):
+            break   # ikkala bepul limit ham tugadi — bu xato emas
         if data is None:
             fail += 1; print(f"::warning::{pid}: {err}")
             if limit_hit and not use_poll:

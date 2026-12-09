@@ -50,7 +50,10 @@
   .ex { border-left:3px solid var(--red); padding:4px 10px; margin:8px 0; font-size:14px; }
   .ex .zh { font-family:"Noto Sans SC"; font-size:16px; }
   .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-  .x { position:absolute; right:12px; top:8px; border:none; background:none; font-size:24px; cursor:pointer; }
+  .x { position:absolute; right:12px; top:8px; border:none; background:none; font-size:24px; cursor:pointer; z-index:2; }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 18px 0; padding-right:48px; }
+  .nav .btn { font-size:15px; padding:7px 14px; }
+  .nav .pos { color:var(--muted); font-size:13px; }
   .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:8px 14px; border-radius:8px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none; }
   .toast.on { opacity:1; }
   @media (max-width:640px){ .dlg { grid-template-columns:1fr; } }
@@ -94,13 +97,15 @@
   <button class="btn more" id="more" hidden>Yana ko'rsatish</button>
 </main>
 
-<dialog id="dlg"><div style="position:relative"><button class="x" onclick="dlg.close()">×</button><div class="dlg" id="dbody"></div></div></dialog>
+<dialog id="dlg"><div style="position:relative"><button class="x" onclick="dlg.close()" title="Yopish (Esc)">×</button>
+  <div class="nav"><button class="btn" id="prev" title="Oldingi (←)">‹ Oldingi</button><span class="pos" id="pos"></span><button class="btn" id="next" title="Keyingi (→)">Keyingi ›</button></div>
+  <div class="dlg" id="dbody"></div></div></dialog>
 <div class="toast" id="toast"></div>
 
 <script>
 const BASE = new URL('.', location.href).href;
 const PAGE = 60;
-let all = [], view = [], shown = 0, lv = 'all';
+let all = [], view = [], shown = 0, lv = 'all', cur = -1;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); setTimeout(() => e.classList.remove('on'), 1600); };
@@ -144,6 +149,9 @@ async function download(url, name) {
 
 function open1(id) {
   const w = all.find(x => x.id === id); if (!w) return;
+  cur = view.findIndex(x => x.id === id);
+  $('#pos').textContent = cur >= 0 ? `${cur + 1} / ${view.length}` : '';
+  $('#prev').disabled = cur <= 0; $('#next').disabled = cur < 0 || cur >= view.length - 1;
   $('#dbody').innerHTML = `
     <div>${w.card ? `<img src="${esc(w.card)}" alt="">` : `<div class="thumb" style="border-radius:10px"><span class="no">${esc(w.hanzi)}</span></div>`}</div>
     <div>
@@ -160,7 +168,15 @@ function open1(id) {
         <button class="btn" onclick="copy('${esc(w.hanzi)}')">汉字 nusxa</button>
       </div>
     </div>`;
-  $('#dlg').showModal();
+  if (!$('#dlg').open) $('#dlg').showModal();
+  // keyingi kartani oldindan yuklab qo'yamiz
+  const nx = view[cur + 1]; if (nx && nx.card) new Image().src = nx.card;
+}
+
+function step(d) {
+  const i = cur + d; if (i < 0 || i >= view.length) return;
+  while (shown <= i) more();   // ro'yxatda ham ko'rinib tursin
+  open1(view[i].id);
 }
 
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
@@ -169,6 +185,19 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
 $('#q').oninput = filter; $('#onlyImg').onchange = filter; $('#more').onclick = more;
 $('#grid').onclick = e => { const it = e.target.closest('.item'); if (it) open1(it.dataset.id); };
 $('#dlg').onclick = e => { if (e.target.id === 'dlg') $('#dlg').close(); };
+$('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+document.addEventListener('keydown', e => {
+  if (!$('#dlg').open) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+});
+// telefonda: chapga/o'ngga surish
+let tx = null;
+$('#dlg').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+$('#dlg').addEventListener('touchend', e => {
+  if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1);
+});
 
 endpoints();
 fetch('api/words.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { all = d.words; filter(); })

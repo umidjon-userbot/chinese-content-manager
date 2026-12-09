@@ -22,8 +22,11 @@ POLL_URL = "https://gen.pollinations.ai/image/"
 STYLE = ("Cute cartoon white Shiba Inu puppy mascot with a curled fluffy tail, small triangle ears and rosy red cheeks. "
          "Simple hand-drawn black ink doodle line art, thick clean confident outlines, flat white fill, "
          "only a few small bright red accents (red cheeks, red details), no orange, no pink, no yellow, minimal, no shading, no gradients. "
+         "Exactly one puppy with one complete, connected body: one head, four legs, one tail, anatomically correct, "
+         "no extra or missing limbs, no duplicated body parts, no second dog unless the scene asks for it. "
          "Centered single character with props, lots of empty space, plain pure white background. "
-         "Absolutely no text, no letters, no numbers written as text, no Chinese characters, no watermark, no frame. "
+         "Absolutely no text, no letters, no numbers written as text, no Chinese characters, no signature, no watermark, no frame. "
+         "Any sign, board, paper, book page, calendar or screen is completely blank. "
          "Scene: the puppy is {scene}.")
 
 
@@ -81,6 +84,18 @@ def is_poll_quota(e):
     return "http 402" in s or "balance" in s
 
 
+REDO_F = os.path.join(ROOT, "data", "redo_images.json")
+
+
+def load_redo():
+    """data/redo_images.json: {"ids": [qayta yasaladigan rasmlar], "cards": [rasmi yangilangan, kartasi qayta chiziladiganlar]}"""
+    try:
+        r = json.load(open(REDO_F, encoding="utf-8"))
+    except Exception:  # noqa
+        r = {}
+    return {"ids": list(r.get("ids", [])), "cards": list(r.get("cards", []))}
+
+
 def missing_ids():
     """posts.json dagi rasmi (assets/doggy/raw/<id>.jpg) yo'q HSK postlari, eng yaqin sanadan boshlab."""
     data = json.load(open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8"))
@@ -116,9 +131,16 @@ def main():
         pre, rng = a.range.split(":", 1) if ":" in a.range else ("hsk1", a.range)
         lo, hi = (int(x) for x in rng.split("-"))
         ids += [f"{pre.strip()}-{n:03d}" for n in range(lo, hi + 1)]
+    redo = load_redo()
+    redo_set = set()
     if a.missing:
-        ids += [i for i in missing_ids() if i not in ids]
-        print(f"Rasmi yo'q postlar: {len(ids)} ta")
+        miss = missing_ids()
+        # sifatsiz deb belgilangan rasmlar ham (eng yaqin sanadan boshlab) qayta yasaladi
+        dates = {p["id"]: p.get("scheduled_at") or "9999" for p in json.load(open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8"))["posts"]}
+        redo_set = set(redo["ids"])
+        allq = sorted(set(miss) | redo_set, key=lambda i: dates.get(i, "9999"))
+        ids += [i for i in allq if i not in ids]
+        print(f"Rasmi yo'q postlar: {len(miss)} ta, qayta yasash ro'yxatida: {len(redo_set)} ta")
     cards_path = os.path.join(ROOT, "data", "cards.json")
     cards = json.load(open(cards_path, encoding="utf-8")) if os.path.exists(cards_path) else []
     cards = cards.get("cards", cards) if isinstance(cards, dict) else cards
@@ -145,7 +167,7 @@ def main():
         if done >= a.max:
             print("Limit yetdi, qolganlari keyingi safar"); break
         path = os.path.join(out, f"{pid}.jpg")
-        if os.path.exists(path) and not a.force:
+        if os.path.exists(path) and not a.force and pid not in redo_set:
             continue
         p = posts.get(pid, {})
         scene = scenes.get(pid) or f"happily acting out the meaning of the word '{(p.get('en') or pid).split(';')[0]}'"
@@ -177,6 +199,11 @@ def main():
             continue
         open(path, "wb").write(data); done += 1; by[who] += 1
         print(f"✅ {pid} [{who}]: {scene[:60]}")
+        if pid in redo_set:   # yangi rasm tayyor — endi kartasini qayta chizish kerak
+            redo["ids"].remove(pid); redo_set.discard(pid)
+            if pid not in redo["cards"]:
+                redo["cards"].append(pid)
+            json.dump(redo, open(REDO_F, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Tayyor: {done} (Cloudflare {by['cloudflare']}, Pollinations {by['pollinations']}), xato: {fail}")
     if fail:
         try:

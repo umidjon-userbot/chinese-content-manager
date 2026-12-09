@@ -6,8 +6,8 @@ python3 scripts/gen_doggy.py --missing   — rasmi yo'q barcha HSK postlari (eng
 Natija: assets/doggy/raw/<id>.jpg  (mavjud bo'lsa o'tkazib yuboriladi, --force bilan qayta yasaydi)
 Secrets: CF_ACCOUNT_ID, CF_API_TOKEN, POLLINATIONS_API_KEY
 
---provider auto (standart): avval Cloudflare; u kunlik limit yoki "NSFW" desa — o'sha rasm Pollinations'da yasaladi,
-                            limit tugagach qolganlari ham Pollinations'da davom etadi.
+--provider auto (standart): avval Pollinations; uning bepul balansi tugasa yoki rasm chiqmasa — Cloudflare.
+                            Ikkalasining ham bepul limiti tugasa, xatosiz to'xtaydi (ertaga davom etadi).
 --provider pollinations / cloudflare: faqat bittasi.
 """
 import argparse, base64, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
@@ -102,7 +102,7 @@ def main():
     ap.add_argument("--range", default="")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--missing", action="store_true", help="rasmi yo'q barcha HSK postlari")
-    ap.add_argument("--max", type=int, default=0, help="bir ishga tushishda ko'pi bilan (0 = cloudflare'da 150, pollinations'da 400)")
+    ap.add_argument("--max", type=int, default=0, help="bir ishga tushishda ko'pi bilan (0 = cloudflare'da 150, pollinations bo'lsa 400)")
     ap.add_argument("--provider", default="auto", choices=["auto", "cloudflare", "pollinations"])
     a = ap.parse_args()
     use_cf = a.provider in ("auto", "cloudflare") and ACC and TOK
@@ -152,17 +152,8 @@ def main():
         seed = int(pid.split("-")[-1]) * 7919 % 100000 if pid.split("-")[-1].isdigit() else 42
         prompt = STYLE.format(scene=scene)
         data, who, err = None, None, None
-        if use_cf and not limit_hit:
-            try:
-                data, who = run(prompt, seed), "cloudflare"
-            except Exception as e:  # noqa
-                err = e
-                if is_limit(e):
-                    limit_hit = True
-                    print("Cloudflare kunlik limiti tugadi" + (" — Pollinations bilan davom etaman" if use_poll else ""))
-                elif not (use_poll and is_nsfw(e)):
-                    print(f"::warning::{pid}: {e}")
-        if data is None and use_poll and not poll_out:
+        # Avval Pollinations (rasmlari chiroyliroq); uning bepul balansi tugasa yoki rad etsa — Cloudflare.
+        if use_poll and not poll_out:
             try:
                 data, who = run_pollinations(prompt, seed), "pollinations"
                 time.sleep(2)
@@ -170,13 +161,19 @@ def main():
                 err = e
                 if is_poll_quota(e):
                     poll_out = True
-                    print("Pollinations bepul balansi tugadi — qolganlari keyingi safar")
+                    print("Pollinations bepul balansi tugadi" + (" — Cloudflare bilan davom etaman" if use_cf and not limit_hit else ""))
+        if data is None and use_cf and not limit_hit:
+            try:
+                data, who = run(prompt, seed), "cloudflare"
+            except Exception as e:  # noqa
+                err = e
+                if is_limit(e):
+                    limit_hit = True
+                    print("Cloudflare kunlik limiti tugadi")
         if data is None and (limit_hit or not use_cf) and (poll_out or not use_poll):
             break   # ikkala bepul limit ham tugadi — bu xato emas
         if data is None:
             fail += 1; print(f"::warning::{pid}: {err}")
-            if limit_hit and not use_poll:
-                break
             continue
         open(path, "wb").write(data); done += 1; by[who] += 1
         print(f"✅ {pid} [{who}]: {scene[:60]}")
@@ -185,7 +182,7 @@ def main():
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             from notify import notify
-            why = "Cloudflare kunlik bepul limiti tugagan" if (limit_hit and not use_poll) else f"{fail} ta rasmda xato"
+            why = f"{fail} ta rasmda xato"
             notify(f"Doggy rasmlari: {done} ta tayyor, {why}. Qolganlari keyingi safar.")
         except Exception:  # noqa
             pass

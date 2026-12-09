@@ -1,8 +1,16 @@
 name: Doggy rasmlari (Cloudflare AI)
 
 on:
+  # Har kuni 05:10 (Toshkent) — Cloudflare limiti 05:00 da yangilanadi.
+  # Rasmi yo'q HSK postlariga rasm, keyin karta yasaydi. Kompyuter yoqiq turishi shart emas.
+  schedule:
+    - cron: '10 0 * * *'
   workflow_dispatch:
     inputs:
+      missing:
+        description: "Rasmi yo'q barcha postlar (ids/range shart emas)"
+        type: boolean
+        default: false
       ids:
         description: "Post ID lar (vergul bilan), masalan hsk1-005,hsk1-006"
         type: string
@@ -10,7 +18,7 @@ on:
       range:
         description: "Yoki oraliq: 5-14 (hsk1-005 … hsk1-014)"
         type: string
-        default: "5-14"
+        default: ""
       force:
         description: "Bor rasmlarni ham qayta yasash"
         type: boolean
@@ -31,7 +39,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Rasmlarni yasash
@@ -41,11 +49,13 @@ jobs:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           PROVIDER: ${{ inputs.provider || 'auto' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MISSING: ${{ github.event_name == 'schedule' || inputs.missing }}
           IDS: ${{ inputs.ids }}
           RANGE: ${{ inputs.range }}
           FORCE: ${{ inputs.force }}
         run: |
           ARGS="--provider $PROVIDER"
+          [ "$MISSING" = "true" ] && ARGS="$ARGS --missing"
           [ -n "$IDS" ] && ARGS="$ARGS --ids $IDS"
           [ -n "$RANGE" ] && ARGS="$ARGS --range $RANGE"
           [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
@@ -59,3 +69,46 @@ jobs:
           git commit -m "Doggy rasmlari [skip ci]"
           for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
           exit 1
+
+  # Rasmi bor, lekin kartasi yo'q postlarga karta chizadi (rasm yasash tugagach).
+  cards:
+    needs: generate
+    if: always() && needs.generate.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # generate ishi qo'shgan yangi rasmlar bilan
+      - name: Kartasi yo'q postlar
+        id: check
+        run: |
+          pip install --quiet pillow
+          N=$(python3 tools/cards/make_cards.py --missing --count | tail -1)
+          echo "Kartasi yo'q: $N"
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.n != '0'
+        with:
+          node-version: 20
+      - name: Kerakli dasturlar
+        if: steps.check.outputs.n != '0'
+        run: cd tools/cards && npm install --silent && npx playwright install --with-deps chromium
+      - name: Kartalarni chizish
+        if: steps.check.outputs.n != '0'
+        run: python3 tools/cards/make_cards.py --missing
+      - name: Commit
+        if: steps.check.outputs.n != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images data/posts.json
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -m "Kartalar yangilandi [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Xato bo'lsa adminga xabar
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 -c "import sys; sys.path.insert(0,'scripts'); from notify import notify; notify('Kunlik rasm/karta ishi xato bilan tugadi.')"

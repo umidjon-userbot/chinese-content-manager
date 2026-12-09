@@ -2,6 +2,8 @@
 
     python tools/cards/make_cards.py --range hsk3:501-520
     python tools/cards/make_cards.py --ids hsk3-501,hsk3-502
+    python tools/cards/make_cards.py --missing          # Doggy rasmi bor, kartasi yo'q postlar
+    python tools/cards/make_cards.py --missing --count  # faqat nechtaligini chiqaradi
 
 1) data/posts.json dan postlarni oladi (hanzi, pinyin, translation_uz, title_zh)
 2) assets/doggy/raw/<id>.jpg bo'lsa — oq fonini olib tashlaydi (doggy png)
@@ -42,6 +44,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", default="")
     ap.add_argument("--range", default="", help="masalan hsk3:501-520")
+    ap.add_argument("--missing", action="store_true", help="Doggy rasmi bor, lekin kartasi yo'q HSK postlari")
+    ap.add_argument("--count", action="store_true", help="--missing bilan: faqat sonini chiqaradi")
     a = ap.parse_args()
     ids = [i.strip() for i in a.ids.split(",") if i.strip()]
     if a.range:
@@ -50,6 +54,14 @@ def main():
         ids += [f"{pre.strip()}-{n:03d}" for n in range(lo, hi + 1)]
     data = json.load(open(POSTS_F, encoding="utf-8"))
     posts = {p["id"]: p for p in data["posts"]}
+    if a.missing:
+        miss = [p["id"] for p in data["posts"] if re.fullmatch(r"hsk\d-\d+", p["id"])
+                and os.path.exists(os.path.join(RAW, f"{p['id']}.jpg"))
+                and not (p.get("image") and os.path.exists(os.path.join(ROOT, p["image"])))]
+        if a.count:
+            print(len(miss)); return
+        ids += [i for i in miss if i not in ids]
+        print(f"Kartasi yo'q postlar: {len(miss)} ta")
     os.makedirs(TMP, exist_ok=True); os.makedirs(IMG, exist_ok=True)
     cards = []
     for pid in ids:

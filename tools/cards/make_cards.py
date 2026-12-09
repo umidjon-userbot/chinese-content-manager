@@ -54,10 +54,17 @@ def main():
         ids += [f"{pre.strip()}-{n:03d}" for n in range(lo, hi + 1)]
     data = json.load(open(POSTS_F, encoding="utf-8"))
     posts = {p["id"]: p for p in data["posts"]}
+    redo_f = os.path.join(ROOT, "data", "redo_images.json")
+    try:
+        redo = json.load(open(redo_f, encoding="utf-8"))
+    except Exception:  # noqa
+        redo = {}
+    redo_cards = [i for i in redo.get("cards", []) if i in posts]
     if a.missing:
         miss = [p["id"] for p in data["posts"] if re.fullmatch(r"hsk\d-\d+", p["id"])
                 and os.path.exists(os.path.join(RAW, f"{p['id']}.jpg"))
                 and not (p.get("image") and os.path.exists(os.path.join(ROOT, p["image"])))]
+        miss += [i for i in redo_cards if i not in miss]   # rasmi yangilangan postlar
         if a.count:
             print(len(miss)); return
         ids += [i for i in miss if i not in ids]
@@ -91,6 +98,10 @@ def main():
         print(("🐶 " if c["mascot"] else "🖼 ") + c["id"])
     if changed:
         json.dump(data, open(POSTS_F, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    drawn = {c["id"] for c in cards if os.path.exists(os.path.join(TMP, f"{c['id']}.jpg"))}
+    if redo.get("cards") and drawn & set(redo["cards"]):
+        redo["cards"] = [i for i in redo["cards"] if i not in drawn]
+        json.dump(redo, open(redo_f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"Tayyor: {len(cards)} ta karta, {changed} ta postga rasm ulandi")
 
 

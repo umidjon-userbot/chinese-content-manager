@@ -22,12 +22,16 @@ POLL_URL = "https://gen.pollinations.ai/image/"
 STYLE = ("Cute cartoon white Shiba Inu puppy mascot with a curled fluffy tail, small triangle ears and rosy red cheeks. "
          "Simple hand-drawn black ink doodle line art, thick clean confident outlines, flat white fill, "
          "only a few small bright red accents (red cheeks, red details), no orange, no pink, no yellow, minimal, no shading, no gradients. "
-         "Exactly one puppy with one complete, connected body: one head, four legs, one tail, anatomically correct, "
-         "no extra or missing limbs, no duplicated body parts, no second dog unless the scene asks for it. "
+         "Exactly one puppy, drawn whole and well-formed: one head, four paws, one tail, "
+         "no extra paws, no duplicated parts, no second dog unless the scene asks for it. "
          "Centered single character with props, lots of empty space, plain pure white background. "
          "Absolutely no text, no letters, no numbers written as text, no Chinese characters, no signature, no watermark, no frame. "
          "Any sign, board, paper, book page, calendar or screen is completely blank. "
          "Scene: the puppy is {scene}.")
+# Filtr rad etsa ishlatiladigan qisqa uslub
+SAFE_STYLE = ("Cute cartoon white Shiba Inu puppy mascot, rosy red cheeks, curled fluffy tail. "
+              "Simple black ink doodle line art, flat white fill, a few small red accents, plain white background, "
+              "one puppy only, no text, no letters, blank signs. Scene: the puppy is {scene}.")
 
 
 def run(prompt, seed):
@@ -192,6 +196,12 @@ def main():
                 if is_limit(e):
                     limit_hit = True
                     print("Cloudflare kunlik limiti tugadi")
+                elif is_nsfw(e):
+                    # Cloudflare filtri ba'zan begunoh sahnani ham rad etadi — qisqa, xavfsiz uslub bilan yana bir urinish
+                    try:
+                        data, who = run(SAFE_STYLE.format(scene=scene), seed + 1), "cloudflare"
+                    except Exception as e2:  # noqa
+                        err = e2
         if data is None and (limit_hit or not use_cf) and (poll_out or not use_poll):
             break   # ikkala bepul limit ham tugadi — bu xato emas
         if data is None:

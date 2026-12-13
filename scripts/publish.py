@@ -31,6 +31,7 @@ POSTS_F = os.path.join(DATA, "posts.json")
 PUB_F = os.path.join(DATA, "published.json")
 STATUS_F = os.path.join(DATA, "status.json")
 CONFIG_F = os.path.join(DATA, "config.json")
+SERIES_DIR = os.path.join(DATA, "series")   # 💬 kunlik dialog, 🤔 "Farqi nima?" va boshqa seriyalar
 
 WINDOW = timedelta(hours=12)   # shu muddatdan eski postlar avtomatik yuborilmaydi
 MAX_PER_RUN = 2
@@ -50,6 +51,8 @@ TYPES = {
     "facts":        {"emoji": "💡", "zh": "趣味知识", "uz": "Qiziqarli faktlar"},
     "hsk":          {"emoji": "🎯", "zh": "HSK词汇",  "uz": "HSK so'zlari"},
     "internet":     {"emoji": "🌐", "zh": "网络用语", "uz": "Internet tili"},
+    "dialog":       {"emoji": "💬", "zh": "每日对话", "uz": "Kunlik dialog"},
+    "farq":         {"emoji": "🤔", "zh": "有什么区别", "uz": "Farqi nima?"},
 }
 
 _TOKEN = ""
@@ -140,7 +143,63 @@ def format_post(p):
     return f"{body}\n\n{foot}" if foot else body
 
 
+def format_dialog(p):
+    """💬 Kunlik dialog: har bir gap — xitoycha, pinyin, o'zbekcha."""
+    lv, les = p.get("hsk_level"), p.get("lesson")
+    lines = [f"💬 <b>每日对话 | Kunlik dialog</b>",
+             f"📗 HSK {lv} · {les}-dars · {p.get('text_number')}/{p.get('text_count')}-matn — 《{esc(p.get('lesson_title'))}》", ""]
+    if p.get("context_zh"):
+        lines.append(f"📍 {esc(p['context_zh'])}")
+    if p.get("context_uz"):
+        lines.append(f"<i>{esc(p['context_uz'])}</i>")
+    seen, cast = set(), []
+    for x in p.get("lines") or []:
+        if x["speaker"] not in seen:
+            seen.add(x["speaker"]); cast.append(f"{esc(x['speaker'])} ({esc(x.get('speaker_uz') or '')})")
+    if cast:
+        lines += ["", "👥 " + ", ".join(cast)]
+    for x in p.get("lines") or []:
+        lines += ["", f"<b>{esc(x['speaker'])}:</b> {esc(x['zh'])}", f"<i>{esc(x.get('pinyin') or '')}</i>", f"🇺🇿 {esc(x.get('uz') or '')}"]
+    lines += ["", "🔊 Ovozli dialog — pastda", "", " ".join("#" + hashtag(t) for t in (p.get("tags") or []))]
+    return "\n".join(lines)
+
+
+def format_farq(p):
+    """🤔 Farqi nima? — adashtiriladigan so'zlar."""
+    ws = p.get("words") or []
+    nums = ["1️⃣", "2️⃣", "3️⃣", "4️⃣"]
+    lines = ["🤔 <b>有什么区别？ | Farqi nima?</b>", "",
+             "<b>" + " · ".join(esc(w["hanzi"]) for w in ws) + "</b>"]
+    if p.get("intro"):
+        lines.append(esc(p["intro"]))
+    for i, w in enumerate(ws):
+        lines += ["", f"{nums[i] if i < len(nums) else '▫️'} <b>{esc(w['hanzi'])}</b> <i>{esc(w.get('pinyin') or '')}</i> — {esc(w.get('uz') or '')}"]
+        if w.get("use"):
+            lines.append(f"📌 {esc(w['use'])}")
+        for x in w.get("ex") or []:
+            lines.append(f"✏️ {esc(x['zh'])}")
+            if x.get("pinyin"):
+                lines.append(f"<i>{esc(x['pinyin'])}</i>")
+            if x.get("uz"):
+                lines.append(f"🇺🇿 {esc(x['uz'])}")
+    m = p.get("mistake") or {}
+    if m:
+        lines += ["", "⚠️ <b>Ko'p uchraydigan xato</b>", f"❌ {esc(m.get('wrong'))}", f"✅ {esc(m.get('right'))}"]
+        if m.get("why"):
+            lines.append(f"💬 {esc(m['why'])}")
+    if p.get("tip"):
+        lines += ["", f"💡 <b>Eslab qoling:</b> {esc(p['tip'])}"]
+    if p.get("quiz"):
+        lines += ["", "🧠 Pastdagi testda o'zingizni sinang!"]
+    lines += ["", " ".join("#" + hashtag(t) for t in (p.get("tags") or []))]
+    return "\n".join(lines)
+
+
 def format_body(p):
+    if p.get("type") == "dialog":
+        return format_dialog(p)
+    if p.get("type") == "farq":
+        return format_farq(p)
     override = p.get("text_override")
     if override and str(override).strip():
         return str(override).strip()
@@ -280,24 +339,46 @@ def send_photo(token, chat_id, image, extra):
     return send_with_retry(token, "sendPhoto", {**payload, "photo": image_url(image)})
 
 
-def send_post(token, chat_id, text, image=None):
+def post_buttons(p):
+    """🎮 Laoshi Zhuli tugmasi (config.json → post_buttons). Faqat ko'rsatilgan turdagi postlarga."""
+    cfg = config()
+    btns = cfg.get("post_buttons")
+    if btns is None:
+        btns = [{"text": "🎮 Bugungi HSK chellenj — bepul o'yin",
+                 "url": "https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#dc"}]
+    types = cfg.get("button_types") or ["hsk", "vocabulary", "dialog", "farq"]
+    btns = [b for b in btns if b.get("text") and re.match(r"^https://", str(b.get("url") or ""))]
+    if not btns or p.get("type") not in types:
+        return None
+    return json.dumps({"inline_keyboard": [[{"text": b["text"], "url": b["url"]}] for b in btns]}, ensure_ascii=False)
+
+
+def send_post(token, chat_id, text, image=None, markup=None):
     """Rasm bo'lsa sendPhoto (matn sig'sa caption sifatida), aks holda sendMessage. Oxirgi xabarni qaytaradi."""
+    extra = {"reply_markup": markup} if markup else {}
     if image:
         if tg_length(text) <= CAPTION_LIMIT:
-            return send_photo(token, chat_id, image, {"caption": text, "parse_mode": "HTML"})
+            return send_photo(token, chat_id, image, {"caption": text, "parse_mode": "HTML", **extra})
         send_photo(token, chat_id, image, {})
-    return send_with_retry(token, "sendMessage", {
-        "chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True,
-    })
+    payload = {"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}
+    if markup:
+        payload["reply_markup"] = json.loads(markup)
+    return send_with_retry(token, "sendMessage", payload)
 
 
-AUDIO_TYPES = {"hsk", "vocabulary"}
+AUDIO_TYPES = {"hsk", "vocabulary", "dialog", "farq"}
+# Dialog rollari uchun ovozlar (Edge TTS, bepul): F — ayol, M — erkak, G — qizcha, B — o'g'il bola, R — robot
+VOICES = {"F": ["zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural"], "M": ["zh-CN-YunxiNeural", "zh-CN-YunjianNeural"],
+          "G": ["zh-CN-XiaoyiNeural"], "B": ["zh-CN-YunxiaNeural"], "R": ["zh-CN-YunyangNeural"]}
 AUDIO_VOICE = "zh-CN-XiaoxiaoNeural"
 AUDIO_RATE = "-20%"
 
 
 def audio_text(p):
     """So'z ikki marta, keyin misollar — orasida pauza (。)."""
+    if p.get("type") == "farq":
+        parts = [x["zh"] for w in (p.get("words") or []) for x in (w.get("ex") or []) if x.get("zh")]
+        return "。".join(s.rstrip("。！？!?.") for s in parts) + "。" if parts else ""
     hanzi = str(p.get("hanzi") or "").strip()
     if not hanzi:
         return ""
@@ -314,19 +395,23 @@ def send_audio(token, chat_id, p, reply_to):
     shuning uchun faqat ogohlantirish yoziladi. Edge TTS (bepul) + ffmpeg (OGG/Opus)."""
     if p.get("type") not in AUDIO_TYPES or config().get("audio_enabled") is False:
         return None
+    if p.get("type") == "dialog":
+        return send_dialog_audio(token, chat_id, p, reply_to)
     text = audio_text(p)
     tts = shutil.which("edge-tts")
     if not text or not tts:
         if not tts:
             log("::warning::edge-tts o'rnatilmagan — audio qo'shilmadi")
         return None
+    title = p.get("hanzi") or " · ".join(w["hanzi"] for w in (p.get("words") or []))
+    caption = f"🔊 {title} — talaffuz" if p.get("type") != "farq" else f"🔊 {title} — misollar"
     with tempfile.TemporaryDirectory() as d:
         mp3 = os.path.join(d, "a.mp3")
         subprocess.run([tts, "--voice", AUDIO_VOICE, f"--rate={AUDIO_RATE}", "--text", text,
                         "--write-media", mp3], check=True, timeout=90,
                        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         payload = {
-            "chat_id": chat_id, "caption": f"🔊 {p.get('hanzi')} — talaffuz",
+            "chat_id": chat_id, "caption": caption,
             "disable_notification": "true",
             "reply_parameters": json.dumps({"message_id": reply_to, "allow_sending_without_reply": True}),
         }
@@ -338,8 +423,119 @@ def send_audio(token, chat_id, p, reply_to):
             with open(ogg, "rb") as fh:
                 return send_with_retry(token, "sendVoice", payload, files={"voice": ("talaffuz.ogg", fh.read(), "audio/ogg")})
         with open(mp3, "rb") as fh:
-            return send_with_retry(token, "sendAudio", {**payload, "title": str(p.get("hanzi")), "performer": "Doggy"},
+            return send_with_retry(token, "sendAudio", {**payload, "title": str(title), "performer": "Doggy"},
                                    files={"audio": ("talaffuz.mp3", fh.read(), "audio/mpeg")})
+
+
+def send_dialog_audio(token, chat_id, p, reply_to):
+    """💬 Dialogni rollar bo'yicha o'qiydi: har bir ishtirokchiga alohida ovoz, gaplar orasida pauza."""
+    tts, ffmpeg = shutil.which("edge-tts"), shutil.which("ffmpeg")
+    if not tts or not ffmpeg:
+        log("::warning::edge-tts yoki ffmpeg yo'q — dialog audiosi qo'shilmadi")
+        return None
+    cast, used = {}, {}
+    for x in p.get("lines") or []:
+        sp = x["speaker"]
+        if sp not in cast:
+            g = x.get("g") or "M"
+            pool = VOICES.get(g) or VOICES["M"]
+            k = used.get(g, 0); used[g] = k + 1
+            cast[sp] = pool[k % len(pool)]
+    with tempfile.TemporaryDirectory() as d:
+        parts = []
+        sil = os.path.join(d, "sil.mp3")
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.7",
+                        "-c:a", "libmp3lame", "-b:a", "48k", sil], check=True, timeout=30)
+        for i, x in enumerate(p.get("lines") or []):
+            f = os.path.join(d, f"{i:02d}.mp3")
+            subprocess.run([tts, "--voice", cast[x["speaker"]], "--rate=-15%", "--text", x["zh"], "--write-media", f],
+                           check=True, timeout=90, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            parts += [f, sil]
+        lst = os.path.join(d, "list.txt")
+        with open(lst, "w") as fh:
+            fh.write("".join(f"file '{x}'\n" for x in parts))
+        ogg = os.path.join(d, "dialog.ogg")
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
+                        "-c:a", "libopus", "-b:a", "48k", "-ar", "48000", ogg], check=True, timeout=120)
+        payload = {
+            "chat_id": chat_id, "caption": f"🔊 《{p.get('lesson_title')}》 — dialog ovozi",
+            "disable_notification": "true",
+            "reply_parameters": json.dumps({"message_id": reply_to, "allow_sending_without_reply": True}),
+        }
+        with open(ogg, "rb") as fh:
+            return send_with_retry(token, "sendVoice", payload, files={"voice": ("dialog.ogg", fh.read(), "audio/ogg")})
+
+
+def send_stroke_gif(token, chat_id, p, reply_to):
+    """✍️ Qiyin ieroglif (config: gif_min_strokes, standart 11 chiziq) bo'lsa — yozilish tartibi animatsiyasi."""
+    if p.get("type") not in ("hsk", "vocabulary") or config().get("stroke_gif") is False:
+        return None
+    word = str(p.get("hanzi") or "").strip()
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import stroke_gif
+        try:
+            import PIL  # noqa
+        except ImportError:   # Pillow yo'q bo'lsa — bir marta o'rnatamiz (workflow'ni o'zgartirish shart emas)
+            subprocess.run([sys.executable, "-m", "pip", "install", "--user", "--quiet", "--break-system-packages", "pillow"],
+                           check=False, timeout=180, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            import site, importlib
+            importlib.invalidate_caches()
+            sp = site.getusersitepackages()
+            if sp not in sys.path:
+                sys.path.append(sp)
+            import PIL  # noqa
+    except Exception as e:  # noqa
+        log(f"::warning::stroke_gif: {e}")
+        return None
+    need = int(config().get("gif_min_strokes") or 11)
+    if not word or stroke_gif.max_strokes(word) < need:
+        return None
+    with tempfile.TemporaryDirectory() as d:
+        out = stroke_gif.make_gif(word, os.path.join(d, "stroke.mp4"))
+        if not out:
+            return None
+        ctype = "video/mp4" if out.endswith(".mp4") else "image/gif"
+        payload = {
+            "chat_id": chat_id, "caption": f"✍️ {word} — yozilish tartibi", "disable_notification": "true",
+            "reply_parameters": json.dumps({"message_id": reply_to, "allow_sending_without_reply": True}),
+        }
+        with open(out, "rb") as fh:
+            return send_with_retry(token, "sendAnimation", payload,
+                                   files={"animation": (os.path.basename(out), fh.read(), ctype)})
+
+
+def send_farq_quiz(token, chat_id, p, reply_to):
+    """🧠 "Farqi nima?" postidan keyin — Telegram viktorinasi (quiz poll)."""
+    q = p.get("quiz") or {}
+    opts = [str(o)[:100] for o in (q.get("options") or [])]
+    if p.get("type") != "farq" or len(opts) < 2:
+        return None
+    payload = {
+        "chat_id": chat_id, "question": ("🧠 " + str(q.get("q") or ""))[:300],
+        "options": [{"text": o} for o in opts], "type": "quiz", "is_anonymous": True,
+        "correct_option_id": int(q.get("answer") or 0), "explanation": str(q.get("why") or "")[:200],
+        "reply_parameters": {"message_id": reply_to, "allow_sending_without_reply": True},
+    }
+    return send_with_retry(token, "sendPoll", payload)
+
+
+def load_series():
+    """data/series/*.json — alohida seriyalar (posts.json'ga tegmaydi). Holati published.json orqali kuzatiladi."""
+    out = []
+    if not os.path.isdir(SERIES_DIR):
+        return out
+    for name in sorted(os.listdir(SERIES_DIR)):
+        if not name.endswith(".json"):
+            continue
+        try:
+            doc = load_json(os.path.join(SERIES_DIR, name), {"posts": []})
+        except Exception:  # noqa — bitta buzuq fayl boshqalarga xalaqit bermasin
+            continue
+        for p in doc.get("posts") or []:
+            p["_series"] = True
+            out.append(p)
+    return out
 
 
 def send_with_retry(token, method, payload, attempts=3, files=None):
@@ -363,7 +559,7 @@ def run(dry_run, post_id=None):
     chat_id = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
     _TOKEN = token
 
-    posts = load_json(POSTS_F, {"posts": []}).get("posts", [])
+    posts = load_json(POSTS_F, {"posts": []}).get("posts", []) + load_series()
     pub_ids = {i.get("id") for i in load_json(PUB_F, {"items": []}).get("items", [])}
     t = now()
 
@@ -393,7 +589,8 @@ def run(dry_run, post_id=None):
         if not dt or dt > t:
             continue
         if t - dt > WINDOW:
-            result["expired"].append(p.get("id"))
+            if not p.get("_series"):   # seriya postining vaqti o'tsa — jim o'tkazib yuboriladi
+                result["expired"].append(p.get("id"))
             continue
         due.append((dt, p))
     due.sort(key=lambda x: x[0])
@@ -437,9 +634,10 @@ def run(dry_run, post_id=None):
             log(f"[dry-run] {pid} yuborilardi ({length} belgi):\n{text}\n")
             continue
         try:
-            msg = send_post(token, chat_id, text, p.get("image"))
+            msg = send_post(token, chat_id, text, p.get("image"), post_buttons(p))
             result["sent"].append({
-                "id": pid, "hanzi": p.get("hanzi", ""), "type": p.get("type"),
+                "id": pid, "type": p.get("type"),
+                "hanzi": p.get("hanzi") or p.get("lesson_title") or " · ".join(w.get("hanzi", "") for w in (p.get("words") or [])),
                 "sent_at": iso(now()), "message_id": (msg or {}).get("message_id"),
             })
             log(f"✅ Yuborildi: {pid}")
@@ -449,6 +647,12 @@ def run(dry_run, post_id=None):
                         log(f"🔊 Audio qo'shildi: {pid}")
                 except Exception as e:  # noqa — audio ixtiyoriy, post allaqachon chiqqan
                     log(f"::warning::{pid} audio qo'shilmadi: {redact(str(e))[:200]}")
+                for extra, what in ((send_stroke_gif, "yozilish GIF"), (send_farq_quiz, "test")):
+                    try:
+                        if extra(token, chat_id, p, msg["message_id"]):
+                            log(f"➕ {what}: {pid}")
+                    except Exception as e:  # noqa — qo'shimcha, post allaqachon chiqqan
+                        log(f"::warning::{pid} {what} qo'shilmadi: {redact(str(e))[:200]}")
         except TgError as e:
             result["failed"].append({"id": pid, "error": redact(str(e))})
             log(f"::error::❌ {pid}: {e}")

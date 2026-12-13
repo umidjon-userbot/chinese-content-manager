@@ -1,0 +1,2013 @@
+{
+ "version": 1,
+ "about": "\"Farqi nima?\" — adashtiriladigan so'zlar, chorshanba va yakshanba 16:30.",
+ "posts": [
+  {
+   "id": "farq-01",
+   "intro": "Uchalasi ham o'zbekchaga \"qila olmoq\" deb tarjima qilinadi, lekin har birining o'z o'rni bor.",
+   "words": [
+    {
+     "hanzi": "会",
+     "pinyin": "huì",
+     "uz": "o'rganib olingan mahorat",
+     "use": "O'qib-o'rganib egallagan ko'nikma: til, suzish, mashina haydash, ovqat pishirish.",
+     "ex": [
+      {
+       "zh": "我会说汉语。",
+       "pinyin": "Wǒ huì shuō Hànyǔ.",
+       "uz": "Men xitoycha gapira olaman (o'rganganman)."
+      },
+      {
+       "zh": "他不会游泳。",
+       "pinyin": "Tā bú huì yóuyǒng.",
+       "uz": "U suzishni bilmaydi."
+      }
+     ]
+    },
+    {
+     "hanzi": "能",
+     "pinyin": "néng",
+     "uz": "imkoniyat, jismoniy qobiliyat",
+     "use": "Sharoit yoki holat imkon beradimi-yo'qmi: vaqt, sog'liq, kuch, miqdor.",
+     "ex": [
+      {
+       "zh": "我今天生病了，不能去上课。",
+       "pinyin": "Wǒ jīntiān shēngbìng le, bù néng qù shàngkè.",
+       "uz": "Bugun kasal bo'lib qoldim, darsga bora olmayman."
+      },
+      {
+       "zh": "他一分钟能游一百米。",
+       "pinyin": "Tā yì fēnzhōng néng yóu yìbǎi mǐ.",
+       "uz": "U bir daqiqada yuz metr suza oladi."
+      }
+     ]
+    },
+    {
+     "hanzi": "可以",
+     "pinyin": "kěyǐ",
+     "uz": "ruxsat, mumkinlik",
+     "use": "Ruxsat so'rash yoki berish: \"…sa bo'ladimi?\", \"mumkin\".",
+     "ex": [
+      {
+       "zh": "我可以坐这儿吗？",
+       "pinyin": "Wǒ kěyǐ zuò zhèr ma?",
+       "uz": "Shu yerga o'tirsam bo'ladimi?"
+      },
+      {
+       "zh": "这里不可以抽烟。",
+       "pinyin": "Zhèlǐ bù kěyǐ chōuyān.",
+       "uz": "Bu yerda chekish mumkin emas."
+      }
+     ]
+    }
+   ],
+   "tip": "会 = o'rgandim, 能 = imkonim bor, 可以 = ruxsat bor.",
+   "mistake": {
+    "wrong": "我会坐这儿吗？",
+    "right": "我可以坐这儿吗？",
+    "why": "Ruxsat so'rayapmiz — o'tirishni \"o'rganish\" shart emas, shuning uchun 可以."
+   },
+   "quiz": {
+    "q": "明天我有事，不___来上课。",
+    "options": [
+     "会",
+     "能",
+     "可以"
+    ],
+    "answer": 1,
+    "why": "Ishim bor — imkonim yo'q, shuning uchun 不能."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-01.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2026-12-16T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-02",
+   "intro": "Ikkalasi ham \"ikki\", lekin qayerda ishlatilishi qat'iy farq qiladi.",
+   "words": [
+    {
+     "hanzi": "二",
+     "pinyin": "èr",
+     "uz": "raqam sifatida \"ikki\"",
+     "use": "Sanashda, tartib sonda (第二), sanalarda, telefon raqamida, o'nlik va yuzlikdan keyin (十二, 二十).",
+     "ex": [
+      {
+       "zh": "今天是二月二号。",
+       "pinyin": "Jīntiān shì èr yuè èr hào.",
+       "uz": "Bugun 2-fevral."
+      },
+      {
+       "zh": "我是第二次来中国。",
+       "pinyin": "Wǒ shì dì-èr cì lái Zhōngguó.",
+       "uz": "Men Xitoyga ikkinchi marta kelyapman."
+      }
+     ]
+    },
+    {
+     "hanzi": "两",
+     "pinyin": "liǎng",
+     "uz": "miqdor sifatida \"ikki ta\"",
+     "use": "Hisob so'zi (量词) oldidan: 两个、两本、两天. Narsaning sonini aytganda.",
+     "ex": [
+      {
+       "zh": "我有两个哥哥。",
+       "pinyin": "Wǒ yǒu liǎng ge gēge.",
+       "uz": "Mening ikkita akam bor."
+      },
+      {
+       "zh": "我在北京住了两年。",
+       "pinyin": "Wǒ zài Běijīng zhùle liǎng nián.",
+       "uz": "Men Pekinda ikki yil yashadim."
+      }
+     ]
+    }
+   ],
+   "tip": "Hisob so'zi oldida — 两, sanash va tartibda — 二. Lekin 十二个 (12 ta) bo'ladi, 十两个 emas!",
+   "mistake": {
+    "wrong": "我有二个朋友。",
+    "right": "我有两个朋友。",
+    "why": "个 hisob so'zi oldida \"ikki ta\" doim 两 bo'ladi."
+   },
+   "quiz": {
+    "q": "我买了___本书。",
+    "options": [
+     "二",
+     "两"
+    ],
+    "answer": 1,
+    "why": "本 — hisob so'zi, uning oldida 两 ishlatiladi."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-02.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2026-12-20T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-03",
+   "intro": "Ikkalasi ham \"yana\", lekin biri kelajakka, ikkinchisi o'tganga qaraydi.",
+   "words": [
+    {
+     "hanzi": "再",
+     "pinyin": "zài",
+     "uz": "yana (hali bo'ladigan ish)",
+     "use": "Takrorlanishi kutilayotgan, hali bo'lmagan harakat: keyin, kelajakda, iltimos va taklifda.",
+     "ex": [
+      {
+       "zh": "请再说一遍。",
+       "pinyin": "Qǐng zài shuō yí biàn.",
+       "uz": "Iltimos, yana bir marta ayting."
+      },
+      {
+       "zh": "我们明天再见吧。",
+       "pinyin": "Wǒmen míngtiān zài jiàn ba.",
+       "uz": "Ertaga yana ko'rishaylik."
+      }
+     ]
+    },
+    {
+     "hanzi": "又",
+     "pinyin": "yòu",
+     "uz": "yana (allaqachon bo'lgan ish)",
+     "use": "Takrorlanib bo'lgan harakat; ko'pincha 了 bilan. Ba'zan norozilik ohangi bor.",
+     "ex": [
+      {
+       "zh": "他昨天又迟到了。",
+       "pinyin": "Tā zuótiān yòu chídào le.",
+       "uz": "U kecha yana kechikdi."
+      },
+      {
+       "zh": "你怎么又来了？",
+       "pinyin": "Nǐ zěnme yòu lái le?",
+       "uz": "Nega yana kelding?"
+      }
+     ]
+    }
+   ],
+   "tip": "Ertaga takrorlanadi → 再. Bugun allaqachon takrorlandi → 又…了.",
+   "mistake": {
+    "wrong": "我明天又来。",
+    "right": "我明天再来。",
+    "why": "Ertangi ish hali bo'lmagan, shuning uchun 再."
+   },
+   "quiz": {
+    "q": "上个星期他___感冒了。",
+    "options": [
+     "再",
+     "又"
+    ],
+    "answer": 1,
+    "why": "O'tgan hafta — bo'lib o'tgan takror, shuning uchun 又."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-03.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2026-12-23T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-04",
+   "intro": "Uchalasi ham de deb o'qiladi, lekin vazifasi butunlay boshqa. Yozishda adashish eng ko'p uchraydi.",
+   "words": [
+    {
+     "hanzi": "的",
+     "pinyin": "de",
+     "uz": "ot oldidan — \"-ning\", sifat",
+     "use": "Kimniki yoki qanday ekanini bildirib, OTga bog'lanadi: 我的书, 红色的衣服.",
+     "ex": [
+      {
+       "zh": "这是我的手机。",
+       "pinyin": "Zhè shì wǒ de shǒujī.",
+       "uz": "Bu mening telefonim."
+      },
+      {
+       "zh": "她买了一件漂亮的衣服。",
+       "pinyin": "Tā mǎile yí jiàn piàoliang de yīfu.",
+       "uz": "U chiroyli kiyim sotib oldi."
+      }
+     ]
+    },
+    {
+     "hanzi": "得",
+     "pinyin": "de",
+     "uz": "fe'ldan keyin — \"qanday bajardi\"",
+     "use": "FE'Ldan keyin kelib, natija yoki darajani baholaydi: 说得好, 跑得快.",
+     "ex": [
+      {
+       "zh": "你汉语说得很好。",
+       "pinyin": "Nǐ Hànyǔ shuō de hěn hǎo.",
+       "uz": "Siz xitoychani juda yaxshi gapirasiz."
+      },
+      {
+       "zh": "他跑得非常快。",
+       "pinyin": "Tā pǎo de fēicháng kuài.",
+       "uz": "U juda tez yuguradi."
+      }
+     ]
+    },
+    {
+     "hanzi": "地",
+     "pinyin": "de",
+     "uz": "fe'ldan oldin — \"-cha, -ib\" (ravish)",
+     "use": "Harakat QANDAY tarzda bajarilishini bildirib, FE'L oldidan keladi: 慢慢地走, 认真地学.",
+     "ex": [
+      {
+       "zh": "他高兴地说：\"太好了！\"",
+       "pinyin": "Tā gāoxìng de shuō: \"Tài hǎo le!\"",
+       "uz": "U xursand bo'lib dedi: \"Zo'r!\""
+      },
+      {
+       "zh": "请慢慢地说。",
+       "pinyin": "Qǐng mànmàn de shuō.",
+       "uz": "Iltimos, sekin-sekin gapiring."
+      }
+     ]
+    }
+   ],
+   "tip": "的 + OT, FE'L + 得, 地 + FE'L.",
+   "mistake": {
+    "wrong": "他跑的很快。",
+    "right": "他跑得很快。",
+    "why": "跑 fe'lidan keyin baholash keladi — 得."
+   },
+   "quiz": {
+    "q": "她认真___写作业。",
+    "options": [
+     "的",
+     "得",
+     "地"
+    ],
+    "answer": 2,
+    "why": "认真 — qanday tarzda, fe'l 写 oldida turibdi, shuning uchun 地."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-04.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2026-12-27T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-05",
+   "intro": "Ikkalasi ham \"marta\", lekin 遍 boshidan oxirigacha to'liq bajarishni bildiradi.",
+   "words": [
+    {
+     "hanzi": "次",
+     "pinyin": "cì",
+     "uz": "marta (necha marta bo'lgani)",
+     "use": "Harakat necha marta sodir bo'lganini sanaydi, to'liq-to'liqmasligi muhim emas.",
+     "ex": [
+      {
+       "zh": "我去过两次上海。",
+       "pinyin": "Wǒ qùguo liǎng cì Shànghǎi.",
+       "uz": "Men Shanxayga ikki marta borganman."
+      },
+      {
+       "zh": "这是我第一次吃烤鸭。",
+       "pinyin": "Zhè shì wǒ dì-yī cì chī kǎoyā.",
+       "uz": "Kaoyani birinchi marta yeyapman."
+      }
+     ]
+    },
+    {
+     "hanzi": "遍",
+     "pinyin": "biàn",
+     "uz": "marta (boshidan oxirigacha)",
+     "use": "Kitob, film, matn, qo'shiqni boshidan oxirigacha to'liq o'qish, ko'rish, aytish.",
+     "ex": [
+      {
+       "zh": "这本书我看了三遍。",
+       "pinyin": "Zhè běn shū wǒ kànle sān biàn.",
+       "uz": "Bu kitobni uch marta (to'liq) o'qib chiqdim."
+      },
+      {
+       "zh": "请把课文读一遍。",
+       "pinyin": "Qǐng bǎ kèwén dú yí biàn.",
+       "uz": "Iltimos, matnni bir marta to'liq o'qib chiqing."
+      }
+     ]
+    }
+   ],
+   "tip": "Necha marta bordim → 次. Necha marta boshidan oxirigacha o'qidim → 遍.",
+   "mistake": {
+    "wrong": "我去过三遍北京。",
+    "right": "我去过三次北京。",
+    "why": "Borish — \"boshidan oxirigacha\" bo'ladigan narsa emas, shunchaki necha marta — 次."
+   },
+   "quiz": {
+    "q": "我去过三___北京，每次都很开心。",
+    "options": [
+     "次",
+     "遍"
+    ],
+    "answer": 0,
+    "why": "Necha marta borgani sanalyapti — 次. 遍 \"boshidan oxirigacha\" bo'ladigan narsalar uchun."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-05.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2026-12-30T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-06",
+   "intro": "Ikkalasi ham inkor, lekin 不 — xohish va odat, 没 — bo'lmagan voqea.",
+   "words": [
+    {
+     "hanzi": "不",
+     "pinyin": "bù",
+     "uz": "emas, -maydi (xohish, odat, kelajak)",
+     "use": "Hozirgi/kelajakdagi inkor, xohlamaslik, odatda qilmaslik; sifatlar va 是 bilan.",
+     "ex": [
+      {
+       "zh": "我不喝咖啡。",
+       "pinyin": "Wǒ bù hē kāfēi.",
+       "uz": "Men qahva ichmayman (odatim yo'q)."
+      },
+      {
+       "zh": "明天我不去。",
+       "pinyin": "Míngtiān wǒ bú qù.",
+       "uz": "Ertaga bormayman."
+      }
+     ]
+    },
+    {
+     "hanzi": "没",
+     "pinyin": "méi",
+     "uz": "-madi, yo'q (bo'lmagan voqea)",
+     "use": "O'tmishda sodir bo'lmagan harakat; 有 ning inkori faqat 没有.",
+     "ex": [
+      {
+       "zh": "我昨天没喝咖啡。",
+       "pinyin": "Wǒ zuótiān méi hē kāfēi.",
+       "uz": "Kecha qahva ichmadim."
+      },
+      {
+       "zh": "我没有时间。",
+       "pinyin": "Wǒ méiyǒu shíjiān.",
+       "uz": "Vaqtim yo'q."
+      }
+     ]
+    }
+   ],
+   "tip": "Xohlamayman / qilmayman → 不. Qilmadim / yo'q → 没. 有 faqat 没有 bo'ladi!",
+   "mistake": {
+    "wrong": "我不有钱。",
+    "right": "我没有钱。",
+    "why": "有 ning inkori har doim 没有."
+   },
+   "quiz": {
+    "q": "昨天下雨，我___去公园。",
+    "options": [
+     "不",
+     "没"
+    ],
+    "answer": 1,
+    "why": "Kecha — o'tgan voqea, bormadim: 没去."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-06.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-03T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-07",
+   "intro": "Ikkalasi ham \"xohlamoq\", lekin kuchi va ma'nosi farq qiladi.",
+   "words": [
+    {
+     "hanzi": "想",
+     "pinyin": "xiǎng",
+     "uz": "xohlamoq (yumshoq istak), o'ylamoq, sog'inmoq",
+     "use": "Istak, reja haqida yumshoq aytish; yana \"o'ylamoq\" va \"sog'inmoq\" ma'nolari bor.",
+     "ex": [
+      {
+       "zh": "我想去中国旅游。",
+       "pinyin": "Wǒ xiǎng qù Zhōngguó lǚyóu.",
+       "uz": "Xitoyga sayohat qilgim keladi."
+      },
+      {
+       "zh": "我很想你。",
+       "pinyin": "Wǒ hěn xiǎng nǐ.",
+       "uz": "Seni juda sog'indim."
+      }
+     ]
+    },
+    {
+     "hanzi": "要",
+     "pinyin": "yào",
+     "uz": "xohlamoq (qat'iy), kerak, -moqchi",
+     "use": "Qat'iy istak, buyurtma, zarurat yoki yaqin kelajak (要下雨了).",
+     "ex": [
+      {
+       "zh": "我要一杯咖啡。",
+       "pinyin": "Wǒ yào yì bēi kāfēi.",
+       "uz": "Menga bir chashka qahva (bering)."
+      },
+      {
+       "zh": "快走吧，要下雨了。",
+       "pinyin": "Kuài zǒu ba, yào xià yǔ le.",
+       "uz": "Tezroq ketaylik, yomg'ir yog'adi."
+      }
+     ]
+    }
+   ],
+   "tip": "Inkorda: 不想 = xohlamayman, 不要 = qilma! (taqiq). Ehtiyot bo'ling.",
+   "mistake": {
+    "wrong": "我不要去。(\"bormoqchi emasman\" demoqchi bo'lsa)",
+    "right": "我不想去。",
+    "why": "不要去 ko'pincha \"borma!\" degan taqiq bo'lib eshitiladi. Xohlamaslik — 不想."
+   },
+   "quiz": {
+    "q": "服务员，我___两个包子。",
+    "options": [
+     "想",
+     "要"
+    ],
+    "answer": 1,
+    "why": "Buyurtma berishda qat'iy — 要."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-07.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-06T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-08",
+   "intro": "Ikkalasi ham \"bilmoq\", lekin biri ma'lumotni, ikkinchisi odam yoki joyni bilish.",
+   "words": [
+    {
+     "hanzi": "知道",
+     "pinyin": "zhīdào",
+     "uz": "bilmoq (ma'lumot, fakt)",
+     "use": "Biror faktdan xabardor bo'lish: ism, manzil, javob, yangilik.",
+     "ex": [
+      {
+       "zh": "我知道他的名字。",
+       "pinyin": "Wǒ zhīdào tā de míngzi.",
+       "uz": "Men uning ismini bilaman."
+      },
+      {
+       "zh": "你知道明天考试吗？",
+       "pinyin": "Nǐ zhīdào míngtiān kǎoshì ma?",
+       "uz": "Ertaga imtihon borligini bilasanmi?"
+      }
+     ]
+    },
+    {
+     "hanzi": "认识",
+     "pinyin": "rènshi",
+     "uz": "tanimoq, tanish bo'lmoq",
+     "use": "Odam bilan tanish bo'lish, yo'lni, iyeroglifni tanib olish.",
+     "ex": [
+      {
+       "zh": "很高兴认识你。",
+       "pinyin": "Hěn gāoxìng rènshi nǐ.",
+       "uz": "Tanishganimdan xursandman."
+      },
+      {
+       "zh": "这个字你认识吗？",
+       "pinyin": "Zhège zì nǐ rènshi ma?",
+       "uz": "Bu iyeroglifni taniysanmi?"
+      }
+     ]
+    }
+   ],
+   "tip": "Ismini bilaman → 知道. O'zini taniyman → 认识.",
+   "mistake": {
+    "wrong": "我知道王老师，她是我的好朋友。",
+    "right": "我认识王老师，她是我的好朋友。",
+    "why": "Shaxsan tanish — 认识. 知道王老师 = \"Van ustoz haqida eshitganman\"."
+   },
+   "quiz": {
+    "q": "我___他很多年了，他是我的老同学。",
+    "options": [
+     "知道",
+     "认识"
+    ],
+    "answer": 1,
+    "why": "Odam bilan shaxsan tanishlik — 认识."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-08.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-10T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-09",
+   "intro": "Ikkalasi ham \"aytmoq\", lekin 告诉 doim kimgadir xabar yetkazadi.",
+   "words": [
+    {
+     "hanzi": "说",
+     "pinyin": "shuō",
+     "uz": "gapirmoq, aytmoq",
+     "use": "Gapirish harakati, tilni gapirish. Kimgadir aytganda: 跟/对 + odam + 说.",
+     "ex": [
+      {
+       "zh": "他说汉语说得很好。",
+       "pinyin": "Tā shuō Hànyǔ shuō de hěn hǎo.",
+       "uz": "U xitoychani juda yaxshi gapiradi."
+      },
+      {
+       "zh": "妈妈对我说：\"早点儿睡。\"",
+       "pinyin": "Māma duì wǒ shuō: \"Zǎo diǎnr shuì.\"",
+       "uz": "Oyim menga: \"Ertaroq uxla\", dedi."
+      }
+     ]
+    },
+    {
+     "hanzi": "告诉",
+     "pinyin": "gàosu",
+     "uz": "xabar bermoq, aytib qo'ymoq",
+     "use": "Kimgadir ma'lumot yetkazish: 告诉 + odam + nima. Odam to'g'ridan-to'g'ri fe'ldan keyin keladi.",
+     "ex": [
+      {
+       "zh": "请告诉我你的电话号码。",
+       "pinyin": "Qǐng gàosu wǒ nǐ de diànhuà hàomǎ.",
+       "uz": "Iltimos, telefon raqamingni ayt."
+      },
+      {
+       "zh": "别告诉他！",
+       "pinyin": "Bié gàosu tā!",
+       "uz": "Unga aytma!"
+      }
+     ]
+    }
+   ],
+   "tip": "说 + gap, 跟/对 + odam + 说. 告诉 + odam + xabar.",
+   "mistake": {
+    "wrong": "我说他明天放假。",
+    "right": "我告诉他明天放假。",
+    "why": "Unga xabar berdim — odam bevosita 告诉 dan keyin keladi. 说他 = \"u haqida gapirdim\"."
+   },
+   "quiz": {
+    "q": "你能___我怎么去机场吗？",
+    "options": [
+     "说",
+     "告诉"
+    ],
+    "answer": 1,
+    "why": "Menga ma'lumot bering — 告诉我."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-09.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-13T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-10",
+   "intro": "看 va 听 — harakat, 看见 va 听见 — natija: ko'zga ko'rindi, qulog'ga eshitildi.",
+   "words": [
+    {
+     "hanzi": "看 / 听",
+     "pinyin": "kàn / tīng",
+     "uz": "qaramoq / tinglamoq (harakat)",
+     "use": "Ataylab qilinadigan harakat: televizor ko'rish, musiqa tinglash.",
+     "ex": [
+      {
+       "zh": "我在看电视。",
+       "pinyin": "Wǒ zài kàn diànshì.",
+       "uz": "Men televizor ko'ryapman."
+      },
+      {
+       "zh": "你听，外边下雨了。",
+       "pinyin": "Nǐ tīng, wàibian xià yǔ le.",
+       "uz": "Quloq sol, tashqarida yomg'ir yog'yapti."
+      }
+     ]
+    },
+    {
+     "hanzi": "看见 / 听见",
+     "pinyin": "kànjiàn / tīngjiàn",
+     "uz": "ko'rib qolmoq / eshitib qolmoq (natija)",
+     "use": "Ko'z yoki quloqqa yetib keldi — natija. Inkori: 没看见, 没听见.",
+     "ex": [
+      {
+       "zh": "你看见我的手机了吗？",
+       "pinyin": "Nǐ kànjiàn wǒ de shǒujī le ma?",
+       "uz": "Telefonimni ko'rmadingmi?"
+      },
+      {
+       "zh": "老师，我没听见。",
+       "pinyin": "Lǎoshī, wǒ méi tīngjiàn.",
+       "uz": "Ustoz, eshitmay qoldim."
+      }
+     ]
+    }
+   ],
+   "tip": "Qaradim, lekin ko'rmadim → 我看了，但是没看见.",
+   "mistake": {
+    "wrong": "我找了半天，没看我的钥匙。",
+    "right": "我找了半天，没看见我的钥匙。",
+    "why": "Kalitni ko'ra olmadim — natija yo'q: 没看见."
+   },
+   "quiz": {
+    "q": "刚才你___我说的话了吗？",
+    "options": [
+     "听",
+     "听见"
+    ],
+    "answer": 1,
+    "why": "Gap qulog'ingga yetdimi — natija: 听见."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-10.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-17T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-11",
+   "intro": "Ikkalasi ham \"biroz\", lekin joylashuvi va ohangi boshqa.",
+   "words": [
+    {
+     "hanzi": "一点儿",
+     "pinyin": "yìdiǎnr",
+     "uz": "ozgina (miqdor, solishtirish)",
+     "use": "Ot oldida (一点儿水) yoki sifatdan KEYIN solishtirishda (便宜一点儿 — arzonroq).",
+     "ex": [
+      {
+       "zh": "能便宜一点儿吗？",
+       "pinyin": "Néng piányi yìdiǎnr ma?",
+       "uz": "Arzonroq qilsa bo'ladimi?"
+      },
+      {
+       "zh": "我想喝一点儿水。",
+       "pinyin": "Wǒ xiǎng hē yìdiǎnr shuǐ.",
+       "uz": "Ozgina suv ichgim keladi."
+      }
+     ]
+    },
+    {
+     "hanzi": "有点儿",
+     "pinyin": "yǒudiǎnr",
+     "uz": "biroz (ko'pincha yoqimsiz holat)",
+     "use": "Sifat yoki fe'lDAN OLDIN, ko'pincha norozilik: 有点儿贵, 有点儿累.",
+     "ex": [
+      {
+       "zh": "这件衣服有点儿贵。",
+       "pinyin": "Zhè jiàn yīfu yǒudiǎnr guì.",
+       "uz": "Bu kiyim biroz qimmat."
+      },
+      {
+       "zh": "今天我有点儿累。",
+       "pinyin": "Jīntiān wǒ yǒudiǎnr lèi.",
+       "uz": "Bugun biroz charchadim."
+      }
+     ]
+    }
+   ],
+   "tip": "有点儿 + sifat (shikoyat). Sifat + 一点儿 (solishtirish, iltimos).",
+   "mistake": {
+    "wrong": "这个菜一点儿辣。",
+    "right": "这个菜有点儿辣。",
+    "why": "Sifat oldida \"biroz\" — 有点儿."
+   },
+   "quiz": {
+    "q": "请说得慢___。",
+    "options": [
+     "一点儿",
+     "有点儿"
+    ],
+    "answer": 0,
+    "why": "Sifatdan keyin, iltimos — 慢一点儿."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-11.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-20T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-12",
+   "intro": "怎么 — usul yoki sabab so'raydi, 怎么样 — holat va fikr so'raydi.",
+   "words": [
+    {
+     "hanzi": "怎么",
+     "pinyin": "zěnme",
+     "uz": "qanday qilib? nega?",
+     "use": "Fe'l oldida: harakat usuli (怎么走) yoki hayratli sabab (你怎么来了?).",
+     "ex": [
+      {
+       "zh": "去机场怎么走？",
+       "pinyin": "Qù jīchǎng zěnme zǒu?",
+       "uz": "Aeroportga qanday boriladi?"
+      },
+      {
+       "zh": "你怎么不吃饭？",
+       "pinyin": "Nǐ zěnme bù chī fàn?",
+       "uz": "Nega ovqat yemayapsan?"
+      }
+     ]
+    },
+    {
+     "hanzi": "怎么样",
+     "pinyin": "zěnmeyàng",
+     "uz": "qalay? qanday?",
+     "use": "Holat, sifat, fikr yoki taklif: 天气怎么样? 我们去看电影，怎么样?",
+     "ex": [
+      {
+       "zh": "今天天气怎么样？",
+       "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+       "uz": "Bugun havo qanday?"
+      },
+      {
+       "zh": "我们一起去，怎么样？",
+       "pinyin": "Wǒmen yìqǐ qù, zěnmeyàng?",
+       "uz": "Birga boraylik, qalay?"
+      }
+     ]
+    }
+   ],
+   "tip": "怎么 + fe'l. 怎么样 gap oxirida yoki ot haqida fikr so'raydi.",
+   "mistake": {
+    "wrong": "这个菜怎么？",
+    "right": "这个菜怎么样？",
+    "why": "Taomning sifati haqida fikr — 怎么样."
+   },
+   "quiz": {
+    "q": "这个字___写？",
+    "options": [
+     "怎么",
+     "怎么样"
+    ],
+    "answer": 0,
+    "why": "Yozish usuli, fe'l 写 oldida — 怎么."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-12.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-24T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-13",
+   "intro": "Ikkalasi ham \"yoki\", lekin 还是 — savolda, 或者 — darak gapda.",
+   "words": [
+    {
+     "hanzi": "还是",
+     "pinyin": "háishi",
+     "uz": "yoki (savolda tanlov)",
+     "use": "Ikki variantdan birini tanlashni so'raganda: …还是…?",
+     "ex": [
+      {
+       "zh": "你喝茶还是喝咖啡？",
+       "pinyin": "Nǐ hē chá háishi hē kāfēi?",
+       "uz": "Choy ichasanmi yoki qahva?"
+      },
+      {
+       "zh": "我们今天去还是明天去？",
+       "pinyin": "Wǒmen jīntiān qù háishi míngtiān qù?",
+       "uz": "Bugun boramizmi yoki ertaga?"
+      }
+     ]
+    },
+    {
+     "hanzi": "或者",
+     "pinyin": "huòzhě",
+     "uz": "yoki (darak gapda)",
+     "use": "Savol bo'lmagan gapda ikki imkoniyat: farqi yo'q, ikkisidan biri.",
+     "ex": [
+      {
+       "zh": "周末我看书或者看电影。",
+       "pinyin": "Zhōumò wǒ kàn shū huòzhě kàn diànyǐng.",
+       "uz": "Dam olish kuni kitob o'qiyman yoki kino ko'raman."
+      },
+      {
+       "zh": "你今天或者明天来都可以。",
+       "pinyin": "Nǐ jīntiān huòzhě míngtiān lái dōu kěyǐ.",
+       "uz": "Bugun yoki ertaga kelsang, ikkalasi ham bo'ladi."
+      }
+     ]
+    }
+   ],
+   "tip": "Savol belgisi bor → 还是. Yo'q → 或者.",
+   "mistake": {
+    "wrong": "你要米饭或者面条？",
+    "right": "你要米饭还是面条？",
+    "why": "Bu tanlov savoli — 还是."
+   },
+   "quiz": {
+    "q": "我想买红色的___白色的，都很好看。",
+    "options": [
+     "还是",
+     "或者"
+    ],
+    "answer": 1,
+    "why": "Darak gap, savol emas — 或者."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-13.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-27T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-14",
+   "intro": "Ikkalasi ham \"keyin\", lekin 后来 faqat o'tmishdagi voqea haqida.",
+   "words": [
+    {
+     "hanzi": "以后",
+     "pinyin": "yǐhòu",
+     "uz": "keyin, bundan keyin",
+     "use": "O'tmish ham, kelajak ham bo'ladi; yolg'iz ham (以后), voqeadan keyin ham (下课以后).",
+     "ex": [
+      {
+       "zh": "下课以后我去图书馆。",
+       "pinyin": "Xiàkè yǐhòu wǒ qù túshūguǎn.",
+       "uz": "Darsdan keyin kutubxonaga boraman."
+      },
+      {
+       "zh": "以后我想当老师。",
+       "pinyin": "Yǐhòu wǒ xiǎng dāng lǎoshī.",
+       "uz": "Kelajakda o'qituvchi bo'lmoqchiman."
+      }
+     ]
+    },
+    {
+     "hanzi": "后来",
+     "pinyin": "hòulái",
+     "uz": "keyin (o'tgan voqeada)",
+     "use": "Faqat o'tmish hikoyasida, yolg'iz turadi: \"keyin nima bo'ldi?\"",
+     "ex": [
+      {
+       "zh": "我们以前是同学，后来成了好朋友。",
+       "pinyin": "Wǒmen yǐqián shì tóngxué, hòulái chéngle hǎo péngyou.",
+       "uz": "Avval sinfdosh edik, keyin yaqin do'st bo'ldik."
+      },
+      {
+       "zh": "后来呢？你找到路了吗？",
+       "pinyin": "Hòulái ne? Nǐ zhǎodào lù le ma?",
+       "uz": "Keyin-chi? Yo'lni topdingmi?"
+      }
+     ]
+    }
+   ],
+   "tip": "Kelajak haqida → faqat 以后. 后来 + o'tmish.",
+   "mistake": {
+    "wrong": "后来我想去上海工作。",
+    "right": "以后我想去上海工作。",
+    "why": "Kelajak rejasi — 以后. 后来 faqat bo'lib o'tgan voqea uchun."
+   },
+   "quiz": {
+    "q": "他先学了法语，___又学了汉语。",
+    "options": [
+     "以后",
+     "后来"
+    ],
+    "answer": 1,
+    "why": "O'tmish hikoyasi, yolg'iz \"keyin\" — 后来."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-14.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-01-31T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-15",
+   "intro": "Ikkalasi ham \"hozirgina\", lekin 刚 — ravish, 刚才 — vaqt so'zi.",
+   "words": [
+    {
+     "hanzi": "刚",
+     "pinyin": "gāng",
+     "uz": "endigina (fe'l oldida)",
+     "use": "Faqat fe'l oldida turadi; vaqt uzoqroq ham bo'lishi mumkin (刚来一个月).",
+     "ex": [
+      {
+       "zh": "我刚到北京。",
+       "pinyin": "Wǒ gāng dào Běijīng.",
+       "uz": "Pekinga endigina keldim."
+      },
+      {
+       "zh": "他刚来中国一个月。",
+       "pinyin": "Tā gāng lái Zhōngguó yí ge yuè.",
+       "uz": "U Xitoyga kelganiga endigina bir oy bo'ldi."
+      }
+     ]
+    },
+    {
+     "hanzi": "刚才",
+     "pinyin": "gāngcái",
+     "uz": "hozirgina, bir oz oldin",
+     "use": "Vaqt so'zi: ega oldida ham turadi; faqat bir necha daqiqa oldini bildiradi. 了 bilan ishlatiladi.",
+     "ex": [
+      {
+       "zh": "刚才谁给我打电话了？",
+       "pinyin": "Gāngcái shéi gěi wǒ dǎ diànhuà le?",
+       "uz": "Hozirgina kim qo'ng'iroq qildi?"
+      },
+      {
+       "zh": "你刚才说什么了？",
+       "pinyin": "Nǐ gāngcái shuō shénme le?",
+       "uz": "Hozir nima deding?"
+      }
+     ]
+    }
+   ],
+   "tip": "刚才 gap boshida tura oladi, 刚 — yo'q. 刚 bilan 了 kam ishlatiladi.",
+   "mistake": {
+    "wrong": "刚我去超市了。",
+    "right": "刚才我去超市了。",
+    "why": "Gap boshida, ega oldida faqat 刚才 turadi."
+   },
+   "quiz": {
+    "q": "我___来公司三天，还不太熟悉。",
+    "options": [
+     "刚",
+     "刚才"
+    ],
+    "answer": 0,
+    "why": "Uch kun — \"endigina\", fe'l oldida va vaqt davomiyligi bilan — 刚."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-15.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-02-03T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-16",
+   "intro": "Ikkalasi ham \"faqat shunda\", lekin his-tuyg'usi teskari: 就 — erta va oson, 才 — kech va qiyin.",
+   "words": [
+    {
+     "hanzi": "就",
+     "pinyin": "jiù",
+     "uz": "allaqachon, -oq (kutilgandan erta/oson)",
+     "use": "Voqea kutilganidan erta, tez yoki oson bo'lganini ta'kidlaydi; ko'pincha 了 bilan.",
+     "ex": [
+      {
+       "zh": "他六点就起床了。",
+       "pinyin": "Tā liù diǎn jiù qǐchuáng le.",
+       "uz": "U soat oltidayoq turdi (erta)."
+      },
+      {
+       "zh": "我一看就明白了。",
+       "pinyin": "Wǒ yí kàn jiù míngbai le.",
+       "uz": "Bir qarashdayoq tushundim."
+      }
+     ]
+    },
+    {
+     "hanzi": "才",
+     "pinyin": "cái",
+     "uz": "endigina, faqat (kech/qiyin)",
+     "use": "Voqea kutilganidan kech yoki qiyinlik bilan bo'lganini bildiradi; 了 ishlatilmaydi.",
+     "ex": [
+      {
+       "zh": "他十点才起床。",
+       "pinyin": "Tā shí diǎn cái qǐchuáng.",
+       "uz": "U soat o'ndagina turdi (kech)."
+      },
+      {
+       "zh": "我看了三遍才明白。",
+       "pinyin": "Wǒ kànle sān biàn cái míngbai.",
+       "uz": "Uch marta o'qib, arang tushundim."
+      }
+     ]
+    }
+   ],
+   "tip": "就…了 — erta/tez. 才 — kech/qiyin, 才 bilan 了 qo'yilmaydi.",
+   "mistake": {
+    "wrong": "他十点才起床了。",
+    "right": "他十点才起床。",
+    "why": "才 \"kech\" ma'nosida gap oxirida 了 olmaydi."
+   },
+   "quiz": {
+    "q": "电影七点开始，他八点___到。",
+    "options": [
+     "就",
+     "才"
+    ],
+    "answer": 1,
+    "why": "Bir soat kechikdi — kech, shuning uchun 才."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-16.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-02-07T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-17",
+   "intro": "Uchalasi ham \"yordam bermoq\", lekin gapdagi o'rni farq qiladi.",
+   "words": [
+    {
+     "hanzi": "帮",
+     "pinyin": "bāng",
+     "uz": "yordam bermoq (og'zaki, keyin fe'l)",
+     "use": "Og'zaki, ko'pincha 帮 + odam + fe'l: 帮我拿一下.",
+     "ex": [
+      {
+       "zh": "你能帮我拿一下吗？",
+       "pinyin": "Nǐ néng bāng wǒ ná yíxià ma?",
+       "uz": "Ushlab turishga yordam bera olasanmi?"
+      },
+      {
+       "zh": "妈妈帮我做饭。",
+       "pinyin": "Māma bāng wǒ zuò fàn.",
+       "uz": "Oyim menga ovqat pishirishda yordam beradi."
+      }
+     ]
+    },
+    {
+     "hanzi": "帮助",
+     "pinyin": "bāngzhù",
+     "uz": "yordam bermoq; yordam (ot)",
+     "use": "Rasmiyroq; ot sifatida ham ishlatiladi: 谢谢你的帮助.",
+     "ex": [
+      {
+       "zh": "谢谢你的帮助！",
+       "pinyin": "Xièxie nǐ de bāngzhù!",
+       "uz": "Yordamingiz uchun rahmat!"
+      },
+      {
+       "zh": "老师帮助我们学习汉语。",
+       "pinyin": "Lǎoshī bāngzhù wǒmen xuéxí Hànyǔ.",
+       "uz": "Ustoz bizga xitoy tilini o'rganishda yordam beradi."
+      }
+     ]
+    },
+    {
+     "hanzi": "帮忙",
+     "pinyin": "bāngmáng",
+     "uz": "yordam bermoq (to'ldiruvchisiz)",
+     "use": "Ajraladigan fe'l: o'zidan keyin odam OLMAYDI. Odam o'rtaga kiradi: 帮我的忙, 帮个忙.",
+     "ex": [
+      {
+       "zh": "你能帮个忙吗？",
+       "pinyin": "Nǐ néng bāng ge máng ma?",
+       "uz": "Bir yordam berib yubora olasanmi?"
+      },
+      {
+       "zh": "谢谢你帮了我一个大忙。",
+       "pinyin": "Xièxie nǐ bāngle wǒ yí ge dà máng.",
+       "uz": "Menga katta yordam berganing uchun rahmat."
+      }
+     ]
+    }
+   ],
+   "tip": "帮忙 dan keyin odam qo'yilmaydi: 帮我忙 / 帮我的忙 bo'ladi, 帮忙我 — xato.",
+   "mistake": {
+    "wrong": "你能帮忙我吗？",
+    "right": "你能帮我吗？ / 你能帮我一个忙吗？",
+    "why": "帮忙 o'zidan keyin to'ldiruvchi olmaydi."
+   },
+   "quiz": {
+    "q": "谢谢您的___！",
+    "options": [
+     "帮",
+     "帮助",
+     "帮忙"
+    ],
+    "answer": 1,
+    "why": "\"Sizning yordamingiz\" — ot, shuning uchun 帮助."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-17.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-02-10T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-18",
+   "intro": "Ikkalasi ham \"kiymoq\", lekin nimani kiyishga qarab tanlanadi.",
+   "words": [
+    {
+     "hanzi": "穿",
+     "pinyin": "chuān",
+     "uz": "kiymoq (tanaga, oyoqqa)",
+     "use": "Kiyim, shim, ko'ylak, poyabzal, paypoq — ichiga kirib kiyiladigan narsalar.",
+     "ex": [
+      {
+       "zh": "今天很冷，多穿点儿衣服。",
+       "pinyin": "Jīntiān hěn lěng, duō chuān diǎnr yīfu.",
+       "uz": "Bugun sovuq, qalinroq kiyin."
+      },
+      {
+       "zh": "她穿着一双红鞋。",
+       "pinyin": "Tā chuānzhe yì shuāng hóng xié.",
+       "uz": "U qizil tufli kiygan."
+      }
+     ]
+    },
+    {
+     "hanzi": "戴",
+     "pinyin": "dài",
+     "uz": "taqmoq",
+     "use": "Bosh, yuz, qo'l, bo'yinga taqiladigan buyumlar: shapka, ko'zoynak, soat, qo'lqop, niqob, uzuk.",
+     "ex": [
+      {
+       "zh": "他戴着眼镜。",
+       "pinyin": "Tā dàizhe yǎnjìng.",
+       "uz": "U ko'zoynak taqqan."
+      },
+      {
+       "zh": "出门戴上帽子和手套。",
+       "pinyin": "Chūmén dàishang màozi hé shǒutào.",
+       "uz": "Chiqayotganda shapka va qo'lqop taq."
+      }
+     ]
+    }
+   ],
+   "tip": "Ichiga kirasan → 穿. Ustiga taqasan → 戴.",
+   "mistake": {
+    "wrong": "他穿着帽子。",
+    "right": "他戴着帽子。",
+    "why": "Shapka taqiladi — 戴."
+   },
+   "quiz": {
+    "q": "外边风很大，你___上口罩吧。",
+    "options": [
+     "穿",
+     "戴"
+    ],
+    "answer": 1,
+    "why": "Niqob yuzga taqiladi — 戴."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-18.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-02-14T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-19",
+   "intro": "来 — gapiruvchi tomonga, 去 — gapiruvchidan uzoqqa. 回来 va 回去 ham shunday.",
+   "words": [
+    {
+     "hanzi": "回来",
+     "pinyin": "huílai",
+     "uz": "qaytib kelmoq (men turgan joyga)",
+     "use": "Gapiruvchi turgan joyga qaytish: uyda turib \"qachon qaytasan?\" deganda.",
+     "ex": [
+      {
+       "zh": "你几点回来？",
+       "pinyin": "Nǐ jǐ diǎn huílai?",
+       "uz": "Soat nechada qaytib kelasan? (men uydaman)"
+      },
+      {
+       "zh": "爸爸从上海回来了。",
+       "pinyin": "Bàba cóng Shànghǎi huílai le.",
+       "uz": "Dadam Shanxaydan qaytib keldi."
+      }
+     ]
+    },
+    {
+     "hanzi": "回去",
+     "pinyin": "huíqu",
+     "uz": "qaytib ketmoq (men turgan joydan)",
+     "use": "Gapiruvchi turgan joydan boshqa joyga qaytish: mehmonda turib \"uyga qaytaman\".",
+     "ex": [
+      {
+       "zh": "太晚了，我该回去了。",
+       "pinyin": "Tài wǎn le, wǒ gāi huíqu le.",
+       "uz": "Juda kech bo'ldi, men qaytishim kerak."
+      },
+      {
+       "zh": "放假的时候我要回去看父母。",
+       "pinyin": "Fàngjià de shíhou wǒ yào huíqu kàn fùmǔ.",
+       "uz": "Ta'tilda ota-onamni ko'rgani qaytib boraman."
+      }
+     ]
+    }
+   ],
+   "tip": "Menga yaqinlashsa → 来. Mendan uzoqlashsa → 去.",
+   "mistake": {
+    "wrong": "(Mehmonda) 我现在回来家。",
+    "right": "我现在回家去。/ 我现在回去。",
+    "why": "Mehmondan o'z uyingizga ketyapsiz — gapiruvchidan uzoqlashish: 去."
+   },
+   "quiz": {
+    "q": "（妈妈在家打电话）儿子，你什么时候___？",
+    "options": [
+     "回来",
+     "回去"
+    ],
+    "answer": 0,
+    "why": "Oyi uyda, o'g'il uyga — oyining oldiga qaytadi: 回来."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-19.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-02-17T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-20",
+   "intro": "Ikkalasi ham o'tmish haqida, lekin 已经 — natija hozir ham bor, 曾经 — bir paytlar bo'lgan, hozir yo'q.",
+   "words": [
+    {
+     "hanzi": "已经",
+     "pinyin": "yǐjīng",
+     "uz": "allaqachon",
+     "use": "Ish bajarib bo'lingan, natijasi hozir ham sezilib turibdi; ko'pincha 了 bilan.",
+     "ex": [
+      {
+       "zh": "我已经吃饭了。",
+       "pinyin": "Wǒ yǐjīng chī fàn le.",
+       "uz": "Men allaqachon ovqatlandim."
+      },
+      {
+       "zh": "他已经学了一年汉语了。",
+       "pinyin": "Tā yǐjīng xuéle yì nián Hànyǔ le.",
+       "uz": "U bir yildan beri xitoy tilini o'rganyapti."
+      }
+     ]
+    },
+    {
+     "hanzi": "曾经",
+     "pinyin": "céngjīng",
+     "uz": "bir paytlar, ilgari",
+     "use": "O'tmishda bo'lgan tajriba yoki holat, hozir davom etmaydi; ko'pincha 过 bilan.",
+     "ex": [
+      {
+       "zh": "我曾经在北京住过两年。",
+       "pinyin": "Wǒ céngjīng zài Běijīng zhùguo liǎng nián.",
+       "uz": "Bir paytlar Pekinda ikki yil yashaganman."
+      },
+      {
+       "zh": "他曾经是我的老师。",
+       "pinyin": "Tā céngjīng shì wǒ de lǎoshī.",
+       "uz": "U bir paytlar mening ustozim bo'lgan."
+      }
+     ]
+    }
+   ],
+   "tip": "已经…了 — hozir ham shunday. 曾经…过 — o'tgan, tugagan.",
+   "mistake": {
+    "wrong": "我曾经吃了，不饿。",
+    "right": "我已经吃了，不饿。",
+    "why": "Natija hozir ham bor (to'qman) — 已经."
+   },
+   "quiz": {
+    "q": "现在___十二点了，快睡觉吧！",
+    "options": [
+     "已经",
+     "曾经"
+    ],
+    "answer": 0,
+    "why": "Hozirgi holat — 已经…了."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-20.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-02-21T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-21",
+   "intro": "Ikkalasi ham \"deb o'ylamoq\", lekin 认为 — o'ylangan xulosa, 觉得 — his-tuyg'u ham.",
+   "words": [
+    {
+     "hanzi": "觉得",
+     "pinyin": "juéde",
+     "uz": "deb o'ylamoq; his qilmoq",
+     "use": "Kundalik, yumshoq fikr va jismoniy his: 我觉得冷, 我觉得不错.",
+     "ex": [
+      {
+       "zh": "我觉得有点儿冷。",
+       "pinyin": "Wǒ juéde yǒudiǎnr lěng.",
+       "uz": "Menga biroz sovuq."
+      },
+      {
+       "zh": "你觉得这个电影怎么样？",
+       "pinyin": "Nǐ juéde zhège diànyǐng zěnmeyàng?",
+       "uz": "Bu film senga qanday tuyuldi?"
+      }
+     ]
+    },
+    {
+     "hanzi": "认为",
+     "pinyin": "rènwéi",
+     "uz": "deb hisoblamoq (xulosa)",
+     "use": "Rasmiyroq, asoslangan fikr yoki qaror. Jismoniy his uchun ishlatilmaydi.",
+     "ex": [
+      {
+       "zh": "我认为这个办法很好。",
+       "pinyin": "Wǒ rènwéi zhège bànfǎ hěn hǎo.",
+       "uz": "Men bu usulni yaxshi deb hisoblayman."
+      },
+      {
+       "zh": "老师认为他说得对。",
+       "pinyin": "Lǎoshī rènwéi tā shuō de duì.",
+       "uz": "Ustoz uni to'g'ri aytdi deb hisoblaydi."
+      }
+     ]
+    }
+   ],
+   "tip": "Sovuq, charchoq, og'riq — faqat 觉得.",
+   "mistake": {
+    "wrong": "我认为很累。",
+    "right": "我觉得很累。",
+    "why": "Charchoq — jismoniy his, faqat 觉得."
+   },
+   "quiz": {
+    "q": "我___头有点儿疼。",
+    "options": [
+     "觉得",
+     "认为"
+    ],
+    "answer": 0,
+    "why": "Og'riq — his, 觉得."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-21.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-02-24T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-22",
+   "intro": "Ikkalasi ham \"vaqt\", lekin 时候 — payt (qachon), 时间 — vaqt miqdori (qancha).",
+   "words": [
+    {
+     "hanzi": "时候",
+     "pinyin": "shíhou",
+     "uz": "payt, chog'",
+     "use": "Vaqtning nuqtasi: …的时候 (…-ganda), 什么时候 (qachon).",
+     "ex": [
+      {
+       "zh": "你什么时候去中国？",
+       "pinyin": "Nǐ shénme shíhou qù Zhōngguó?",
+       "uz": "Xitoyga qachon borasan?"
+      },
+      {
+       "zh": "吃饭的时候别看手机。",
+       "pinyin": "Chī fàn de shíhou bié kàn shǒujī.",
+       "uz": "Ovqatlanayotganda telefonga qarama."
+      }
+     ]
+    },
+    {
+     "hanzi": "时间",
+     "pinyin": "shíjiān",
+     "uz": "vaqt (miqdor, bo'sh vaqt)",
+     "use": "Qancha vaqt, bo'sh vaqt bor-yo'qligi: 有时间, 多长时间.",
+     "ex": [
+      {
+       "zh": "你明天有时间吗？",
+       "pinyin": "Nǐ míngtiān yǒu shíjiān ma?",
+       "uz": "Ertaga vaqting bormi?"
+      },
+      {
+       "zh": "坐地铁要多长时间？",
+       "pinyin": "Zuò dìtiě yào duō cháng shíjiān?",
+       "uz": "Metroda qancha vaqt ketadi?"
+      }
+     ]
+    }
+   ],
+   "tip": "Qachon? → 时候. Qancha? Bormi? → 时间.",
+   "mistake": {
+    "wrong": "我没有时候。",
+    "right": "我没有时间。",
+    "why": "Bo'sh vaqt bor-yo'qligi — 时间."
+   },
+   "quiz": {
+    "q": "小___我很喜欢看动画片。",
+    "options": [
+     "时候",
+     "时间"
+    ],
+    "answer": 0,
+    "why": "小时候 — bolaligimda (payt)."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-22.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-02-28T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-23",
+   "intro": "Talaffuzi o'xshash, lekin ma'nosi boshqa: 参加 — qatnashmoq, 参观 — tomosha qilib aylanmoq.",
+   "words": [
+    {
+     "hanzi": "参加",
+     "pinyin": "cānjiā",
+     "uz": "qatnashmoq, ishtirok etmoq",
+     "use": "Tadbir, imtihon, musobaqa, yig'ilish, to'garakda ishtirok etish.",
+     "ex": [
+      {
+       "zh": "我参加了HSK考试。",
+       "pinyin": "Wǒ cānjiāle HSK kǎoshì.",
+       "uz": "Men HSK imtihonida qatnashdim."
+      },
+      {
+       "zh": "明天你参加比赛吗？",
+       "pinyin": "Míngtiān nǐ cānjiā bǐsài ma?",
+       "uz": "Ertaga musobaqaga qatnashasanmi?"
+      }
+     ]
+    },
+    {
+     "hanzi": "参观",
+     "pinyin": "cānguān",
+     "uz": "tomosha qilmoq, ko'rib chiqmoq",
+     "use": "Muzey, zavod, maktab, ko'rgazmani borib ko'rish (ekskursiya).",
+     "ex": [
+      {
+       "zh": "我们去参观博物馆吧。",
+       "pinyin": "Wǒmen qù cānguān bówùguǎn ba.",
+       "uz": "Keling, muzeyni ko'rgani boraylik."
+      },
+      {
+       "zh": "欢迎来我们学校参观！",
+       "pinyin": "Huānyíng lái wǒmen xuéxiào cānguān!",
+       "uz": "Maktabimizni ko'rgani xush kelibsiz!"
+      }
+     ]
+    }
+   ],
+   "tip": "Ichida qatnashasan → 参加. Chetdan ko'rasan → 参观.",
+   "mistake": {
+    "wrong": "我们参加了故宫。",
+    "right": "我们参观了故宫。",
+    "why": "Gugunni tomosha qilish — 参观."
+   },
+   "quiz": {
+    "q": "下个月学校有运动会，你想___吗？",
+    "options": [
+     "参加",
+     "参观"
+    ],
+    "answer": 0,
+    "why": "Musobaqada ishtirok etish — 参加."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-23.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-03-03T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-24",
+   "intro": "Ikkalasi ham \"ko'pincha\", lekin 往往 — qonuniyat, 常常 — shunchaki tez-tez.",
+   "words": [
+    {
+     "hanzi": "常常",
+     "pinyin": "chángcháng",
+     "uz": "tez-tez, ko'pincha",
+     "use": "Har qanday tez-tez bo'ladigan harakat, kelajak va istak haqida ham.",
+     "ex": [
+      {
+       "zh": "我常常去图书馆。",
+       "pinyin": "Wǒ chángcháng qù túshūguǎn.",
+       "uz": "Men tez-tez kutubxonaga boraman."
+      },
+      {
+       "zh": "以后你要常常来玩儿。",
+       "pinyin": "Yǐhòu nǐ yào chángcháng lái wánr.",
+       "uz": "Bundan keyin tez-tez kelib tur."
+      }
+     ]
+    },
+    {
+     "hanzi": "往往",
+     "pinyin": "wǎngwǎng",
+     "uz": "odatda (ma'lum sharoitda)",
+     "use": "Kuzatilgan qonuniyat: qanday sharoitda nima bo'lishini aytadi. Kelajak va iltimosda ishlatilmaydi.",
+     "ex": [
+      {
+       "zh": "周末商场里往往人很多。",
+       "pinyin": "Zhōumò shāngchǎng lǐ wǎngwǎng rén hěn duō.",
+       "uz": "Dam olish kunlari savdo markazida odatda odam ko'p bo'ladi."
+      },
+      {
+       "zh": "他累的时候往往不想说话。",
+       "pinyin": "Tā lèi de shíhou wǎngwǎng bù xiǎng shuōhuà.",
+       "uz": "U charchaganda odatda gapirgisi kelmaydi."
+      }
+     ]
+    }
+   ],
+   "tip": "Kelajak yoki iltimos → faqat 常常. 往往 — \"shunday sharoitda odatda…\"",
+   "mistake": {
+    "wrong": "以后我会往往给你打电话。",
+    "right": "以后我会常常给你打电话。",
+    "why": "Kelajak rejasi — 常常."
+   },
+   "quiz": {
+    "q": "欢迎你以后___来我家！",
+    "options": [
+     "常常",
+     "往往"
+    ],
+    "answer": 0,
+    "why": "Taklif, kelajak — 常常."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-24.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-03-07T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-25",
+   "intro": "Ikkalasi ham boshqalar haqida o'ylash, lekin 担心 — xavotir, 关心 — g'amxo'rlik.",
+   "words": [
+    {
+     "hanzi": "担心",
+     "pinyin": "dānxīn",
+     "uz": "xavotirlanmoq",
+     "use": "Yomon narsa bo'lishidan qo'rqish: 别担心, 我担心他迟到.",
+     "ex": [
+      {
+       "zh": "别担心，我没事。",
+       "pinyin": "Bié dānxīn, wǒ méi shì.",
+       "uz": "Xavotir olma, menga hech narsa qilmaydi."
+      },
+      {
+       "zh": "妈妈担心我考得不好。",
+       "pinyin": "Māma dānxīn wǒ kǎo de bù hǎo.",
+       "uz": "Oyim imtihonni yomon topshirishimdan xavotirda."
+      }
+     ]
+    },
+    {
+     "hanzi": "关心",
+     "pinyin": "guānxīn",
+     "uz": "g'amxo'rlik qilmoq, qiziqmoq",
+     "use": "Kimningdir holiga e'tibor berish, qayg'urish, biror narsaga qiziqish.",
+     "ex": [
+      {
+       "zh": "谢谢你的关心！",
+       "pinyin": "Xièxie nǐ de guānxīn!",
+       "uz": "G'amxo'rligingiz uchun rahmat!"
+      },
+      {
+       "zh": "老师很关心我们的学习。",
+       "pinyin": "Lǎoshī hěn guānxīn wǒmen de xuéxí.",
+       "uz": "Ustoz o'qishimizga juda e'tiborli."
+      }
+     ]
+    }
+   ],
+   "tip": "Qo'rquv bor → 担心. Mehr va e'tibor → 关心.",
+   "mistake": {
+    "wrong": "谢谢你的担心。",
+    "right": "谢谢你的关心。",
+    "why": "Minnatdorchilik g'amxo'rlik uchun bildiriladi — 关心."
+   },
+   "quiz": {
+    "q": "这么晚了他还没回家，我有点儿___。",
+    "options": [
+     "担心",
+     "关心"
+    ],
+    "answer": 0,
+    "why": "Kech bo'ldi, qaytmadi — xavotir: 担心."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-25.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-03-10T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-26",
+   "intro": "Ikkalasi ham \"topmoq\", lekin 找到 — qidirib topish, 发现 — bilmasdan sezib qolish.",
+   "words": [
+    {
+     "hanzi": "找到",
+     "pinyin": "zhǎodào",
+     "uz": "qidirib topmoq",
+     "use": "Avval qidirgan (找) narsangizni topdingiz — natija.",
+     "ex": [
+      {
+       "zh": "我找到我的钥匙了！",
+       "pinyin": "Wǒ zhǎodào wǒ de yàoshi le!",
+       "uz": "Kalitimni topdim!"
+      },
+      {
+       "zh": "他找到工作了。",
+       "pinyin": "Tā zhǎodào gōngzuò le.",
+       "uz": "U ish topdi."
+      }
+     ]
+    },
+    {
+     "hanzi": "发现",
+     "pinyin": "fāxiàn",
+     "uz": "sezib qolmoq, kashf qilmoq",
+     "use": "Oldin bilmagan narsani bilib qolish, sezish; ko'pincha keyin butun gap keladi.",
+     "ex": [
+      {
+       "zh": "我发现他今天不太高兴。",
+       "pinyin": "Wǒ fāxiàn tā jīntiān bú tài gāoxìng.",
+       "uz": "Uning bugun kayfiyati yo'qligini sezdim."
+      },
+      {
+       "zh": "到了学校，我才发现没带书。",
+       "pinyin": "Dàole xuéxiào, wǒ cái fāxiàn méi dài shū.",
+       "uz": "Maktabga yetib kelganimdagina kitobni olmaganimni bildim."
+      }
+     ]
+    }
+   ],
+   "tip": "Qidirding — topding → 找到. Qidirmagansan, o'zi bilinib qoldi → 发现.",
+   "mistake": {
+    "wrong": "我找到他已经走了。",
+    "right": "我发现他已经走了。",
+    "why": "Uni qidirmagansiz — ketganini bilib qoldingiz: 发现."
+   },
+   "quiz": {
+    "q": "我找了半天，终于___了我的护照。",
+    "options": [
+     "找到",
+     "发现"
+    ],
+    "answer": 0,
+    "why": "Uzoq qidirib topdi — 找到."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-26.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-03-14T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-27",
+   "intro": "借 — ham \"qarz olmoq\", ham \"qarz bermoq\". Yo'nalishni 给 va 跟/向 hal qiladi.",
+   "words": [
+    {
+     "hanzi": "借给",
+     "pinyin": "jiè gěi",
+     "uz": "qarz bermoq (birovga)",
+     "use": "Narsa mendan boshqaga o'tadi: A 借给 B + narsa.",
+     "ex": [
+      {
+       "zh": "我把书借给他了。",
+       "pinyin": "Wǒ bǎ shū jiè gěi tā le.",
+       "uz": "Kitobni unga berib turdim."
+      },
+      {
+       "zh": "你能借给我一支笔吗？",
+       "pinyin": "Nǐ néng jiè gěi wǒ yì zhī bǐ ma?",
+       "uz": "Menga bitta ruchka berib tura olasanmi?"
+      }
+     ]
+    },
+    {
+     "hanzi": "跟…借",
+     "pinyin": "gēn… jiè",
+     "uz": "qarz olmoq (birovdan)",
+     "use": "Narsa boshqadan menga o'tadi: A 跟/向 B 借 + narsa.",
+     "ex": [
+      {
+       "zh": "我跟朋友借了一百块钱。",
+       "pinyin": "Wǒ gēn péngyou jièle yìbǎi kuài qián.",
+       "uz": "Do'stimdan yuz yuan qarz oldim."
+      },
+      {
+       "zh": "我想向图书馆借几本书。",
+       "pinyin": "Wǒ xiǎng xiàng túshūguǎn jiè jǐ běn shū.",
+       "uz": "Kutubxonadan bir nechta kitob olmoqchiman."
+      }
+     ]
+    }
+   ],
+   "tip": "借给 + kimga = beraman. 跟/向 + kimdan + 借 = olaman.",
+   "mistake": {
+    "wrong": "我借给他一百块。(\"undan oldim\" demoqchi bo'lsa)",
+    "right": "我跟他借了一百块。",
+    "why": "借给他 = \"unga qarz berdim\" — teskari ma'no!"
+   },
+   "quiz": {
+    "q": "我的雨伞___小王了，所以没带。",
+    "options": [
+     "借给",
+     "跟…借"
+    ],
+    "answer": 0,
+    "why": "Soyabonni Syao Vanga berganman — 借给."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-27.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-03-17T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-28",
+   "intro": "Ikkalasi ham \"yaxshi ko'rmoq\", lekin kuchi va ishlatilishi farq qiladi.",
+   "words": [
+    {
+     "hanzi": "喜欢",
+     "pinyin": "xǐhuan",
+     "uz": "yoqtirmoq",
+     "use": "Kundalik yoqtirish: taom, mashg'ulot, odam. Yumshoq va neytral.",
+     "ex": [
+      {
+       "zh": "我喜欢喝茶。",
+       "pinyin": "Wǒ xǐhuan hē chá.",
+       "uz": "Men choy ichishni yoqtiraman."
+      },
+      {
+       "zh": "你喜欢什么颜色？",
+       "pinyin": "Nǐ xǐhuan shénme yánsè?",
+       "uz": "Qaysi rangni yoqtirasan?"
+      }
+     ]
+    },
+    {
+     "hanzi": "爱",
+     "pinyin": "ài",
+     "uz": "sevmoq, juda yaxshi ko'rmoq",
+     "use": "Kuchli tuyg'u: oila, vatan, sevgi. Kundalik nutqda \"juda yoqtiraman\" yoki \"odati\" ma'nosida ham: 爱吃辣, 爱哭.",
+     "ex": [
+      {
+       "zh": "我爱我的家人。",
+       "pinyin": "Wǒ ài wǒ de jiārén.",
+       "uz": "Men oilamni sevaman."
+      },
+      {
+       "zh": "这个孩子很爱笑。",
+       "pinyin": "Zhège háizi hěn ài xiào.",
+       "uz": "Bu bola juda kulgichi."
+      }
+     ]
+    }
+   ],
+   "tip": "Yangi tanishga 我爱你 emas, 我喜欢你 aytiladi — 爱 juda kuchli!",
+   "mistake": {
+    "wrong": "我爱这个牌子的笔。(oddiy yoqtirish)",
+    "right": "我喜欢这个牌子的笔。",
+    "why": "Ruchkani shunchaki yoqtirasiz — 喜欢. 爱 sevgi darajasidagi tuyg'u."
+   },
+   "quiz": {
+    "q": "每个人都___自己的祖国。",
+    "options": [
+     "喜欢",
+     "爱"
+    ],
+    "answer": 1,
+    "why": "Vatanga muhabbat — kuchli tuyg'u: 爱."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-28.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-03-21T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-29",
+   "intro": "Ikkalasi ham \"bir oz\", lekin 一下 — harakatni yumshatadi, 一会儿 — qisqa vaqt.",
+   "words": [
+    {
+     "hanzi": "一下",
+     "pinyin": "yíxià",
+     "uz": "bir (marta), bir oz",
+     "use": "Fe'ldan keyin harakatni yumshatadi, iltimosni xushmuomala qiladi: 看一下, 等一下.",
+     "ex": [
+      {
+       "zh": "请等一下。",
+       "pinyin": "Qǐng děng yíxià.",
+       "uz": "Bir daqiqa kuting."
+      },
+      {
+       "zh": "我介绍一下，这是我朋友。",
+       "pinyin": "Wǒ jièshào yíxià, zhè shì wǒ péngyou.",
+       "uz": "Tanishtiray, bu mening do'stim."
+      }
+     ]
+    },
+    {
+     "hanzi": "一会儿",
+     "pinyin": "yíhuìr",
+     "uz": "bir oz vaqt; birozdan keyin",
+     "use": "Qisqa vaqt davomiyligi (休息一会儿) yoki yaqin kelajak (一会儿见).",
+     "ex": [
+      {
+       "zh": "我们休息一会儿吧。",
+       "pinyin": "Wǒmen xiūxi yíhuìr ba.",
+       "uz": "Bir oz dam olaylik."
+      },
+      {
+       "zh": "一会儿见！",
+       "pinyin": "Yíhuìr jiàn!",
+       "uz": "Birozdan keyin ko'rishamiz!"
+      }
+     ]
+    }
+   ],
+   "tip": "Yumshatish (bir qarab qo'y) → 一下. Vaqt (biroz kut, birozdan so'ng) → 一会儿.",
+   "mistake": {
+    "wrong": "一下见！",
+    "right": "一会儿见！",
+    "why": "\"Birozdan keyin ko'rishamiz\" — vaqt: 一会儿."
+   },
+   "quiz": {
+    "q": "我累了，想睡___。",
+    "options": [
+     "一下",
+     "一会儿"
+    ],
+    "answer": 1,
+    "why": "Biroz vaqt uxlash — davomiylik: 一会儿."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-29.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-03-24T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "farq-30",
+   "intro": "Ikkalasi ham \"aslida\", lekin 原来 — hayrat bilan haqiqatni bilib qolish, 本来 — asl holat yoki reja.",
+   "words": [
+    {
+     "hanzi": "原来",
+     "pinyin": "yuánlái",
+     "uz": "ilgari; e, shunaqa ekan-da!",
+     "use": "Avvalgi holat; yoki yangi narsani bilib qolgandagi hayrat: 原来是你！",
+     "ex": [
+      {
+       "zh": "原来是你啊！",
+       "pinyin": "Yuánlái shì nǐ a!",
+       "uz": "E, sen ekansan-ku!"
+      },
+      {
+       "zh": "原来他是老师。",
+       "pinyin": "Yuánlái tā shì lǎoshī.",
+       "uz": "U o'qituvchi ekan-ku (endi bildim)."
+      }
+     ]
+    },
+    {
+     "hanzi": "本来",
+     "pinyin": "běnlái",
+     "uz": "aslida, dastlab (reja o'zgardi)",
+     "use": "Dastlabki niyat yoki holat, keyin o'zgargan; yana \"tabiiyki\" ma'nosi: 本来就应该.",
+     "ex": [
+      {
+       "zh": "我本来想去，后来有事没去。",
+       "pinyin": "Wǒ běnlái xiǎng qù, hòulái yǒu shì méi qù.",
+       "uz": "Aslida bormoqchi edim, keyin ishim chiqib bormadim."
+      },
+      {
+       "zh": "学生本来就应该好好学习。",
+       "pinyin": "Xuésheng běnlái jiù yīnggāi hǎohǎo xuéxí.",
+       "uz": "Talaba tabiiyki yaxshi o'qishi kerak."
+      }
+     ]
+    }
+   ],
+   "tip": "\"E, shunaqa ekan!\" — faqat 原来. \"O'zi shunday bo'lishi kerak\" — faqat 本来.",
+   "mistake": {
+    "wrong": "本来是你啊！",
+    "right": "原来是你啊！",
+    "why": "Hayrat bilan bilib qolish — 原来."
+   },
+   "quiz": {
+    "q": "这件事___就是你的错，别找理由了。",
+    "options": [
+     "原来",
+     "本来"
+    ],
+    "answer": 1,
+    "why": "\"Aslida, tabiiyki\" — 本来就是. 原来 bu ma'noda ishlatilmaydi."
+   },
+   "type": "farq",
+   "image": "assets/images/farq/farq-30.jpg",
+   "tags": [
+    "FarqiNima",
+    "grammatika"
+   ],
+   "scheduled_at": "2027-03-28T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

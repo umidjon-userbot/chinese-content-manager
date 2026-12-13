@@ -1,0 +1,454 @@
+{
+ "version": 1,
+ "about": "🐶 Doggy komiksi — har shanba 16:30. Rasmlar: .github/workflows/komiks.yml",
+ "posts": [
+  {
+   "id": "komiks-01",
+   "type": "komiks",
+   "title_zh": "你好！",
+   "title_pinyin": "Nǐ hǎo!",
+   "title_uz": "Salom!",
+   "panels": [
+    {
+     "scene": "waving one paw hello to a small friendly cat",
+     "zh": "你好！我叫Doggy。",
+     "pinyin": "Nǐ hǎo! Wǒ jiào Doggy.",
+     "uz": "Salom! Mening ismim Doggy."
+    },
+    {
+     "scene": "listening with curious tilted head to a small friendly cat who is talking",
+     "zh": "你好！你是哪国人？",
+     "pinyin": "Nǐ hǎo! Nǐ shì nǎ guó rén?",
+     "uz": "Salom! Qaysi davlatdansan?"
+    },
+    {
+     "scene": "standing proudly with chest out, holding a small blank flag",
+     "zh": "我是乌兹别克斯坦人！",
+     "pinyin": "Wǒ shì Wūzībiékèsītǎn rén!",
+     "uz": "Men O'zbekistonlikman!"
+    },
+    {
+     "scene": "happily shaking paws with a small friendly cat",
+     "zh": "认识你很高兴！",
+     "pinyin": "Rènshi nǐ hěn gāoxìng!",
+     "uz": "Tanishganimdan xursandman!"
+    }
+   ],
+   "vocab": [
+    {
+     "hanzi": "哪国",
+     "pinyin": "nǎ guó",
+     "uz": "qaysi davlat"
+    },
+    {
+     "hanzi": "认识",
+     "pinyin": "rènshi",
+     "uz": "tanishmoq"
+    },
+    {
+     "hanzi": "高兴",
+     "pinyin": "gāoxìng",
+     "uz": "xursand"
+    }
+   ],
+   "tags": [
+    "DoggyKomiks"
+   ],
+   "image": "assets/images/komiks/komiks-01.jpg",
+   "scheduled_at": "2026-12-26T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "komiks-02",
+   "type": "komiks",
+   "title_zh": "新年快乐",
+   "title_pinyin": "Xīnnián kuàilè",
+   "title_uz": "Yangi yilingiz bilan!",
+   "panels": [
+    {
+     "scene": "looking excitedly at a big round wall clock near midnight",
+     "zh": "还有十秒！",
+     "pinyin": "Hái yǒu shí miǎo!",
+     "uz": "Yana o'n soniya qoldi!"
+    },
+    {
+     "scene": "counting down on its paws with wide excited eyes",
+     "zh": "三、二、一……",
+     "pinyin": "Sān, èr, yī……",
+     "uz": "Uch, ikki, bir…"
+    },
+    {
+     "scene": "jumping with joy under red fireworks in the night sky",
+     "zh": "新年快乐！",
+     "pinyin": "Xīnnián kuàilè!",
+     "uz": "Yangi yilingiz bilan!"
+    },
+    {
+     "scene": "sitting at a small desk writing in a blank notebook, determined face",
+     "zh": "新年我要好好学习汉语！",
+     "pinyin": "Xīnnián wǒ yào hǎohāo xuéxí Hànyǔ!",
+     "uz": "Yangi yilda xitoy tilini yaxshilab o'rganaman!"
+    }
+   ],
+   "vocab": [
+    {
+     "hanzi": "新年",
+     "pinyin": "xīnnián",
+     "uz": "yangi yil"
+    },
+    {
+     "hanzi": "秒",
+     "pinyin": "miǎo",
+     "uz": "soniya"
+    },
+    {
+     "hanzi": "好好",
+     "pinyin": "hǎohāo",
+     "uz": "yaxshilab"
+    }
+   ],
+   "tags": [
+    "DoggyKomiks"
+   ],
+   "image": "assets/images/komiks/komiks-02.jpg",
+   "scheduled_at": "2027-01-02T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "komiks-03",
+   "type": "komiks",
+   "title_zh": "我饿了",
+   "title_pinyin": "Wǒ è le",
+   "title_uz": "Qornim ochdi",
+   "panels": [
+    {
+     "scene": "lying on the floor with a sad face, holding its empty tummy",
+     "zh": "我饿了……",
+     "pinyin": "Wǒ è le……",
+     "uz": "Qornim ochdi…"
+    },
+    {
+     "scene": "looking inside an open empty fridge, shocked",
+     "zh": "冰箱里什么都没有！",
+     "pinyin": "Bīngxiāng lǐ shénme dōu méiyǒu!",
+     "uz": "Muzlatkichda hech narsa yo'q!"
+    },
+    {
+     "scene": "running out of a door in a hurry",
+     "zh": "我去饭馆！",
+     "pinyin": "Wǒ qù fànguǎn!",
+     "uz": "Restoranga boraman!"
+    },
+    {
+     "scene": "sitting at a table with a big bowl of noodles and chopsticks, very happy",
+     "zh": "太好吃了！",
+     "pinyin": "Tài hǎochī le!",
+     "uz": "Juda mazali!"
+    }
+   ],
+   "vocab": [
+    {
+     "hanzi": "饿",
+     "pinyin": "è",
+     "uz": "och"
+    },
+    {
+     "hanzi": "冰箱",
+     "pinyin": "bīngxiāng",
+     "uz": "muzlatkich"
+    },
+    {
+     "hanzi": "饭馆",
+     "pinyin": "fànguǎn",
+     "uz": "restoran"
+    }
+   ],
+   "tags": [
+    "DoggyKomiks"
+   ],
+   "image": "assets/images/komiks/komiks-03.jpg",
+   "scheduled_at": "2027-01-09T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "komiks-04",
+   "type": "komiks",
+   "title_zh": "下雪了",
+   "title_pinyin": "Xià xuě le",
+   "title_uz": "Qor yog'yapti",
+   "panels": [
+    {
+     "scene": "looking out of a window at falling snowflakes, amazed",
+     "zh": "下雪了！",
+     "pinyin": "Xià xuě le!",
+     "uz": "Qor yog'yapti!"
+    },
+    {
+     "scene": "putting on a red scarf and a red knitted hat",
+     "zh": "外面很冷，多穿点儿。",
+     "pinyin": "Wàimiàn hěn lěng, duō chuān diǎnr.",
+     "uz": "Tashqari sovuq, qalinroq kiyinay."
+    },
+    {
+     "scene": "rolling a big snowball in the snow",
+     "zh": "我们堆雪人吧！",
+     "pinyin": "Wǒmen duī xuěrén ba!",
+     "uz": "Keling, qor odam yasaymiz!"
+    },
+    {
+     "scene": "sitting happily next to a finished snowman wearing a red scarf",
+     "zh": "它是我的新朋友！",
+     "pinyin": "Tā shì wǒ de xīn péngyou!",
+     "uz": "U mening yangi do'stim!"
+    }
+   ],
+   "vocab": [
+    {
+     "hanzi": "下雪",
+     "pinyin": "xià xuě",
+     "uz": "qor yog'moq"
+    },
+    {
+     "hanzi": "冷",
+     "pinyin": "lěng",
+     "uz": "sovuq"
+    },
+    {
+     "hanzi": "雪人",
+     "pinyin": "xuěrén",
+     "uz": "qor odam"
+    }
+   ],
+   "tags": [
+    "DoggyKomiks"
+   ],
+   "image": "assets/images/komiks/komiks-04.jpg",
+   "scheduled_at": "2027-01-16T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "komiks-05",
+   "type": "komiks",
+   "title_zh": "学汉语",
+   "title_pinyin": "Xué Hànyǔ",
+   "title_uz": "Xitoy tilini o'rganamiz",
+   "panels": [
+    {
+     "scene": "sitting at a desk with an open blank book, scratching its head, confused",
+     "zh": "汉字太难了！",
+     "pinyin": "Hànzì tài nán le!",
+     "uz": "Ierogliflar juda qiyin!"
+    },
+    {
+     "scene": "listening to a wise old cat teacher with round glasses pointing at a blank board",
+     "zh": "每天写五个字。",
+     "pinyin": "Měitiān xiě wǔ ge zì.",
+     "uz": "Har kuni beshta ieroglif yoz."
+    },
+    {
+     "scene": "writing carefully with a calligraphy brush on blank paper, concentrating",
+     "zh": "一、二、三……",
+     "pinyin": "Yī, èr, sān……",
+     "uz": "Bir, ikki, uch…"
+    },
+    {
+     "scene": "proudly holding up a blank paper with both paws, big smile",
+     "zh": "我会写了！",
+     "pinyin": "Wǒ huì xiě le!",
+     "uz": "Yozishni o'rgandim!"
+    }
+   ],
+   "vocab": [
+    {
+     "hanzi": "汉字",
+     "pinyin": "Hànzì",
+     "uz": "ieroglif"
+    },
+    {
+     "hanzi": "写",
+     "pinyin": "xiě",
+     "uz": "yozmoq"
+    },
+    {
+     "hanzi": "每天",
+     "pinyin": "měitiān",
+     "uz": "har kuni"
+    }
+   ],
+   "tags": [
+    "DoggyKomiks"
+   ],
+   "image": "assets/images/komiks/komiks-05.jpg",
+   "scheduled_at": "2027-01-23T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "komiks-06",
+   "type": "komiks",
+   "title_zh": "买苹果",
+   "title_pinyin": "Mǎi píngguǒ",
+   "title_uz": "Olma xarid qilamiz",
+   "panels": [
+    {
+     "scene": "standing at a fruit stall pointing at a pile of red apples",
+     "zh": "苹果多少钱？",
+     "pinyin": "Píngguǒ duōshao qián?",
+     "uz": "Olma necha pul?"
+    },
+    {
+     "scene": "listening to a shopkeeper cat behind a fruit stall raising one paw",
+     "zh": "一斤十块。",
+     "pinyin": "Yì jīn shí kuài.",
+     "uz": "Yarim kilosi o'n yuan."
+    },
+    {
+     "scene": "making a cute pleading face with paws pressed together",
+     "zh": "太贵了！便宜一点儿吧！",
+     "pinyin": "Tài guì le! Piányi yìdiǎnr ba!",
+     "uz": "Juda qimmat! Arzonroq qiling!"
+    },
+    {
+     "scene": "walking away happily carrying a bag of red apples",
+     "zh": "好，八块！谢谢！",
+     "pinyin": "Hǎo, bā kuài! Xièxie!",
+     "uz": "Mayli, sakkiz yuan! Rahmat!"
+    }
+   ],
+   "vocab": [
+    {
+     "hanzi": "多少钱",
+     "pinyin": "duōshao qián",
+     "uz": "necha pul"
+    },
+    {
+     "hanzi": "贵",
+     "pinyin": "guì",
+     "uz": "qimmat"
+    },
+    {
+     "hanzi": "便宜",
+     "pinyin": "piányi",
+     "uz": "arzon"
+    }
+   ],
+   "tags": [
+    "DoggyKomiks"
+   ],
+   "image": "assets/images/komiks/komiks-06.jpg",
+   "scheduled_at": "2027-01-30T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "komiks-07",
+   "type": "komiks",
+   "title_zh": "春节快乐",
+   "title_pinyin": "Chūnjié kuàilè",
+   "title_uz": "Bahor bayrami muborak!",
+   "panels": [
+    {
+     "scene": "wearing a red Chinese-style jacket, holding a round red paper lantern",
+     "zh": "春节到了！",
+     "pinyin": "Chūnjié dào le!",
+     "uz": "Bahor bayrami keldi!"
+    },
+    {
+     "scene": "eating dumplings from a plate with chopsticks, cheeks full",
+     "zh": "我们吃饺子吧！",
+     "pinyin": "Wǒmen chī jiǎozi ba!",
+     "uz": "Keling, chuchvara yeymiz!"
+    },
+    {
+     "scene": "receiving a red envelope from a kind old grandpa cat",
+     "zh": "新年好！这是给你的红包。",
+     "pinyin": "Xīnnián hǎo! Zhè shì gěi nǐ de hóngbāo.",
+     "uz": "Yangi yil muborak! Bu senga qizil konvert."
+    },
+    {
+     "scene": "bowing politely while holding a red envelope, very happy",
+     "zh": "谢谢爷爷！恭喜发财！",
+     "pinyin": "Xièxie yéye! Gōngxǐ fācái!",
+     "uz": "Rahmat, bobojon! Boylik tilayman!"
+    }
+   ],
+   "vocab": [
+    {
+     "hanzi": "春节",
+     "pinyin": "Chūnjié",
+     "uz": "Bahor bayrami (Xitoy yangi yili)"
+    },
+    {
+     "hanzi": "饺子",
+     "pinyin": "jiǎozi",
+     "uz": "chuchvara"
+    },
+    {
+     "hanzi": "红包",
+     "pinyin": "hóngbāo",
+     "uz": "pul solingan qizil konvert"
+    }
+   ],
+   "tags": [
+    "DoggyKomiks"
+   ],
+   "image": "assets/images/komiks/komiks-07.jpg",
+   "scheduled_at": "2027-02-06T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "komiks-08",
+   "type": "komiks",
+   "title_zh": "迟到了！",
+   "title_pinyin": "Chídào le!",
+   "title_uz": "Kechikdim!",
+   "panels": [
+    {
+     "scene": "sleeping in bed while an alarm clock rings loudly next to it",
+     "zh": "七点了！",
+     "pinyin": "Qī diǎn le!",
+     "uz": "Soat yetti bo'ldi!"
+    },
+    {
+     "scene": "brushing its teeth in a big hurry, foam flying",
+     "zh": "快！快！快！",
+     "pinyin": "Kuài! Kuài! Kuài!",
+     "uz": "Tez! Tez! Tez!"
+    },
+    {
+     "scene": "running very fast with a small backpack",
+     "zh": "我要迟到了！",
+     "pinyin": "Wǒ yào chídào le!",
+     "uz": "Kechikib qolaman!"
+    },
+    {
+     "scene": "standing confused at a closed school gate while a cat teacher points at a blank calendar",
+     "zh": "今天是星期六！",
+     "pinyin": "Jīntiān shì xīngqīliù!",
+     "uz": "Bugun shanba-ku!"
+    }
+   ],
+   "vocab": [
+    {
+     "hanzi": "迟到",
+     "pinyin": "chídào",
+     "uz": "kechikmoq"
+    },
+    {
+     "hanzi": "快",
+     "pinyin": "kuài",
+     "uz": "tez"
+    },
+    {
+     "hanzi": "星期六",
+     "pinyin": "xīngqīliù",
+     "uz": "shanba"
+    }
+   ],
+   "tags": [
+    "DoggyKomiks"
+   ],
+   "image": "assets/images/komiks/komiks-08.jpg",
+   "scheduled_at": "2027-02-13T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

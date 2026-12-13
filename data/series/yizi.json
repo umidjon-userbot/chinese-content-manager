@@ -1,0 +1,470 @@
+{
+ "version": 1,
+ "about": "🀄 Bir ieroglif, ko'p so'z — ikki haftada bir, seshanba 16:30.",
+ "posts": [
+  {
+   "id": "yizi-01",
+   "type": "yizi",
+   "char": "电",
+   "pinyin": "diàn",
+   "uz": "elektr, tok",
+   "note": "Elektr bilan ishlaydigan narsalarning ko'pi 电 bilan boshlanadi.",
+   "words": [
+    {
+     "hanzi": "电脑",
+     "pinyin": "diànnǎo",
+     "uz": "kompyuter"
+    },
+    {
+     "hanzi": "电话",
+     "pinyin": "diànhuà",
+     "uz": "telefon"
+    },
+    {
+     "hanzi": "电视",
+     "pinyin": "diànshì",
+     "uz": "televizor"
+    },
+    {
+     "hanzi": "电影",
+     "pinyin": "diànyǐng",
+     "uz": "kino"
+    },
+    {
+     "hanzi": "电梯",
+     "pinyin": "diàntī",
+     "uz": "lift"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我在家看电视。",
+     "pinyin": "Wǒ zài jiā kàn diànshì.",
+     "uz": "Men uyda televizor ko'raman."
+    }
+   ],
+   "tip": "电脑 — \"elektr miya\", 电影 — \"elektr soya\".",
+   "quiz": {
+    "q": "电影 nima?",
+    "options": [
+     "kino",
+     "telefon",
+     "lift"
+    ],
+    "answer": 0,
+    "why": "电影 — kino (\"elektr soya\")."
+   },
+   "tags": [
+    "BirIeroglif"
+   ],
+   "scheduled_at": "2026-12-29T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "yizi-02",
+   "type": "yizi",
+   "char": "车",
+   "pinyin": "chē",
+   "uz": "mashina, arava",
+   "note": "G'ildirakli transportning deyarli hammasi 车 bilan.",
+   "words": [
+    {
+     "hanzi": "汽车",
+     "pinyin": "qìchē",
+     "uz": "avtomobil"
+    },
+    {
+     "hanzi": "火车",
+     "pinyin": "huǒchē",
+     "uz": "poyezd"
+    },
+    {
+     "hanzi": "自行车",
+     "pinyin": "zìxíngchē",
+     "uz": "velosiped"
+    },
+    {
+     "hanzi": "出租车",
+     "pinyin": "chūzūchē",
+     "uz": "taksi"
+    },
+    {
+     "hanzi": "车站",
+     "pinyin": "chēzhàn",
+     "uz": "bekat"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我坐火车去北京。",
+     "pinyin": "Wǒ zuò huǒchē qù Běijīng.",
+     "uz": "Men Pekinga poyezdda boraman."
+    }
+   ],
+   "tip": "火车 — \"olov arava\": birinchi poyezdlar bug' bilan yurgan.",
+   "quiz": {
+    "q": "\"Velosiped\" qaysi?",
+    "options": [
+     "自行车",
+     "出租车",
+     "火车"
+    ],
+    "answer": 0,
+    "why": "自行车 — \"o'zi yuradigan arava\"."
+   },
+   "tags": [
+    "BirIeroglif"
+   ],
+   "scheduled_at": "2027-01-12T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "yizi-03",
+   "type": "yizi",
+   "char": "学",
+   "pinyin": "xué",
+   "uz": "o'qimoq, o'rganmoq",
+   "note": "Ta'lim bilan bog'liq so'zlarning \"kaliti\".",
+   "words": [
+    {
+     "hanzi": "学生",
+     "pinyin": "xuésheng",
+     "uz": "o'quvchi, talaba"
+    },
+    {
+     "hanzi": "学校",
+     "pinyin": "xuéxiào",
+     "uz": "maktab"
+    },
+    {
+     "hanzi": "大学",
+     "pinyin": "dàxué",
+     "uz": "universitet"
+    },
+    {
+     "hanzi": "同学",
+     "pinyin": "tóngxué",
+     "uz": "sinfdosh, kursdosh"
+    },
+    {
+     "hanzi": "学习",
+     "pinyin": "xuéxí",
+     "uz": "o'qimoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我是大学生。",
+     "pinyin": "Wǒ shì dàxuéshēng.",
+     "uz": "Men talabaman."
+    }
+   ],
+   "tip": "同学 — \"birga o'qiydigan\".",
+   "quiz": {
+    "q": "同学 nima?",
+    "options": [
+     "sinfdosh",
+     "o'qituvchi",
+     "maktab"
+    ],
+    "answer": 0,
+    "why": "同 — birga, 学 — o'qimoq."
+   },
+   "tags": [
+    "BirIeroglif"
+   ],
+   "scheduled_at": "2027-01-26T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "yizi-04",
+   "type": "yizi",
+   "char": "人",
+   "pinyin": "rén",
+   "uz": "odam",
+   "note": "Millat, kasb, oila a'zosi — hammasi 人 bilan yasaladi.",
+   "words": [
+    {
+     "hanzi": "中国人",
+     "pinyin": "Zhōngguórén",
+     "uz": "xitoylik"
+    },
+    {
+     "hanzi": "家人",
+     "pinyin": "jiārén",
+     "uz": "oila a'zolari"
+    },
+    {
+     "hanzi": "工人",
+     "pinyin": "gōngrén",
+     "uz": "ishchi"
+    },
+    {
+     "hanzi": "客人",
+     "pinyin": "kèrén",
+     "uz": "mehmon"
+    },
+    {
+     "hanzi": "大人",
+     "pinyin": "dàren",
+     "uz": "katta odam"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我是乌兹别克斯坦人。",
+     "pinyin": "Wǒ shì Wūzībiékèsītǎn rén.",
+     "uz": "Men O'zbekistonlikman."
+    }
+   ],
+   "tip": "Millatni aytish oson: davlat nomi + 人.",
+   "quiz": {
+    "q": "客人 kim?",
+    "options": [
+     "mehmon",
+     "ishchi",
+     "xitoylik"
+    ],
+    "answer": 0,
+    "why": "客人 — mehmon."
+   },
+   "tags": [
+    "BirIeroglif"
+   ],
+   "scheduled_at": "2027-02-09T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "yizi-05",
+   "type": "yizi",
+   "char": "天",
+   "pinyin": "tiān",
+   "uz": "osmon; kun",
+   "note": "Kunlarni aytish uchun eng kerakli ieroglif.",
+   "words": [
+    {
+     "hanzi": "今天",
+     "pinyin": "jīntiān",
+     "uz": "bugun"
+    },
+    {
+     "hanzi": "明天",
+     "pinyin": "míngtiān",
+     "uz": "ertaga"
+    },
+    {
+     "hanzi": "昨天",
+     "pinyin": "zuótiān",
+     "uz": "kecha"
+    },
+    {
+     "hanzi": "每天",
+     "pinyin": "měitiān",
+     "uz": "har kuni"
+    },
+    {
+     "hanzi": "天气",
+     "pinyin": "tiānqì",
+     "uz": "ob-havo"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "今天天气很好。",
+     "pinyin": "Jīntiān tiānqì hěn hǎo.",
+     "uz": "Bugun havo yaxshi."
+    }
+   ],
+   "tip": "天气 — \"osmon havosi\", ya'ni ob-havo.",
+   "quiz": {
+    "q": "昨天 nima?",
+    "options": [
+     "kecha",
+     "ertaga",
+     "bugun"
+    ],
+    "answer": 0,
+    "why": "昨天 — kecha."
+   },
+   "tags": [
+    "BirIeroglif"
+   ],
+   "scheduled_at": "2027-02-23T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "yizi-06",
+   "type": "yizi",
+   "char": "手",
+   "pinyin": "shǒu",
+   "uz": "qo'l",
+   "note": "Qo'lda ushlanadigan narsalar va qo'l bilan ishlaydigan odamlar.",
+   "words": [
+    {
+     "hanzi": "手机",
+     "pinyin": "shǒujī",
+     "uz": "mobil telefon"
+    },
+    {
+     "hanzi": "手表",
+     "pinyin": "shǒubiǎo",
+     "uz": "qo'l soati"
+    },
+    {
+     "hanzi": "手套",
+     "pinyin": "shǒutào",
+     "uz": "qo'lqop"
+    },
+    {
+     "hanzi": "洗手间",
+     "pinyin": "xǐshǒujiān",
+     "uz": "hojatxona"
+    },
+    {
+     "hanzi": "歌手",
+     "pinyin": "gēshǒu",
+     "uz": "qo'shiqchi"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我的手机在哪儿？",
+     "pinyin": "Wǒ de shǒujī zài nǎr?",
+     "uz": "Telefonim qayerda?"
+    }
+   ],
+   "tip": "手机 — \"qo'l mashinasi\", 洗手间 — \"qo'l yuvadigan xona\".",
+   "quiz": {
+    "q": "洗手间 nima?",
+    "options": [
+     "hojatxona",
+     "oshxona",
+     "yotoqxona"
+    ],
+    "answer": 0,
+    "why": "洗手间 — \"qo'l yuvish xonasi\", ya'ni hojatxona."
+   },
+   "tags": [
+    "BirIeroglif"
+   ],
+   "scheduled_at": "2027-03-09T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "yizi-07",
+   "type": "yizi",
+   "char": "饭",
+   "pinyin": "fàn",
+   "uz": "ovqat; pishgan guruch",
+   "note": "Kun davomidagi har bir ovqat 饭 bilan.",
+   "words": [
+    {
+     "hanzi": "吃饭",
+     "pinyin": "chīfàn",
+     "uz": "ovqatlanmoq"
+    },
+    {
+     "hanzi": "早饭",
+     "pinyin": "zǎofàn",
+     "uz": "nonushta"
+    },
+    {
+     "hanzi": "午饭",
+     "pinyin": "wǔfàn",
+     "uz": "tushlik"
+    },
+    {
+     "hanzi": "晚饭",
+     "pinyin": "wǎnfàn",
+     "uz": "kechki ovqat"
+    },
+    {
+     "hanzi": "米饭",
+     "pinyin": "mǐfàn",
+     "uz": "guruch (pishgan)"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我们一起吃午饭吧。",
+     "pinyin": "Wǒmen yìqǐ chī wǔfàn ba.",
+     "uz": "Keling, birga tushlik qilamiz."
+    }
+   ],
+   "tip": "早 — erta, 午 — tush, 晚 — kech.",
+   "quiz": {
+    "q": "早饭 nima?",
+    "options": [
+     "nonushta",
+     "tushlik",
+     "kechki ovqat"
+    ],
+    "answer": 0,
+    "why": "早 — erta: 早饭 — nonushta."
+   },
+   "tags": [
+    "BirIeroglif"
+   ],
+   "scheduled_at": "2027-03-23T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "yizi-08",
+   "type": "yizi",
+   "char": "生",
+   "pinyin": "shēng",
+   "uz": "tug'ilmoq, hayot",
+   "note": "Hayot va odamlar bilan bog'liq ko'p so'zlarda.",
+   "words": [
+    {
+     "hanzi": "生日",
+     "pinyin": "shēngrì",
+     "uz": "tug'ilgan kun"
+    },
+    {
+     "hanzi": "医生",
+     "pinyin": "yīshēng",
+     "uz": "shifokor"
+    },
+    {
+     "hanzi": "先生",
+     "pinyin": "xiānsheng",
+     "uz": "janob"
+    },
+    {
+     "hanzi": "生活",
+     "pinyin": "shēnghuó",
+     "uz": "hayot"
+    },
+    {
+     "hanzi": "学生",
+     "pinyin": "xuésheng",
+     "uz": "o'quvchi"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "祝你生日快乐！",
+     "pinyin": "Zhù nǐ shēngrì kuàilè!",
+     "uz": "Tug'ilgan kuning muborak!"
+    }
+   ],
+   "tip": "生日 — \"tug'ilgan kun\", so'zma-so'z.",
+   "quiz": {
+    "q": "医生 kim?",
+    "options": [
+     "shifokor",
+     "talaba",
+     "janob"
+    ],
+    "answer": 0,
+    "why": "医 — davolash, 医生 — shifokor."
+   },
+   "tags": [
+    "BirIeroglif"
+   ],
+   "scheduled_at": "2027-04-06T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

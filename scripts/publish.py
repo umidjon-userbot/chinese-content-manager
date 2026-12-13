@@ -53,7 +53,18 @@ TYPES = {
     "internet":     {"emoji": "🌐", "zh": "网络用语", "uz": "Internet tili"},
     "dialog":       {"emoji": "💬", "zh": "每日对话", "uz": "Kunlik dialog"},
     "farq":         {"emoji": "🤔", "zh": "有什么区别", "uz": "Farqi nima?"},
+    "xato":         {"emoji": "❌", "zh": "常见错误", "uz": "O'zbeklar ko'p qiladigan xato"},
+    "bushou":       {"emoji": "🔤", "zh": "部首",     "uz": "Ieroglif kaliti"},
+    "ohang":        {"emoji": "🎧", "zh": "声调练习", "uz": "Ohang mashqi"},
+    "liangci":      {"emoji": "📏", "zh": "量词",     "uz": "O'lchov so'zlari"},
+    "yizi":         {"emoji": "🀄", "zh": "一字多词", "uz": "Bir ieroglif, ko'p so'z"},
+    "mnemonika":    {"emoji": "🧠", "zh": "汉字故事", "uz": "Ieroglif hikoyasi"},
+    "fanyi":        {"emoji": "↔️", "zh": "反义词·近义词", "uz": "Antonim va sinonim"},
+    "komiks":       {"emoji": "🐶", "zh": "狗狗漫画", "uz": "Doggy komiksi"},
+    "toc":          {"emoji": "📚", "zh": "目录",     "uz": "Kanal mundarijasi"},
 }
+# Seriya turlari (data/series/*.json) — o'z formatlash funksiyasi bor
+SERIES_TYPES = {"dialog", "farq", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi", "komiks", "toc"}
 
 _TOKEN = ""
 
@@ -195,11 +206,183 @@ def format_farq(p):
     return "\n".join(lines)
 
 
+# ---------- Yangi seriyalar (❌ xato, 🔤 kalit, 🎧 ohang, 📏 o'lchov, 🀄 bir ieroglif, 🧠 hikoya, ↔️ juftlik, 🐶 komiks) ----------
+
+def _head(p):
+    t = TYPES[p["type"]]
+    return f"{t['emoji']} <b>{esc(t['zh'])} | {esc(t['uz'])}</b>"
+
+
+def _word(w, lead="▫️"):
+    """▫️ 汉字 pinyin — o'zbekcha"""
+    s = f"{lead} <b>{esc(w.get('hanzi') or w.get('zh') or '')}</b> <i>{esc(w.get('pinyin') or '')}</i>"
+    return s + (f" — {esc(w['uz'])}" if w.get("uz") else "")
+
+
+def _sentence(x, lead="✏️"):
+    out = [f"{lead} {esc(x.get('zh') or '')}"]
+    if x.get("pinyin"):
+        out.append(f"<i>{esc(x['pinyin'])}</i>")
+    if x.get("uz"):
+        out.append(f"🇺🇿 {esc(x['uz'])}")
+    return out
+
+
+def _tail(p):
+    lines = []
+    if p.get("tip"):
+        lines += ["", f"💡 <b>Eslab qoling:</b> {esc(p['tip'])}"]
+    if p.get("quiz"):
+        lines += ["", "🧠 Pastdagi testda o'zingizni sinang!"]
+    tags = " ".join("#" + hashtag(t) for t in (p.get("tags") or []))
+    return lines + (["", tags] if tags else [])
+
+
+def format_xato(p):
+    w, r = p.get("wrong") or {}, p.get("right") or {}
+    lines = [_head(p), ""]
+    if p.get("title"):
+        lines += [f"<b>{esc(p['title'])}</b>", ""]
+    lines += [f"❌ {esc(w.get('zh'))}", f"<i>{esc(w.get('pinyin') or '')}</i>", "",
+              f"✅ {esc(r.get('zh'))}", f"<i>{esc(r.get('pinyin') or '')}</i>"]
+    if r.get("uz"):
+        lines.append(f"🇺🇿 {esc(r['uz'])}")
+    if p.get("why"):
+        lines += ["", f"📌 <b>Nega?</b> {esc(p['why'])}"]
+    if p.get("more"):
+        lines += ["", "✏️ <b>Yana misollar:</b>"]
+        for x in p["more"]:
+            lines += _sentence(x, "▫️")
+    return "\n".join(lines + _tail(p))
+
+
+def format_bushou(p):
+    lines = [_head(p), "", f"<b>{esc(p.get('radical'))}</b>  {esc(p.get('name_zh') or '')} <i>{esc(p.get('pinyin') or '')}</i>"]
+    if p.get("from"):
+        lines.append(f"🌱 Kelib chiqishi: {esc(p['from'])}")
+    if p.get("meaning"):
+        lines.append(f"📖 Ma'nosi: {esc(p['meaning'])}")
+    if p.get("note"):
+        lines += ["", esc(p["note"])]
+    if p.get("words"):
+        lines += ["", "🔎 <b>Shu kalitli ierogliflar:</b>"] + [_word(w) for w in p["words"]]
+    return "\n".join(lines + _tail(p))
+
+
+def format_mnemonika(p):
+    lines = [_head(p), "", f"<b>{esc(p.get('char'))}</b> <i>{esc(p.get('pinyin') or '')}</i> — {esc(p.get('uz') or '')}", ""]
+    parts = p.get("parts") or []
+    if parts:
+        lines.append("🧩 " + " + ".join(f"{esc(x['part'])} ({esc(x.get('uz') or '')})" for x in parts)
+                     + f" = <b>{esc(p.get('char'))}</b>")
+    if p.get("story"):
+        lines += ["", f"📖 {esc(p['story'])}"]
+    if p.get("words"):
+        lines += ["", "✏️ <b>So'zlarda:</b>"] + [_word(w) for w in p["words"]]
+    return "\n".join(lines + _tail(p))
+
+
+def format_yizi(p):
+    lines = [_head(p), "", f"<b>{esc(p.get('char'))}</b> <i>{esc(p.get('pinyin') or '')}</i> — {esc(p.get('uz') or '')}"]
+    if p.get("note"):
+        lines.append(esc(p["note"]))
+    if p.get("words"):
+        lines += ["", f"🌳 <b>{esc(p.get('char'))} + ? =</b>"] + [_word(w) for w in p["words"]]
+    for x in p.get("ex") or []:
+        lines += [""] + _sentence(x)
+    return "\n".join(lines + _tail(p))
+
+
+def format_ohang(p):
+    lines = [_head(p), ""]
+    if p.get("title"):
+        lines += [f"<b>{esc(p['title'])}</b>"]
+    if p.get("intro"):
+        lines.append(esc(p["intro"]))
+    for x in p.get("pairs") or []:
+        a, b = x.get("a") or {}, x.get("b") or {}
+        lines += ["", _word(a, "🔹"), _word(b, "🔸")]
+    lines += ["", "🔊 Pastdagi audioda juftliklar o'qiladi. Eng oxirida bitta so'z yana aytiladi — qaysi biri ekanini testda toping!"]
+    return "\n".join(lines + _tail(p))
+
+
+def format_liangci(p):
+    lines = [_head(p), "", f"<b>{esc(p.get('mw'))}</b> <i>{esc(p.get('pinyin') or '')}</i> — {esc(p.get('uz') or '')}"]
+    if p.get("use"):
+        lines.append(f"📌 {esc(p['use'])}")
+    if p.get("nouns"):
+        lines += ["", f"📦 <b>{esc(p.get('mw'))} bilan sanaladi:</b>"] + [_word(w) for w in p["nouns"]]
+    for x in p.get("ex") or []:
+        lines += [""] + _sentence(x)
+    m = p.get("mistake") or {}
+    if m:
+        lines += ["", "⚠️ <b>Ko'p uchraydigan xato</b>", f"❌ {esc(m.get('wrong'))}", f"✅ {esc(m.get('right'))}"]
+        if m.get("why"):
+            lines.append(f"💬 {esc(m['why'])}")
+    return "\n".join(lines + _tail(p))
+
+
+def format_fanyi(p):
+    lines = [_head(p)]
+    if p.get("title"):
+        lines += ["", f"<b>{esc(p['title'])}</b>"]
+    for x in p.get("pairs") or []:
+        a, b = x.get("a") or {}, x.get("b") or {}
+        sign = "⇄ <b>antonim</b>" if x.get("kind") == "ant" else "≈ <b>sinonim</b>"
+        lines += ["", f"{esc(a.get('hanzi'))} {sign} {esc(b.get('hanzi'))}", _word(a), _word(b)]
+        if x.get("note"):
+            lines.append(f"📌 {esc(x['note'])}")
+    for x in p.get("ex") or []:
+        lines += [""] + _sentence(x)
+    return "\n".join(lines + _tail(p))
+
+
+def format_komiks(p):
+    lines = [_head(p), "", f"<b>《{esc(p.get('title_zh'))}》</b> <i>{esc(p.get('title_pinyin') or '')}</i>"]
+    if p.get("title_uz"):
+        lines.append(f"🇺🇿 {esc(p['title_uz'])}")
+    for i, x in enumerate(p.get("panels") or [], 1):
+        lines += ["", f"{i}️⃣ {esc(x.get('zh'))}"]
+        if x.get("uz"):
+            lines.append(f"🇺🇿 {esc(x['uz'])}")
+    if p.get("vocab"):
+        lines += ["", "📚 <b>Lug'at:</b>"] + [_word(w) for w in p["vocab"]]
+    return "\n".join(lines + _tail(p))
+
+
+def format_toc(p):
+    lines = [_head(p), ""]
+    if p.get("intro"):
+        lines += [esc(p["intro"]), ""]
+    for x in p.get("items") or []:
+        lines.append(f"{x.get('emoji', '▫️')} <b>{esc(x.get('title'))}</b> — #{hashtag(x.get('tag'))}")
+        if x.get("when"):
+            lines.append(f"<i>{esc(x['when'])}</i>")
+    if p.get("outro"):
+        lines += ["", esc(p["outro"])]
+    return "\n".join(lines)
+
+
+SERIES_FORMAT = {"xato": format_xato, "bushou": format_bushou, "mnemonika": format_mnemonika, "yizi": format_yizi,
+                 "ohang": format_ohang, "liangci": format_liangci, "fanyi": format_fanyi, "komiks": format_komiks,
+                 "toc": format_toc}
+
+
+def post_title(p):
+    """Natija/log uchun qisqa nom."""
+    return (p.get("hanzi") or p.get("lesson_title") or p.get("char") or p.get("radical") or p.get("mw")
+            or p.get("title_zh") or p.get("title")
+            or " · ".join(w.get("hanzi", "") for w in (p.get("words") or []))
+            or TYPES.get(p.get("type"), {}).get("uz", ""))
+
+
 def format_body(p):
     if p.get("type") == "dialog":
         return format_dialog(p)
     if p.get("type") == "farq":
         return format_farq(p)
+    if p.get("type") in SERIES_FORMAT:
+        return SERIES_FORMAT[p["type"]](p)
     override = p.get("text_override")
     if override and str(override).strip():
         return str(override).strip()
@@ -346,7 +529,8 @@ def post_buttons(p):
     if btns is None:
         btns = [{"text": "🎮 Bugungi HSK chellenj — bepul o'yin",
                  "url": "https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#dc"}]
-    types = cfg.get("button_types") or ["hsk", "vocabulary", "dialog", "farq"]
+    types = cfg.get("button_types") or ["hsk", "vocabulary", "dialog", "farq", "xato", "bushou", "ohang",
+                                        "liangci", "yizi", "mnemonika", "fanyi"]
     btns = [b for b in btns if b.get("text") and re.match(r"^https://", str(b.get("url") or ""))]
     if not btns or p.get("type") not in types:
         return None
@@ -366,7 +550,7 @@ def send_post(token, chat_id, text, image=None, markup=None):
     return send_with_retry(token, "sendMessage", payload)
 
 
-AUDIO_TYPES = {"hsk", "vocabulary", "dialog", "farq"}
+AUDIO_TYPES = {"hsk", "vocabulary", "dialog", "farq", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi"}
 # Dialog rollari uchun ovozlar (Edge TTS, bepul): F — ayol, M — erkak, G — qizcha, B — o'g'il bola, R — robot
 VOICES = {"F": ["zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural"], "M": ["zh-CN-YunxiNeural", "zh-CN-YunjianNeural"],
           "G": ["zh-CN-XiaoyiNeural"], "B": ["zh-CN-YunxiaNeural"], "R": ["zh-CN-YunyangNeural"]}
@@ -379,6 +563,9 @@ def audio_text(p):
     if p.get("type") == "farq":
         parts = [x["zh"] for w in (p.get("words") or []) for x in (w.get("ex") or []) if x.get("zh")]
         return "。".join(s.rstrip("。！？!?.") for s in parts) + "。" if parts else ""
+    if p.get("type") in SERIES_FORMAT:
+        parts = series_audio_parts(p)
+        return "。".join(s.rstrip("。！？!?.") for s in parts if s) + "。" if parts else ""
     hanzi = str(p.get("hanzi") or "").strip()
     if not hanzi:
         return ""
@@ -388,6 +575,35 @@ def audio_text(p):
         if zh:
             parts.append(zh)
     return "。".join(s.rstrip("。！？!?.") for s in parts) + "。"
+
+
+def series_audio_parts(p):
+    """Yangi seriyalar uchun o'qiladigan xitoycha qismlar."""
+    t = p.get("type")
+    ws = lambda k: [w.get("hanzi") or w.get("zh") for w in (p.get(k) or [])]  # noqa: E731
+    exs = lambda k: [x.get("zh") for x in (p.get(k) or [])]  # noqa: E731
+    if t == "xato":
+        return [(p.get("right") or {}).get("zh")] + exs("more")
+    if t == "bushou":
+        return ws("words")
+    if t == "mnemonika":
+        return [p.get("char"), p.get("char")] + ws("words")
+    if t == "yizi":
+        return [p.get("char")] + ws("words") + exs("ex")
+    if t == "liangci":
+        return [f"一{p.get('mw')}{n.get('hanzi')}" for n in (p.get("nouns") or [])] + exs("ex")
+    if t == "fanyi":
+        out = []
+        for x in p.get("pairs") or []:
+            out += [(x.get("a") or {}).get("hanzi"), (x.get("b") or {}).get("hanzi")]
+        return out + exs("ex")
+    if t == "ohang":
+        out = []
+        for x in p.get("pairs") or []:
+            out += [(x.get("a") or {}).get("zh"), (x.get("b") or {}).get("zh")]
+        # Oxirida — topishmoq so'z (viktorina javobi), ikki marta
+        return out + ([p["listen"], p["listen"]] if p.get("listen") else [])
+    return []
 
 
 def send_audio(token, chat_id, p, reply_to):
@@ -403,8 +619,9 @@ def send_audio(token, chat_id, p, reply_to):
         if not tts:
             log("::warning::edge-tts o'rnatilmagan — audio qo'shilmadi")
         return None
-    title = p.get("hanzi") or " · ".join(w["hanzi"] for w in (p.get("words") or []))
-    caption = f"🔊 {title} — talaffuz" if p.get("type") != "farq" else f"🔊 {title} — misollar"
+    title = post_title(p)
+    caption = {"farq": f"🔊 {title} — misollar", "ohang": "🔊 Tinglang: juftliklar, oxirida — topishmoq so'z"}.get(
+        p.get("type"), f"🔊 {title} — talaffuz")
     with tempfile.TemporaryDirectory() as d:
         mp3 = os.path.join(d, "a.mp3")
         subprocess.run([tts, "--voice", AUDIO_VOICE, f"--rate={AUDIO_RATE}", "--text", text,
@@ -468,9 +685,12 @@ def send_dialog_audio(token, chat_id, p, reply_to):
 
 def send_stroke_gif(token, chat_id, p, reply_to):
     """✍️ Qiyin ieroglif (config: gif_min_strokes, standart 11 chiziq) bo'lsa — yozilish tartibi animatsiyasi."""
-    if p.get("type") not in ("hsk", "vocabulary") or config().get("stroke_gif") is False:
+    if config().get("stroke_gif") is False:
         return None
-    word = str(p.get("hanzi") or "").strip()
+    forced = str(p.get("gif") or "").strip()   # seriya postida aniq ko'rsatilgan ieroglif — chiziqlar soni muhim emas
+    if p.get("type") not in ("hsk", "vocabulary") and not forced:
+        return None
+    word = forced or str(p.get("hanzi") or "").strip()
     try:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import stroke_gif
@@ -489,7 +709,7 @@ def send_stroke_gif(token, chat_id, p, reply_to):
         log(f"::warning::stroke_gif: {e}")
         return None
     need = int(config().get("gif_min_strokes") or 11)
-    if not word or stroke_gif.max_strokes(word) < need:
+    if not word or (not forced and stroke_gif.max_strokes(word) < need):
         return None
     with tempfile.TemporaryDirectory() as d:
         out = stroke_gif.make_gif(word, os.path.join(d, "stroke.mp4"))
@@ -506,10 +726,10 @@ def send_stroke_gif(token, chat_id, p, reply_to):
 
 
 def send_farq_quiz(token, chat_id, p, reply_to):
-    """🧠 "Farqi nima?" postidan keyin — Telegram viktorinasi (quiz poll)."""
+    """🧠 "Farqi nima?" va boshqa seriya postlaridan keyin — Telegram viktorinasi (quiz poll)."""
     q = p.get("quiz") or {}
     opts = [str(o)[:100] for o in (q.get("options") or [])]
-    if p.get("type") != "farq" or len(opts) < 2:
+    if p.get("type") not in SERIES_TYPES or len(opts) < 2:
         return None
     payload = {
         "chat_id": chat_id, "question": ("🧠 " + str(q.get("q") or ""))[:300],
@@ -633,11 +853,25 @@ def run(dry_run, post_id=None):
         if dry_run:
             log(f"[dry-run] {pid} yuborilardi ({length} belgi):\n{text}\n")
             continue
+        image = p.get("image")
+        if image and p.get("_series") and not re.match(r"^https?://", str(image), re.I) and not local_image(image):
+            if p.get("type") == "komiks":   # komiks rasmsiz ma'nosiz — rasm tayyor bo'lguncha kutamiz (komiks.yml)
+                log(f"::warning::{pid}: komiks rasmi hali yo'q ({image}) — keyingi safar")
+                continue
+            log(f"::warning::{pid}: rasm topilmadi ({image}) — rasmsiz yuboriladi")
+            image = None
         try:
-            msg = send_post(token, chat_id, text, p.get("image"), post_buttons(p))
+            msg = send_post(token, chat_id, text, image, post_buttons(p))
+            if p.get("pin") and (msg or {}).get("message_id"):
+                try:
+                    send_with_retry(token, "pinChatMessage", {"chat_id": chat_id, "message_id": msg["message_id"],
+                                                              "disable_notification": True})
+                    log(f"📌 Pin qilindi: {pid}")
+                except TgError as e:
+                    log(f"::warning::{pid} pin qilinmadi (botga 'Xabarlarni qadash' huquqi kerak): {e}")
             result["sent"].append({
                 "id": pid, "type": p.get("type"),
-                "hanzi": p.get("hanzi") or p.get("lesson_title") or " · ".join(w.get("hanzi", "") for w in (p.get("words") or [])),
+                "hanzi": post_title(p),
                 "sent_at": iso(now()), "message_id": (msg or {}).get("message_id"),
             })
             log(f"✅ Yuborildi: {pid}")

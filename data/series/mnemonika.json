@@ -1,0 +1,428 @@
+{
+ "version": 1,
+ "about": "🧠 Ieroglif hikoyasi (mnemonika) — ikki haftada bir, payshanba 16:30.",
+ "posts": [
+  {
+   "id": "mnemo-01",
+   "type": "mnemonika",
+   "char": "休",
+   "pinyin": "xiū",
+   "uz": "dam olmoq",
+   "parts": [
+    {
+     "part": "亻",
+     "pinyin": "rén",
+     "uz": "odam"
+    },
+    {
+     "part": "木",
+     "pinyin": "mù",
+     "uz": "daraxt"
+    }
+   ],
+   "story": "Charchagan odam daraxtga suyanib dam olyapti.",
+   "words": [
+    {
+     "hanzi": "休息",
+     "pinyin": "xiūxi",
+     "uz": "dam olmoq"
+    },
+    {
+     "hanzi": "休假",
+     "pinyin": "xiūjià",
+     "uz": "ta'tilga chiqmoq"
+    }
+   ],
+   "tip": "Odam + daraxt = dam olish.",
+   "quiz": {
+    "q": "休 qaysi qismlardan iborat?",
+    "options": [
+     "亻 + 木",
+     "口 + 木",
+     "亻 + 日"
+    ],
+    "answer": 0,
+    "why": "Odam (亻) daraxtga (木) suyangan."
+   },
+   "tags": [
+    "IeroglifHikoyasi"
+   ],
+   "gif": "休",
+   "scheduled_at": "2026-12-31T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "mnemo-02",
+   "type": "mnemonika",
+   "char": "好",
+   "pinyin": "hǎo",
+   "uz": "yaxshi",
+   "parts": [
+    {
+     "part": "女",
+     "pinyin": "nǚ",
+     "uz": "ayol"
+    },
+    {
+     "part": "子",
+     "pinyin": "zǐ",
+     "uz": "bola"
+    }
+   ],
+   "story": "Ona bolasini quchoqlab turibdi — dunyoda bundan yaxshi narsa yo'q.",
+   "words": [
+    {
+     "hanzi": "你好",
+     "pinyin": "nǐ hǎo",
+     "uz": "salom"
+    },
+    {
+     "hanzi": "好吃",
+     "pinyin": "hǎochī",
+     "uz": "mazali"
+    },
+    {
+     "hanzi": "好看",
+     "pinyin": "hǎokàn",
+     "uz": "chiroyli"
+    }
+   ],
+   "tip": "Ona + bola = yaxshi.",
+   "quiz": {
+    "q": "好 = 女 + ?",
+    "options": [
+     "子",
+     "口",
+     "人"
+    ],
+    "answer": 0,
+    "why": "女 (ayol) + 子 (bola) = 好."
+   },
+   "tags": [
+    "IeroglifHikoyasi"
+   ],
+   "gif": "好",
+   "scheduled_at": "2027-01-14T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "mnemo-03",
+   "type": "mnemonika",
+   "char": "明",
+   "pinyin": "míng",
+   "uz": "yorug'",
+   "parts": [
+    {
+     "part": "日",
+     "pinyin": "rì",
+     "uz": "quyosh"
+    },
+    {
+     "part": "月",
+     "pinyin": "yuè",
+     "uz": "oy"
+    }
+   ],
+   "story": "Quyosh va oy bir joyga yig'ilsa — atrof juda yorug' bo'ladi.",
+   "words": [
+    {
+     "hanzi": "明天",
+     "pinyin": "míngtiān",
+     "uz": "ertaga"
+    },
+    {
+     "hanzi": "明白",
+     "pinyin": "míngbai",
+     "uz": "tushunmoq"
+    },
+    {
+     "hanzi": "聪明",
+     "pinyin": "cōngming",
+     "uz": "aqlli"
+    }
+   ],
+   "tip": "明白 — \"yorug' va oq\", ya'ni hammasi tushunarli.",
+   "quiz": {
+    "q": "明 da qaysi qism \"oy\"?",
+    "options": [
+     "月",
+     "日",
+     "目"
+    ],
+    "answer": 0,
+    "why": "月 — oy, 日 — quyosh."
+   },
+   "tags": [
+    "IeroglifHikoyasi"
+   ],
+   "gif": "明",
+   "scheduled_at": "2027-01-28T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "mnemo-04",
+   "type": "mnemonika",
+   "char": "看",
+   "pinyin": "kàn",
+   "uz": "qaramoq, ko'rmoq",
+   "parts": [
+    {
+     "part": "手",
+     "pinyin": "shǒu",
+     "uz": "qo'l"
+    },
+    {
+     "part": "目",
+     "pinyin": "mù",
+     "uz": "ko'z"
+    }
+   ],
+   "story": "Uzoqqa qarash uchun qo'limizni ko'zimiz ustiga soyabon qilib qo'yamiz.",
+   "words": [
+    {
+     "hanzi": "看书",
+     "pinyin": "kàn shū",
+     "uz": "kitob o'qimoq"
+    },
+    {
+     "hanzi": "看见",
+     "pinyin": "kànjiàn",
+     "uz": "ko'rib qolmoq"
+    },
+    {
+     "hanzi": "好看",
+     "pinyin": "hǎokàn",
+     "uz": "chiroyli"
+    }
+   ],
+   "tip": "Tepadagi qism — 手 (qo'l), pastdagisi — 目 (ko'z).",
+   "quiz": {
+    "q": "看 da qaysi qism \"ko'z\"?",
+    "options": [
+     "目",
+     "手",
+     "日"
+    ],
+    "answer": 0,
+    "why": "目 — ko'z."
+   },
+   "tags": [
+    "IeroglifHikoyasi"
+   ],
+   "gif": "看",
+   "scheduled_at": "2027-02-11T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "mnemo-05",
+   "type": "mnemonika",
+   "char": "安",
+   "pinyin": "ān",
+   "uz": "tinch, xotirjam",
+   "parts": [
+    {
+     "part": "宀",
+     "pinyin": "mián",
+     "uz": "tom"
+    },
+    {
+     "part": "女",
+     "pinyin": "nǚ",
+     "uz": "ayol"
+    }
+   ],
+   "story": "Tom ostida ona bor — uyda tinchlik.",
+   "words": [
+    {
+     "hanzi": "安全",
+     "pinyin": "ānquán",
+     "uz": "xavfsiz"
+    },
+    {
+     "hanzi": "安静",
+     "pinyin": "ānjìng",
+     "uz": "jim, sokin"
+    },
+    {
+     "hanzi": "晚安",
+     "pinyin": "wǎn'ān",
+     "uz": "xayrli tun"
+    }
+   ],
+   "tip": "宀 — uyning tomi. Bu kalit uy bilan bog'liq ierogliflarda: 家, 字, 安.",
+   "quiz": {
+    "q": "晚安 nima degani?",
+    "options": [
+     "xayrli tun",
+     "xavfsiz",
+     "salom"
+    ],
+    "answer": 0,
+    "why": "晚 — kech, 安 — tinch: xayrli tun."
+   },
+   "tags": [
+    "IeroglifHikoyasi"
+   ],
+   "gif": "安",
+   "scheduled_at": "2027-02-25T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "mnemo-06",
+   "type": "mnemonika",
+   "char": "男",
+   "pinyin": "nán",
+   "uz": "erkak",
+   "parts": [
+    {
+     "part": "田",
+     "pinyin": "tián",
+     "uz": "dala"
+    },
+    {
+     "part": "力",
+     "pinyin": "lì",
+     "uz": "kuch"
+    }
+   ],
+   "story": "Qadimda dalada kuch bilan ishlagan odam — erkak.",
+   "words": [
+    {
+     "hanzi": "男人",
+     "pinyin": "nánrén",
+     "uz": "erkak"
+    },
+    {
+     "hanzi": "男孩",
+     "pinyin": "nánhái",
+     "uz": "o'g'il bola"
+    },
+    {
+     "hanzi": "男朋友",
+     "pinyin": "nán péngyou",
+     "uz": "yigit (sevgan)"
+    }
+   ],
+   "tip": "Dala + kuch = erkak.",
+   "quiz": {
+    "q": "男 = 田 + ?",
+    "options": [
+     "力",
+     "人",
+     "口"
+    ],
+    "answer": 0,
+    "why": "田 (dala) + 力 (kuch)."
+   },
+   "tags": [
+    "IeroglifHikoyasi"
+   ],
+   "gif": "男",
+   "scheduled_at": "2027-03-11T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "mnemo-07",
+   "type": "mnemonika",
+   "char": "从",
+   "pinyin": "cóng",
+   "uz": "-dan (boshlab)",
+   "parts": [
+    {
+     "part": "人",
+     "pinyin": "rén",
+     "uz": "odam"
+    },
+    {
+     "part": "人",
+     "pinyin": "rén",
+     "uz": "odam"
+    }
+   ],
+   "story": "Bir odam oldinda ketyapti, ikkinchisi uning ortidan ergashyapti. Uchta odam esa — 众, olomon.",
+   "words": [
+    {
+     "hanzi": "从…到…",
+     "pinyin": "cóng… dào…",
+     "uz": "…dan …gacha"
+    },
+    {
+     "hanzi": "从来",
+     "pinyin": "cónglái",
+     "uz": "hech qachon (inkor bilan)"
+    }
+   ],
+   "tip": "Ikki odam — ergashmoq, uch odam — olomon.",
+   "quiz": {
+    "q": "Uchta 人 qaysi ieroglifni hosil qiladi?",
+    "options": [
+     "众",
+     "从",
+     "休"
+    ],
+    "answer": 0,
+    "why": "众 zhòng — olomon, ko'pchilik."
+   },
+   "tags": [
+    "IeroglifHikoyasi"
+   ],
+   "gif": "从",
+   "scheduled_at": "2027-03-25T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "mnemo-08",
+   "type": "mnemonika",
+   "char": "问",
+   "pinyin": "wèn",
+   "uz": "so'ramoq",
+   "parts": [
+    {
+     "part": "门",
+     "pinyin": "mén",
+     "uz": "eshik"
+    },
+    {
+     "part": "口",
+     "pinyin": "kǒu",
+     "uz": "og'iz"
+    }
+   ],
+   "story": "Kimdir eshikdan boshini suqib so'rayapti: \"Mumkinmi?\"",
+   "words": [
+    {
+     "hanzi": "问题",
+     "pinyin": "wèntí",
+     "uz": "savol, muammo"
+    },
+    {
+     "hanzi": "请问",
+     "pinyin": "qǐngwèn",
+     "uz": "kechirasiz, so'rasam…"
+    },
+    {
+     "hanzi": "学问",
+     "pinyin": "xuéwen",
+     "uz": "bilim"
+    }
+   ],
+   "tip": "Eshik + og'iz = so'rash.",
+   "quiz": {
+    "q": "门 + 口 = ?",
+    "options": [
+     "问",
+     "间",
+     "们"
+    ],
+    "answer": 0,
+    "why": "Eshikda og'iz — 问, so'ramoq."
+   },
+   "tags": [
+    "IeroglifHikoyasi"
+   ],
+   "gif": "问",
+   "scheduled_at": "2027-04-08T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

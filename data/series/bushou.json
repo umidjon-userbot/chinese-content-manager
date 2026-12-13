@@ -1,0 +1,442 @@
+{
+ "version": 1,
+ "about": "🔤 Ieroglif kaliti (部首) — ikki haftada bir, seshanba 16:30.",
+ "posts": [
+  {
+   "id": "bushou-01",
+   "type": "bushou",
+   "radical": "氵",
+   "name_zh": "三点水",
+   "pinyin": "sān diǎn shuǐ",
+   "from": "水 shuǐ — suv",
+   "meaning": "suv, suyuqlik",
+   "note": "Ieroglifning chap tomonidagi uchta tomchi — ma'no suv bilan bog'liq ekanini ko'rsatadi.",
+   "words": [
+    {
+     "hanzi": "河",
+     "pinyin": "hé",
+     "uz": "daryo"
+    },
+    {
+     "hanzi": "海",
+     "pinyin": "hǎi",
+     "uz": "dengiz"
+    },
+    {
+     "hanzi": "洗",
+     "pinyin": "xǐ",
+     "uz": "yuvmoq"
+    },
+    {
+     "hanzi": "汤",
+     "pinyin": "tāng",
+     "uz": "sho'rva"
+    },
+    {
+     "hanzi": "游泳",
+     "pinyin": "yóuyǒng",
+     "uz": "suzmoq"
+    }
+   ],
+   "tip": "Uch tomchi ko'rsangiz — suvni eslang.",
+   "gif": "河",
+   "quiz": {
+    "q": "Qaysi ieroglifda 氵 kaliti yo'q?",
+    "options": [
+     "河",
+     "海",
+     "洗",
+     "吃"
+    ],
+    "answer": 3,
+    "why": "吃 (yemoq) — og'iz kaliti 口 bilan."
+   },
+   "tags": [
+    "IeroglifKaliti"
+   ],
+   "scheduled_at": "2026-12-22T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bushou-02",
+   "type": "bushou",
+   "radical": "亻",
+   "name_zh": "单人旁",
+   "pinyin": "dān rén páng",
+   "from": "人 rén — odam",
+   "meaning": "odam, inson",
+   "note": "人 ieroglif chap tomonida turganda ingichkalashib 亻 shakliga kiradi.",
+   "words": [
+    {
+     "hanzi": "你",
+     "pinyin": "nǐ",
+     "uz": "sen"
+    },
+    {
+     "hanzi": "他",
+     "pinyin": "tā",
+     "uz": "u (erkak)"
+    },
+    {
+     "hanzi": "们",
+     "pinyin": "men",
+     "uz": "ko'plik qo'shimchasi"
+    },
+    {
+     "hanzi": "住",
+     "pinyin": "zhù",
+     "uz": "yashamoq"
+    },
+    {
+     "hanzi": "休",
+     "pinyin": "xiū",
+     "uz": "dam olmoq"
+    }
+   ],
+   "tip": "亻 — yon tomondan ko'rinib turgan odam.",
+   "gif": "你",
+   "quiz": {
+    "q": "亻 kaliti nimani bildiradi?",
+    "options": [
+     "suv",
+     "odam",
+     "og'iz",
+     "daraxt"
+    ],
+    "answer": 1,
+    "why": "亻 — 人 (odam) dan kelib chiqqan."
+   },
+   "tags": [
+    "IeroglifKaliti"
+   ],
+   "scheduled_at": "2027-01-05T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bushou-03",
+   "type": "bushou",
+   "radical": "口",
+   "name_zh": "口字旁",
+   "pinyin": "kǒu zì páng",
+   "from": "口 kǒu — og'iz",
+   "meaning": "og'iz: yeyish, ichish, gapirish",
+   "note": "口 kaliti ko'pincha ovoz, gapirish yoki yeyish bilan bog'liq so'zlarda uchraydi. Savol yuklamalari 吗, 呢 da ham bor.",
+   "words": [
+    {
+     "hanzi": "吃",
+     "pinyin": "chī",
+     "uz": "yemoq"
+    },
+    {
+     "hanzi": "喝",
+     "pinyin": "hē",
+     "uz": "ichmoq"
+    },
+    {
+     "hanzi": "叫",
+     "pinyin": "jiào",
+     "uz": "chaqirmoq, atalmoq"
+    },
+    {
+     "hanzi": "唱",
+     "pinyin": "chàng",
+     "uz": "kuylamoq"
+    },
+    {
+     "hanzi": "吗",
+     "pinyin": "ma",
+     "uz": "savol yuklamasi"
+    }
+   ],
+   "tip": "Kichik kvadrat — ochiq og'iz.",
+   "gif": "吃",
+   "quiz": {
+    "q": "Qaysi so'z og'iz bilan bog'liq emas?",
+    "options": [
+     "吃",
+     "喝",
+     "唱",
+     "休"
+    ],
+    "answer": 3,
+    "why": "休 (dam olmoq) = 亻 + 木, unda 口 yo'q."
+   },
+   "tags": [
+    "IeroglifKaliti"
+   ],
+   "scheduled_at": "2027-01-19T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bushou-04",
+   "type": "bushou",
+   "radical": "木",
+   "name_zh": "木字旁",
+   "pinyin": "mù zì páng",
+   "from": "木 mù — daraxt, yog'och",
+   "meaning": "daraxt, yog'ochdan narsalar",
+   "note": "木 chapda ham, pastda ham kelishi mumkin. Ikkita daraxt — 林, uchta daraxt — 森.",
+   "words": [
+    {
+     "hanzi": "树",
+     "pinyin": "shù",
+     "uz": "daraxt"
+    },
+    {
+     "hanzi": "林",
+     "pinyin": "lín",
+     "uz": "o'rmonzor"
+    },
+    {
+     "hanzi": "森林",
+     "pinyin": "sēnlín",
+     "uz": "o'rmon"
+    },
+    {
+     "hanzi": "桌子",
+     "pinyin": "zhuōzi",
+     "uz": "stol"
+    },
+    {
+     "hanzi": "椅子",
+     "pinyin": "yǐzi",
+     "uz": "stul"
+    }
+   ],
+   "tip": "Stol va stul — yog'ochdan, shuning uchun ikkalasida ham 木.",
+   "gif": "林",
+   "quiz": {
+    "q": "Ikkita 木 yonma-yon kelsa, qaysi ieroglif bo'ladi?",
+    "options": [
+     "林",
+     "森",
+     "休"
+    ],
+    "answer": 0,
+    "why": "Ikki daraxt — 林 (o'rmonzor), uchta daraxt — 森."
+   },
+   "tags": [
+    "IeroglifKaliti"
+   ],
+   "scheduled_at": "2027-02-02T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bushou-05",
+   "type": "bushou",
+   "radical": "扌",
+   "name_zh": "提手旁",
+   "pinyin": "tí shǒu páng",
+   "from": "手 shǒu — qo'l",
+   "meaning": "qo'l bilan qilinadigan harakat",
+   "note": "手 chap tomonda 扌 shakliga kiradi. Bu kalitli fe'llarning ko'pi qo'l harakatidir.",
+   "words": [
+    {
+     "hanzi": "打",
+     "pinyin": "dǎ",
+     "uz": "urmoq; (telefon) qilmoq"
+    },
+    {
+     "hanzi": "找",
+     "pinyin": "zhǎo",
+     "uz": "qidirmoq"
+    },
+    {
+     "hanzi": "推",
+     "pinyin": "tuī",
+     "uz": "itarmoq"
+    },
+    {
+     "hanzi": "拉",
+     "pinyin": "lā",
+     "uz": "tortmoq"
+    },
+    {
+     "hanzi": "抱",
+     "pinyin": "bào",
+     "uz": "quchoqlamoq"
+    }
+   ],
+   "tip": "Eshiklarda 推 (itaring) va 拉 (torting) yozuvini ko'p ko'rasiz.",
+   "gif": "找",
+   "quiz": {
+    "q": "Eshikdagi 推 nimani anglatadi?",
+    "options": [
+     "itaring",
+     "torting",
+     "yoping"
+    ],
+    "answer": 0,
+    "why": "推 — itarmoq, 拉 — tortmoq."
+   },
+   "tags": [
+    "IeroglifKaliti"
+   ],
+   "scheduled_at": "2027-02-16T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bushou-06",
+   "type": "bushou",
+   "radical": "讠",
+   "name_zh": "言字旁",
+   "pinyin": "yán zì páng",
+   "from": "言 yán — so'z, nutq",
+   "meaning": "so'z, gapirish, til",
+   "note": "言 chap tomonda soddalashtirilib 讠 shakliga kiradi.",
+   "words": [
+    {
+     "hanzi": "说",
+     "pinyin": "shuō",
+     "uz": "gapirmoq"
+    },
+    {
+     "hanzi": "话",
+     "pinyin": "huà",
+     "uz": "gap, so'z"
+    },
+    {
+     "hanzi": "语",
+     "pinyin": "yǔ",
+     "uz": "til"
+    },
+    {
+     "hanzi": "请",
+     "pinyin": "qǐng",
+     "uz": "iltimos qilmoq"
+    },
+    {
+     "hanzi": "认识",
+     "pinyin": "rènshi",
+     "uz": "tanimoq"
+    }
+   ],
+   "tip": "讠 ko'rsangiz — gap-so'z haqida.",
+   "gif": "说",
+   "quiz": {
+    "q": "汉语 dagi \"til\" qaysi ieroglif?",
+    "options": [
+     "语",
+     "话",
+     "说"
+    ],
+    "answer": 0,
+    "why": "语 — til: 汉语, 英语, 俄语."
+   },
+   "tags": [
+    "IeroglifKaliti"
+   ],
+   "scheduled_at": "2027-03-02T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bushou-07",
+   "type": "bushou",
+   "radical": "忄",
+   "name_zh": "竖心旁",
+   "pinyin": "shù xīn páng",
+   "from": "心 xīn — yurak",
+   "meaning": "his-tuyg'u, kayfiyat, fikr",
+   "note": "心 chapda 忄 shaklida, pastda esa o'z shaklida keladi: 想, 忘.",
+   "words": [
+    {
+     "hanzi": "忙",
+     "pinyin": "máng",
+     "uz": "band"
+    },
+    {
+     "hanzi": "怕",
+     "pinyin": "pà",
+     "uz": "qo'rqmoq"
+    },
+    {
+     "hanzi": "快乐",
+     "pinyin": "kuàilè",
+     "uz": "xursand"
+    },
+    {
+     "hanzi": "想",
+     "pinyin": "xiǎng",
+     "uz": "o'ylamoq, sog'inmoq"
+    },
+    {
+     "hanzi": "忘",
+     "pinyin": "wàng",
+     "uz": "unutmoq"
+    }
+   ],
+   "tip": "Yurak kaliti — his-tuyg'ular kaliti.",
+   "gif": "忙",
+   "quiz": {
+    "q": "Qaysi ieroglifda yurak kaliti yo'q?",
+    "options": [
+     "忙",
+     "想",
+     "吃",
+     "怕"
+    ],
+    "answer": 2,
+    "why": "吃 da og'iz kaliti 口 bor, yurak emas."
+   },
+   "tags": [
+    "IeroglifKaliti"
+   ],
+   "scheduled_at": "2027-03-16T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bushou-08",
+   "type": "bushou",
+   "radical": "日",
+   "name_zh": "日字旁",
+   "pinyin": "rì zì páng",
+   "from": "日 rì — quyosh, kun",
+   "meaning": "quyosh, yorug'lik, vaqt",
+   "note": "Quyosh vaqtni o'lchagani uchun 日 kaliti vaqt bilan bog'liq so'zlarda ko'p uchraydi.",
+   "words": [
+    {
+     "hanzi": "明",
+     "pinyin": "míng",
+     "uz": "yorug'"
+    },
+    {
+     "hanzi": "早",
+     "pinyin": "zǎo",
+     "uz": "erta"
+    },
+    {
+     "hanzi": "晚",
+     "pinyin": "wǎn",
+     "uz": "kech"
+    },
+    {
+     "hanzi": "时",
+     "pinyin": "shí",
+     "uz": "vaqt"
+    },
+    {
+     "hanzi": "春",
+     "pinyin": "chūn",
+     "uz": "bahor"
+    }
+   ],
+   "tip": "日 + 月 = 明: quyosh va oy birga — yorug'.",
+   "gif": "明",
+   "quiz": {
+    "q": "日 + 月 = ?",
+    "options": [
+     "明",
+     "朋",
+     "时"
+    ],
+    "answer": 0,
+    "why": "Quyosh (日) va oy (月) — 明, yorug'."
+   },
+   "tags": [
+    "IeroglifKaliti"
+   ],
+   "scheduled_at": "2027-03-30T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

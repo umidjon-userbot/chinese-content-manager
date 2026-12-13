@@ -1,0 +1,478 @@
+{
+ "version": 1,
+ "about": "🎧 Ohang mashqi — ikki haftada bir, payshanba 16:30. Audio + viktorina.",
+ "posts": [
+  {
+   "id": "ohang-01",
+   "type": "ohang",
+   "title": "To'rt ohang: mā má mǎ mà",
+   "intro": "1-ohang baland va tekis, 2-ohang pastdan yuqoriga ko'tariladi, 3-ohang pastga tushib yana ko'tariladi, 4-ohang yuqoridan keskin tushadi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "妈",
+      "pinyin": "mā",
+      "uz": "ona"
+     },
+     "b": {
+      "zh": "麻",
+      "pinyin": "má",
+      "uz": "kanop"
+     }
+    },
+    {
+     "a": {
+      "zh": "马",
+      "pinyin": "mǎ",
+      "uz": "ot"
+     },
+     "b": {
+      "zh": "骂",
+      "pinyin": "mà",
+      "uz": "so'kmoq"
+     }
+    }
+   ],
+   "listen": "马",
+   "tip": "Bitta bo'g'in — to'rt xil ma'no. Ohangni adashtirsangiz, onani otga aylantirib qo'yasiz!",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "妈 mā",
+     "麻 má",
+     "马 mǎ",
+     "骂 mà"
+    ],
+    "answer": 2,
+    "why": "马 mǎ — 3-ohang: pastga tushib, yana ko'tariladi."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2026-12-24T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-02",
+   "type": "ohang",
+   "title": "1-ohang va 4-ohang",
+   "intro": "1-ohang baland va cho'ziq, 4-ohang esa buyruq berayotgandek keskin.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "书",
+      "pinyin": "shū",
+      "uz": "kitob"
+     },
+     "b": {
+      "zh": "树",
+      "pinyin": "shù",
+      "uz": "daraxt"
+     }
+    },
+    {
+     "a": {
+      "zh": "西",
+      "pinyin": "xī",
+      "uz": "g'arb"
+     },
+     "b": {
+      "zh": "戏",
+      "pinyin": "xì",
+      "uz": "spektakl"
+     }
+    },
+    {
+     "a": {
+      "zh": "汤",
+      "pinyin": "tāng",
+      "uz": "sho'rva"
+     },
+     "b": {
+      "zh": "烫",
+      "pinyin": "tàng",
+      "uz": "juda issiq"
+     }
+    }
+   ],
+   "listen": "树",
+   "tip": "4-ohangni aytganda bosh irg'ab \"Yo'q!\" deyotgandek tasavvur qiling.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "书 shū",
+     "树 shù",
+     "西 xī",
+     "戏 xì"
+    ],
+    "answer": 1,
+    "why": "树 shù — 4-ohang, keskin tushadi."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-01-07T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-03",
+   "type": "ohang",
+   "title": "3-ohang va 4-ohang",
+   "intro": "Eng ko'p adashtiriladigan juftlik: 买 va 卖. Biri sotib olish, biri sotish!",
+   "pairs": [
+    {
+     "a": {
+      "zh": "买",
+      "pinyin": "mǎi",
+      "uz": "sotib olmoq"
+     },
+     "b": {
+      "zh": "卖",
+      "pinyin": "mài",
+      "uz": "sotmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "水",
+      "pinyin": "shuǐ",
+      "uz": "suv"
+     },
+     "b": {
+      "zh": "睡",
+      "pinyin": "shuì",
+      "uz": "uxlamoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "九",
+      "pinyin": "jiǔ",
+      "uz": "to'qqiz"
+     },
+     "b": {
+      "zh": "就",
+      "pinyin": "jiù",
+      "uz": "darhol, faqat"
+     }
+    }
+   ],
+   "listen": "卖",
+   "tip": "3-ohang — past va bo'g'iq, 4-ohang — baland boshlanib tushadi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "买 mǎi",
+     "卖 mài",
+     "水 shuǐ",
+     "睡 shuì"
+    ],
+    "answer": 1,
+    "why": "卖 mài — sotmoq, 4-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-01-21T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-04",
+   "type": "ohang",
+   "title": "2-ohang va 3-ohang",
+   "intro": "Ikkalasida ham ovoz ko'tariladi, lekin 3-ohang avval pastga tushadi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "鱼",
+      "pinyin": "yú",
+      "uz": "baliq"
+     },
+     "b": {
+      "zh": "雨",
+      "pinyin": "yǔ",
+      "uz": "yomg'ir"
+     }
+    },
+    {
+     "a": {
+      "zh": "糖",
+      "pinyin": "táng",
+      "uz": "shakar"
+     },
+     "b": {
+      "zh": "躺",
+      "pinyin": "tǎng",
+      "uz": "yotmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "读",
+      "pinyin": "dú",
+      "uz": "o'qimoq"
+     },
+     "b": {
+      "zh": "堵",
+      "pinyin": "dǔ",
+      "uz": "tiqilib qolmoq"
+     }
+    }
+   ],
+   "listen": "雨",
+   "tip": "2-ohang — savol berayotgandek: \"Ha?\". 3-ohang — o'ylanib qolgandek: \"Hmm…\"",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "鱼 yú",
+     "雨 yǔ",
+     "糖 táng",
+     "躺 tǎng"
+    ],
+    "answer": 1,
+    "why": "雨 yǔ — yomg'ir, 3-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-02-04T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-05",
+   "type": "ohang",
+   "title": "1-ohang va 2-ohang",
+   "intro": "1-ohang tekis qoladi, 2-ohang esa yuqoriga ko'tariladi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "汤",
+      "pinyin": "tāng",
+      "uz": "sho'rva"
+     },
+     "b": {
+      "zh": "糖",
+      "pinyin": "táng",
+      "uz": "shakar"
+     }
+    },
+    {
+     "a": {
+      "zh": "八",
+      "pinyin": "bā",
+      "uz": "sakkiz"
+     },
+     "b": {
+      "zh": "拔",
+      "pinyin": "bá",
+      "uz": "sug'urmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "西",
+      "pinyin": "xī",
+      "uz": "g'arb"
+     },
+     "b": {
+      "zh": "习",
+      "pinyin": "xí",
+      "uz": "mashq qilmoq"
+     }
+    }
+   ],
+   "listen": "习",
+   "tip": "Sho'rva tekis (tāng), shakar shirin va ko'tarinki (táng).",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "汤 tāng",
+     "糖 táng",
+     "西 xī",
+     "习 xí"
+    ],
+    "answer": 3,
+    "why": "习 xí — 2-ohang, 学习 dagi kabi."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-02-18T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-06",
+   "type": "ohang",
+   "title": "2-ohang va 4-ohang",
+   "intro": "Biri ko'tariladi, biri tushadi — qarama-qarshi yo'nalish.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "鞋",
+      "pinyin": "xié",
+      "uz": "poyabzal"
+     },
+     "b": {
+      "zh": "谢",
+      "pinyin": "xiè",
+      "uz": "rahmat aytmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "回",
+      "pinyin": "huí",
+      "uz": "qaytmoq"
+     },
+     "b": {
+      "zh": "会",
+      "pinyin": "huì",
+      "uz": "qila olmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "爷",
+      "pinyin": "yé",
+      "uz": "bobo"
+     },
+     "b": {
+      "zh": "夜",
+      "pinyin": "yè",
+      "uz": "tun"
+     }
+    }
+   ],
+   "listen": "谢",
+   "tip": "谢谢 ni 鞋鞋 deb aytsangiz — \"poyabzal-poyabzal\" bo'ladi!",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "鞋 xié",
+     "谢 xiè",
+     "回 huí",
+     "会 huì"
+    ],
+    "answer": 1,
+    "why": "谢 xiè — 4-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-04T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-07",
+   "type": "ohang",
+   "title": "1-ohang va 3-ohang",
+   "intro": "1-ohang baland qoladi, 3-ohang esa eng past nuqtaga tushadi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "东",
+      "pinyin": "dōng",
+      "uz": "sharq"
+     },
+     "b": {
+      "zh": "懂",
+      "pinyin": "dǒng",
+      "uz": "tushunmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "他",
+      "pinyin": "tā",
+      "uz": "u"
+     },
+     "b": {
+      "zh": "塔",
+      "pinyin": "tǎ",
+      "uz": "minora"
+     }
+    },
+    {
+     "a": {
+      "zh": "星",
+      "pinyin": "xīng",
+      "uz": "yulduz"
+     },
+     "b": {
+      "zh": "醒",
+      "pinyin": "xǐng",
+      "uz": "uyg'onmoq"
+     }
+    }
+   ],
+   "listen": "懂",
+   "tip": "3-ohangni qo'l bilan ko'rsating: pastga — keyin biroz yuqoriga.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "东 dōng",
+     "懂 dǒng",
+     "他 tā",
+     "塔 tǎ"
+    ],
+    "answer": 1,
+    "why": "懂 dǒng — tushunmoq, 3-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-18T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-08",
+   "type": "ohang",
+   "title": "shī · shí · shǐ · shì",
+   "intro": "Yana to'rt ohang, bu safar \"shi\" bo'g'ini bilan.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "师",
+      "pinyin": "shī",
+      "uz": "ustoz"
+     },
+     "b": {
+      "zh": "十",
+      "pinyin": "shí",
+      "uz": "o'n"
+     }
+    },
+    {
+     "a": {
+      "zh": "史",
+      "pinyin": "shǐ",
+      "uz": "tarix"
+     },
+     "b": {
+      "zh": "是",
+      "pinyin": "shì",
+      "uz": "bo'lmoq"
+     }
+    }
+   ],
+   "listen": "十",
+   "tip": "老师 — lǎoshī (ustoz), 十 — shí (o'n). Ohang adashsa, ustoz raqamga aylanadi!",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "师 shī",
+     "十 shí",
+     "史 shǐ",
+     "是 shì"
+    ],
+    "answer": 1,
+    "why": "十 shí — 2-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-01T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

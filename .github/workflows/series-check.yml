@@ -1,0 +1,28 @@
+name: Seriyalar zaxirasi
+
+on:
+  # Har kuni 09:13 (Toshkent). Xabar faqat kerak bo'lsa keladi:
+  # 21 kundan kam qolsa — dushanba kunlari, 7 kundan kam qolsa yoki komiks rasmi yo'q bo'lsa — har kuni.
+  schedule:
+    - cron: '13 4 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Holatni hozir yuborish (kun va chegaradan qat'i nazar)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tekshirish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FORCE: ${{ inputs.force }}
+        run: python3 scripts/series_check.py ${{ inputs.force && '--force' || '' }}

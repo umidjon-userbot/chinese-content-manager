@@ -1,0 +1,78 @@
+{
+ "version": 1,
+ "about": "📚 Kanal mundarijasi — bir martalik, pin qilinadi.",
+ "posts": [
+  {
+   "id": "toc-01",
+   "type": "toc",
+   "pin": true,
+   "intro": "Kanaldagi rubrikalar. Hashtag ustiga bosing — o'sha rubrikaning barcha postlari chiqadi.",
+   "items": [
+    {
+     "emoji": "💬",
+     "title": "Kunlik dialog",
+     "tag": "dialog",
+     "when": "Har kuni 16:00"
+    },
+    {
+     "emoji": "🤔",
+     "title": "Farqi nima?",
+     "tag": "FarqiNima",
+     "when": "Chorshanba va yakshanba"
+    },
+    {
+     "emoji": "❌",
+     "title": "O'zbeklar ko'p qiladigan xato",
+     "tag": "Xato",
+     "when": "Dushanba yoki juma, navbat bilan"
+    },
+    {
+     "emoji": "🔤",
+     "title": "Ieroglif kaliti",
+     "tag": "IeroglifKaliti",
+     "when": "Ikki haftada bir, seshanba"
+    },
+    {
+     "emoji": "🀄",
+     "title": "Bir ieroglif, ko'p so'z",
+     "tag": "BirIeroglif",
+     "when": "Ikki haftada bir, seshanba"
+    },
+    {
+     "emoji": "🎧",
+     "title": "Ohang mashqi",
+     "tag": "OhangMashqi",
+     "when": "Ikki haftada bir, payshanba"
+    },
+    {
+     "emoji": "🧠",
+     "title": "Ieroglif hikoyasi",
+     "tag": "IeroglifHikoyasi",
+     "when": "Ikki haftada bir, payshanba"
+    },
+    {
+     "emoji": "📏",
+     "title": "O'lchov so'zlari",
+     "tag": "OlchovSozlari",
+     "when": "Ikki haftada bir, juma"
+    },
+    {
+     "emoji": "↔️",
+     "title": "Antonim va sinonim",
+     "tag": "AntonimSinonim",
+     "when": "Ikki haftada bir, dushanba"
+    },
+    {
+     "emoji": "🐶",
+     "title": "Doggy komiksi",
+     "tag": "DoggyKomiks",
+     "when": "Har shanba"
+    }
+   ],
+   "outro": "Rubrika postlari har kuni 16:00–16:30 da chiqadi. Saqlab qo'ying! 📌",
+   "tags": [],
+   "scheduled_at": "2026-12-21T09:00:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

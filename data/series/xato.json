@@ -1,0 +1,432 @@
+{
+ "version": 1,
+ "about": "❌ O'zbeklar ko'p qiladigan xato — dushanba/juma 16:30, navbat bilan.",
+ "posts": [
+  {
+   "id": "xato-01",
+   "type": "xato",
+   "title": "Sifatdan oldin 很",
+   "wrong": {
+    "zh": "我高。",
+    "pinyin": "Wǒ gāo."
+   },
+   "right": {
+    "zh": "我很高。",
+    "pinyin": "Wǒ hěn gāo.",
+    "uz": "Men baland bo'yliman."
+   },
+   "why": "Sifat gapning kesimi bo'lsa, oldidan odatda 很 qo'yiladi. Bu yerda 很 \"juda\" degan ma'noni deyarli bermaydi, shunchaki gapni to'liq qiladi. 很 siz 我高 \"(boshqalardan) balandroqman\" degandek eshitiladi.",
+   "more": [
+    {
+     "zh": "今天很冷。",
+     "pinyin": "Jīntiān hěn lěng.",
+     "uz": "Bugun sovuq."
+    },
+    {
+     "zh": "这个菜很好吃。",
+     "pinyin": "Zhège cài hěn hǎochī.",
+     "uz": "Bu taom mazali."
+    }
+   ],
+   "tip": "Sifatdan oldin 是 ham qo'yilmaydi: 我是高 — xato.",
+   "quiz": {
+    "q": "Qaysi gap to'g'ri?",
+    "options": [
+     "我是累。",
+     "我很累。",
+     "我累是。"
+    ],
+    "answer": 1,
+    "why": "Sifatdan oldin 是 emas, 很 keladi: 我很累 — charchadim."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2026-12-21T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-02",
+   "type": "xato",
+   "title": "Fe'l gap oxirida emas",
+   "wrong": {
+    "zh": "我汉语学习。",
+    "pinyin": "Wǒ Hànyǔ xuéxí."
+   },
+   "right": {
+    "zh": "我学习汉语。",
+    "pinyin": "Wǒ xuéxí Hànyǔ.",
+    "uz": "Men xitoy tilini o'rganaman."
+   },
+   "why": "O'zbek tilida fe'l gap oxirida keladi. Xitoy tilida esa tartib boshqacha: ega + fe'l + to'ldiruvchi. \"Nima qilaman\" avval, \"nimani\" keyin.",
+   "more": [
+    {
+     "zh": "我喝茶。",
+     "pinyin": "Wǒ hē chá.",
+     "uz": "Men choy ichaman."
+    },
+    {
+     "zh": "他看书。",
+     "pinyin": "Tā kàn shū.",
+     "uz": "U kitob o'qiyapti."
+    }
+   ],
+   "tip": "Kim — nima qiladi — nimani: 我 + 吃 + 馕.",
+   "quiz": {
+    "q": "\"Men non yeyman\" qanday bo'ladi?",
+    "options": [
+     "我馕吃。",
+     "我吃馕。",
+     "吃我馕。"
+    ],
+    "answer": 1,
+    "why": "Fe'l (吃) to'ldiruvchidan (馕 — non) oldin keladi."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-01-01T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-03",
+   "type": "xato",
+   "title": "\"Qayerda\" fe'ldan oldin",
+   "wrong": {
+    "zh": "我学习在学校。",
+    "pinyin": "Wǒ xuéxí zài xuéxiào."
+   },
+   "right": {
+    "zh": "我在学校学习。",
+    "pinyin": "Wǒ zài xuéxiào xuéxí.",
+    "uz": "Men maktabda o'qiyman."
+   },
+   "why": "Harakat qayerda bo'lishini bildiruvchi 在 + joy fe'ldan oldin turadi. Rus va ingliz tiliga qarab uni gap oxiriga qo'yish ko'p uchraydigan xato.",
+   "more": [
+    {
+     "zh": "他在家吃饭。",
+     "pinyin": "Tā zài jiā chīfàn.",
+     "uz": "U uyda ovqatlanadi."
+    },
+    {
+     "zh": "我们在公园见面吧。",
+     "pinyin": "Wǒmen zài gōngyuán jiànmiàn ba.",
+     "uz": "Bog'da uchrashaylik."
+    }
+   ],
+   "tip": "Tartib: kim + qayerda + nima qiladi.",
+   "quiz": {
+    "q": "\"U kutubxonada kitob o'qiyapti\"",
+    "options": [
+     "他看书在图书馆。",
+     "他在图书馆看书。",
+     "他图书馆在看书。"
+    ],
+    "answer": 1,
+    "why": "在图书馆 (kutubxonada) fe'l 看 dan oldin keladi."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-01-04T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-04",
+   "type": "xato",
+   "title": "Savol so'zi bor gapda 吗 yo'q",
+   "wrong": {
+    "zh": "你叫什么名字吗？",
+    "pinyin": "Nǐ jiào shénme míngzi ma?"
+   },
+   "right": {
+    "zh": "你叫什么名字？",
+    "pinyin": "Nǐ jiào shénme míngzi?",
+    "uz": "Ismingiz nima?"
+   },
+   "why": "Gapda savol so'zi (什么, 谁, 哪儿, 几, 怎么…) bo'lsa, oxiriga 吗 qo'yilmaydi. 吗 faqat \"ha/yo'q\" deb javob beriladigan savollarda ishlatiladi.",
+   "more": [
+    {
+     "zh": "你是学生吗？",
+     "pinyin": "Nǐ shì xuésheng ma?",
+     "uz": "Siz talabamisiz?"
+    },
+    {
+     "zh": "你去哪儿？",
+     "pinyin": "Nǐ qù nǎr?",
+     "uz": "Qayerga ketyapsiz?"
+    }
+   ],
+   "tip": "Savolni ikki marta so'ramang: yo savol so'zi, yo 吗.",
+   "quiz": {
+    "q": "Qaysi gap noto'g'ri?",
+    "options": [
+     "你好吗？",
+     "你喝茶吗？",
+     "你是谁吗？"
+    ],
+    "answer": 2,
+    "why": "谁 — savol so'zi, shuning uchun 吗 ortiqcha."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-01-15T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-05",
+   "type": "xato",
+   "title": "Ikki: 两 yoki 二?",
+   "wrong": {
+    "zh": "我有二个哥哥。",
+    "pinyin": "Wǒ yǒu èr ge gēge."
+   },
+   "right": {
+    "zh": "我有两个哥哥。",
+    "pinyin": "Wǒ yǒu liǎng ge gēge.",
+    "uz": "Mening ikkita akam bor."
+   },
+   "why": "Narsalarni sanaganda, o'lchov so'zidan oldin \"ikki\" — 两. 二 esa raqam sifatida ishlatiladi: sanashda, tartibda, sanalarda (第二, 十二, 二月).",
+   "more": [
+    {
+     "zh": "我买了两本书。",
+     "pinyin": "Wǒ mǎi le liǎng běn shū.",
+     "uz": "Men ikkita kitob sotib oldim."
+    },
+    {
+     "zh": "今天是二月二号。",
+     "pinyin": "Jīntiān shì èryuè èr hào.",
+     "uz": "Bugun ikkinchi fevral."
+    }
+   ],
+   "tip": "Nechta? — 两. Nechanchi? — 二.",
+   "quiz": {
+    "q": "我们家有___个人。 (ikki kishi)",
+    "options": [
+     "二",
+     "两"
+    ],
+    "answer": 1,
+    "why": "O'lchov so'zi 个 dan oldin 两 keladi."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-01-18T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-06",
+   "type": "xato",
+   "title": "O'tgan ish inkori: 不 emas, 没",
+   "wrong": {
+    "zh": "我昨天不去学校。",
+    "pinyin": "Wǒ zuótiān bú qù xuéxiào."
+   },
+   "right": {
+    "zh": "我昨天没去学校。",
+    "pinyin": "Wǒ zuótiān méi qù xuéxiào.",
+    "uz": "Men kecha maktabga bormadim."
+   },
+   "why": "Bo'lmagan, sodir bo'lmagan ish 没(有) bilan inkor qilinadi. 不 — hozirgi va kelasi zamon, odat yoki istak uchun: 我明天不去 — ertaga bormayman.",
+   "more": [
+    {
+     "zh": "他还没吃饭。",
+     "pinyin": "Tā hái méi chīfàn.",
+     "uz": "U hali ovqatlanmadi."
+    },
+    {
+     "zh": "我不喝咖啡。",
+     "pinyin": "Wǒ bù hē kāfēi.",
+     "uz": "Men qahva ichmayman."
+    }
+   ],
+   "tip": "Kecha qilmadim — 没. Qilmayman — 不.",
+   "quiz": {
+    "q": "我昨天___看电视。",
+    "options": [
+     "不",
+     "没"
+    ],
+    "answer": 1,
+    "why": "Kecha (o'tgan zamon) qilinmagan ish — 没."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-01-29T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-07",
+   "type": "xato",
+   "title": "Fe'ldan oldin 是 kerak emas",
+   "wrong": {
+    "zh": "我是喜欢音乐。",
+    "pinyin": "Wǒ shì xǐhuan yīnyuè."
+   },
+   "right": {
+    "zh": "我喜欢音乐。",
+    "pinyin": "Wǒ xǐhuan yīnyuè.",
+    "uz": "Men musiqani yaxshi ko'raman."
+   },
+   "why": "是 \"bo'lmoq\" ikkita otni bog'laydi: 我是老师. Fe'l oldidan qo'yilmaydi — fe'lning o'zi kesim bo'ladi.",
+   "more": [
+    {
+     "zh": "我是老师。",
+     "pinyin": "Wǒ shì lǎoshī.",
+     "uz": "Men o'qituvchiman."
+    },
+    {
+     "zh": "她住在塔什干。",
+     "pinyin": "Tā zhù zài Tǎshígān.",
+     "uz": "U Toshkentda yashaydi."
+    }
+   ],
+   "tip": "是 = ot + ot. Fe'l bo'lsa — 是 siz.",
+   "quiz": {
+    "q": "\"Men xitoycha gapira olaman\"",
+    "options": [
+     "我是会说汉语。",
+     "我会说汉语。"
+    ],
+    "answer": 1,
+    "why": "Fe'l (会说) oldidan 是 qo'yilmaydi."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-02-01T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-08",
+   "type": "xato",
+   "title": "\"Ko'p\" yolg'iz emas: 很多",
+   "wrong": {
+    "zh": "我有多朋友。",
+    "pinyin": "Wǒ yǒu duō péngyou."
+   },
+   "right": {
+    "zh": "我有很多朋友。",
+    "pinyin": "Wǒ yǒu hěn duō péngyou.",
+    "uz": "Mening do'stlarim ko'p."
+   },
+   "why": "多 otdan oldin yolg'iz kelmaydi — 很多 bo'lishi kerak. Xuddi sifat kabi, 多 ham 很 bilan birga yuradi.",
+   "more": [
+    {
+     "zh": "这里有很多人。",
+     "pinyin": "Zhèlǐ yǒu hěn duō rén.",
+     "uz": "Bu yerda odam ko'p."
+    },
+    {
+     "zh": "很多人喜欢喝茶。",
+     "pinyin": "Hěn duō rén xǐhuan hē chá.",
+     "uz": "Ko'p odamlar choy ichishni yaxshi ko'radi."
+    }
+   ],
+   "tip": "很多 + ot: 很多书, 很多钱, 很多朋友.",
+   "quiz": {
+    "q": "Qaysi gap to'g'ri?",
+    "options": [
+     "我有多书。",
+     "我有很多书。"
+    ],
+    "answer": 1,
+    "why": "Otdan oldin 多 emas, 很多."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-02-12T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-09",
+   "type": "xato",
+   "title": "Son va ot orasida o'lchov so'zi",
+   "wrong": {
+    "zh": "我有一书。",
+    "pinyin": "Wǒ yǒu yī shū."
+   },
+   "right": {
+    "zh": "我有一本书。",
+    "pinyin": "Wǒ yǒu yì běn shū.",
+    "uz": "Menda bitta kitob bor."
+   },
+   "why": "O'zbek tilida \"bir kitob\" deymiz, xitoy tilida esa son bilan ot orasida albatta o'lchov so'zi turadi: 一本书, 三个人, 两杯茶.",
+   "more": [
+    {
+     "zh": "我吃了三个苹果。",
+     "pinyin": "Wǒ chī le sān ge píngguǒ.",
+     "uz": "Men uchta olma yedim."
+    },
+    {
+     "zh": "请给我一杯茶。",
+     "pinyin": "Qǐng gěi wǒ yì bēi chá.",
+     "uz": "Menga bir piyola choy bering."
+    }
+   ],
+   "tip": "Son + o'lchov so'zi + ot. Qaysi so'zni bilmasangiz — ko'pincha 个.",
+   "quiz": {
+    "q": "我家有一___猫。",
+    "options": [
+     "个",
+     "只",
+     "本"
+    ],
+    "answer": 1,
+    "why": "Hayvonlar uchun o'lchov so'zi 只: 一只猫."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-02-15T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "xato-10",
+   "type": "xato",
+   "title": "没 bilan 了 birga kelmaydi",
+   "wrong": {
+    "zh": "我没去了。",
+    "pinyin": "Wǒ méi qù le."
+   },
+   "right": {
+    "zh": "我没去。",
+    "pinyin": "Wǒ méi qù.",
+    "uz": "Men bormadim."
+   },
+   "why": "了 ish bajarilganini bildiradi, 没 esa bajarilmaganini. Ikkalasi bir-biriga zid, shuning uchun bitta gapda birga kelmaydi.",
+   "more": [
+    {
+     "zh": "我吃了。",
+     "pinyin": "Wǒ chī le.",
+     "uz": "Men yedim."
+    },
+    {
+     "zh": "我没吃。",
+     "pinyin": "Wǒ méi chī.",
+     "uz": "Men yemadim."
+    }
+   ],
+   "tip": "Qildim — 了. Qilmadim — 没 (了 siz).",
+   "quiz": {
+    "q": "\"Men bu kitobni o'qimadim\"",
+    "options": [
+     "我没看这本书了。",
+     "我没看这本书。",
+     "我不看这本书了。"
+    ],
+    "answer": 1,
+    "why": "没 bilan 了 ishlatilmaydi. 我不看了 esa \"endi o'qimayman\" degani."
+   },
+   "tags": [
+    "Xato"
+   ],
+   "scheduled_at": "2027-02-26T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

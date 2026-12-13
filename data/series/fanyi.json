@@ -1,0 +1,558 @@
+{
+ "version": 1,
+ "about": "↔️ Antonim va sinonim — ikki haftada bir, dushanba 16:30.",
+ "posts": [
+  {
+   "id": "fanyi-01",
+   "type": "fanyi",
+   "title": "Katta-kichik, tez-sekin",
+   "pairs": [
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "大",
+      "pinyin": "dà",
+      "uz": "katta"
+     },
+     "b": {
+      "hanzi": "小",
+      "pinyin": "xiǎo",
+      "uz": "kichik"
+     }
+    },
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "快",
+      "pinyin": "kuài",
+      "uz": "tez"
+     },
+     "b": {
+      "hanzi": "慢",
+      "pinyin": "màn",
+      "uz": "sekin"
+     }
+    },
+    {
+     "kind": "sin",
+     "a": {
+      "hanzi": "高兴",
+      "pinyin": "gāoxìng",
+      "uz": "xursand"
+     },
+     "b": {
+      "hanzi": "开心",
+      "pinyin": "kāixīn",
+      "uz": "xursand"
+     },
+     "note": "开心 og'zaki nutqda ko'proq ishlatiladi."
+    }
+   ],
+   "ex": [
+    {
+     "zh": "他走得很慢。",
+     "pinyin": "Tā zǒu de hěn màn.",
+     "uz": "U juda sekin yuradi."
+    }
+   ],
+   "quiz": {
+    "q": "快 ning antonimi?",
+    "options": [
+     "慢",
+     "大",
+     "高"
+    ],
+    "answer": 0,
+    "why": "快 — tez, 慢 — sekin."
+   },
+   "tags": [
+    "AntonimSinonim"
+   ],
+   "scheduled_at": "2026-12-28T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "fanyi-02",
+   "type": "fanyi",
+   "title": "Issiq-sovuq, ko'p-oz",
+   "pairs": [
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "冷",
+      "pinyin": "lěng",
+      "uz": "sovuq"
+     },
+     "b": {
+      "hanzi": "热",
+      "pinyin": "rè",
+      "uz": "issiq"
+     }
+    },
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "多",
+      "pinyin": "duō",
+      "uz": "ko'p"
+     },
+     "b": {
+      "hanzi": "少",
+      "pinyin": "shǎo",
+      "uz": "oz"
+     }
+    },
+    {
+     "kind": "sin",
+     "a": {
+      "hanzi": "漂亮",
+      "pinyin": "piàoliang",
+      "uz": "chiroyli"
+     },
+     "b": {
+      "hanzi": "好看",
+      "pinyin": "hǎokàn",
+      "uz": "chiroyli"
+     },
+     "note": "好看 film va kitob uchun ham ishlatiladi: 这个电影很好看."
+    }
+   ],
+   "ex": [
+    {
+     "zh": "夏天很热，冬天很冷。",
+     "pinyin": "Xiàtiān hěn rè, dōngtiān hěn lěng.",
+     "uz": "Yozda issiq, qishda sovuq."
+    }
+   ],
+   "quiz": {
+    "q": "少 ning antonimi?",
+    "options": [
+     "多",
+     "小",
+     "慢"
+    ],
+    "answer": 0,
+    "why": "少 — oz, 多 — ko'p."
+   },
+   "tags": [
+    "AntonimSinonim"
+   ],
+   "scheduled_at": "2027-01-11T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "fanyi-03",
+   "type": "fanyi",
+   "title": "Yaqin-uzoq, erta-kech",
+   "pairs": [
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "远",
+      "pinyin": "yuǎn",
+      "uz": "uzoq"
+     },
+     "b": {
+      "hanzi": "近",
+      "pinyin": "jìn",
+      "uz": "yaqin"
+     }
+    },
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "早",
+      "pinyin": "zǎo",
+      "uz": "erta"
+     },
+     "b": {
+      "hanzi": "晚",
+      "pinyin": "wǎn",
+      "uz": "kech"
+     }
+    },
+    {
+     "kind": "sin",
+     "a": {
+      "hanzi": "马上",
+      "pinyin": "mǎshàng",
+      "uz": "darhol"
+     },
+     "b": {
+      "hanzi": "立刻",
+      "pinyin": "lìkè",
+      "uz": "darhol"
+     },
+     "note": "马上 og'zaki, 立刻 esa yozma nutqda ko'proq."
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我家离学校很近。",
+     "pinyin": "Wǒ jiā lí xuéxiào hěn jìn.",
+     "uz": "Uyim maktabga yaqin."
+    }
+   ],
+   "quiz": {
+    "q": "远 ning antonimi?",
+    "options": [
+     "近",
+     "早",
+     "晚"
+    ],
+    "answer": 0,
+    "why": "远 — uzoq, 近 — yaqin."
+   },
+   "tags": [
+    "AntonimSinonim"
+   ],
+   "scheduled_at": "2027-01-25T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "fanyi-04",
+   "type": "fanyi",
+   "title": "Kelmoq-ketmoq, olmoq-sotmoq",
+   "pairs": [
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "来",
+      "pinyin": "lái",
+      "uz": "kelmoq"
+     },
+     "b": {
+      "hanzi": "去",
+      "pinyin": "qù",
+      "uz": "ketmoq, bormoq"
+     }
+    },
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "买",
+      "pinyin": "mǎi",
+      "uz": "sotib olmoq"
+     },
+     "b": {
+      "hanzi": "卖",
+      "pinyin": "mài",
+      "uz": "sotmoq"
+     }
+    },
+    {
+     "kind": "sin",
+     "a": {
+      "hanzi": "觉得",
+      "pinyin": "juéde",
+      "uz": "deb o'ylamoq"
+     },
+     "b": {
+      "hanzi": "认为",
+      "pinyin": "rènwéi",
+      "uz": "deb hisoblamoq"
+     },
+     "note": "觉得 — yumshoqroq, shaxsiy fikr; 认为 — rasmiyroq."
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我觉得汉语不难。",
+     "pinyin": "Wǒ juéde Hànyǔ bù nán.",
+     "uz": "Menimcha, xitoy tili qiyin emas."
+    }
+   ],
+   "quiz": {
+    "q": "卖 ning antonimi?",
+    "options": [
+     "买",
+     "来",
+     "去"
+    ],
+    "answer": 0,
+    "why": "卖 — sotmoq, 买 — sotib olmoq."
+   },
+   "tags": [
+    "AntonimSinonim"
+   ],
+   "scheduled_at": "2027-02-08T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "fanyi-05",
+   "type": "fanyi",
+   "title": "Oson-qiyin, yaxshi-yomon",
+   "pairs": [
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "难",
+      "pinyin": "nán",
+      "uz": "qiyin"
+     },
+     "b": {
+      "hanzi": "容易",
+      "pinyin": "róngyì",
+      "uz": "oson"
+     }
+    },
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "好",
+      "pinyin": "hǎo",
+      "uz": "yaxshi"
+     },
+     "b": {
+      "hanzi": "坏",
+      "pinyin": "huài",
+      "uz": "yomon, buzuq"
+     }
+    },
+    {
+     "kind": "sin",
+     "a": {
+      "hanzi": "非常",
+      "pinyin": "fēicháng",
+      "uz": "juda"
+     },
+     "b": {
+      "hanzi": "特别",
+      "pinyin": "tèbié",
+      "uz": "juda, ayniqsa"
+     },
+     "note": "特别 \"ayniqsa\" ma'nosida ham keladi."
+    }
+   ],
+   "ex": [
+    {
+     "zh": "汉字不难，很容易！",
+     "pinyin": "Hànzì bù nán, hěn róngyì!",
+     "uz": "Ieroglif qiyin emas, juda oson!"
+    }
+   ],
+   "quiz": {
+    "q": "难 ning antonimi?",
+    "options": [
+     "容易",
+     "坏",
+     "好"
+    ],
+    "answer": 0,
+    "why": "难 — qiyin, 容易 — oson."
+   },
+   "tags": [
+    "AntonimSinonim"
+   ],
+   "scheduled_at": "2027-02-22T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "fanyi-06",
+   "type": "fanyi",
+   "title": "Ochmoq-yopmoq, yuqori-past",
+   "pairs": [
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "开",
+      "pinyin": "kāi",
+      "uz": "ochmoq, yoqmoq"
+     },
+     "b": {
+      "hanzi": "关",
+      "pinyin": "guān",
+      "uz": "yopmoq, o'chirmoq"
+     }
+    },
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "上",
+      "pinyin": "shàng",
+      "uz": "yuqori, chiqmoq"
+     },
+     "b": {
+      "hanzi": "下",
+      "pinyin": "xià",
+      "uz": "past, tushmoq"
+     }
+    },
+    {
+     "kind": "sin",
+     "a": {
+      "hanzi": "帮助",
+      "pinyin": "bāngzhù",
+      "uz": "yordam bermoq"
+     },
+     "b": {
+      "hanzi": "帮忙",
+      "pinyin": "bāngmáng",
+      "uz": "yordam bermoq"
+     },
+     "note": "帮助我 deyiladi, lekin 帮忙 ning orasiga so'z kiradi: 帮我一个忙."
+    }
+   ],
+   "ex": [
+    {
+     "zh": "请关门。",
+     "pinyin": "Qǐng guān mén.",
+     "uz": "Iltimos, eshikni yoping."
+    }
+   ],
+   "quiz": {
+    "q": "开 ning antonimi?",
+    "options": [
+     "关",
+     "上",
+     "来"
+    ],
+    "answer": 0,
+    "why": "开 — ochmoq, 关 — yopmoq."
+   },
+   "tags": [
+    "AntonimSinonim"
+   ],
+   "scheduled_at": "2027-03-08T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "fanyi-07",
+   "type": "fanyi",
+   "title": "Qari-yosh, erkak-ayol",
+   "pairs": [
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "老",
+      "pinyin": "lǎo",
+      "uz": "qari, keksa"
+     },
+     "b": {
+      "hanzi": "年轻",
+      "pinyin": "niánqīng",
+      "uz": "yosh"
+     }
+    },
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "男",
+      "pinyin": "nán",
+      "uz": "erkak"
+     },
+     "b": {
+      "hanzi": "女",
+      "pinyin": "nǚ",
+      "uz": "ayol"
+     }
+    },
+    {
+     "kind": "sin",
+     "a": {
+      "hanzi": "但是",
+      "pinyin": "dànshì",
+      "uz": "lekin"
+     },
+     "b": {
+      "hanzi": "可是",
+      "pinyin": "kěshì",
+      "uz": "lekin"
+     },
+     "note": "可是 og'zaki nutqda ko'proq uchraydi."
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我爷爷老了，可是身体很好。",
+     "pinyin": "Wǒ yéye lǎo le, kěshì shēntǐ hěn hǎo.",
+     "uz": "Bobom qarib qoldi, lekin sog'lig'i yaxshi."
+    }
+   ],
+   "quiz": {
+    "q": "年轻 ning antonimi?",
+    "options": [
+     "老",
+     "小",
+     "新"
+    ],
+    "answer": 0,
+    "why": "年轻 — yosh, 老 — qari."
+   },
+   "tags": [
+    "AntonimSinonim"
+   ],
+   "scheduled_at": "2027-03-22T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "fanyi-08",
+   "type": "fanyi",
+   "title": "Yangi-eski, qimmat-arzon",
+   "pairs": [
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "新",
+      "pinyin": "xīn",
+      "uz": "yangi"
+     },
+     "b": {
+      "hanzi": "旧",
+      "pinyin": "jiù",
+      "uz": "eski"
+     }
+    },
+    {
+     "kind": "ant",
+     "a": {
+      "hanzi": "贵",
+      "pinyin": "guì",
+      "uz": "qimmat"
+     },
+     "b": {
+      "hanzi": "便宜",
+      "pinyin": "piányi",
+      "uz": "arzon"
+     }
+    },
+    {
+     "kind": "sin",
+     "a": {
+      "hanzi": "一起",
+      "pinyin": "yìqǐ",
+      "uz": "birga"
+     },
+     "b": {
+      "hanzi": "一块儿",
+      "pinyin": "yíkuàir",
+      "uz": "birga"
+     },
+     "note": "一块儿 — og'zaki, ayniqsa Xitoy shimolida."
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这个手机很贵，那个很便宜。",
+     "pinyin": "Zhège shǒujī hěn guì, nàge hěn piányi.",
+     "uz": "Bu telefon qimmat, unisi arzon."
+    }
+   ],
+   "quiz": {
+    "q": "便宜 ning antonimi?",
+    "options": [
+     "贵",
+     "新",
+     "旧"
+    ],
+    "answer": 0,
+    "why": "便宜 — arzon, 贵 — qimmat."
+   },
+   "tags": [
+    "AntonimSinonim"
+   ],
+   "scheduled_at": "2027-04-05T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

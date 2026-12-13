@@ -1,0 +1,475 @@
+{
+ "version": 1,
+ "about": "📏 O'lchov so'zlari (量词) — ikki haftada bir, juma 16:30.",
+ "posts": [
+  {
+   "id": "liangci-01",
+   "type": "liangci",
+   "mw": "个",
+   "pinyin": "ge",
+   "uz": "eng umumiy o'lchov so'zi",
+   "use": "Odamlar va ko'plab narsalar uchun. Qaysi o'lchov so'zini bilmasangiz, ko'pincha 个 ishlaydi — lekin har doim emas.",
+   "nouns": [
+    {
+     "hanzi": "人",
+     "pinyin": "rén",
+     "uz": "odam"
+    },
+    {
+     "hanzi": "苹果",
+     "pinyin": "píngguǒ",
+     "uz": "olma"
+    },
+    {
+     "hanzi": "问题",
+     "pinyin": "wèntí",
+     "uz": "savol"
+    },
+    {
+     "hanzi": "朋友",
+     "pinyin": "péngyou",
+     "uz": "do'st"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我有三个朋友。",
+     "pinyin": "Wǒ yǒu sān ge péngyou.",
+     "uz": "Mening uchta do'stim bor."
+    }
+   ],
+   "mistake": {
+    "wrong": "一个书",
+    "right": "一本书",
+    "why": "Kitob uchun 本 ishlatiladi, 个 emas."
+   },
+   "tip": "个 odatda yengil ohangsiz \"ge\" deb o'qiladi.",
+   "quiz": {
+    "q": "三___人",
+    "options": [
+     "个",
+     "本",
+     "张"
+    ],
+    "answer": 0,
+    "why": "Odamlar uchun — 个: 三个人."
+   },
+   "tags": [
+    "OlchovSozlari"
+   ],
+   "scheduled_at": "2026-12-25T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "liangci-02",
+   "type": "liangci",
+   "mw": "本",
+   "pinyin": "běn",
+   "uz": "kitobsimon narsalar",
+   "use": "Kitob, lug'at, jurnal, daftar — varaqlanadigan narsalar uchun.",
+   "nouns": [
+    {
+     "hanzi": "书",
+     "pinyin": "shū",
+     "uz": "kitob"
+    },
+    {
+     "hanzi": "词典",
+     "pinyin": "cídiǎn",
+     "uz": "lug'at"
+    },
+    {
+     "hanzi": "杂志",
+     "pinyin": "zázhì",
+     "uz": "jurnal"
+    },
+    {
+     "hanzi": "本子",
+     "pinyin": "běnzi",
+     "uz": "daftar"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这本书很有意思。",
+     "pinyin": "Zhè běn shū hěn yǒu yìsi.",
+     "uz": "Bu kitob juda qiziq."
+    }
+   ],
+   "mistake": {
+    "wrong": "一张书",
+    "right": "一本书",
+    "why": "张 — bitta varaq uchun. Kitob — bir nechta varaq, shuning uchun 本."
+   },
+   "tip": "本 — 木 (daraxt) ning ildizi. Kitob ham qog'oz, ya'ni daraxtdan.",
+   "quiz": {
+    "q": "两___词典",
+    "options": [
+     "本",
+     "张",
+     "条"
+    ],
+    "answer": 0,
+    "why": "Lug'at ham kitob — 本."
+   },
+   "tags": [
+    "OlchovSozlari"
+   ],
+   "scheduled_at": "2027-01-08T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "liangci-03",
+   "type": "liangci",
+   "mw": "张",
+   "pinyin": "zhāng",
+   "uz": "tekis yuzali narsalar",
+   "use": "Qog'oz, chipta, surat, stol, karavot — yassi yuzasi bor narsalar uchun.",
+   "nouns": [
+    {
+     "hanzi": "纸",
+     "pinyin": "zhǐ",
+     "uz": "qog'oz"
+    },
+    {
+     "hanzi": "票",
+     "pinyin": "piào",
+     "uz": "chipta"
+    },
+    {
+     "hanzi": "照片",
+     "pinyin": "zhàopiàn",
+     "uz": "surat"
+    },
+    {
+     "hanzi": "桌子",
+     "pinyin": "zhuōzi",
+     "uz": "stol"
+    },
+    {
+     "hanzi": "床",
+     "pinyin": "chuáng",
+     "uz": "karavot"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我买了两张票。",
+     "pinyin": "Wǒ mǎi le liǎng zhāng piào.",
+     "uz": "Men ikkita chipta sotib oldim."
+    }
+   ],
+   "mistake": {
+    "wrong": "一个票",
+    "right": "一张票",
+    "why": "Chipta — yassi qog'oz, shuning uchun 张."
+   },
+   "tip": "张 — \"yoymoq\". Yoyib qo'yiladigan narsalar uchun.",
+   "quiz": {
+    "q": "一___照片",
+    "options": [
+     "张",
+     "本",
+     "个"
+    ],
+    "answer": 0,
+    "why": "Surat — yassi narsa, 张."
+   },
+   "tags": [
+    "OlchovSozlari"
+   ],
+   "scheduled_at": "2027-01-22T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "liangci-04",
+   "type": "liangci",
+   "mw": "只",
+   "pinyin": "zhī",
+   "uz": "hayvonlar; juftning bittasi",
+   "use": "Mayda va o'rtacha hayvonlar, qushlar uchun. Juft a'zolardan bittasi uchun ham: 一只手 — bitta qo'l.",
+   "nouns": [
+    {
+     "hanzi": "猫",
+     "pinyin": "māo",
+     "uz": "mushuk"
+    },
+    {
+     "hanzi": "狗",
+     "pinyin": "gǒu",
+     "uz": "it"
+    },
+    {
+     "hanzi": "鸟",
+     "pinyin": "niǎo",
+     "uz": "qush"
+    },
+    {
+     "hanzi": "手",
+     "pinyin": "shǒu",
+     "uz": "qo'l (bittasi)"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我家有一只小狗。",
+     "pinyin": "Wǒ jiā yǒu yì zhī xiǎo gǒu.",
+     "uz": "Uyimizda bitta kuchukcha bor."
+    }
+   ],
+   "mistake": {
+    "wrong": "一个狗",
+    "right": "一只狗",
+    "why": "Hayvonlar uchun 只 ishlatiladi."
+   },
+   "tip": "Ot uchun esa 匹: 一匹马.",
+   "quiz": {
+    "q": "两___猫",
+    "options": [
+     "只",
+     "个",
+     "条"
+    ],
+    "answer": 0,
+    "why": "Mushuk — hayvon, 只."
+   },
+   "tags": [
+    "OlchovSozlari"
+   ],
+   "scheduled_at": "2027-02-05T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "liangci-05",
+   "type": "liangci",
+   "mw": "条",
+   "pinyin": "tiáo",
+   "uz": "uzun va ingichka narsalar",
+   "use": "Daryo, yo'l, baliq, shim, ilon — uzunchoq narsalar uchun.",
+   "nouns": [
+    {
+     "hanzi": "河",
+     "pinyin": "hé",
+     "uz": "daryo"
+    },
+    {
+     "hanzi": "路",
+     "pinyin": "lù",
+     "uz": "yo'l"
+    },
+    {
+     "hanzi": "鱼",
+     "pinyin": "yú",
+     "uz": "baliq"
+    },
+    {
+     "hanzi": "裤子",
+     "pinyin": "kùzi",
+     "uz": "shim"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这条路很长。",
+     "pinyin": "Zhè tiáo lù hěn cháng.",
+     "uz": "Bu yo'l juda uzun."
+    }
+   ],
+   "mistake": {
+    "wrong": "一个鱼",
+    "right": "一条鱼",
+    "why": "Baliq uzunchoq — 条."
+   },
+   "tip": "Uzun va egiluvchan bo'lsa — 条.",
+   "quiz": {
+    "q": "一___裤子",
+    "options": [
+     "条",
+     "件",
+     "张"
+    ],
+    "answer": 0,
+    "why": "Shim uzunchoq kiyim — 条. Ko'ylak esa 件."
+   },
+   "tags": [
+    "OlchovSozlari"
+   ],
+   "scheduled_at": "2027-02-19T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "liangci-06",
+   "type": "liangci",
+   "mw": "杯",
+   "pinyin": "bēi",
+   "uz": "stakan, piyola",
+   "use": "Ichimliklar idishi bilan sanaladi: bir piyola choy, bir stakan suv.",
+   "nouns": [
+    {
+     "hanzi": "茶",
+     "pinyin": "chá",
+     "uz": "choy"
+    },
+    {
+     "hanzi": "水",
+     "pinyin": "shuǐ",
+     "uz": "suv"
+    },
+    {
+     "hanzi": "咖啡",
+     "pinyin": "kāfēi",
+     "uz": "qahva"
+    },
+    {
+     "hanzi": "牛奶",
+     "pinyin": "niúnǎi",
+     "uz": "sut"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "请给我一杯茶。",
+     "pinyin": "Qǐng gěi wǒ yì bēi chá.",
+     "uz": "Menga bir piyola choy bering."
+    }
+   ],
+   "mistake": {
+    "wrong": "一个茶",
+    "right": "一杯茶",
+    "why": "Suyuqlikni sanab bo'lmaydi — u idish bilan o'lchanadi."
+   },
+   "tip": "杯子 — stakan. 杯 — o'lchov so'zi.",
+   "quiz": {
+    "q": "两___咖啡",
+    "options": [
+     "杯",
+     "个",
+     "只"
+    ],
+    "answer": 0,
+    "why": "Qahva piyola bilan o'lchanadi — 杯."
+   },
+   "tags": [
+    "OlchovSozlari"
+   ],
+   "scheduled_at": "2027-03-05T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "liangci-07",
+   "type": "liangci",
+   "mw": "件",
+   "pinyin": "jiàn",
+   "uz": "ustki kiyim; ish, voqea",
+   "use": "Ko'ylak, kurtka kabi ustki kiyimlar, shuningdek ish, voqea va sovg'a uchun.",
+   "nouns": [
+    {
+     "hanzi": "衣服",
+     "pinyin": "yīfu",
+     "uz": "kiyim"
+    },
+    {
+     "hanzi": "衬衫",
+     "pinyin": "chènshān",
+     "uz": "ko'ylak"
+    },
+    {
+     "hanzi": "事",
+     "pinyin": "shì",
+     "uz": "ish, voqea"
+    },
+    {
+     "hanzi": "礼物",
+     "pinyin": "lǐwù",
+     "uz": "sovg'a"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我有一件事想问你。",
+     "pinyin": "Wǒ yǒu yí jiàn shì xiǎng wèn nǐ.",
+     "uz": "Sizdan bir narsa so'ramoqchi edim."
+    }
+   ],
+   "mistake": {
+    "wrong": "一条衬衫",
+    "right": "一件衬衫",
+    "why": "Ustki kiyim — 件, shim va yubka — 条."
+   },
+   "tip": "Yuqori tana kiyimi — 件, pastki — 条.",
+   "quiz": {
+    "q": "一___事",
+    "options": [
+     "件",
+     "个",
+     "条"
+    ],
+    "answer": 0,
+    "why": "Ish, voqea — 件: 一件事."
+   },
+   "tags": [
+    "OlchovSozlari"
+   ],
+   "scheduled_at": "2027-03-19T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "liangci-08",
+   "type": "liangci",
+   "mw": "双",
+   "pinyin": "shuāng",
+   "uz": "juft",
+   "use": "Ikkitasi birga ishlatiladigan narsalar uchun: poyabzal, paypoq, cho'p.",
+   "nouns": [
+    {
+     "hanzi": "鞋",
+     "pinyin": "xié",
+     "uz": "poyabzal"
+    },
+    {
+     "hanzi": "袜子",
+     "pinyin": "wàzi",
+     "uz": "paypoq"
+    },
+    {
+     "hanzi": "筷子",
+     "pinyin": "kuàizi",
+     "uz": "cho'p (ovqat uchun)"
+    },
+    {
+     "hanzi": "手",
+     "pinyin": "shǒu",
+     "uz": "qo'llar"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我买了一双新鞋。",
+     "pinyin": "Wǒ mǎi le yì shuāng xīn xié.",
+     "uz": "Men bir juft yangi poyabzal sotib oldim."
+    }
+   ],
+   "mistake": {
+    "wrong": "一个筷子",
+    "right": "一双筷子",
+    "why": "Cho'plar juft bo'ladi — 双. Bittasi esa 一根筷子."
+   },
+   "tip": "双 = 又 + 又: ikki qo'l, ya'ni juft.",
+   "quiz": {
+    "q": "一___筷子",
+    "options": [
+     "双",
+     "个",
+     "条"
+    ],
+    "answer": 0,
+    "why": "Cho'p juft holda — 双."
+   },
+   "tags": [
+    "OlchovSozlari"
+   ],
+   "scheduled_at": "2027-04-02T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

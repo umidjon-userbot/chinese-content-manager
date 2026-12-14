@@ -200,6 +200,7 @@ function aboutText(r, isAdmin, bot, CH) {
 • 🏆 Kunlik chellenj natijangiz
 • 📖 Lug'at: xitoycha so'z yoki gap yuboring — pinyin, tarjima, HSK darajasi, misol, yozilishi
 • 💬 Istalgan chatda: <code>@${esc(bot)} 你好</code> — kartochkani do'stingizga yuboring
+• 📕 /xatolar — testlarda xato qilgan savollaringiz daftari; har shanba 5 tasi quiz bo'lib keladi, to'g'ri javob bergani o'chadi
 • 🗂 /mavzu — kanaldagi postlarni mavzu bo'yicha topish (ovqat, oila, sayohat…) yoki <code>/mavzu choy</code>
 <i>Ulanish: Laoshi Zhuli'dagi shaxsiy kodingizni shu botga yuboring (katta-kichik harf farqsiz). Kodingiz bilan boshqa akkaunt kirmoqchi bo'lsa, sizdan tasdiq so'raladi.</i>
 
@@ -218,6 +219,7 @@ function aboutText(r, isAdmin, bot, CH) {
 /about — shu ma'lumot
 /lugat — lug'atdan foydalanish
 /mavzu — postlarni mavzu bo'yicha qidirish
+/xatolar — xatolar daftari (o'quvchi)
 /sessiyalar — o'quvchilar ulanishi (o'qituvchi)
 /davomat — davomat (o'qituvchi)
 /reja — dars rejasi (o'qituvchi)
@@ -265,6 +267,7 @@ async function onMessage(env, m) {
   const text = (m.text || '').trim();
   if (/^\/davomat(@\w+)?\b/.test(text)) return attCmd(env, m);   // guruh chatida ham
   if ((m.chat || {}).type !== 'private') return;
+  if (/^\/xatolar\b/.test(text)) return mistakesCmd(env, m);
   const hm = text.match(/^\/hisobot(?:@\w+)?\s*(\d*)/);
   if (hm) return reportCmd(env, m, hm[1]);
   const rj = text.match(/^\/reja(?:@\w+)?\s*(.*)$/);
@@ -307,11 +310,12 @@ function isOurs(env, u) {
   const old = JSON.parse(env.FORWARD_UPDATES || '[]');
   if (u.inline_query) return true;
   if (u.callback_query) return /^rs:/.test(String(u.callback_query.data || ''));
+  if (u.poll_answer) return true;
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
     if ((m.chat || {}).type !== 'private') return false;
-    if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|hisobot|about|start (help|lugat|about))\b/.test(t)) return true;
+    if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
     return !t.startsWith('/') && CJK.test(t);
   }
@@ -412,6 +416,7 @@ async function onCallback(env, cq) {
   if (/^d[MOgvaAFR]$/.test(act)) { const p = String(cq.data).split(':'); return onAttCb(env, cq, act, p[2], p[3], p.slice(4).join(':')); }
   if (act === 'rL' || act === 'rP') return onRejaCb(env, cq, act, sid, extra);
   if (act === 'hA' || act === 'hT') return onReportCb(env, cq, act, sid, extra);
+  if (act === 'mk') return onMkCb(env, cq, sid, extra === 'y');
   if (act === 'rA' || act === 'rT') { if (!(await teacherOf(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: "Faqat o'qituvchilar uchun", show_alert: true }); return onReja2Cb(env, cq, act, sid, extra); }
   if (act === 'gv') {   // admin: boshqa guruhni ochish
     const t = await teacherOf(env, cq.from.id);
@@ -1397,6 +1402,59 @@ async function weeklyReport(env) {
   }
 }
 
+// ---------- 📕 Xatolar daftari: /xatolar, quiz javobi (poll_answer), kartochka tugmalari (rs:mk) ----------
+function mkRender(m) {
+  const q = m.q || {}, key = m.key || {};
+  const text = String(q.text || '').trim();
+  const head = `📕 ${text}`.slice(0, 290);
+  if (q.type === 'single' && (q.options || []).length >= 2 && key.c != null) {
+    const opts = q.options.map((o) => String(o).slice(0, 100)).slice(0, 10);
+    if (+key.c < opts.length && new Set(opts).size === opts.length)
+      return ['poll', { question: head, options: opts, type: 'quiz', correct_option_id: +key.c, is_anonymous: false, explanation: (m.wrong ? `Testda siz: ${m.wrong}` : '').slice(0, 190) }];
+  }
+  if (q.type === 'tf' && key.c != null) return ['poll', { question: head, options: ["To'g'ri", "Noto'g'ri"], type: 'quiz', is_anonymous: false, correct_option_id: [true, 'true', 1].includes(key.c) ? 0 : 1 }];
+  let right = (key.accepted || []).slice(0, 3).join(', ');
+  if (q.type === 'multi') right = (key.c || []).map((i) => (q.options || [])[+i]).filter(Boolean).join(', ');
+  if (!right) return null;
+  return ['card', { text: `📕 <b>${esc(text)}</b>${m.wrong ? `\n\n❌ Testda siz: ${esc(m.wrong)}` : ''}\n\n✅ To'g'ri javob: <tg-spoiler>${esc(right)}</tg-spoiler>`, parse_mode: 'HTML',
+    reply_markup: { inline_keyboard: [[{ text: '✅ Endi bilaman', callback_data: `rs:mk:${m.id}:y` }, { text: "🔁 Yana so'rang", callback_data: `rs:mk:${m.id}:n` }]] } }];
+}
+
+async function mistakesCmd(env, m) {
+  const st = (await sbq(env, `student_tg?chat_id=eq.${m.chat.id}&select=student_id&limit=1`) || [])[0];
+  if (!st) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "📕 Xatolar daftari o'quvchilar uchun. Testlarda xato qilgan savollaringiz shu yerga yig'iladi." });
+  const all = await sbq(env, `mistakes?student_id=eq.${encodeURIComponent(st.student_id)}&done=is.false&select=*&order=asked_at.asc.nullsfirst,created_at.asc&limit=40`) || [];
+  if (!all.length) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "📕 Daftaringiz bo'sh — testlarda xato qilgan savollar yo'q yoki hammasini to'g'riladingiz 🎉" });
+  await tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: `📕 <b>Xatolar daftari</b> — ${all.length} ta savol\nHozir ${Math.min(5, all.length)} tasi. To'g'ri javob bergan savol daftardan o'chadi.` });
+  for (const x of all.slice(0, 5)) {
+    const r = mkRender(x);
+    if (!r) { await sbq(env, `mistakes?id=eq.${x.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ done: true }) }); continue; }
+    const res = await tg(env, r[0] === 'poll' ? 'sendPoll' : 'sendMessage', { chat_id: m.chat.id, ...r[1] });
+    const up = { asked_at: new Date().toISOString() };
+    if (r[0] === 'poll' && res.result && res.result.poll) up.poll_id = res.result.poll.id;
+    await sbq(env, `mistakes?id=eq.${x.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(up) });
+  }
+}
+
+async function onPollAnswer(env, pa) {
+  const m = (await sbq(env, `mistakes?poll_id=eq.${encodeURIComponent(pa.poll_id)}&select=id,q,key,right_count,wrong_count&limit=1`) || [])[0];
+  if (!m) return;
+  const r = mkRender({ ...m, wrong: '' });
+  const ok = r && r[0] === 'poll' && (pa.option_ids || [])[0] === r[1].correct_option_id;
+  await sbq(env, `mistakes?id=eq.${m.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify(ok ? { right_count: m.right_count + 1, done: true } : { wrong_count: m.wrong_count + 1 }) });
+}
+
+async function onMkCb(env, cq, id, yes) {
+  const st = (await sbq(env, `student_tg?chat_id=eq.${cq.from.id}&select=student_id&limit=1`) || [])[0];
+  const m = (await sbq(env, `mistakes?id=eq.${+id}&select=id,student_id,right_count,wrong_count&limit=1`) || [])[0];
+  if (!st || !m || m.student_id !== st.student_id) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Eskirgan', show_alert: true });
+  await sbq(env, `mistakes?id=eq.${m.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify(yes ? { right_count: m.right_count + 1, done: true } : { wrong_count: m.wrong_count + 1 }) });
+  await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: yes ? "✅ Daftardan o'chirildi" : '🔁 Keyingi hafta yana so\'raladi' });
+  if (cq.message) await tg(env, 'editMessageReplyMarkup', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [] } });
+}
+
 let NAME = null;
 async function botName(env) {
   if (NAME) return NAME;
@@ -1426,6 +1484,7 @@ export default {
       try {
         if (u && u.inline_query) await onInline(env, u.inline_query);
         else if (u && u.callback_query) await onCallback(env, u.callback_query);
+        else if (u && u.poll_answer) await onPollAnswer(env, u.poll_answer);
         else if (u && u.message) await onMessage(env, u.message);
       } catch (e) { console.log(`xato: ${e.message}`); }
       return new Response('ok');

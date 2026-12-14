@@ -1,0 +1,41 @@
+name: 📕 Xatolar daftari
+
+# Har kuni 22:47 — oxirgi 2 kunlik test natijalaridan xatolar yig'iladi.
+# Shanba 11:23 — har bir o'quvchiga 5 tadan savol (@rest_osbot).
+on:
+  schedule:
+    - cron: '47 17 * * *'
+    - cron: '23 6 * * 6'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "collect (yig'ish) yoki send (yuborish)"
+        type: choice
+        options: [collect, send]
+        default: collect
+      days:
+        description: "collect: necha kunlik natijalar (birinchi marta 120)"
+        default: "2"
+
+concurrency:
+  group: mistakes
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q "pyjwt[crypto]"
+      - name: Ishga tushirish
+        env:
+          FB_SA: ${{ secrets.FB_SA }}
+          HSKX_SERVICE_KEY: ${{ secrets.HSKX_SERVICE_KEY }}
+          REST_BOT_TOKEN: ${{ secrets.REST_BOT_TOKEN }}
+        run: |
+          MODE="${{ inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "23 6 * * 6" ]; then MODE=send; else MODE=collect; fi
+          fi
+          python3 scripts/mistakes.py $MODE --days "${{ inputs.days || '2' }}"

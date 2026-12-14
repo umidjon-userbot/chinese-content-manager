@@ -1,7 +1,16 @@
 {
  "files": [
   "dialogs.json",
-  "farq.json"
+  "farq.json",
+  "bushou.json",
+  "fanyi.json",
+  "komiks.json",
+  "liangci.json",
+  "mnemonika.json",
+  "mundarija.json",
+  "ohang.json",
+  "xato.json",
+  "yizi.json"
  ],
  "about": "Seriya fayllari ro'yxati (sayt uchun). Yangi seriya qo'shilsa, shu yerga ham yozing."
 }

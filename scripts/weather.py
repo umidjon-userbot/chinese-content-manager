@@ -171,6 +171,11 @@ def aqi_label(v):
     return "严重污染", ["yán", "zhòng", "wū", "rǎn"], "juda xavfli"
 
 
+def aqi_color(v):
+    return next(c for lim, c in ((50, (46, 160, 67)), (100, (196, 150, 0)), (150, (230, 120, 20)),
+                                 (200, (215, 38, 30)), (300, (150, 40, 120)), (10 ** 9, (110, 20, 40))) if v <= lim)
+
+
 def fetch_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "xiaogou-hsk-channel/1.0"})
     return json.loads(urllib.request.urlopen(req, timeout=30).read())
@@ -270,7 +275,7 @@ def card(rows, day, out, extra=None):
     from PIL import Image, ImageDraw
     extra = extra or {}
     lunar = lunar_info(day)
-    W, ROW = 1080, 106
+    W, ROW = 1080, 98
     H = 2400   # vaqtincha; oxirida kesiladi
     img = Image.new("RGB", (W, H), WHITE)
     d = ImageDraw.Draw(img)
@@ -285,42 +290,60 @@ def card(rows, day, out, extra=None):
     ruby(d, 210, 22, title, 62, 24, fill=WHITE, py_fill=(255, 220, 215))
     d.text((W - 40 - d.textlength(CHANNEL, font=font("py", 30)), 140), CHANNEL, font=font("py", 30), fill=WHITE)
     # Doggy (Toshkent bugungi holati)
-    dog = Image.open(doggy_image(rows[0][0]["state"])).convert("RGB").resize((205, 205), Image.LANCZOS)
-    img.paste(dog, (W - 245, 200))
+    dog = Image.open(doggy_image(rows[0][0]["state"])).convert("RGB").resize((170, 170), Image.LANCZOS)
+    img.paste(dog, (W - 215, 196))
     # Sana: 12月14日 星期一
     date = num_ruby(day.month) + [("月", "yuè")] + num_ruby(day.day) + [("日", "rì")] + [(" ", " ")] \
         + [("星", "xīng"), ("期", "qī"), WEEK[day.weekday()]]
     ruby(d, 50, 210, date, 44, 22)
     d.text((52, 300), f"{day.day}-{UZ_MONTH[day.month - 1]}", font=font("py", 24), fill=SOFT)
-    y = 350
-    # 🏮 农历 va 春节还有N天
+    y = 372
+
+    # ── Uchta plitka: 🏮 oy kalendari · 😷 havo sifati · 💴 kurs ──
+    tiles = []
     if lunar:
         lr, left = lunar
-        w = ruby(d, 50, y, lr, 30, 17, fill=INK)
-        cd = [("春", "chūn"), ("节", "jié"), ("还", "hái"), ("有", "yǒu")] + num_ruby(left) + [("天", "tiān")]
-        ruby(d, 50 + w + 30, y, cd, 30, 17, fill=RED)
-        d.text((52, y + 62), f"Xitoy oy kalendari · Bahor bayramigacha {left} kun", font=font("py", 22), fill=SOFT)
-        y += 100
-    # 😷 havo sifati
+        tiles.append(("Oy kalendari", [(lr, INK), ([("春", "chūn"), ("节", "jié"), ("还", "hái"), ("有", "yǒu")]
+                                                  + num_ruby(left) + [("天", "tiān")], RED)],
+                      f"Bahor bayramigacha {left} kun", None))
     if "aqi" in extra:
         zh, syl, uz = aqi_label(extra["aqi"])
-        w = ruby(d, 50, y, [("空", "kōng"), ("气", "qì"), ("质", "zhì"), ("量", "liàng"), ("：", "")], 30, 17)
-        ruby(d, 50 + w, y, list(zip(zh, syl)), 30, 17, fill=RED)
-        d.text((52, y + 62), f"Toshkent havosi: {uz} (AQI {extra['aqi']})", font=font("py", 22), fill=SOFT)
-        y += 100
-    # 💴 yuan kursi
+        tiles.append(("Havo sifati · Toshkent", [([("空", "kōng"), ("气", "qì"), ("质", "zhì"), ("量", "liàng")], INK),
+                                                 (list(zip(zh, syl)), aqi_color(extra["aqi"]))],
+                      f"{uz} · AQI {extra['aqi']}", aqi_color(extra["aqi"])))
     if "cny" in extra:
-        w = ruby(d, 50, y, [("一", "yī"), ("人", "rén"), ("民", "mín"), ("币", "bì"), ("=", "")], 30, 17)
-        t = f"{som(extra['cny'])} "
-        d.text((50 + w + 6, y + 18), t, font=font("py", 34), fill=INK)
-        ruby(d, 50 + w + 6 + d.textlength(t, font=font("py", 34)), y, [("苏", "sū"), ("姆", "mǔ")], 30, 17)
-        d.text((52, y + 62), f"1 yuan = {som(extra['cny'])} so'm (Markaziy bank kursi)", font=font("py", 22), fill=SOFT)
-        y += 100
-    # 🧥 nima kiyamiz
+        tiles.append(("Yuan kursi", [([("一", "yī"), ("人", "rén"), ("民", "mín"), ("币", "bì"), ("=", "")], INK),
+                                     (None, som(extra["cny"]))],
+                      f"1 yuan = {som(extra['cny'])} so'm", None))
+    if tiles:
+        n, gap = len(tiles), 18
+        tw = (W - 80 - gap * (n - 1)) / n
+        for i, (head, lines_, foot, accent) in enumerate(tiles):
+            x0 = 40 + i * (tw + gap)
+            d.rounded_rectangle([x0, y, x0 + tw, y + 225], radius=22, fill=(248, 246, 245))
+            d.rounded_rectangle([x0, y, x0 + 8, y + 225], radius=4, fill=accent or RED)
+            d.text((x0 + 26, y + 16), head, font=font("py", 20), fill=SOFT)
+            yy = y + 48
+            for content, color in lines_:
+                if content is None:       # katta raqam + 苏姆 (so'm)
+                    fb = font("py", 40)
+                    d.text((x0 + 24, yy + 6), color, font=fb, fill=INK)
+                    ruby(d, x0 + 30 + d.textlength(color, font=fb), yy - 6, [("苏", "sū"), ("姆", "mǔ")], 27, 15, gap=2)
+                    yy += 60
+                    continue
+                size = 27 if len(content) <= 7 else 22
+                ruby(d, x0 + 22, yy, content, size, 15, fill=color, gap=2)
+                yy += size + 44
+            d.text((x0 + 26, y + 192), foot, font=font("py", 19), fill=SOFT)
+        y += 250
+
+    # ── 🧥 Nima kiyamiz ──
     cl, cl_uz, _, _ = clothes(rows[0][0])
     d.rounded_rectangle([40, y, W - 40, y + 135], radius=24, fill=(253, 238, 236))
-    ruby(d, 70, y + 12, cl, 40, 20, fill=RED)
-    d.text((72, y + 94), cl_uz, font=font("py", 24), fill=INK)
+    d.text((70, y + 14), "Bugun nima kiyamiz?", font=font("py", 20), fill=SOFT)
+    ruby(d, 70, y + 40, cl, 36, 18, fill=RED)
+    w = d.textlength(cl_uz, font=font("py", 24))
+    d.text((W - 70 - w, y + 75), cl_uz, font=font("py", 24), fill=INK)
     y += 160
     # Ustun sarlavhalari: 今天 / 明天
     xc, xt, xm = 50, 400, 720
@@ -333,13 +356,16 @@ def card(rows, day, out, extra=None):
     for i, (c, days) in enumerate(zip(CITIES, rows)):
         y = top + i * ROW
         if i % 2:
-            d.rectangle([40, y - 6, W - 40, y + ROW - 8], fill=(250, 245, 244))
+            d.rounded_rectangle([40, y - 6, W - 40, y + ROW - 8], radius=14, fill=(250, 246, 245))
         ruby(d, xc, y, list(zip(c[0], c[1])), 34, 17)
         d.text((xc + 2, y + 70), c[2], font=font("py", 18), fill=SOFT)
         for x, r in ((xt, days[0]), (xm, days[1])):
             ruby(d, x, y, list(zip(r["zh"], r["syl"])), 34, 17, fill=RED)
-            t = f"{r['max']}° / {r['min']}°"
-            d.text((x + 290 - d.textlength(t, font=fpy), y + 28), t, font=fpy, fill=INK)
+            hi, lo = f"{r['max']}°", f" / {r['min']}°"
+            fl = font("py", 26)
+            wl = d.textlength(lo, font=fl)
+            d.text((x + 290 - wl, y + 33), lo, font=fl, fill=SOFT)
+            d.text((x + 290 - wl - d.textlength(hi, font=fpy), y + 26), hi, font=fpy, fill=INK)
     H = top + ROW * len(rows) + 60
     img = img.crop((0, 0, W, H))
     d = ImageDraw.Draw(img)

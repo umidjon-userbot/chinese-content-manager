@@ -4,7 +4,7 @@ import {
   resetToServer, clearLocal, getPost, upsertPost, deletePost, exportPayload, backupPayload,
   restoreBackup, applyPublished, seriesPosts,
 } from './storage.js';
-import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength } from './formatter.js';
+import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength, seriesTitle } from './formatter.js';
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import * as U from './utils.js';
@@ -1048,7 +1048,7 @@ function renderCalendarView(el) {
 
 function seriesLabel(p) {
   if (p.type === 'dialog') return `HSK ${p.hsk_level} · ${p.lesson}-dars · ${p.text_number}-matn`;
-  return (p.words || []).map((w) => w.hanzi).join(' · ');
+  return seriesTitle(p);
 }
 
 function renderSeries(el, arg) {

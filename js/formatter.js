@@ -21,6 +21,15 @@ export const TYPES = {
 export const SERIES_TYPES = {
   dialog: { emoji: '💬', zh: '每日对话', uz: 'Kunlik dialog' },
   farq:   { emoji: '🤔', zh: '有什么区别', uz: 'Farqi nima?' },
+  xato:      { emoji: '❌', zh: '常见错误', uz: "O'zbeklar ko'p qiladigan xato" },
+  bushou:    { emoji: '🔤', zh: '部首', uz: 'Ieroglif kaliti' },
+  ohang:     { emoji: '🎧', zh: '声调练习', uz: 'Ohang mashqi' },
+  liangci:   { emoji: '📏', zh: '量词', uz: "O'lchov so'zlari" },
+  yizi:      { emoji: '🀄', zh: '一字多词', uz: "Bir ieroglif, ko'p so'z" },
+  mnemonika: { emoji: '🧠', zh: '汉字故事', uz: 'Ieroglif hikoyasi' },
+  fanyi:     { emoji: '↔️', zh: '反义词·近义词', uz: 'Antonim va sinonim' },
+  komiks:    { emoji: '🐶', zh: '狗狗漫画', uz: 'Doggy komiksi' },
+  toc:       { emoji: '📚', zh: '目录', uz: 'Kanal mundarijasi' },
 };
 
 export const STATUSES = ['Draft', 'Approved', 'Scheduled', 'Published', 'Failed'];
@@ -105,9 +114,122 @@ function formatFarq(p) {
   return L.join('\n');
 }
 
+// ---------- Yangi seriyalar — scripts/publish.py dagi format_* bilan bir xil bo'lishi shart ----------
+const sHead = (p) => { const t = SERIES_TYPES[p.type]; return `${t.emoji} <b>${tgEscape(t.zh)} | ${tgEscape(t.uz)}</b>`; };
+const sWord = (w, lead = '▫️') => {
+  const e = tgEscape;
+  let s = `${lead} <b>${e(w.hanzi || w.zh || '')}</b> <i>${e(w.pinyin || '')}</i>`;
+  return w.uz ? `${s} — ${e(w.uz)}` : s;
+};
+const sSent = (x, lead = '✏️') => {
+  const e = tgEscape; const o = [`${lead} ${e(x.zh || '')}`];
+  if (x.pinyin) o.push(`<i>${e(x.pinyin)}</i>`);
+  if (x.uz) o.push(`🇺🇿 ${e(x.uz)}`);
+  return o;
+};
+const sTail = (p) => {
+  const L = [];
+  if (p.tip) L.push('', `💡 <b>Eslab qoling:</b> ${tgEscape(p.tip)}`);
+  if (p.quiz) L.push('', "🧠 Pastdagi testda o'zingizni sinang!");
+  const tags = (p.tags || []).map((t) => '#' + hashtag(t)).join(' ');
+  return tags ? [...L, '', tags] : L;
+};
+const SERIES_FMT = {
+  xato(p) {
+    const e = tgEscape; const w = p.wrong || {}; const r = p.right || {};
+    const L = [sHead(p), ''];
+    if (p.title) L.push(`<b>${e(p.title)}</b>`, '');
+    L.push(`❌ ${e(w.zh)}`, `<i>${e(w.pinyin || '')}</i>`, '', `✅ ${e(r.zh)}`, `<i>${e(r.pinyin || '')}</i>`);
+    if (r.uz) L.push(`🇺🇿 ${e(r.uz)}`);
+    if (p.why) L.push('', `📌 <b>Nega?</b> ${e(p.why)}`);
+    if (p.more) { L.push('', "✏️ <b>Yana misollar:</b>"); p.more.forEach((x) => L.push(...sSent(x, '▫️'))); }
+    return [...L, ...sTail(p)].join('\n');
+  },
+  bushou(p) {
+    const e = tgEscape;
+    const L = [sHead(p), '', `<b>${e(p.radical)}</b>  ${e(p.name_zh || '')} <i>${e(p.pinyin || '')}</i>`];
+    if (p.from) L.push(`🌱 Kelib chiqishi: ${e(p.from)}`);
+    if (p.meaning) L.push(`📖 Ma'nosi: ${e(p.meaning)}`);
+    if (p.note) L.push('', e(p.note));
+    if (p.words) L.push('', '🔎 <b>Shu kalitli ierogliflar:</b>', ...p.words.map((w) => sWord(w)));
+    return [...L, ...sTail(p)].join('\n');
+  },
+  mnemonika(p) {
+    const e = tgEscape;
+    const L = [sHead(p), '', `<b>${e(p.char)}</b> <i>${e(p.pinyin || '')}</i> — ${e(p.uz || '')}`, ''];
+    if ((p.parts || []).length) L.push('🧩 ' + p.parts.map((x) => `${e(x.part)} (${e(x.uz || '')})`).join(' + ') + ` = <b>${e(p.char)}</b>`);
+    if (p.story) L.push('', `📖 ${e(p.story)}`);
+    if (p.words) L.push('', "✏️ <b>So'zlarda:</b>", ...p.words.map((w) => sWord(w)));
+    return [...L, ...sTail(p)].join('\n');
+  },
+  yizi(p) {
+    const e = tgEscape;
+    const L = [sHead(p), '', `<b>${e(p.char)}</b> <i>${e(p.pinyin || '')}</i> — ${e(p.uz || '')}`];
+    if (p.note) L.push(e(p.note));
+    if (p.words) L.push('', `🌳 <b>${e(p.char)} + ? =</b>`, ...p.words.map((w) => sWord(w)));
+    (p.ex || []).forEach((x) => L.push('', ...sSent(x)));
+    return [...L, ...sTail(p)].join('\n');
+  },
+  ohang(p) {
+    const e = tgEscape; const L = [sHead(p), ''];
+    if (p.title) L.push(`<b>${e(p.title)}</b>`);
+    if (p.intro) L.push(e(p.intro));
+    (p.pairs || []).forEach((x) => L.push('', sWord(x.a || {}, '🔹'), sWord(x.b || {}, '🔸')));
+    L.push('', "🔊 Pastdagi audioda juftliklar o'qiladi. Eng oxirida bitta so'z yana aytiladi — qaysi biri ekanini testda toping!");
+    return [...L, ...sTail(p)].join('\n');
+  },
+  liangci(p) {
+    const e = tgEscape;
+    const L = [sHead(p), '', `<b>${e(p.mw)}</b> <i>${e(p.pinyin || '')}</i> — ${e(p.uz || '')}`];
+    if (p.use) L.push(`📌 ${e(p.use)}`);
+    if (p.nouns) L.push('', `📦 <b>${e(p.mw)} bilan sanaladi:</b>`, ...p.nouns.map((w) => sWord(w)));
+    (p.ex || []).forEach((x) => L.push('', ...sSent(x)));
+    const m = p.mistake || {};
+    if (Object.keys(m).length) {
+      L.push('', "⚠️ <b>Ko'p uchraydigan xato</b>", `❌ ${e(m.wrong)}`, `✅ ${e(m.right)}`);
+      if (m.why) L.push(`💬 ${e(m.why)}`);
+    }
+    return [...L, ...sTail(p)].join('\n');
+  },
+  fanyi(p) {
+    const e = tgEscape; const L = [sHead(p)];
+    if (p.title) L.push('', `<b>${e(p.title)}</b>`);
+    (p.pairs || []).forEach((x) => {
+      const a = x.a || {}; const b = x.b || {};
+      const sign = x.kind === 'ant' ? '⇄ <b>antonim</b>' : '≈ <b>sinonim</b>';
+      L.push('', `${e(a.hanzi)} ${sign} ${e(b.hanzi)}`, sWord(a), sWord(b));
+      if (x.note) L.push(`📌 ${e(x.note)}`);
+    });
+    (p.ex || []).forEach((x) => L.push('', ...sSent(x)));
+    return [...L, ...sTail(p)].join('\n');
+  },
+  komiks(p) {
+    const e = tgEscape;
+    const L = [sHead(p), '', `<b>《${e(p.title_zh)}》</b> <i>${e(p.title_pinyin || '')}</i>`];
+    if (p.title_uz) L.push(`🇺🇿 ${e(p.title_uz)}`);
+    (p.panels || []).forEach((x, i) => { L.push('', `${i + 1}️⃣ ${e(x.zh)}`); if (x.uz) L.push(`🇺🇿 ${e(x.uz)}`); });
+    if (p.vocab) L.push('', "📚 <b>Lug'at:</b>", ...p.vocab.map((w) => sWord(w)));
+    return [...L, ...sTail(p)].join('\n');
+  },
+  toc(p) {
+    const e = tgEscape; const L = [sHead(p), ''];
+    if (p.intro) L.push(e(p.intro), '');
+    (p.items || []).forEach((x) => { L.push(`${x.emoji || '▫️'} <b>${e(x.title)}</b> — #${hashtag(x.tag)}`); if (x.when) L.push(`<i>${e(x.when)}</i>`); });
+    if (p.outro) L.push('', e(p.outro));
+    return L.join('\n');
+  },
+};
+
+/** Seriya postining qisqa nomi (ro'yxatlar uchun) — publish.py post_title bilan bir xil */
+export function seriesTitle(p) {
+  return p.hanzi || p.lesson_title || p.char || p.radical || p.mw || p.title_zh || p.title
+    || (p.words || []).map((w) => w.hanzi || '').join(' · ') || (SERIES_TYPES[p.type] || {}).uz || '';
+}
+
 function formatBody(p) {
   if (p.type === 'dialog' && p.lines) return formatDialog(p);
   if (p.type === 'farq' && p.words) return formatFarq(p);
+  if (SERIES_FMT[p.type]) return SERIES_FMT[p.type](p);
   if (p.text_override && String(p.text_override).trim()) return String(p.text_override).trim();
   const t = TYPES[p.type] || TYPES.vocabulary;
   const emoji = String(p.emoji || '').trim() || t.emoji;

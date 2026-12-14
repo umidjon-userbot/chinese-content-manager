@@ -125,7 +125,7 @@ export function seriesPosts() {
     if (pub) status = 'Published';
     else if (p.scheduled_at && now - Date.parse(p.scheduled_at) > 12 * 3600 * 1000) status = 'Skipped';
     return { ...p, status, published_at: pub ? (pub.sent_at || pub.published_at) : undefined,
-      hanzi: p.type === 'dialog' ? (p.lesson_title || '') : (p.words || []).map((w) => w.hanzi).join(' · ') };
+      hanzi: p.type === 'dialog' ? (p.lesson_title || '') : p.type === 'farq' ? (p.words || []).map((w) => w.hanzi).join(' · ') : undefined };
   });
 }
 
@@ -283,6 +283,14 @@ export function deletePost(id) {
     const del = deletedIds(); del.add(id); lsSet(K_DELETED, JSON.stringify([...del]));
   }
   persist();
+}
+
+/** GitHub'ga to'g'ridan-to'g'ri saqlangandan keyin: brauzerdagi nusxa = repo'dagi nusxa */
+export function markSaved(payload) {
+  state.server.posts = clone(payload.posts);
+  state.server.meta = clone(payload);
+  lsSet(K_PRISTINE, norm(state.posts));
+  lsDel(K_DELETED);
 }
 
 export function exportPayload() {

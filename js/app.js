@@ -2,9 +2,10 @@
 import {
   state, loadSettings, saveSettings, loadServer, initPosts, persist, isDirty, diffSummary,
   resetToServer, clearLocal, getPost, upsertPost, deletePost, exportPayload, backupPayload,
-  restoreBackup, applyPublished, seriesPosts,
+  restoreBackup, applyPublished, seriesPosts, markSaved,
 } from './storage.js';
-import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength, seriesTitle } from './formatter.js';
+import { getGh, setGh, clearGh, hasGh, testGh, readJSON as ghRead, writeFile as ghWrite, updateJSON as ghUpdate, dispatch as ghDispatch, actionsUrl } from './github.js';
+import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength, seriesTitle, TARIX_STATUS } from './formatter.js';
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import * as U from './utils.js';
@@ -1120,6 +1121,12 @@ function renderSeriesItem(el, p) {
         <p><b>${U.esc(quiz.q)}</b></p>
         <ol>${quiz.options.map((o, i) => `<li>${U.esc(o)}${i === quiz.answer ? ' ✅' : ''}</li>`).join('')}</ol>
         <p class="muted small">${U.esc(quiz.why || '')}</p>` : ''}
+      ${p.type === 'tarix' ? (() => { const [em, nm] = TARIX_STATUS[p.trust] || TARIX_STATUS.taxmin; return `
+      <h3 class="mt">🔒 Faqat admin uchun</h3>
+      <p><b>${em} ${U.esc(nm)}</b>${p.trust_note ? ` — ${U.esc(p.trust_note)}` : ''}</p>
+      ${p.note_admin ? `<p class="muted small">📝 ${U.esc(p.note_admin)}</p>` : ''}
+      <ol class="small">${(p.sources || []).map((u) => `<li><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u.replace(/^https?:\/\//, '').slice(0, 70))}</a></li>`).join('')}</ol>
+      <p class="muted small">Manbalar kanalga chiqmaydi.</p>`; })() : ''}
       <p class="muted small mt">O'zgartirish kerak bo'lsa: <code>data/series/${U.esc(p._series)}.json</code> faylida, <code>${U.esc(p.id)}</code> postini tahrirlang.</p>
     </div>
     <aside class="preview-col">
@@ -1129,6 +1136,100 @@ function renderSeriesItem(el, p) {
       </div>
     </aside>
   </div>`;
+}
+
+/* ---------- 🤖 Bot va ob-havo ---------- */
+
+async function loadBotData() {
+  if (hasGh()) {
+    const [st, up] = await Promise.all([ghRead('data/bot_state.json', {}), ghRead('data/upcoming.json', {})]);
+    return { st: st.data || {}, up: up.data || {}, live: true };
+  }
+  const get = async (p) => { try { const r = await fetch(`${p}?t=${Date.now()}`, { cache: 'no-store' }); return r.ok ? r.json() : {}; } catch { return {}; } };
+  const [st, up] = await Promise.all([get('data/bot_state.json'), get('data/upcoming.json')]);
+  return { st, up, live: false };
+}
+
+async function renderBot(el) {
+  el.innerHTML = `<div class="page-head"><div><h1>Bot va ob-havo <span class="zh">机器人</span></h1>
+    <p class="sub">Telegram botdagi /ertaga, /obhavo_pauza tugmalari bilan bir xil sozlamalar (<code>data/bot_state.json</code>)</p></div></div>
+    <div class="card empty">Yuklanmoqda…</div>`;
+  let d;
+  try { d = await loadBotData(); } catch (e) { el.querySelector('.card').textContent = e.message; return; }
+  const { st, up, live } = d;
+  const cancelled = st.cancelled || {};
+  const days = Object.keys(up.days || {}).sort();
+  const ro = !live;
+  const dis = ro ? 'disabled' : '';
+  const dayName = (k) => (k === U.todayKey() ? 'Bugun' : k === U.addDays(U.todayKey(), 1) ? 'Ertaga' : k);
+  el.innerHTML = `
+  <div class="page-head"><div><h1>Bot va ob-havo <span class="zh">机器人</span></h1>
+    <p class="sub">Botdagi /ertaga, /obhavo_pauza bilan bir xil sozlamalar · <code>data/bot_state.json</code></p></div>
+    <div class="row"><button class="btn ghost" id="botReload">↻ Yangilash</button></div></div>
+  ${ro ? `<div class="msg warn">Faqat ko'rish rejimi. O'zgartirish uchun <a href="#settings">Sozlamalar</a>da GitHub token kiriting.</div>` : ''}
+  <div class="grid-2">
+    <div class="card">
+      <h3>🌤 Ob-havo posti</h3>
+      <p>Holat: <b>${st.weather_paused ? "⏸ to'xtatilgan" : '▶️ yoqilgan — har kuni 07:28'}</b></p>
+      <div class="row wrap">
+        <button class="btn ${st.weather_paused ? 'primary' : 'danger ghost'}" id="wToggle" ${dis}>${st.weather_paused ? '▶️ Yoqish' : "⏸ To'xtatish"}</button>
+        <button class="btn" data-wf="weather.yml" data-in='{"mode":"admin"}' ${dis}>🧪 Hozir sinov (faqat menga)</button>
+      </div>
+      <h3 class="mt">⚙️ Amallar</h3>
+      <div class="row wrap">
+        <button class="btn" data-wf="komiks.yml" ${dis}>🖼 Doggy rasmlarini yasash</button>
+        <button class="btn" data-wf="upcoming.yml" ${dis}>📅 Ro'yxatni yangilash</button>
+        <button class="btn" data-wf="series-check.yml" data-in='{"force":"true"}' ${dis}>⏳ Zaxira hisoboti</button>
+        <button class="btn" data-wf="bot-worker.yml" ${dis}>🤖 Botni qayta joylash</button>
+      </div>
+      <p class="muted small">Tugmalar uchun token'da <b>Actions: Read and write</b> bo'lishi kerak. <a href="${U.esc(actionsUrl())}" target="_blank" rel="noopener">Actions ↗</a></p>
+      <h3 class="mt">📚 Seriyalar zaxirasi</h3>
+      <ul class="list">${(up.reserve || []).map((r) => `<li class="li"><span class="li-hanzi">${U.esc(r.name)}</span>
+        <span class="li-meta">${r.left} ta · ${U.esc(r.last)} gacha</span>${r.days < 7 ? '<span class="badge st-Failed">7 kundan kam</span>' : r.days < 21 ? '<span class="badge st-Draft">3 haftadan kam</span>' : ''}</li>`).join('') || '<div class="empty">—</div>'}</ul>
+    </div>
+    <div class="card">
+      <h3>❌ Postlarni bekor qilish</h3>
+      <p class="muted small">Bekor qilingan post chiqmaydi. ${up.generated_at ? `Ro'yxat: ${U.esc(String(up.generated_at).slice(0, 16).replace('T', ' '))}` : ''}</p>
+      ${days.map((k) => `<h4 class="mt">${dayName(k)} · ${U.esc(k)}</h4>
+        <ul class="list">${(k === days[0] ? '<li class="li"><span class="li-time">07:28</span><span class="li-hanzi">🌤 Ob-havo</span></li>' : '')}${up.days[k].map((it) => {
+          const off = Boolean(cancelled[it.id]);
+          return `<li class="li${off ? ' off' : ''}"><span class="li-time">${U.esc(it.time)}</span>
+            <span class="li-hanzi">${off ? `<s>${U.esc(it.label)}</s>` : U.esc(it.label)}</span>
+            <button class="btn small ${off ? '' : 'danger ghost'}" data-cid="${U.esc(it.id)}" data-off="${off ? 1 : 0}" ${dis}>${off ? '↩️ Qaytarish' : '❌'}</button></li>`;
+        }).join('')}</ul>`).join('') || '<div class="empty">Ro\'yxat hali tayyorlanmagan.</div>'}
+    </div>
+  </div>`;
+  $('#botReload').addEventListener('click', () => renderBot(el));
+  $('#wToggle')?.addEventListener('click', async (e) => {
+    e.currentTarget.disabled = true;
+    try {
+      const pause = !st.weather_paused;
+      await ghUpdate('data/bot_state.json', (s) => { s.weather_paused = pause; return true; }, pause ? "Sayt: ob-havo to'xtatildi [skip ci]" : 'Sayt: ob-havo yoqildi [skip ci]');
+      toast(pause ? "⏸ Ob-havo to'xtatildi" : '▶️ Ob-havo yoqildi');
+    } catch (err) { toast(err.message, 'bad'); }
+    renderBot(el);
+  });
+  $$('[data-cid]', el).forEach((b) => b.addEventListener('click', async () => {
+    b.disabled = true;
+    const id = b.dataset.cid; const undo = b.dataset.off === '1';
+    try {
+      await ghUpdate('data/bot_state.json', (s) => {
+        s.cancelled = s.cancelled || {};
+        if (undo) delete s.cancelled[id]; else s.cancelled[id] = new Date().toISOString();
+        return true;
+      }, `Sayt: ${id} ${undo ? 'qaytarildi' : 'bekor qilindi'} [skip ci]`);
+      toast(undo ? `↩️ Qaytarildi: ${id}` : `❌ Bekor qilindi: ${id}`);
+    } catch (err) { toast(err.message, 'bad'); }
+    renderBot(el);
+  }));
+  $$('[data-wf]', el).forEach((b) => b.addEventListener('click', async () => {
+    b.disabled = true;
+    try {
+      await ghDispatch(b.dataset.wf, b.dataset.in ? JSON.parse(b.dataset.in) : {});
+      toast('🚀 Ishga tushdi — natija 1–3 daqiqada');
+    } catch (err) { toast(err.message, 'bad'); }
+    b.disabled = false;
+  }));
 }
 
 /* ---------- Import va prompt ---------- */
@@ -1297,8 +1398,10 @@ function renderExport(el) {
       <h3>Holat</h3>
       ${dirty ? `<div class="msg warn">📝 Repo'dagi versiyadan farq bor: +${d.added} yangi, ${d.changed} o'zgargan, −${d.removed} o'chirilgan.</div>`
     : '<div class="msg ok">✅ Brauzerdagi ma\'lumot repo\'dagi posts.json bilan bir xil.</div>'}
+      ${hasGh() ? `<div class="row wrap"><button class="btn primary" id="ghPush" ${dirty ? '' : 'disabled'}>☁️ Repo'ga saqlash</button>
+        <span class="muted small">posts.json to'g'ridan-to'g'ri commit qilinadi</span></div>` : ''}
       <div class="row wrap">
-        <button class="btn primary" id="dl">⬇️ posts.json yuklab olish</button>
+        <button class="btn ${hasGh() ? '' : 'primary'}" id="dl">⬇️ posts.json yuklab olish</button>
         <button class="btn" id="cp">📋 JSON nusxa olish</button>
       </div>
       <h3 class="mt">Repo'ga joylash</h3>
@@ -1328,6 +1431,20 @@ function renderExport(el) {
   </div>`;
 
   const json = () => JSON.stringify(exportPayload(), null, 2) + '\n';
+  $('#ghPush')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    if (!await confirmBox("posts.json repo'ga saqlansinmi? (Actions shu orada belgilagan holatlar published.json'da saqlanib qoladi)", 'Saqlash')) return;
+    btn.disabled = true; btn.textContent = '⏳ Saqlanmoqda…';
+    try {
+      const payload = exportPayload();
+      await ghWrite('data/posts.json', JSON.stringify(payload, null, 2) + '\n', `Sayt: posts.json yangilandi (${payload.posts.length} ta post)`);
+      markSaved(payload);
+      toast("✅ Repo'ga saqlandi — 1–2 daqiqada sayt ham yangilanadi");
+      route();
+    } catch (err) {
+      toast(err.message, 'bad'); btn.disabled = false; btn.textContent = "☁️ Repo'ga saqlash";
+    }
+  });
   $('#dl').addEventListener('click', () => { U.download('posts.json', json()); toast('posts.json yuklab olindi'); });
   $('#cp').addEventListener('click', async () => toast(await U.copyText(json()) ? 'Nusxa olindi' : "Nusxa olib bo'lmadi"));
   $('#refresh').addEventListener('click', refreshServer);
@@ -1375,11 +1492,20 @@ function renderSettings(el) {
         <label>Repository<input name="repo" value="${U.esc(s.repo)}" placeholder="chinese-content-manager"></label>
         <label>Branch<input name="branch" value="${U.esc(s.branch)}"></label>
       </div>
-      <p class="muted small">Bu faqat havolalar uchun. Token kiritilmaydi va saqlanmaydi.</p>
+      <p class="muted small">Repo nomi havolalar va to'g'ridan-to'g'ri saqlash uchun kerak.</p>
       <div class="row"><button class="btn primary" type="submit">Saqlash</button></div>
     </form>
     <div class="card">
-      <h3>🚀 Darhol jo'natish (Telegram)</h3>
+      <h3>☁️ GitHub orqali saqlash</h3>
+      <p class="muted small" id="ghState">${hasGh() ? "✅ Token kiritilgan — o'zgarishlar repo'ga to'g'ridan-to'g'ri saqlanadi. Token faqat shu brauzerda." : "Token kiritilmagan — o'zgarishlarni JSON yuklab olib, GitHub'ga qo'lda joylash kerak."}</p>
+      <div class="row wrap">
+        <input type="password" id="ghTok" placeholder="github_pat_…" autocomplete="off" style="flex:1;min-width:220px">
+        <button class="btn" id="ghSave">Saqlash va tekshirish</button>
+        ${hasGh() ? '<button class="btn danger ghost" id="ghClear">O\'chirish</button>' : ''}
+      </div>
+      <p class="muted small">Fine-grained token: faqat shu repo · <b>Contents: Read and write</b> · tugmalar uchun <b>Actions: Read and write</b>.
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Token ochish ↗</a></p>
+      <h3 class="mt">🚀 Darhol jo'natish (Telegram)</h3>
       <p class="muted small" id="tgState">${hasTg() ? `✅ Ulangan: <b>${U.esc(getTg().chatId)}</b>. Token faqat shu brauzerda saqlangan.` : "Ulanmagan. Editor'dagi «Darhol jo'natish» tugmasi uchun bot token va kanalni kiriting (faqat shu brauzerda saqlanadi)."}</p>
       <div class="row"><button class="btn" id="tgSetup">🔑 ${hasTg() ? "O'zgartirish" : 'Ulash'}</button>${hasTg() ? '<button class="btn danger ghost" id="tgClear">Tokenni o\'chirish</button>' : ''}</div>
       <h3 class="mt">Brauzer ma'lumotlari</h3>
@@ -1404,6 +1530,25 @@ function renderSettings(el) {
     saveSettings();
     applyTheme();
     toast('Saqlandi');
+  });
+  $('#ghSave').addEventListener('click', async () => {
+    const v = $('#ghTok').value.trim();
+    if (!v && !hasGh()) { toast('Tokenni kiriting', 'bad'); return; }
+    const old = getGh();
+    if (v) setGh(v);
+    try {
+      const r = await testGh();
+      if (!r.push) throw new Error("Tokenda yozish huquqi yo'q (Contents: Read and write)");
+      toast(`✅ ${r.name} — yozish mumkin`);
+      route();
+    } catch (e) {
+      if (v) { if (old) setGh(old); else clearGh(); }
+      toast(e.message, 'bad');
+    }
+  });
+  $('#ghClear')?.addEventListener('click', async () => {
+    if (!await confirmBox("GitHub token shu brauzerdan o'chirilsinmi?", "O'chirish", true)) return;
+    clearGh(); toast("Token o'chirildi"); route();
   });
   $('#tgSetup').addEventListener('click', async () => { if (await tgCredsDialog()) route(); });
   $('#tgClear')?.addEventListener('click', async () => {
@@ -1538,6 +1683,7 @@ const VIEWS = {
   quiz: renderQuiz,
   quick: renderQuick,
   series: renderSeries,
+  bot: renderBot,
 };
 
 function route() {

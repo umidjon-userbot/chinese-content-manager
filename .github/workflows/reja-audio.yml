@@ -13,6 +13,9 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+  actions: write
 
 jobs:
   audio:
@@ -35,3 +38,7 @@ jobs:
           git diff --cached --quiet && { echo "O'zgarish yo'q"; exit 0; }
           git commit -m "🔊 /reja dialog audiolari yangilandi"   # [skip ci] yo'q — sayt qayta joylansin
           for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done
+          # GITHUB_TOKEN bilan push boshqa workflow'ni ishga tushirmaydi — sayt (audiolar) qayta joylansin
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

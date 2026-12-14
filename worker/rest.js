@@ -73,9 +73,83 @@ async function tg(env, method, payload) {
   return j;
 }
 
+
+// ---------- Ruxsat: faqat HSK Xotira o'qituvchi va o'quvchilari ----------
+// O'qituvchi: tg_links.chat_id; o'quvchi: student_tg.chat_id (yoki blocked_chat).
+// Ulanmagan o'quvchi Laoshi Zhuli shaxsiy kodini yuboradi (katta-kichik harf farqsiz) —
+// kod student-auth dagi kabi Firebase'da tekshiriladi, keyin student_tg ga yoziladi.
+const FB_DB = 'https://laoshi-zhuli-default-rtdb.firebaseio.com';
+const CODE_RE = /^[A-Za-z0-9]{4,12}$/;
+const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+async function sbq(env, path, opt = {}) {
+  const r = await fetch(`${env.SUPABASE_URL}/rest/v1/${path}`, { ...opt, headers: {
+    apikey: env.HSKX_SERVICE_KEY, Authorization: `Bearer ${env.HSKX_SERVICE_KEY}`, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+  if (!r.ok) throw new Error(`supabase ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  return r.status === 204 ? null : r.json().catch(() => null);
+}
+
+const cacheKey = (k) => new Request(`https://acl.cache/${k}`);
+async function cget(k) { const r = await caches.default.match(cacheKey(k)); return r ? r.text() : null; }
+async function cput(k, v, ttl) { await caches.default.put(cacheKey(k), new Response(String(v), { headers: { 'Cache-Control': `max-age=${ttl}` } })); }
+async function cdel(k) { await caches.default.delete(cacheKey(k)); }
+
+/** 'teacher' | 'student' | null */
+async function role(env, chat) {
+  if (!env.HSKX_SERVICE_KEY) return 'open';   // kalit qo'yilmagan bo'lsa — eski holat
+  const hit = await cget(`role-${chat}`);
+  if (hit !== null) return hit || null;
+  let r = '';
+  const t = await sbq(env, `tg_links?chat_id=eq.${chat}&select=teacher_id&limit=1`);
+  if (t && t.length) r = 'teacher';
+  else {
+    const st = await sbq(env, `student_tg?or=(chat_id.eq.${chat},blocked_chat.eq.${chat})&select=student_id&limit=1`);
+    if (st && st.length) {
+      const s = await sbq(env, `students?id=eq.${encodeURIComponent(st[0].student_id)}&select=frozen_at&limit=1`);
+      if (s && s.length && !s[0].frozen_at) r = 'student';
+    }
+  }
+  await cput(`role-${chat}`, r, r ? 3600 : 60);
+  return r || null;
+}
+
+async function tryCode(env, chat, raw) {
+  const tries = +(await cget(`tries-${chat}`) || 0);
+  if (tries >= 5) return { ok: false, msg: "⏳ Juda ko'p noto'g'ri urinish. 30 daqiqadan keyin qayta urinib ko'ring." };
+  const fail = async (msg) => { await cput(`tries-${chat}`, tries + 1, 1800); return { ok: false, msg }; };
+  const code = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const c = await (await fetch(`${FB_DB}/codes/${await sha('code:' + code)}.json`)).json().catch(() => null);
+  const gid = c && typeof c.g === 'string' ? c.g : '';
+  if (!gid || !/^[A-Za-z0-9_-]{3,40}$/.test(gid)) return fail("❌ Kod noto'g'ri. Laoshi Zhuli'dagi shaxsiy kodingizni tekshirib, qayta yuboring.");
+  const ro = await (await fetch(`${FB_DB}/roster/${gid}/${await sha(gid + ':' + code)}.json`)).json().catch(() => null);
+  if (!ro || typeof ro.s !== 'string') return fail("❌ Kod noto'g'ri. Laoshi Zhuli'dagi shaxsiy kodingizni tekshirib, qayta yuboring.");
+  // O'quvchi HSK Xotira bazasida bo'lishi shart
+  let list = await sbq(env, `students?zhuli_sid=eq.${encodeURIComponent(ro.s)}&select=id,name,group_code,frozen_at`) || [];
+  if (list.length > 1) {
+    const g = await sbq(env, `groups?zhuli_gid=eq.${encodeURIComponent(gid)}&select=code`) || [];
+    const codes = new Set(g.map((x) => x.code));
+    list = list.filter((x) => codes.has(x.group_code)).concat(list.filter((x) => !codes.has(x.group_code)));
+  }
+  const s = list.find((x) => !x.frozen_at);
+  if (!s) return { ok: false, msg: "ℹ️ Kod to'g'ri, lekin siz hali HSK Xotira ilovasiga kirmagansiz. Avval ilovaga shu kod bilan bir marta kiring, keyin kodni bu yerga qayta yuboring." };
+  const ex = await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(s.id)}&select=chat_id`) || [];
+  if (ex.length && ex[0].chat_id && +ex[0].chat_id !== +chat) return { ok: false, msg: "🔒 Bu kod boshqa Telegram akkauntga ulangan. Ustozingizga murojaat qiling." };
+  const now = new Date().toISOString();
+  const row = { chat_id: chat, link_code: null, linked_at: now, blocked_chat: null, blocked_at: null, last_ok: now };
+  if (ex.length) await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(s.id)}`, { method: 'PATCH', body: JSON.stringify(row) });
+  else await sbq(env, 'student_tg', { method: 'POST', body: JSON.stringify({ student_id: s.id, ...row }) });
+  await cdel(`role-${chat}`); await cdel(`tries-${chat}`);
+  return { ok: true, name: s.name };
+}
+
+const ASK_CODE = "🔐 Lug'at faqat HSK Xotira o'quvchi va o'qituvchilari uchun.\n\n👤 <b>O'quvchi bo'lsangiz</b> — Laoshi Zhuli'dagi shaxsiy kodingizni shu yerga yuboring (masalan <code>AB12CD</code>, katta-kichik harf farqi yo'q).\n👩‍🏫 <b>O'qituvchi bo'lsangiz</b> — HSK Xotira panelida «Telegramni ulash» orqali ulaning.";
+
 // ---------- Inline rejim ----------
 async function onInline(env, q) {
   const text = (q.query || '').trim();
+  if (!(await role(env, q.from.id))) {
+    return tg(env, 'answerInlineQuery', { inline_query_id: q.id, cache_time: 0, is_personal: true, results: [], button: { text: "🔐 Kirish: botga kodingizni yuboring", start_parameter: 'lugat' } });
+  }
   if (!text || !CJK.test(text)) {
     return tg(env, 'answerInlineQuery', { inline_query_id: q.id, cache_time: 300, results: [], button: { text: "📖 Xitoycha so'z yozing — masalan 你好", start_parameter: 'help' } });
   }
@@ -95,7 +169,7 @@ async function onInline(env, q) {
       input_message_content: { message_text: card(env, e), parse_mode: 'HTML', link_preview_options: { is_disabled: true } },
       reply_markup: buttons(env, e.h, e.m) });
   }
-  return tg(env, 'answerInlineQuery', { inline_query_id: q.id, results, cache_time: 3600 });
+  return tg(env, 'answerInlineQuery', { inline_query_id: q.id, results, cache_time: 3600, is_personal: true });
 }
 
 // ---------- Shaxsiy xabar ----------
@@ -103,7 +177,15 @@ async function onMessage(env, m) {
   if ((m.chat || {}).type !== 'private') return;
   const text = (m.text || '').trim();
   const reply = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
-  if (!text || /^\/(lugat|start help)\b/.test(text) || !CJK.test(text)) {
+  if (!(await role(env, m.chat.id))) {
+    if (CODE_RE.test(text)) {
+      const r = await tryCode(env, m.chat.id, text);
+      if (!r.ok) return reply(r.msg);
+      return reply(`✅ Xush kelibsiz${r.name ? ', <b>' + esc(r.name) + '</b>' : ''}! Lug'at ochildi.\n\n✍️ Xitoycha so'z yuboring — masalan <b>你好</b>.\n💬 Istalgan chatda: <code>@${esc((await botName(env)) || 'rest_osbot')} 你好</code>\n\nTelegram akkauntingiz HSK Xotira'ga ham ulandi — ustoz xabarlari endi shu yerga keladi. O'chirish: /stop`);
+    }
+    return reply(ASK_CODE);
+  }
+  if (!text || /^\/(lugat|start (help|lugat))\b/.test(text) || !CJK.test(text)) {
     return reply(`👋 Salom! Men xitoycha lug'atman.\n\n✍️ Xitoycha so'z yoki gap yuboring — masalan <b>你好</b> yoki <b>我喜欢喝茶</b>.\n\n💬 Istalgan chatda ham ishlayman: <code>@${esc((await botName(env)) || 'rest_osbot')} 你好</code> deb yozing va kartochkani do'stingizga yuboring.\n\n📚 Kanal: @${env.CHANNEL}`);
   }
   const { hz, found } = await lookup(env, text);
@@ -123,7 +205,8 @@ function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if ((m.chat || {}).type !== 'private') return false;
-    if (/^\/(lugat|start help)\b/.test(t)) return true;
+    if (/^\/(lugat|start (help|lugat))\b/.test(t)) return true;
+    if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
     return !t.startsWith('/') && CJK.test(t);
   }
   return !old.length; // eski xizmat bu turdagi xabarni olmasdi

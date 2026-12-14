@@ -163,6 +163,17 @@ def main():
         updates = sorted(set(updates) | set(old_updates))
         bindings.append({"type": "plain_text", "name": "FORWARD_URL", "text": forward})
         bindings.append({"type": "plain_text", "name": "FORWARD_UPDATES", "text": json.dumps(old_updates)})
+    if kind == "rest":
+        # HSK Xotira bazasi — ruxsat tekshiruvi (faqat o'qituvchi/o'quvchi). Kalit bo'lmasa lug'at hammaga ochiq qoladi.
+        sk = os.environ.get("HSKX_SERVICE_KEY", "").strip()
+        sb_url = os.environ.get("HSKX_SUPABASE_URL", "").strip() or (
+            "https://" + forward.split("/")[2] if "supabase.co" in forward else "")
+        if sk and sb_url:
+            bindings.append({"type": "plain_text", "name": "SUPABASE_URL", "text": sb_url})
+            bindings.append({"type": "secret_text", "name": "HSKX_SERVICE_KEY", "text": sk})
+            print(f"🔐 Ruxsat: faqat HSK Xotira a'zolari ({sb_url.split('//')[1]})")
+        else:
+            print("::warning::HSKX_SERVICE_KEY yo'q — lug'at hozircha hammaga ochiq")
     if ghtok:
         bindings.append({"type": "secret_text", "name": "GITHUB_TOKEN", "text": ghtok})
     meta = {"main_module": script, "compatibility_date": "2024-09-23", "bindings": bindings}

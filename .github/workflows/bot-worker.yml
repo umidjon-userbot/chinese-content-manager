@@ -44,13 +44,15 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
           REST_BOT_TOKEN: ${{ secrets.REST_BOT_TOKEN }}
+          HSKX_SERVICE_KEY: ${{ secrets.HSKX_SERVICE_KEY }}
           FORCE_WEBHOOK: ${{ inputs.force_webhook && '1' || '0' }}
         run: |
           BOTS="${{ inputs.bot }}"
           if [ -z "$BOTS" ]; then   # push: o'zgargan Worker fayllariga qarab
             CH=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
             echo "$CH" | grep -q '^worker/bot.js\|^tools/' && BOTS="doggy"
-            echo "$CH" | grep -q '^worker/rest.js' && BOTS="$BOTS rest"
+            echo "$CH" | grep -q '^tools/' && BOTS="$BOTS rest"
+            echo "$CH" | grep -q '^worker/rest.js' && ! echo "$BOTS" | grep -q rest && BOTS="$BOTS rest"
             [ -z "$BOTS" ] && BOTS=doggy
           fi
           for B in $BOTS; do python3 tools/deploy_worker.py --bot "$B" ${{ inputs.unhook && '--unhook' || '' }}; done

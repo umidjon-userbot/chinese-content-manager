@@ -17,6 +17,12 @@ export const TYPES = {
   internet:     { emoji: '🌐', zh: '网络用语', uz: 'Internet tili',       slot: 'pm' },
 };
 
+/** Seriyalar (data/series/*.json) — tahrirlanmaydi, faqat ko'rinadi */
+export const SERIES_TYPES = {
+  dialog: { emoji: '💬', zh: '每日对话', uz: 'Kunlik dialog' },
+  farq:   { emoji: '🤔', zh: '有什么区别', uz: 'Farqi nima?' },
+};
+
 export const STATUSES = ['Draft', 'Approved', 'Scheduled', 'Published', 'Failed'];
 export const STATUS_UZ = {
   Draft: 'Qoralama',
@@ -24,6 +30,7 @@ export const STATUS_UZ = {
   Scheduled: 'Rejalashtirilgan',
   Published: 'Nashr qilingan',
   Failed: 'Xato',
+  Skipped: "O'tkazib yuborilgan",
 };
 
 /** Telegram HTML uchun escape: faqat & < > */
@@ -58,7 +65,49 @@ export function formatPost(p) {
   return foot ? `${body}\n\n${foot}` : body;
 }
 
+function formatDialog(p) {
+  const e = tgEscape;
+  const L = ['💬 <b>每日对话 | Kunlik dialog</b>',
+    `📗 HSK ${p.hsk_level} · ${p.lesson}-dars · ${p.text_number}/${p.text_count}-matn — 《${e(p.lesson_title)}》`, ''];
+  if (p.context_zh) L.push(`📍 ${e(p.context_zh)}`);
+  if (p.context_uz) L.push(`<i>${e(p.context_uz)}</i>`);
+  const seen = new Set(); const cast = [];
+  for (const x of p.lines || []) if (!seen.has(x.speaker)) { seen.add(x.speaker); cast.push(`${e(x.speaker)} (${e(x.speaker_uz || '')})`); }
+  if (cast.length) L.push('', '👥 ' + cast.join(', '));
+  for (const x of p.lines || []) L.push('', `<b>${e(x.speaker)}:</b> ${e(x.zh)}`, `<i>${e(x.pinyin || '')}</i>`, `🇺🇿 ${e(x.uz || '')}`);
+  L.push('', '🔊 Ovozli dialog — pastda', '', (p.tags || []).map((t) => '#' + hashtag(t)).join(' '));
+  return L.join('\n');
+}
+
+function formatFarq(p) {
+  const e = tgEscape;
+  const ws = p.words || [];
+  const nums = ['1️⃣', '2️⃣', '3️⃣', '4️⃣'];
+  const L = ['🤔 <b>有什么区别？ | Farqi nima?</b>', '', '<b>' + ws.map((w) => e(w.hanzi)).join(' · ') + '</b>'];
+  if (p.intro) L.push(e(p.intro));
+  ws.forEach((w, i) => {
+    L.push('', `${nums[i] || '▫️'} <b>${e(w.hanzi)}</b> <i>${e(w.pinyin || '')}</i> — ${e(w.uz || '')}`);
+    if (w.use) L.push(`📌 ${e(w.use)}`);
+    for (const x of w.ex || []) {
+      L.push(`✏️ ${e(x.zh)}`);
+      if (x.pinyin) L.push(`<i>${e(x.pinyin)}</i>`);
+      if (x.uz) L.push(`🇺🇿 ${e(x.uz)}`);
+    }
+  });
+  const m = p.mistake || {};
+  if (m.wrong || m.right) {
+    L.push('', "⚠️ <b>Ko'p uchraydigan xato</b>", `❌ ${e(m.wrong)}`, `✅ ${e(m.right)}`);
+    if (m.why) L.push(`💬 ${e(m.why)}`);
+  }
+  if (p.tip) L.push('', `💡 <b>Eslab qoling:</b> ${e(p.tip)}`);
+  if (p.quiz) L.push('', "🧠 Pastdagi testda o'zingizni sinang!");
+  L.push('', (p.tags || []).map((t) => '#' + hashtag(t)).join(' '));
+  return L.join('\n');
+}
+
 function formatBody(p) {
+  if (p.type === 'dialog' && p.lines) return formatDialog(p);
+  if (p.type === 'farq' && p.words) return formatFarq(p);
   if (p.text_override && String(p.text_override).trim()) return String(p.text_override).trim();
   const t = TYPES[p.type] || TYPES.vocabulary;
   const emoji = String(p.emoji || '').trim() || t.emoji;

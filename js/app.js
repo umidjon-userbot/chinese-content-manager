@@ -2,9 +2,9 @@
 import {
   state, loadSettings, saveSettings, loadServer, initPosts, persist, isDirty, diffSummary,
   resetToServer, clearLocal, getPost, upsertPost, deletePost, exportPayload, backupPayload,
-  restoreBackup, applyPublished,
+  restoreBackup, applyPublished, seriesPosts,
 } from './storage.js';
-import { TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength } from './formatter.js';
+import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength } from './formatter.js';
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import * as U from './utils.js';
@@ -19,6 +19,7 @@ const ui = {
   postsFilter: { status: 'all', type: 'all', q: '', day: 'today', level: 'all' },
   cal: { mode: 'week', anchor: U.todayKey() },
   importReport: null,
+  series: { kind: 'dialog', q: '', show: 'upcoming' },
 };
 
 const PENDING = new Set(['Approved', 'Scheduled']);
@@ -1016,8 +1017,12 @@ function renderCalendarView(el) {
     },
   };
   const box = $('#cal');
-  if (c.mode === 'week') renderWeek(box, { startKey: weekStart, posts: state.posts, slots, ...cb });
-  else renderMonth(box, { year: ay, month: am, posts: state.posts, ...cb });
+  const series = seriesPosts().filter((p) => p.status !== 'Skipped');
+  const seriesIds = new Set(series.map((p) => p.id));
+  cb.onOpen = (id) => go(seriesIds.has(id) ? `#series/${encodeURIComponent(id)}` : `#editor/${encodeURIComponent(id)}`);
+  const calPosts = state.posts.concat(series);
+  if (c.mode === 'week') renderWeek(box, { startKey: weekStart, posts: calPosts, slots, ...cb });
+  else renderMonth(box, { year: ay, month: am, posts: calPosts, ...cb });
 
   $$('[data-mode]', el).forEach((b) => b.addEventListener('click', () => { c.mode = b.dataset.mode; renderCalendarView(el); }));
   $('#prev').addEventListener('click', () => { c.anchor = shift(-1); renderCalendarView(el); });
@@ -1037,6 +1042,93 @@ function renderCalendarView(el) {
     if (m > 12) { m = 1; y++; }
     return `${y}-${U.pad(m)}-01`;
   }
+}
+
+/* ---------- Seriyalar: 💬 kunlik dialog va 🤔 "Farqi nima?" (data/series/*.json, faqat ko'rish) ---------- */
+
+function seriesLabel(p) {
+  if (p.type === 'dialog') return `HSK ${p.hsk_level} · ${p.lesson}-dars · ${p.text_number}-matn`;
+  return (p.words || []).map((w) => w.hanzi).join(' · ');
+}
+
+function renderSeries(el, arg) {
+  const all = seriesPosts();
+  if (arg) return renderSeriesItem(el, all.find((p) => p.id === arg));
+  const f = ui.series;
+  const kinds = Object.entries(SERIES_TYPES);
+  const count = (k, st) => all.filter((p) => p.type === k && (!st || p.status === st)).length;
+  el.innerHTML = `
+  <div class="page-head"><div><h1>Seriyalar <span class="zh">系列</span></h1>
+    <p class="sub">Avtomatik chiqadigan seriyalar · fayllar: <code>data/series/</code> · bu yerda faqat ko'rish mumkin</p></div></div>
+  <div class="grid-stats">${kinds.map(([k, t]) => `
+    <div class="card stat"><div class="muted small">${t.emoji} ${t.uz}</div>
+      <b class="big">${count(k, 'Published')} / ${count(k)}</b>
+      <div class="muted small">chiqdi · ${count(k, 'Scheduled')} navbatda${count(k, 'Skipped') ? ` · ${count(k, 'Skipped')} o'tkazildi` : ''}</div></div>`).join('')}</div>
+  <div class="card">
+    <div class="filters">
+      <div class="seg" id="skind">${kinds.map(([k, t]) => `<button type="button" data-k="${k}" class="${f.kind === k ? 'on' : ''}">${t.emoji} ${t.uz}</button>`).join('')}</div>
+      <div class="seg" id="sshow">${[['upcoming', 'Navbatdagilar'], ['done', 'Chiqqanlar'], ['all', 'Hammasi']].map(([k, t]) => `<button type="button" data-s="${k}" class="${f.show === k ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <input type="search" id="sq" placeholder="Qidirish: hanzi, mavzu, tarjima..." value="${U.esc(f.q)}">
+    </div>
+    <ul class="list" id="slist"></ul>
+  </div>`;
+  const draw = () => {
+    const q = f.q.trim().toLowerCase();
+    let rows = all.filter((p) => p.type === f.kind);
+    if (f.show === 'upcoming') rows = rows.filter((p) => p.status === 'Scheduled');
+    if (f.show === 'done') rows = rows.filter((p) => p.status !== 'Scheduled').reverse();
+    if (q) rows = rows.filter((p) => JSON.stringify(p).toLowerCase().includes(q));
+    $('#slist').innerHTML = rows.length ? rows.slice(0, 200).map((p) => `
+      <li class="li" data-sid="${U.esc(p.id)}">
+        <span class="li-time">${U.fmtDT(p.scheduled_at)}</span>
+        <span class="li-hanzi">${U.esc(p.type === 'dialog' ? `《${p.lesson_title}》` : seriesLabel(p))}${p.type === 'dialog' ? ` <span class="lvl lvl${p.hsk_level}">HSK ${p.hsk_level}</span>` : ''}</span>
+        <span class="li-meta">${U.esc(p.type === 'dialog' ? `${p.lesson}-dars · ${p.text_number}/${p.text_count}-matn · ${(p.lines || []).length} gap` : (p.intro || ''))}</span>
+        ${statusBadge(p.status)}</li>`).join('') : '<div class="empty">Bu yerda post yo\'q.</div>';
+    $$('[data-sid]', el).forEach((li) => li.addEventListener('click', () => go(`#series/${encodeURIComponent(li.dataset.sid)}`)));
+  };
+  $$('[data-k]', el).forEach((b) => b.addEventListener('click', () => { f.kind = b.dataset.k; renderSeries(el); }));
+  $$('[data-s]', el).forEach((b) => b.addEventListener('click', () => { f.show = b.dataset.s; renderSeries(el); }));
+  $('#sq').addEventListener('input', (e) => { f.q = e.target.value; draw(); });
+  draw();
+}
+
+function renderSeriesItem(el, p) {
+  if (!p) {
+    el.innerHTML = '<div class="card empty">Post topilmadi. <a href="#series">Seriyalarga</a> qayting.</div>';
+    return;
+  }
+  const t = SERIES_TYPES[p.type] || { emoji: '•', uz: p.type };
+  const text = formatPost(p);
+  const len = tgLength(text);
+  const img = p.image ? imageUrl(p.image) : '';
+  const quiz = p.quiz && Array.isArray(p.quiz.options) ? p.quiz : null;
+  el.innerHTML = `
+  <div class="page-head"><div><h1>${t.emoji} ${U.esc(t.uz)}</h1>
+    <p class="sub">${U.esc(seriesLabel(p))} · ${U.fmtDT(p.scheduled_at)} · ${statusBadge(p.status)}</p></div>
+    <div class="row"><a class="btn ghost" href="#series">← Seriyalar</a></div></div>
+  <div class="editor">
+    <div class="card">
+      <h3>Nima chiqadi</h3>
+      <ul class="muted small">
+        <li>${img ? (len <= CAPTION_LIMIT ? 'Rasm + matn bitta xabarda' : 'Rasm, keyin matn alohida xabarda (matn uzun)') : 'Matnli xabar'} · ${len} belgi</li>
+        <li>${p.type === 'dialog' ? "🔊 Ovozli dialog — har bir rol o'z ovozida" : '🔊 Misollar ovozi'}</li>
+        ${quiz ? '<li>🧠 Post ostida viktorina (Telegram quiz)</li>' : ''}
+        <li>🎮 Tugma: Bugungi HSK chellenj</li>
+        ${p.published_at ? `<li>✅ Chiqdi: ${U.fmtDT(p.published_at)}</li>` : ''}
+      </ul>
+      ${quiz ? `<h3 class="mt">🧠 Viktorina</h3>
+        <p><b>${U.esc(quiz.q)}</b></p>
+        <ol>${quiz.options.map((o, i) => `<li>${U.esc(o)}${i === quiz.answer ? ' ✅' : ''}</li>`).join('')}</ol>
+        <p class="muted small">${U.esc(quiz.why || '')}</p>` : ''}
+      <p class="muted small mt">O'zgartirish kerak bo'lsa: <code>data/series/${U.esc(p._series)}.json</code> faylida, <code>${U.esc(p.id)}</code> postini tahrirlang.</p>
+    </div>
+    <aside class="preview-col">
+      <div class="card preview-card">
+        <div class="tg-head"><span class="tg-avatar">中</span><div><b>Kanal</b><small>Telegram preview</small></div></div>
+        ${img ? `<img class="tg-image" alt="" src="${U.esc(img)}">` : ''}<div class="tg-bubble">${renderTgPreview(text)}</div>
+      </div>
+    </aside>
+  </div>`;
 }
 
 /* ---------- Import va prompt ---------- */
@@ -1445,6 +1537,7 @@ const VIEWS = {
   settings: renderSettings,
   quiz: renderQuiz,
   quick: renderQuick,
+  series: renderSeries,
 };
 
 function route() {

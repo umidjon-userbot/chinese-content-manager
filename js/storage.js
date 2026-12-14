@@ -18,7 +18,7 @@ const DEFAULT_SETTINGS = {
 
 export const state = {
   posts: [],
-  server: { posts: [], meta: null, published: { items: [] }, status: null, ok: false, error: null },
+  server: { posts: [], meta: null, published: { items: [] }, status: null, ok: false, error: null, series: [] },
   settings: { ...DEFAULT_SETTINGS },
 };
 
@@ -96,6 +96,37 @@ export async function loadServer() {
   s.published = published.status === 'fulfilled' && published.value && Array.isArray(published.value.items)
     ? published.value : { items: [] };
   s.status = status.status === 'fulfilled' ? status.value : null;
+  s.series = await loadSeries();
+}
+
+/** data/series/*.json — kunlik dialog, "Farqi nima?" kabi seriyalar (faqat ko'rish uchun; posts.json'ga tegmaydi) */
+async function loadSeries() {
+  let files = ['dialogs.json', 'farq.json'];
+  try {
+    const idx = await fetchJSON('data/series/index.json');
+    if (idx && Array.isArray(idx.files) && idx.files.length) files = idx.files;
+  } catch { /* index.json bo'lmasa — standart ro'yxat */ }
+  const docs = await Promise.allSettled(files.map((f) => fetchJSON(`data/series/${f}`)));
+  const out = [];
+  docs.forEach((d, i) => {
+    if (d.status !== 'fulfilled' || !d.value || !Array.isArray(d.value.posts)) return;
+    for (const p of d.value.posts) out.push({ ...p, _series: files[i].replace(/\.json$/, '') });
+  });
+  return out;
+}
+
+/** Seriya postlari holati bilan: published.json'da bo'lsa — Published; vaqti 12 soatdan oshib ketgan bo'lsa — Skipped */
+export function seriesPosts() {
+  const map = publishedMap();
+  const now = Date.now();
+  return (state.server.series || []).map((p) => {
+    const pub = map.get(p.id);
+    let status = p.status || 'Scheduled';
+    if (pub) status = 'Published';
+    else if (p.scheduled_at && now - Date.parse(p.scheduled_at) > 12 * 3600 * 1000) status = 'Skipped';
+    return { ...p, status, published_at: pub ? (pub.sent_at || pub.published_at) : undefined,
+      hanzi: p.type === 'dialog' ? (p.lesson_title || '') : (p.words || []).map((w) => w.hanzi).join(' · ') };
+  });
 }
 
 export function publishedMap() {

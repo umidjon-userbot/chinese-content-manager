@@ -1,5 +1,5 @@
 // Haftalik va oylik kalendar (drag & drop bilan qayta rejalashtirish).
-import { TYPES, STATUS_UZ } from './formatter.js';
+import { TYPES, SERIES_TYPES, STATUS_UZ } from './formatter.js';
 import * as U from './utils.js';
 
 function groupByDay(posts) {
@@ -17,7 +17,7 @@ function groupByDay(posts) {
 function typeClash(list) {
   const seen = new Set();
   for (const p of list) {
-    if (p.status === 'Failed' || p.type === 'hsk') continue; // HSK so'zlar seriyasi kuniga 2 tadan bo'lishi tabiiy
+    if (p.status === 'Failed' || p.type === 'hsk' || p._series) continue; // HSK so'zlar seriyasi kuniga 2 tadan bo'lishi tabiiy
     if (seen.has(p.type)) return true;
     seen.add(p.type);
   }
@@ -25,8 +25,8 @@ function typeClash(list) {
 }
 
 function chip(p) {
-  const t = TYPES[p.type];
-  const drag = p.status !== 'Published';
+  const t = TYPES[p.type] || SERIES_TYPES[p.type];
+  const drag = p.status !== 'Published' && !p._series;
   return `<button class="chip st-${p.status}" data-id="${U.esc(p.id)}" draggable="${drag}" title="${U.esc(STATUS_UZ[p.status] || p.status)}">
     <span class="chip-time">${U.postTime(p)}</span>
     <span class="chip-emoji">${t ? t.emoji : '•'}</span>

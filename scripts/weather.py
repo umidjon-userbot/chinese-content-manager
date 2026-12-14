@@ -237,18 +237,19 @@ def main():
     import publish as P
     from notify import admin_ids
     token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
+    img = os.path.relpath(os.path.abspath(a.out), ROOT)   # publish.local_image repo ichidagi nisbiy yo'lni kutadi
     if a.admin:
         ids = admin_ids()
         if not ids:
             print("::error::data/config.json da admin_chat_ids yo'q"); sys.exit(1)
         for cid in ids:
-            P.send_post(token, str(cid), "🧪 <b>SINOV — faqat siz ko'ryapsiz</b>\n\n" + text, a.out, None)
+            P.send_post(token, str(cid), "🧪 <b>SINOV — faqat siz ko'ryapsiz</b>\n\n" + text, img, None)
         print(f"Adminga yuborildi: {len(ids)} ta")
     else:
         chat = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
         if not chat:
             print("::error::TELEGRAM_CHANNEL_ID yo'q"); sys.exit(1)
-        P.send_post(token, chat, text, a.out, None)
+        P.send_post(token, chat, text, img, None)
         print("Kanalga yuborildi")
 
 

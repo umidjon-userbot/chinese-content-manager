@@ -88,7 +88,7 @@ def main():
         tg(bot, "deleteWebhook", {"drop_pending_updates": False})
         print("Webhook o'chirildi — bot getUpdates rejimida (report.py).")
         return
-    acc, tok = env("CF_ACCOUNT_ID"), env("CF_WORKERS_TOKEN")
+    tok = env("CF_WORKERS_TOKEN")
     ghtok, repo = env("BOT_GITHUB_TOKEN"), env("GITHUB_REPOSITORY")
     secret = hmac.new(bot.encode(), b"doggy-bot-webhook", hashlib.sha256).hexdigest()[:48]
 
@@ -98,12 +98,16 @@ def main():
     print(f"Kalit: {'faol' if st == 'active' else f'HTTP {c}, holati: {st}'} (uzunligi {len(tok)})")
     if st != "active":
         sys.exit("::error::CF_WORKERS_TOKEN haqiqiy emas — kalit to'liq nusxalanganini tekshiring (bo'sh joy, qator uzilishi)")
-    c, j = http("GET", f"{CF}/accounts/{acc}/workers/scripts", headers={"Authorization": f"Bearer {tok}"})
-    print(f"Hisobdagi Worker'lar ro'yxati: HTTP {c}")
-    if c in (401, 403):
+    # Hisob: CF_WORKERS_ACCOUNT_ID bo'lsa o'sha, aks holda kalit ko'radigan yagona hisob.
+    # (CF_ACCOUNT_ID — rasm yasash uchun Workers AI hisobi, u boshqa bo'lishi mumkin.)
+    acc = os.environ.get("CF_WORKERS_ACCOUNT_ID", "").strip()
+    if not acc:
         c2, j2 = http("GET", CF + "/accounts", headers={"Authorization": f"Bearer {tok}"})
-        ids = [a_.get("id", "")[:6] + "…" for a_ in (j2.get("result") or [])]
-        sys.exit(f"::error::Kalit bu hisobga ruxsatsiz. Kalit ko'radigan hisoblar: {ids}; CF_ACCOUNT_ID: {acc[:6]}…")
+        accs = [a_.get("id") for a_ in (j2.get("result") or []) if a_.get("id")]
+        if len(accs) != 1:
+            sys.exit(f"::error::Kalit {len(accs)} ta hisobni ko'radi — CF_WORKERS_ACCOUNT_ID secretini qo'shing")
+        acc = accs[0]
+    print(f"Hisob: {acc[:6]}…")
 
     # 1) Skript + secrets
     meta = {"main_module": "bot.js", "compatibility_date": "2024-09-23", "bindings": [

@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Joylash
         env:
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_WORKERS_ACCOUNT_ID: ${{ secrets.CF_WORKERS_ACCOUNT_ID }}
           CF_WORKERS_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}

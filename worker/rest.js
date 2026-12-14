@@ -101,7 +101,7 @@ async function role(env, chat) {
   if (hit !== null) return hit || null;
   let r = '';
   const t = await sbq(env, `tg_links?chat_id=eq.${chat}&select=teacher_id&limit=1`);
-  if (t && t.length) r = 'teacher';
+  if (t && t.length) { r = 'teacher'; await teacherMenu(env, chat); }
   else {
     const st = await sbq(env, `student_tg?or=(chat_id.eq.${chat},blocked_chat.eq.${chat})&select=student_id&limit=1`);
     if (st && st.length) {
@@ -109,15 +109,28 @@ async function role(env, chat) {
       if (s && s.length && !s[0].frozen_at) r = 'student';
     }
   }
-  await cput(`role-${chat}`, r, r ? 3600 : 60);
+  await cput(`role-${chat}`, r, r ? 300 : 60);
   return r || null;
 }
 
-async function tryCode(env, chat, raw) {
+// O'qituvchining shaxsiy menyusiga /sessiyalar qo'shiladi (boshqalar ko'rmaydi)
+async function teacherMenu(env, chat) {
+  if (await cget(`tm-${chat}`)) return;
+  const cur = (await tg(env, 'getMyCommands', {})).result || [];
+  const cmds = cur.filter((c) => c.command !== 'sessiyalar').concat([{ command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }]);
+  const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
+  if (r.ok) await cput(`tm-${chat}`, 1, 86400 * 7);
+}
+
+async function tryCode(env, chat, raw, from = {}) {
   const tries = +(await cget(`tries-${chat}`) || 0);
   if (tries >= 5) return { ok: false, msg: "⏳ Juda ko'p noto'g'ri urinish. 30 daqiqadan keyin qayta urinib ko'ring." };
-  const fail = async (msg) => { await cput(`tries-${chat}`, tries + 1, 1800); return { ok: false, msg }; };
   const code = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const fail = async (msg) => {
+    await cput(`tries-${chat}`, tries + 1, 1800);
+    await logEv(env, { chat_id: chat, username: from.username || null, kind: 'bad_code', info: `${code.slice(0, 2)}… (${code.length} belgi)` });
+    return { ok: false, msg };
+  };
   const c = await (await fetch(`${FB_DB}/codes/${await sha('code:' + code)}.json`)).json().catch(() => null);
   const gid = c && typeof c.g === 'string' ? c.g : '';
   if (!gid || !/^[A-Za-z0-9_-]{3,40}$/.test(gid)) return fail("❌ Kod noto'g'ri. Laoshi Zhuli'dagi shaxsiy kodingizni tekshirib, qayta yuboring.");
@@ -133,14 +146,28 @@ async function tryCode(env, chat, raw) {
   const s = list.find((x) => !x.frozen_at);
   if (!s) return { ok: false, msg: "ℹ️ Kod to'g'ri, lekin siz hali HSK Xotira ilovasiga kirmagansiz. Avval ilovaga shu kod bilan bir marta kiring, keyin kodni bu yerga qayta yuboring." };
   const ex = await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(s.id)}&select=chat_id`) || [];
-  if (ex.length && ex[0].chat_id && +ex[0].chat_id !== +chat) return { ok: false, msg: "🔒 Bu kod boshqa Telegram akkauntga ulangan. Ustozingizga murojaat qiling." };
+  if (ex.length && ex[0].chat_id && +ex[0].chat_id !== +chat) return askTransfer(env, s, +ex[0].chat_id, chat, from);
   const now = new Date().toISOString();
   const row = { chat_id: chat, link_code: null, linked_at: now, blocked_chat: null, blocked_at: null, last_ok: now };
   if (ex.length) await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(s.id)}`, { method: 'PATCH', body: JSON.stringify(row) });
   else await sbq(env, 'student_tg', { method: 'POST', body: JSON.stringify({ student_id: s.id, ...row }) });
   await cdel(`role-${chat}`); await cdel(`tries-${chat}`);
+  await logEv(env, { chat_id: chat, username: from.username || null, student_id: s.id, kind: 'link' });
   return { ok: true, name: s.name };
 }
+
+// Jurnal (dict_events) — saytdagi "Lug'at foydalanuvchilari" bo'limi uchun
+async function logEv(env, ev) {
+  if (!env.HSKX_SERVICE_KEY) return;
+  try { await sbq(env, 'dict_events', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(ev) }); }
+  catch (e) { console.log(`jurnal: ${e.message}`); }
+}
+async function markUse(env, from) {
+  if (await cget(`use-${from.id}`)) return;
+  await cput(`use-${from.id}`, 1, 3600);
+  await logEv(env, { chat_id: from.id, username: from.username || null, kind: 'use' });
+}
+const nm = (x) => esc(String(x || '').trim() || '—');
 
 const ASK_CODE = "🔐 Lug'at faqat HSK Xotira o'quvchi va o'qituvchilari uchun.\n\n👤 <b>O'quvchi bo'lsangiz</b> — Laoshi Zhuli'dagi shaxsiy kodingizni shu yerga yuboring (masalan <code>AB12CD</code>, katta-kichik harf farqi yo'q).\n👩‍🏫 <b>O'qituvchi bo'lsangiz</b> — HSK Xotira panelida «Telegramni ulash» orqali ulaning.";
 
@@ -148,8 +175,10 @@ const ASK_CODE = "🔐 Lug'at faqat HSK Xotira o'quvchi va o'qituvchilari uchun.
 async function onInline(env, q) {
   const text = (q.query || '').trim();
   if (!(await role(env, q.from.id))) {
-    return tg(env, 'answerInlineQuery', { inline_query_id: q.id, cache_time: 0, is_personal: true, results: [], button: { text: "🔐 Kirish: botga kodingizni yuboring", start_parameter: 'lugat' } });
+    await tg(env, 'answerInlineQuery', { inline_query_id: q.id, cache_time: 0, is_personal: true, results: [], button: { text: "🔐 Kirish: botga kodingizni yuboring", start_parameter: 'lugat' } });
+    return;
   }
+  await markUse(env, q.from);
   if (!text || !CJK.test(text)) {
     return tg(env, 'answerInlineQuery', { inline_query_id: q.id, cache_time: 300, results: [], button: { text: "📖 Xitoycha so'z yozing — masalan 你好", start_parameter: 'help' } });
   }
@@ -177,14 +206,16 @@ async function onMessage(env, m) {
   if ((m.chat || {}).type !== 'private') return;
   const text = (m.text || '').trim();
   const reply = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
+  if (/^\/sessiyalar\b/.test(text)) return sessions(env, m);
   if (!(await role(env, m.chat.id))) {
     if (CODE_RE.test(text)) {
-      const r = await tryCode(env, m.chat.id, text);
+      const r = await tryCode(env, m.chat.id, text, m.from || {});
       if (!r.ok) return reply(r.msg);
       return reply(`✅ Xush kelibsiz${r.name ? ', <b>' + esc(r.name) + '</b>' : ''}! Lug'at ochildi.\n\n✍️ Xitoycha so'z yuboring — masalan <b>你好</b>.\n💬 Istalgan chatda: <code>@${esc((await botName(env)) || 'rest_osbot')} 你好</code>\n\nTelegram akkauntingiz HSK Xotira'ga ham ulandi — ustoz xabarlari endi shu yerga keladi. O'chirish: /stop`);
     }
     return reply(ASK_CODE);
   }
+  if (CJK.test(text)) await markUse(env, m.from || { id: m.chat.id });
   if (!text || /^\/(lugat|start (help|lugat))\b/.test(text) || !CJK.test(text)) {
     return reply(`👋 Salom! Men xitoycha lug'atman.\n\n✍️ Xitoycha so'z yoki gap yuboring — masalan <b>你好</b> yoki <b>我喜欢喝茶</b>.\n\n💬 Istalgan chatda ham ishlayman: <code>@${esc((await botName(env)) || 'rest_osbot')} 你好</code> deb yozing va kartochkani do'stingizga yuboring.\n\n📚 Kanal: @${env.CHANNEL}`);
   }
@@ -202,10 +233,11 @@ function isOurs(env, u) {
   if (!env.FORWARD_URL) return true;
   const old = JSON.parse(env.FORWARD_UPDATES || '[]');
   if (u.inline_query) return true;
+  if (u.callback_query) return /^rs:/.test(String(u.callback_query.data || ''));
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if ((m.chat || {}).type !== 'private') return false;
-    if (/^\/(lugat|start (help|lugat))\b/.test(t)) return true;
+    if (/^\/(lugat|sessiyalar|start (help|lugat))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
     return !t.startsWith('/') && CJK.test(t);
   }
@@ -230,6 +262,163 @@ async function forward(env, raw) {
   return new Response('ok');
 }
 
+
+// ---------- Sessiyalar: o'tkazish so'rovi, o'qituvchi /sessiyalar, uzish ----------
+async function askTransfer(env, s, oldChat, newChat, from) {
+  const who = from.username ? '@' + from.username : (from.first_name || 'nomaʼlum');
+  await logEv(env, { chat_id: newChat, username: from.username || null, student_id: s.id, kind: 'foreign', info: `egasi: ${oldChat}` });
+  if (await cget(`pend-${s.id}`)) return { ok: false, msg: "⏳ Kod egasiga so'rov allaqachon yuborilgan. U tasdiqlashini kuting (10 daqiqa)." };
+  const r = await tg(env, 'sendMessage', { chat_id: oldChat, parse_mode: 'HTML', text:
+    `⚠️ <b>Kodingiz bilan boshqa Telegram akkauntdan kirishga urinishdi</b>\n\n👤 ${esc(who)}\n\nBu sizmisiz (masalan, yangi telefon)? Tasdiqlasangiz, lug'at va HSK Xotira xabarlari o'sha akkauntga o'tadi, bu akkauntdan esa uziladi.\n\nSiz bo'lmasangiz — «Men emas» ni bosing va kodingizni hech kimga bermang.`,
+    reply_markup: { inline_keyboard: [[{ text: "✅ Bu men, o'tkazish", callback_data: `rs:t:${s.id}:${newChat}` }, { text: '🚫 Men emas', callback_data: `rs:n:${s.id}:${newChat}` }]] } });
+  if (!r.ok) return { ok: false, msg: "🔒 Bu kod boshqa Telegram akkauntga ulangan, unga xabar ham yetib bormadi. Ustozingizga murojaat qiling — u ulanishni uzib beradi." };
+  await cput(`pend-${s.id}`, newChat, 600);
+  return { ok: false, msg: "🔒 Bu kod boshqa Telegram akkauntga ulangan.\n\n📨 Kod egasiga tasdiq so'rovi yuborildi. U «Bu men» ni bossa, lug'at shu yerda ochiladi." };
+}
+
+async function unlinkStudent(env, sid, by) {
+  const ex = await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(sid)}&select=chat_id`) || [];
+  const old = ex.length ? ex[0].chat_id : null;
+  if (!old) return { ok: false, msg: 'Bu o\'quvchi allaqachon uzilgan' };
+  await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(sid)}`, { method: 'PATCH', body: JSON.stringify({ chat_id: null, blocked_chat: null }) });
+  await cdel(`role-${old}`);
+  await logEv(env, { chat_id: old, student_id: sid, kind: by === 'admin' ? 'unlink_admin' : 'unlink_teacher' });
+  await tg(env, 'sendMessage', { chat_id: old, text: "🔌 Ustozingiz bu Telegram akkauntni HSK Xotira'dan uzdi. Qayta ulanish uchun Laoshi Zhuli'dagi shaxsiy kodingizni shu yerga yuboring." });
+  return { ok: true };
+}
+
+async function teacherOf(env, chat) {
+  const l = await sbq(env, `tg_links?chat_id=eq.${chat}&select=teacher_id&limit=1`) || [];
+  if (!l.length) return null;
+  const t = await sbq(env, `teachers?id=eq.${l[0].teacher_id}&select=id,name,role&limit=1`) || [];
+  return t[0] || null;
+}
+
+async function groupView(env, t, code) {
+  const g = (await sbq(env, `groups?code=eq.${encodeURIComponent(code)}&select=code,name,teacher_id&limit=1`) || [])[0];
+  if (!g || (t.role !== 'admin' && g.teacher_id !== t.id)) return null;
+  const st = (await sbq(env, `students?group_code=eq.${encodeURIComponent(code)}&frozen_at=is.null&select=id,name&order=name`) || []);
+  const ids = st.map((x) => x.id);
+  const tgs = ids.length ? (await sbq(env, `student_tg?student_id=in.(${ids.map(encodeURIComponent).join(',')})&chat_id=not.is.null&select=student_id`) || []) : [];
+  const on = new Set(tgs.map((x) => x.student_id));
+  const lines = st.map((x) => `${on.has(x.id) ? '✅' : '⚪️'} ${nm(x.name)}`);
+  const kb = st.filter((x) => on.has(x.id)).slice(0, 90).map((x) => [{ text: `🔌 Uzish: ${String(x.name || x.id).slice(0, 40)}`, callback_data: `rs:u:${x.id}` }]);
+  return { text: `👥 <b>${nm(g.name)}</b> · ulangan: ${on.size} / ${st.length}\n\n${lines.join('\n') || "O'quvchi yo'q"}\n\n✅ Telegram ulangan · ⚪️ ulanmagan`, kb };
+}
+
+async function sessions(env, m) {
+  const t = await teacherOf(env, m.chat.id);
+  if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu buyruq faqat HSK Xotira o'qituvchilari uchun." });
+  const gs = await sbq(env, `groups?${t.role === 'admin' ? '' : `teacher_id=eq.${t.id}&`}select=code,name&order=name`) || [];
+  if (!gs.length) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Sizga biriktirilgan guruh topilmadi." });
+  for (const g of gs) {
+    const v = await groupView(env, t, g.code);
+    if (v) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', ...(v.kb.length ? { reply_markup: { inline_keyboard: v.kb } } : {}) });
+  }
+}
+
+async function onCallback(env, cq) {
+  const [, act, sid, extra] = String(cq.data || '').split(':');
+  const ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
+  const msg = cq.message || {};
+  if (act === 'u') {   // o'qituvchi uzadi
+    const t = await teacherOf(env, cq.from.id);
+    if (!t) return ans("Faqat o'qituvchilar uchun", true);
+    const s = (await sbq(env, `students?id=eq.${encodeURIComponent(sid)}&select=group_code,name&limit=1`) || [])[0];
+    if (!s) return ans("O'quvchi topilmadi", true);
+    const code = s.group_code;
+    if (!(await groupView(env, t, code))) return ans("Bu guruh sizga tegishli emas", true);
+    const r = await unlinkStudent(env, sid, 'teacher');
+    await ans(r.ok ? `🔌 ${s.name} uzildi` : r.msg);
+    const v = await groupView(env, t, code);
+    if (v && msg.chat) await tg(env, 'editMessageText', { chat_id: msg.chat.id, message_id: msg.message_id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+    return;
+  }
+  if (act === 't' || act === 'n') {   // kod egasi javobi
+    const newChat = +extra;
+    const ex = await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(sid)}&select=chat_id`) || [];
+    if (!ex.length || +ex[0].chat_id !== +cq.from.id) return ans("Bu so'rov eskirgan", true);
+    await cdel(`pend-${sid}`);
+    if (act === 'n') {
+      await logEv(env, { chat_id: newChat, student_id: sid, kind: 'transfer_no' });
+      await tg(env, 'sendMessage', { chat_id: newChat, text: "❌ Kod egasi bu so'rovni rad etdi." });
+      await ans('Rad etildi');
+      if (msg.chat) await tg(env, 'editMessageText', { chat_id: msg.chat.id, message_id: msg.message_id, text: "🚫 Rad etildi. Kodingizni hech kimga bermang — kerak bo'lsa ustozingizdan yangisini so'rang." });
+      return;
+    }
+    const now = new Date().toISOString();
+    await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(sid)}`, { method: 'PATCH', body: JSON.stringify({ chat_id: newChat, linked_at: now, blocked_chat: null, blocked_at: null, last_ok: now }) });
+    await cdel(`role-${cq.from.id}`); await cdel(`role-${newChat}`);
+    await logEv(env, { chat_id: newChat, student_id: sid, kind: 'transfer_ok', info: `oldingi: ${cq.from.id}` });
+    await tg(env, 'sendMessage', { chat_id: newChat, text: "✅ Kod egasi tasdiqladi — lug'at ochildi! Xitoycha so'z yuboring, masalan 你好." });
+    await ans("O'tkazildi");
+    if (msg.chat) await tg(env, 'editMessageText', { chat_id: msg.chat.id, message_id: msg.message_id, text: "✅ O'tkazildi. Bu akkaunt HSK Xotira'dan uzildi." });
+    return;
+  }
+  return ans();
+}
+
+// ---------- Sayt uchun admin API (GitHub token bilan: repo'ga push huquqi bo'lsa — admin) ----------
+const CORS = (env) => ({ 'Access-Control-Allow-Origin': env.SITE_ORIGIN || 'https://umidjon-userbot.github.io', 'Access-Control-Allow-Headers': 'authorization, content-type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Max-Age': '600' });
+const ajson = (env, o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json', ...CORS(env) } });
+
+async function isAdmin(env, req) {
+  const tok = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').trim();
+  if (!tok) return false;
+  const k = `adm-${(await sha('gh:' + tok)).slice(0, 32)}`;
+  if (await cget(k)) return true;
+  const r = await fetch(`https://api.github.com/repos/${env.REPO}`, { headers: { Authorization: `Bearer ${tok}`, 'User-Agent': 'rest-osbot', Accept: 'application/vnd.github+json' } });
+  const j = await r.json().catch(() => ({}));
+  const ok = r.ok && j.permissions && j.permissions.push === true;
+  if (ok) await cput(k, 1, 600);
+  return ok;
+}
+
+async function adminUsers(env) {
+  const tg_ = await sbq(env, 'student_tg?chat_id=not.is.null&select=student_id,chat_id,linked_at') || [];
+  const ids = tg_.map((x) => x.student_id);
+  const st = ids.length ? (await sbq(env, `students?id=in.(${ids.map(encodeURIComponent).join(',')})&select=id,name,group_code,frozen_at`) || []) : [];
+  const groups = await sbq(env, 'groups?select=code,name') || [];
+  const gname = Object.fromEntries(groups.map((g) => [g.code, g.name]));
+  const since = new Date(Date.now() - 30 * 864e5).toISOString();
+  const ev = await sbq(env, `dict_events?at=gte.${since}&select=at,chat_id,username,student_id,kind,info&order=at.desc&limit=2000`) || [];
+  const last = {}, uname = {};
+  for (const e of ev) {
+    if (e.kind === 'use' && !last[e.chat_id]) last[e.chat_id] = e.at;
+    if (e.username && !uname[e.chat_id]) uname[e.chat_id] = e.username;
+  }
+  const smap = Object.fromEntries(st.map((x) => [x.id, x]));
+  const students = tg_.map((x) => { const s = smap[x.student_id] || {}; return {
+    id: x.student_id, name: s.name || x.student_id, group: gname[s.group_code] || s.group_code || '', frozen: !!s.frozen_at,
+    linked_at: x.linked_at, last_use: last[x.chat_id] || null, username: uname[x.chat_id] || null }; })
+    .sort((a, b) => String(b.last_use || '').localeCompare(String(a.last_use || '')));
+  const tl = await sbq(env, 'tg_links?chat_id=not.is.null&select=teacher_id,chat_id,linked_at') || [];
+  const tt = tl.length ? (await sbq(env, `teachers?id=in.(${tl.map((x) => x.teacher_id).join(',')})&select=id,name,role`) || []) : [];
+  const tmap = Object.fromEntries(tt.map((x) => [x.id, x]));
+  const teachers = tl.map((x) => ({ name: (tmap[x.teacher_id] || {}).name || '—', role: (tmap[x.teacher_id] || {}).role || '', linked_at: x.linked_at, last_use: last[x.chat_id] || null }));
+  const extra = [...new Set(ev.map((e) => e.student_id).filter((x) => x && !smap[x]))].slice(0, 200);
+  if (extra.length) for (const x of (await sbq(env, `students?id=in.(${extra.map(encodeURIComponent).join(',')})&select=id,name,group_code,frozen_at`) || [])) smap[x.id] = x;
+  const alerts = ev.filter((e) => ['bad_code', 'foreign', 'transfer_ok', 'transfer_no', 'unlink_teacher', 'unlink_admin', 'link'].includes(e.kind)).slice(0, 150)
+    .map((e) => ({ ...e, name: e.student_id && smap[e.student_id] ? smap[e.student_id].name : null }));
+  const uses7 = new Set(ev.filter((e) => e.kind === 'use' && e.at >= new Date(Date.now() - 7 * 864e5).toISOString()).map((e) => e.chat_id)).size;
+  return { students, teachers, alerts, stats: { linked: students.length, teachers: teachers.length, active7: uses7 } };
+}
+
+async function adminApi(env, req, url) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS(env) });
+  if (!env.HSKX_SERVICE_KEY) return ajson(env, { error: 'Bot bazaga ulanmagan (HSKX_SERVICE_KEY)' }, 503);
+  if (!(await isAdmin(env, req))) return ajson(env, { error: "Ruxsat yo'q — GitHub token'da repo'ga yozish huquqi bo'lishi kerak" }, 401);
+  try {
+    if (url.pathname === '/admin/users' && req.method === 'GET') return ajson(env, await adminUsers(env));
+    if (url.pathname === '/admin/unlink' && req.method === 'POST') {
+      const b = await req.json().catch(() => ({}));
+      if (!b.student_id) return ajson(env, { error: 'student_id kerak' }, 400);
+      return ajson(env, await unlinkStudent(env, String(b.student_id), 'admin'));
+    }
+  } catch (e) { return ajson(env, { error: e.message }, 500); }
+  return ajson(env, { error: 'not found' }, 404);
+}
+
 let NAME = null;
 async function botName(env) {
   if (NAME) return NAME;
@@ -241,13 +430,16 @@ async function botName(env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith('/admin/')) return adminApi(env, request, url);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();
       let u = null; try { u = JSON.parse(raw); } catch (e) { /* */ }
+      if (u && u.message && /^\/stop\b/.test(String(u.message.text || '')) && u.message.chat) await cdel(`role-${u.message.chat.id}`);
       if (u && !isOurs(env, u)) return forward(env, raw);
       try {
         if (u && u.inline_query) await onInline(env, u.inline_query);
+        else if (u && u.callback_query) await onCallback(env, u.callback_query);
         else if (u && u.message) await onMessage(env, u.message);
       } catch (e) { console.log(`xato: ${e.message}`); }
       return new Response('ok');

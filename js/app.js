@@ -1672,6 +1672,68 @@ function renderQuiz(el) {
 
 /* ---------- Router va ishga tushirish ---------- */
 
+
+// ---------- 👥 Lug'at foydalanuvchilari (@rest_osbot) ----------
+const DICT_API = 'https://rest-osbot.narzullayevumidjon976.workers.dev';
+const EV_UZ = { bad_code: "❌ Noto'g'ri kod", foreign: '⚠️ Begona akkaunt urindi', transfer_ok: "🔁 Boshqa akkauntga o'tkazildi", transfer_no: '🚫 Egasi rad etdi', unlink_teacher: '🔌 Ustoz uzdi', unlink_admin: '🔌 Admin uzdi', link: '✅ Ulandi' };
+const fmtAt = (t) => (t ? String(t).slice(0, 16).replace('T', ' ') : '—');
+async function dictApi(path, opt = {}) {
+  const r = await fetch(DICT_API + path, { ...opt, headers: { Authorization: `Bearer ${getGh()}`, 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+async function renderDict(el) {
+  const head = `<div class="page-head"><div><h1>Lug'at foydalanuvchilari <span class="zh">词典</span></h1>
+    <p class="sub">@rest_osbot — faqat HSK Xotira o'qituvchi va o'quvchilari. Kim ulangan, qachon ishlatgan, noto'g'ri urinishlar.</p></div>
+    <div class="row"><button class="btn ghost" id="dReload">↻ Yangilash</button></div></div>`;
+  if (!hasGh()) { el.innerHTML = head + `<div class="msg warn">Ko'rish uchun <a href="#settings">Sozlamalar</a>da GitHub token kiriting (repo'ga yozish huquqi bilan).</div>`; return; }
+  el.innerHTML = head + '<div class="card empty">Yuklanmoqda…</div>';
+  $('#dReload').addEventListener('click', () => renderDict(el));
+  let d;
+  try { d = await dictApi('/admin/users'); } catch (e) { el.querySelector('.card').textContent = '⚠️ ' + e.message; return; }
+  const ago = (t) => { if (!t) return '<span class="muted">hali ishlatmagan</span>'; const h = (Date.now() - new Date(t)) / 36e5; return h < 1 ? 'shu soatda' : h < 24 ? `${Math.floor(h)} soat oldin` : `${Math.floor(h / 24)} kun oldin`; };
+  const q = (x) => U.esc(x == null ? '' : String(x));
+  el.innerHTML = head + `
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat"><span class="stat-label">Ulangan o'quvchi</span><b>${d.stats.linked}</b></div>
+    <div class="stat"><span class="stat-label">Ulangan o'qituvchi</span><b>${d.stats.teachers}</b></div>
+    <div class="stat"><span class="stat-label">7 kunda foydalangan</span><b>${d.stats.active7}</b></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>👤 O'quvchilar <span class="muted small">(${d.students.length})</span></h3>
+      <input id="dFind" style="margin:8px 0" placeholder="Ism yoki guruh bo'yicha qidirish…">
+      <ul class="list" id="dList">${d.students.map((x) => `<li class="li" data-q="${q((x.name + ' ' + x.group + ' ' + (x.username || '')).toLowerCase())}">
+        <span class="li-hanzi">${q(x.name)}${x.frozen ? ' <span class="badge st-Failed">muzlatilgan</span>' : ''}</span>
+        <span class="li-meta">${q(x.group)}${x.username ? ' · @' + q(x.username) : ''}<br>ulangan: ${fmtAt(x.linked_at)} · oxirgi: ${ago(x.last_use)}</span>
+        <button class="btn small danger ghost" data-unlink="${q(x.id)}" data-name="${q(x.name)}">🔌 Uzish</button></li>`).join('') || '<div class="empty">Hali hech kim ulanmagan</div>'}</ul>
+      <h3 class="mt">👩‍🏫 O'qituvchilar</h3>
+      <ul class="list">${d.teachers.map((x) => `<li class="li"><span class="li-hanzi">${q(x.name)}</span><span class="li-meta">${q(x.role)} · ulangan: ${fmtAt(x.linked_at)} · oxirgi: ${ago(x.last_use)}</span></li>`).join('') || '<div class="empty">—</div>'}</ul>
+    </div>
+    <div class="card">
+      <h3>🛡 Hodisalar <span class="muted small">(30 kun)</span></h3>
+      <div class="row wrap" id="dFilt">${['all', 'bad_code', 'foreign', 'transfer_ok', 'unlink_teacher', 'link'].map((k, i) => `<button class="btn small ${i ? 'ghost' : ''}" data-f="${k}">${k === 'all' ? 'Hammasi' : EV_UZ[k]}</button>`).join('')}</div>
+      <ul class="list" id="dEv">${d.alerts.map((e) => `<li class="li" data-k="${q(e.kind)}"><span class="li-time">${fmtAt(e.at)}</span>
+        <span class="li-hanzi">${EV_UZ[e.kind] || q(e.kind)}</span>
+        <span class="li-meta">${e.name ? q(e.name) + ' · ' : ''}${e.username ? '@' + q(e.username) : 'id ' + q(e.chat_id)}${e.info ? ' · ' + q(e.info) : ''}</span></li>`).join('') || '<div class="empty">Hodisa yo\'q</div>'}</ul>
+    </div>
+  </div>`;
+  $('#dReload').addEventListener('click', () => renderDict(el));
+  $('#dFind').addEventListener('input', (e) => { const v = e.target.value.trim().toLowerCase(); $$('#dList [data-q]').forEach((li) => { li.hidden = v && !li.dataset.q.includes(v); }); });
+  $$('#dFilt [data-f]').forEach((b) => b.addEventListener('click', () => {
+    $$('#dFilt [data-f]').forEach((x) => x.classList.toggle('ghost', x !== b));
+    $$('#dEv [data-k]').forEach((li) => { li.hidden = b.dataset.f !== 'all' && li.dataset.k !== b.dataset.f; });
+  }));
+  $$('[data-unlink]', el).forEach((b) => b.addEventListener('click', async () => {
+    if (!confirm(`${b.dataset.name} — Telegram ulanishini uzaymi? O'quvchi kodini qayta yuborib ulanishi mumkin.`)) return;
+    b.disabled = true;
+    try { const r = await dictApi('/admin/unlink', { method: 'POST', body: JSON.stringify({ student_id: b.dataset.unlink }) }); toast(r.ok ? `🔌 ${b.dataset.name} uzildi` : (r.msg || 'Xato'), r.ok ? 'ok' : 'bad'); }
+    catch (e) { toast(e.message, 'bad'); }
+    renderDict(el);
+  }));
+}
+
 const VIEWS = {
   dashboard: renderDashboard,
   posts: renderPosts,
@@ -1684,6 +1746,7 @@ const VIEWS = {
   quick: renderQuick,
   series: renderSeries,
   bot: renderBot,
+  lugat: renderDict,
 };
 
 function route() {

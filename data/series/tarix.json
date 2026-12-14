@@ -1,0 +1,492 @@
+{
+ "version": 1,
+ "about": "📜 Tarix — shanba 16:30, komiks bilan navbatma-navbat. sources va note_admin — faqat admin uchun (kanalga chiqmaydi).",
+ "posts": [
+  {
+   "id": "tarix-01",
+   "type": "tarix",
+   "title": "Chjan Syan va Farg'ona",
+   "zh": "张骞通西域",
+   "zh_pinyin": "Zhāng Qiān tōng Xīyù",
+   "trust": "tasdiqlangan",
+   "text": "Miloddan avvalgi 138-yilda Xan imperatori U-di Chjan Syanni (张骞) G'arbga elchi qilib yubordi: maqsad hunlarga qarshi ittifoqchi topish edi. Yo'lda u hunlar qo'liga tushib, uzoq yillar asirlikda qoldi, keyin qochib, Farg'ona vodiysidagi Dayuan (大宛) davlatiga yetib bordi. Uning hisobotlari tarixchi Sima Syanning «Tarixiy yozuvlar» asarida saqlangan va Xitoyning G'arbiy o'lkalar bilan aloqasiga yo'l ochgan.",
+   "words": [
+    {
+     "hanzi": "张骞",
+     "pinyin": "Zhāng Qiān",
+     "uz": "Chjan Syan"
+    },
+    {
+     "hanzi": "大宛",
+     "pinyin": "Dàyuān",
+     "uz": "Dayuan — Farg'onadagi qadimgi davlat"
+    },
+    {
+     "hanzi": "丝绸之路",
+     "pinyin": "sīchóu zhī lù",
+     "uz": "Ipak yo'li"
+    }
+   ],
+   "quiz": {
+    "q": "Chjan Syan qaysi vodiydagi davlatga yetib borgan?",
+    "options": [
+     "Farg'ona",
+     "Zarafshon",
+     "Surxon"
+    ],
+    "answer": 0,
+    "why": "Dayuan (大宛) — Farg'ona vodiysidagi davlat."
+   },
+   "scene": "dressed as an ancient traveler with a small backpack, riding a tiny camel across desert dunes, mountains far away",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Zhang_Qian",
+    "https://en.unesco.org/silkroad/sites/default/files/knowledge-bank-article/the%20opening%20of%20the%20silk%20route.pdf",
+    "https://en.wikipedia.org/wiki/Dayuan"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-01.jpg",
+   "scheduled_at": "2027-01-09T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-02",
+   "type": "tarix",
+   "title": "Farg'onaning «samoviy otlari»",
+   "zh": "天马",
+   "zh_pinyin": "tiānmǎ",
+   "trust": "tasdiqlangan",
+   "text": "Chjan Syan Farg'onada juda tez va chidamli otlar borligini xabar qildi. Xitoyda ularni «samoviy otlar» (天马) va «qon terlaydigan otlar» (汗血马) deb atashgan. Dayuan otlarni sotishdan bosh tortgach, miloddan avvalgi 104–101-yillarda Xan qo'shini Farg'onaga ikki marta yurish qildi. Birinchi yurish muvaffaqiyatsiz tugadi, ikkinchisidan keyin esa Xitoy minglab otni qo'lga kiritdi.",
+   "words": [
+    {
+     "hanzi": "天马",
+     "pinyin": "tiānmǎ",
+     "uz": "samoviy ot"
+    },
+    {
+     "hanzi": "汗血马",
+     "pinyin": "hànxuèmǎ",
+     "uz": "«qon terlaydigan» ot"
+    },
+    {
+     "hanzi": "马",
+     "pinyin": "mǎ",
+     "uz": "ot"
+    }
+   ],
+   "quiz": {
+    "q": "Xitoyliklar Farg'ona otlarini nima deb atagan?",
+    "options": [
+     "天马 — samoviy ot",
+     "白马 — oq ot",
+     "小马 — toycha"
+    ],
+    "answer": 0,
+    "why": "天 — osmon, 马 — ot: 天马 — samoviy ot."
+   },
+   "scene": "galloping happily next to a beautiful tall horse with a flowing mane in a green valley",
+   "sources": [
+    "https://en.wikipedia.org/wiki/War_of_the_Heavenly_Horses",
+    "https://en.wikipedia.org/wiki/Han_dynasty_in_Inner_Asia"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-02.jpg",
+   "scheduled_at": "2027-01-23T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-03",
+   "type": "tarix",
+   "title": "Syuanszan Samarqandda",
+   "zh": "玄奘到撒马尔罕",
+   "zh_pinyin": "Xuánzàng dào Sāmǎ'ěrhǎn",
+   "trust": "tasdiqlangan",
+   "text": "Buddist rohib Syuanszan (玄奘) Hindistonga safari chog'ida, taxminan 630-yilda Samarqandga keldi. U shahardagi buddaviylik ibodatxonalarini tashlandiq holda ko'rdi, ammo Samarqand hukmdorining hurmatini qozondi. Safari haqidagi «Buyuk Tan davrida G'arbiy o'lkalar haqida yozuvlar» (大唐西域记) kitobi 646-yilda yozilgan. Mashhur «G'arbga sayohat» (西游记) romani aynan shu safardan ilhomlangan.",
+   "words": [
+    {
+     "hanzi": "玄奘",
+     "pinyin": "Xuánzàng",
+     "uz": "Syuanszan"
+    },
+    {
+     "hanzi": "撒马尔罕",
+     "pinyin": "Sāmǎ'ěrhǎn",
+     "uz": "Samarqand"
+    },
+    {
+     "hanzi": "西游记",
+     "pinyin": "Xīyóujì",
+     "uz": "«G'arbga sayohat» romani"
+    }
+   ],
+   "quiz": {
+    "q": "«G'arbga sayohat» romani kimning safaridan ilhomlangan?",
+    "options": [
+     "Syuanszan",
+     "Chjan Syan",
+     "Marko Polo"
+    ],
+    "answer": 0,
+    "why": "Rohib Syuanszanning Hindistonga safari."
+   },
+   "scene": "dressed as a traveling scholar with a backpack full of paper scrolls, walking toward an old city gate",
+   "note_admin": "Safar boshlangan yil manbalarda 627 yoki 629. Samarqandga kelishi ~630.",
+   "sources": [
+    "https://sogdians.si.edu/sidebars/xuanzang/",
+    "https://depts.washington.edu/silkroad/texts/xuanzang.html",
+    "https://en.wikipedia.org/wiki/Great_Tang_Records_on_the_Western_Regions"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-03.jpg",
+   "scheduled_at": "2027-02-13T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-04",
+   "type": "tarix",
+   "title": "Afrosiyobdagi Elchilar zali",
+   "zh": "大使厅壁画",
+   "zh_pinyin": "Dàshǐtīng bìhuà",
+   "trust": "tasdiqlangan",
+   "text": "Samarqanddagi Afrosiyob tepaligida VII asr o'rtalarida chizilgan devoriy rasmlar topilgan. Ular Samarqand hukmdori Varxuman davriga tegishli. G'arbiy devorda turli mamlakatlardan kelgan elchilar tasvirlangan, ular orasida ipak va pilla ko'tarib kelgan xitoylik elchilar ham bor. Bu noyob rasmlar hozir Samarqanddagi Afrosiyob muzeyida saqlanadi.",
+   "words": [
+    {
+     "hanzi": "壁画",
+     "pinyin": "bìhuà",
+     "uz": "devoriy rasm"
+    },
+    {
+     "hanzi": "使节",
+     "pinyin": "shǐjié",
+     "uz": "elchi"
+    },
+    {
+     "hanzi": "丝绸",
+     "pinyin": "sīchóu",
+     "uz": "ipak"
+    }
+   ],
+   "quiz": {
+    "q": "Xitoylik elchilar rasmda nimani ko'tarib kelmoqda?",
+    "options": [
+     "ipak va pilla",
+     "choy va chinni",
+     "qog'oz va siyoh"
+    ],
+    "answer": 0,
+    "why": "Ular ipak va pilla ko'tarib kelayotgan holda tasvirlangan."
+   },
+   "scene": "looking up at a big colorful ancient wall painting in a museum hall, holding a small notebook",
+   "note_admin": "Sana: 648–651 yoki ~660 (manbalarda farq bor). Shimoliy devordagi «xitoy sahnasi» talqini munozarali — postda tilga olinmadi.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Afrasiab_murals",
+    "https://sogdians.si.edu/afrasiab-mural-paintings/",
+    "https://www.iranicaonline.org/articles/afrasiab-ii-wall-paintings"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-04.jpg",
+   "scheduled_at": "2027-02-27T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-05",
+   "type": "tarix",
+   "title": "So'g'diylar — Ipak yo'li savdogarlari",
+   "zh": "粟特商人",
+   "zh_pinyin": "Sùtè shāngrén",
+   "trust": "tasdiqlangan",
+   "text": "So'g'diylar Samarqand va Buxoro atrofida yashagan xalq bo'lib, IV–VIII asrlarda Ipak yo'lining eng mashhur savdogarlari edi. Ularning tili savdo yo'lida umumiy aloqa tili vazifasini bajargan. Tan sulolasi davrida Xitoyda so'g'diy raqqosa va musiqachilar juda mashhur bo'lgan: «so'g'diycha aylanma raqs» (胡旋舞) poytaxtda urfga kirgan.",
+   "words": [
+    {
+     "hanzi": "粟特",
+     "pinyin": "Sùtè",
+     "uz": "So'g'd"
+    },
+    {
+     "hanzi": "商人",
+     "pinyin": "shāngrén",
+     "uz": "savdogar"
+    },
+    {
+     "hanzi": "胡旋舞",
+     "pinyin": "húxuánwǔ",
+     "uz": "aylanma raqs"
+    }
+   ],
+   "quiz": {
+    "q": "So'g'diylar asosan qaysi soha bilan mashhur bo'lgan?",
+    "options": [
+     "savdo",
+     "dengizchilik",
+     "kitob bosish"
+    ],
+    "answer": 0,
+    "why": "Ular Ipak yo'lining asosiy savdogarlari edi."
+   },
+   "scene": "as a merchant leading a small camel caravan loaded with rolls of silk",
+   "sources": [
+    "https://sogdians.si.edu/introduction",
+    "https://sogdians.si.edu/the-sogdians-abroad/",
+    "https://archaeology.org/issues/july-august-2020/features/a-silk-road-renaissance/"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-05.jpg",
+   "scheduled_at": "2027-03-13T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-06",
+   "type": "tarix",
+   "title": "Talas jangi va Samarqand qog'ozi",
+   "zh": "怛罗斯之战",
+   "zh_pinyin": "Dáluósī zhī zhàn",
+   "trust": "munozarali",
+   "trust_note": "Jang — tasdiqlangan. Qog'oz haqidagi rivoyat — munozarali.",
+   "text": "751-yilda Talas daryosi bo'yida Abbosiylar qo'shini Tan sulolasi qo'shinini yengdi. Keng tarqalgan rivoyatga ko'ra, asirga olingan xitoylik ustalar Samarqandga qog'oz yasash sirini o'rgatgan. Biroq bugungi tadqiqotchilarning ko'pchiligi bunga shubha qiladi: Samarqandda qog'oz bu jangdan oldin ham ma'lum bo'lgan. Har holda, «Samarqand qog'ozi» keyinchalik butun Sharqda mashhur bo'ldi.",
+   "words": [
+    {
+     "hanzi": "怛罗斯",
+     "pinyin": "Dáluósī",
+     "uz": "Talas"
+    },
+    {
+     "hanzi": "纸",
+     "pinyin": "zhǐ",
+     "uz": "qog'oz"
+    },
+    {
+     "hanzi": "造纸术",
+     "pinyin": "zàozhǐshù",
+     "uz": "qog'oz yasash san'ati"
+    }
+   ],
+   "quiz": {
+    "q": "Talas jangi qaysi yili bo'lgan?",
+    "options": [
+     "751",
+     "1405",
+     "630"
+    ],
+    "answer": 0,
+    "why": "751-yilda — Abbosiylar va Tan sulolasi o'rtasida."
+   },
+   "scene": "writing with a feather pen on a big sheet of paper at a wooden desk, paper rolls around",
+   "note_admin": "J. Bloom (Paper before Print, 2001): asirlar haqidagi hikoya ehtimoldan yiroq; Mug' tog'i hujjatlari (712 gacha) — qog'oz avvaldan bor.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Battle_of_Talas",
+    "https://www.historyofinformation.com/detail.php?id=5028",
+    "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2017/09/Silk-Road-or-Paper-Road.pdf",
+    "https://en.wikipedia.org/wiki/Samarkand_paper"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-06.jpg",
+   "scheduled_at": "2027-03-27T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-07",
+   "type": "tarix",
+   "title": "«Choy» so'zi qayerdan kelgan?",
+   "zh": "茶",
+   "zh_pinyin": "chá",
+   "trust": "tasdiqlangan",
+   "text": "O'zbekcha «choy» so'zi xitoycha 茶 (chá) so'zidan kelib chiqqan. Shimoliy Xitoydagi bu talaffuz quruqlik orqali — Ipak yo'li bo'ylab Markaziy Osiyo va Forsga yetib borgan va forscha qo'shimcha bilan «choy» shakliga kirgan. Ruscha «чай», turkcha «çay» ham shu yo'ldan kelgan. Dengiz orqali esa boshqa talaffuz (tê) tarqalgani uchun inglizlar «tea» deydi.",
+   "words": [
+    {
+     "hanzi": "茶",
+     "pinyin": "chá",
+     "uz": "choy"
+    },
+    {
+     "hanzi": "喝茶",
+     "pinyin": "hē chá",
+     "uz": "choy ichmoq"
+    },
+    {
+     "hanzi": "茶馆",
+     "pinyin": "cháguǎn",
+     "uz": "choyxona"
+    }
+   ],
+   "quiz": {
+    "q": "Inglizcha «tea» so'zi qaysi yo'l bilan tarqalgan?",
+    "options": [
+     "dengiz orqali",
+     "Ipak yo'li orqali",
+     "Hindiston orqali"
+    ],
+    "answer": 0,
+    "why": "Quruqlik orqali «cha/choy», dengiz orqali «te/tea» tarqalgan."
+   },
+   "scene": "pouring green tea from a small teapot into a bowl, sitting on a cushion",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Etymology_of_tea",
+    "https://www.etymonline.com/word/chai",
+    "https://www.scmp.com/magazines/post-magazine/short-reads/article/2046896/tea-and-etymology-where-your-cuppa-char-came"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-07.jpg",
+   "scheduled_at": "2027-04-03T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-08",
+   "type": "tarix",
+   "title": "Amir Temurning Xitoy yurishi",
+   "zh": "帖木儿东征",
+   "zh_pinyin": "Tiēmù'ér dōngzhēng",
+   "trust": "tasdiqlangan",
+   "text": "1404-yil oxirida Amir Temur Min sulolasiga qarshi katta yurish boshladi. Qahraton qishda qo'shin Sirdaryodan o'tib, O'trorda to'xtadi. Temur shu yerda kasal bo'lib, 1405-yil fevralida vafot etdi va yurish to'xtatildi. U Samarqanddagi Go'ri Amir maqbarasiga dafn etilgan.",
+   "words": [
+    {
+     "hanzi": "帖木儿",
+     "pinyin": "Tiēmù'ér",
+     "uz": "Temur"
+    },
+    {
+     "hanzi": "明朝",
+     "pinyin": "Míng cháo",
+     "uz": "Min sulolasi"
+    },
+    {
+     "hanzi": "冬天",
+     "pinyin": "dōngtiān",
+     "uz": "qish"
+    }
+   ],
+   "quiz": {
+    "q": "Amir Temur qaysi shaharda vafot etgan?",
+    "options": [
+     "O'tror",
+     "Samarqand",
+     "Buxoro"
+    ],
+    "answer": 0,
+    "why": "O'trorda, 1405-yil fevralida."
+   },
+   "scene": "looking at an old paper map with a compass in a snowy winter landscape",
+   "note_admin": "Vafot sanasi manbalarda 17, 18 yoki 19-fevral — postda faqat «fevral» deyildi.",
+   "sources": [
+    "https://www.worldhistory.org/Timur/",
+    "https://thediplomat.com/2016/02/the-death-of-timur",
+    "https://archive.aramcoworld.com/issue/200603/the.diplomacy.of.the.sons.htm"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-08.jpg",
+   "scheduled_at": "2027-04-10T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-09",
+   "type": "tarix",
+   "title": "Xitoy devori kosmosdan ko'rinadimi?",
+   "zh": "长城",
+   "zh_pinyin": "Chángchéng",
+   "trust": "afsona",
+   "text": "Ko'p eshitiladigan gap: «Xitoy devori kosmosdan oddiy ko'z bilan ko'rinadigan yagona inshoot». Bu — afsona. NASA ma'lumotiga ko'ra, devorni past orbitadan oddiy ko'z bilan ko'rish deyarli imkonsiz, Oydan esa umuman ko'rinmaydi. Xitoyning birinchi kosmonavti Yan Livey ham 2003-yilda uni ko'rmaganini aytgan: devor juda tor, rangi esa atrofdagi yerga o'xshash.",
+   "words": [
+    {
+     "hanzi": "长城",
+     "pinyin": "Chángchéng",
+     "uz": "Buyuk Xitoy devori"
+    },
+    {
+     "hanzi": "太空",
+     "pinyin": "tàikōng",
+     "uz": "koinot"
+    },
+    {
+     "hanzi": "宇航员",
+     "pinyin": "yǔhángyuán",
+     "uz": "kosmonavt"
+    }
+   ],
+   "quiz": {
+    "q": "Xitoy devori Oydan ko'rinadimi?",
+    "options": [
+     "Yo'q",
+     "Ha, aniq ko'rinadi",
+     "Faqat kechasi"
+    ],
+    "answer": 0,
+    "why": "Yo'q — bu keng tarqalgan afsona."
+   },
+   "scene": "floating in a cute astronaut suit, looking at the earth through a small round window",
+   "sources": [
+    "https://www.nasa.gov/image-article/great-wall",
+    "https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/",
+    "https://www.livescience.com/34212-great-wall-of-china-only-manmade-object-visible-from-space.html"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-09.jpg",
+   "scheduled_at": "2027-04-17T16:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "tarix-10",
+   "type": "tarix",
+   "title": "Suyakdagi yozuvlar — eng qadimgi ieroglif",
+   "zh": "甲骨文",
+   "zh_pinyin": "jiǎgǔwén",
+   "trust": "tasdiqlangan",
+   "trust_note": "Asosiy faktlar — tasdiqlangan. «Dori» haqidagi hikoya — rivoyat.",
+   "text": "Eng qadimgi xitoy yozuvi 甲骨文 (jiǎgǔwén), ya'ni «toshbaqa kosasi va suyakdagi yozuv» deb ataladi. Taxminan miloddan avvalgi 1250–1050-yillarda Shan sulolasi davrida fol ochish uchun suyaklarga o'yib yozilgan. Ular 1899-yilda olim Van Ijun tomonidan aniqlangan; rivoyatga ko'ra, u dori sifatida sotilgan «ajdar suyaklari» ustida yozuvni ko'rib qolgan. Bugungi ierogliflarning ko'pchiligi shu yozuvdan kelib chiqqan.",
+   "words": [
+    {
+     "hanzi": "甲骨文",
+     "pinyin": "jiǎgǔwén",
+     "uz": "suyakdagi yozuv"
+    },
+    {
+     "hanzi": "龟",
+     "pinyin": "guī",
+     "uz": "toshbaqa"
+    },
+    {
+     "hanzi": "骨",
+     "pinyin": "gǔ",
+     "uz": "suyak"
+    }
+   ],
+   "quiz": {
+    "q": "甲骨文 qaysi sulola davriga tegishli?",
+    "options": [
+     "Shan",
+     "Min",
+     "Tan"
+    ],
+    "answer": 0,
+    "why": "Shan sulolasi, taxminan mil. avv. 1250–1050."
+   },
+   "scene": "carefully brushing dust off an old bone with tiny carved symbols at a small dig site",
+   "sources": [
+    "https://en.wikipedia.org/wiki/Oracle_bone_script",
+    "https://www.nms.ac.uk/oraclebones",
+    "https://www.lindahall.org/about/news/scientist-of-the-day/wang-yirong/"
+   ],
+   "tags": [
+    "Tarix"
+   ],
+   "image": "assets/images/tarix/tarix-10.jpg",
+   "scheduled_at": "2027-04-24T16:30:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

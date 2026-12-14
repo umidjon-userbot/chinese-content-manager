@@ -121,6 +121,28 @@ def gen_panel(gd, scene, seed, use_poll, use_cf):
     raise RuntimeError(err or "provayder yo'q")
 
 
+SINGLE_FILES = ["tarix.json"]   # bitta rasmli seriyalar
+
+
+def single_posts(want, pub, force, limit=3):
+    """Rasmi yo'q (yoki --ids bilan tanlangan) bitta rasmli postlar, eng yaqin sanadan."""
+    out = []
+    for name in SINGLE_FILES:
+        path = os.path.join(ROOT, "data", "series", name)
+        if not os.path.isfile(path):
+            continue
+        for p in json.load(open(path, encoding="utf-8")).get("posts") or []:
+            if not (p.get("scene") and p.get("image")):
+                continue
+            if want:
+                if p["id"] in want:
+                    out.append(p)
+            elif p["id"] not in pub and (force or not os.path.isfile(os.path.join(ROOT, p["image"]))):
+                out.append(p)
+    out.sort(key=lambda p: p.get("scheduled_at") or "9999")
+    return out if want else out[:limit]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", default="")
@@ -144,8 +166,9 @@ def main():
                  and (a.force or not os.path.isfile(os.path.join(ROOT, p["image"])))]
     posts.sort(key=lambda p: p.get("scheduled_at") or "9999")
     posts = posts[:a.max] if not want else posts
-    if not posts:
-        print("Rasmi yo'q komiks yo'q.")
+    singles = single_posts(want, pub, a.force)
+    if not posts and not singles:
+        print("Rasmi yo'q komiks va tarix posti yo'q.")
         return
 
     gd = None
@@ -180,7 +203,23 @@ def main():
             print(f"🖼 {pid} → {p['image']}")
         else:
             print(f"⏳ {pid}: kadrlar to'liq emas — keyingi safar davom etadi")
-    print(f"Tayyor komiks: {done}, xato kadrlar: {fail}")
+    # 📜 Bitta rasmli seriya postlari (tarix): "scene" → Doggy rasmi
+    for p in singles:
+        if a.compose_only:
+            break
+        seed = (sum(map(ord, p["id"])) * 131) % 100000
+        try:
+            data, who = gen_panel(gd, p["scene"], seed, use_poll, use_cf)
+            out = os.path.join(ROOT, p["image"])
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            open(out, "wb").write(data)
+            done += 1
+            print(f"🖼 {p['id']} [{who}] → {p['image']}")
+            time.sleep(2)
+        except Exception as e:  # noqa
+            fail += 1
+            print(f"::warning::{p['id']}: {str(e)[:300]}")
+    print(f"Tayyor: {done}, xatolar: {fail}")
     if fail and not done:
         sys.exit(1)
 

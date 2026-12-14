@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "🐶 Doggy komiksi — har shanba 16:30. Rasmlar: .github/workflows/komiks.yml",
+ "about": "🐶 Doggy komiksi — shanba 16:30, Tarix bilan navbatma-navbat. Rasmlar: .github/workflows/komiks.yml",
  "posts": [
   {
    "id": "komiks-01",
@@ -167,7 +167,7 @@
     "DoggyKomiks"
    ],
    "image": "assets/images/komiks/komiks-03.jpg",
-   "scheduled_at": "2027-01-09T16:30:00+05:00",
+   "scheduled_at": "2027-01-16T16:30:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -223,7 +223,7 @@
     "DoggyKomiks"
    ],
    "image": "assets/images/komiks/komiks-04.jpg",
-   "scheduled_at": "2027-01-16T16:30:00+05:00",
+   "scheduled_at": "2027-01-30T16:30:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -279,7 +279,7 @@
     "DoggyKomiks"
    ],
    "image": "assets/images/komiks/komiks-05.jpg",
-   "scheduled_at": "2027-01-23T16:30:00+05:00",
+   "scheduled_at": "2027-02-20T16:30:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -335,7 +335,7 @@
     "DoggyKomiks"
    ],
    "image": "assets/images/komiks/komiks-06.jpg",
-   "scheduled_at": "2027-01-30T16:30:00+05:00",
+   "scheduled_at": "2027-03-06T16:30:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -447,7 +447,7 @@
     "DoggyKomiks"
    ],
    "image": "assets/images/komiks/komiks-08.jpg",
-   "scheduled_at": "2027-02-13T16:30:00+05:00",
+   "scheduled_at": "2027-03-20T16:30:00+05:00",
    "status": "Scheduled"
   }
  ]

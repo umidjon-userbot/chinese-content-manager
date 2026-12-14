@@ -62,9 +62,17 @@ TYPES = {
     "fanyi":        {"emoji": "↔️", "zh": "反义词·近义词", "uz": "Antonim va sinonim"},
     "komiks":       {"emoji": "🐶", "zh": "狗狗漫画", "uz": "Doggy komiksi"},
     "toc":          {"emoji": "📚", "zh": "目录",     "uz": "Kanal mundarijasi"},
+    "tarix":        {"emoji": "📜", "zh": "历史",     "uz": "Tarix"},
 }
 # Seriya turlari (data/series/*.json) — o'z formatlash funksiyasi bor
-SERIES_TYPES = {"dialog", "farq", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi", "komiks", "toc"}
+SERIES_TYPES = {"dialog", "farq", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi", "komiks", "toc", "tarix"}
+# 📜 Tarix: ishonchlilik belgisi (manbalar — "sources", "note_admin" — kanalga chiqmaydi, faqat admin uchun)
+TARIX_STATUS = {
+    "tasdiqlangan": ("✅", "Tasdiqlangan", "tarixiy manbalar va olimlar bir xil gapiradi"),
+    "munozarali":   ("⚖️", "Munozarali", "olimlar orasida bahs bor"),
+    "taxmin":       ("🤔", "Taxmin", "ehtimoli bor, lekin aniq dalil yo'q"),
+    "afsona":       ("❌", "Afsona", "keng tarqalgan, lekin noto'g'ri"),
+}
 
 _TOKEN = ""
 
@@ -363,7 +371,21 @@ def format_toc(p):
     return "\n".join(lines)
 
 
-SERIES_FORMAT = {"xato": format_xato, "bushou": format_bushou, "mnemonika": format_mnemonika, "yizi": format_yizi,
+def format_tarix(p):
+    """📜 Tarix — manbalar (sources) va note_admin ATAYIN chiqarilmaydi."""
+    lines = [_head(p), "", f"<b>{esc(p.get('title'))}</b>"]
+    if p.get("zh"):
+        lines.append(f"{esc(p['zh'])} <i>{esc(p.get('zh_pinyin') or '')}</i>")
+    if p.get("text"):
+        lines += ["", esc(p["text"])]
+    if p.get("words"):
+        lines += ["", "🔑 <b>So'zlar:</b>"] + [_word(w) for w in p["words"]]
+    em, name, expl = TARIX_STATUS.get(p.get("trust"), TARIX_STATUS["taxmin"])
+    lines += ["", f"{em} <b>{name}</b> — {esc(p.get('trust_note') or expl)}"]
+    return "\n".join(lines + _tail(p))
+
+
+SERIES_FORMAT = {"tarix": format_tarix, "xato": format_xato, "bushou": format_bushou, "mnemonika": format_mnemonika, "yizi": format_yizi,
                  "ohang": format_ohang, "liangci": format_liangci, "fanyi": format_fanyi, "komiks": format_komiks,
                  "toc": format_toc}
 
@@ -530,7 +552,7 @@ def post_buttons(p):
         btns = [{"text": "🎮 Bugungi HSK chellenj — bepul o'yin",
                  "url": "https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#dc"}]
     types = cfg.get("button_types") or ["hsk", "vocabulary", "dialog", "farq", "xato", "bushou", "ohang",
-                                        "liangci", "yizi", "mnemonika", "fanyi"]
+                                        "liangci", "yizi", "mnemonika", "fanyi", "tarix"]
     btns = [b for b in btns if b.get("text") and re.match(r"^https://", str(b.get("url") or ""))]
     if not btns or p.get("type") not in types:
         return None
@@ -550,7 +572,7 @@ def send_post(token, chat_id, text, image=None, markup=None):
     return send_with_retry(token, "sendMessage", payload)
 
 
-AUDIO_TYPES = {"hsk", "vocabulary", "dialog", "farq", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi"}
+AUDIO_TYPES = {"hsk", "vocabulary", "dialog", "farq", "tarix", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi"}
 # Dialog rollari uchun ovozlar (Edge TTS, bepul): F — ayol, M — erkak, G — qizcha, B — o'g'il bola, R — robot
 VOICES = {"F": ["zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural"], "M": ["zh-CN-YunxiNeural", "zh-CN-YunjianNeural"],
           "G": ["zh-CN-XiaoyiNeural"], "B": ["zh-CN-YunxiaNeural"], "R": ["zh-CN-YunyangNeural"]}
@@ -584,7 +606,7 @@ def series_audio_parts(p):
     exs = lambda k: [x.get("zh") for x in (p.get(k) or [])]  # noqa: E731
     if t == "xato":
         return [(p.get("right") or {}).get("zh")] + exs("more")
-    if t == "bushou":
+    if t in ("bushou", "tarix"):
         return ws("words")
     if t == "mnemonika":
         return [p.get("char"), p.get("char")] + ws("words")

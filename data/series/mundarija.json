@@ -66,7 +66,13 @@
      "emoji": "🐶",
      "title": "Doggy komiksi",
      "tag": "DoggyKomiks",
-     "when": "Har shanba"
+     "when": "Shanba, Tarix bilan navbatma-navbat"
+    },
+    {
+     "emoji": "📜",
+     "title": "Tarix",
+     "tag": "Tarix",
+     "when": "Shanba, komiks bilan navbatma-navbat"
     }
    ],
    "outro": "Rubrika postlari har kuni 16:00–16:30 da chiqadi. Saqlab qo'ying! 📌",

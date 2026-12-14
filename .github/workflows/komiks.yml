@@ -1,4 +1,4 @@
-name: Doggy komiksi (rasmlar)
+name: Doggy komiksi va Tarix rasmlari
 
 on:
   # Har kuni 05:40 (Toshkent) — doggy.yml (05:10) dan keyin. Rasmi yo'q eng yaqin komikslarni yasaydi.
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       ids:
-        description: "Komiks ID lari (vergul bilan), masalan komiks-01. Bo'sh — rasmi yo'qlari"
+        description: "ID lar (vergul bilan), masalan komiks-01,tarix-01. Bo'sh — rasmi yo'qlari"
         type: string
         default: ""
       force:
@@ -48,9 +48,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/images/komiks
+          for d in assets/images/komiks assets/images/tarix; do if [ -d "$d" ]; then git add "$d"; fi; done
           if git diff --cached --quiet; then echo "Yangi rasm yo'q"; exit 0; fi
-          git commit -m "Doggy komiksi rasmlari [skip ci]"
+          git commit -m "Doggy rasmlari: komiks va tarix [skip ci]"
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q && exit 0; sleep $((i * 5)); done
           exit 1
       - name: Xato bo'lsa adminga xabar

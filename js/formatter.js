@@ -30,6 +30,15 @@ export const SERIES_TYPES = {
   fanyi:     { emoji: '↔️', zh: '反义词·近义词', uz: 'Antonim va sinonim' },
   komiks:    { emoji: '🐶', zh: '狗狗漫画', uz: 'Doggy komiksi' },
   toc:       { emoji: '📚', zh: '目录', uz: 'Kanal mundarijasi' },
+  tarix:     { emoji: '📜', zh: '历史', uz: 'Tarix' },
+};
+
+/** 📜 Tarix ishonchlilik belgisi — publish.py TARIX_STATUS bilan bir xil */
+export const TARIX_STATUS = {
+  tasdiqlangan: ['✅', 'Tasdiqlangan', 'tarixiy manbalar va olimlar bir xil gapiradi'],
+  munozarali: ['⚖️', 'Munozarali', 'olimlar orasida bahs bor'],
+  taxmin: ['🤔', 'Taxmin', "ehtimoli bor, lekin aniq dalil yo'q"],
+  afsona: ['❌', 'Afsona', "keng tarqalgan, lekin noto'g'ri"],
 };
 
 export const STATUSES = ['Draft', 'Approved', 'Scheduled', 'Published', 'Failed'];
@@ -135,6 +144,15 @@ const sTail = (p) => {
   return tags ? [...L, '', tags] : L;
 };
 const SERIES_FMT = {
+  tarix(p) {   // sources va note_admin kanalga chiqmaydi
+    const e = tgEscape; const L = [sHead(p), '', `<b>${e(p.title)}</b>`];
+    if (p.zh) L.push(`${e(p.zh)} <i>${e(p.zh_pinyin || '')}</i>`);
+    if (p.text) L.push('', e(p.text));
+    if (p.words) L.push('', "🔑 <b>So'zlar:</b>", ...p.words.map((w) => sWord(w)));
+    const [em, name, expl] = TARIX_STATUS[p.trust] || TARIX_STATUS.taxmin;
+    L.push('', `${em} <b>${name}</b> — ${e(p.trust_note || expl)}`);
+    return [...L, ...sTail(p)].join('\n');
+  },
   xato(p) {
     const e = tgEscape; const w = p.wrong || {}; const r = p.right || {};
     const L = [sHead(p), ''];

@@ -206,9 +206,29 @@ function addMissingFromServer() {
   return n;
 }
 
+// Brauzer xotirasini tejash: tahrir qilinmagan holatning to'liq nusxasi o'rniga faqat xeshi saqlanadi
+function cyrb53(str, seed = 0) {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+const fp = (str) => `h:${str.length}:${cyrb53(str)}:${cyrb53(str, 7)}`;
+function setPristine(str) { lsSet(K_PRISTINE, fp(str)); }
+function isPristine(str) {
+  const v = lsGet(K_PRISTINE);
+  if (!v) return false;
+  return v.startsWith('h:') ? v === fp(str) : v === str;   // eski (to'liq nusxa) formatini ham tushunadi
+}
+
 function adoptServer() {
   state.posts = serverView();
-  lsSet(K_PRISTINE, norm(state.posts));
+  setPristine(norm(state.posts));
   lsDel(K_DELETED);
 }
 
@@ -221,7 +241,9 @@ export function initPosts() {
     state.posts = local;
     const localNorm = norm(local);
     // Mahalliy nusxa tahrir qilinmagan yoki serverdagiga teng bo'lsa — serverning yangi versiyasini olamiz
-    if (localNorm === lsGet(K_PRISTINE) || localNorm === norm(serverView())) {
+    const old = lsGet(K_PRISTINE);
+    if (old && !old.startsWith('h:')) lsSet(K_PRISTINE, fp(old));   // eski to'liq nusxani xeshga almashtirish (~1.2 MB tejaladi)
+    if (isPristine(localNorm) || localNorm === norm(serverView())) {
       adoptServer();
     } else {
       adoptNewerFromServer();
@@ -289,7 +311,7 @@ export function deletePost(id) {
 export function markSaved(payload) {
   state.server.posts = clone(payload.posts);
   state.server.meta = clone(payload);
-  lsSet(K_PRISTINE, norm(state.posts));
+  setPristine(norm(state.posts));
   lsDel(K_DELETED);
 }
 

@@ -631,59 +631,25 @@ def series_audio_parts(p):
     return []
 
 
-def send_audio(token, chat_id, p, reply_to):
-    """🔊 Post ostiga talaffuz audiosini (ovozli xabar) qo'shadi. Xato bo'lsa — post baribir chiqqan,
-    shuning uchun faqat ogohlantirish yoziladi. Edge TTS (bepul) + ffmpeg (OGG/Opus)."""
-    if p.get("type") not in AUDIO_TYPES or config().get("audio_enabled") is False:
+def render_audio(p, d):
+    """Post audiosini d papkasida yaratadi (kanalga yuboriladigan aynan o'sha fayl).
+    Qaytaradi: {path, mime, kind (voice|audio), caption, text, voice} yoki None."""
+    if p.get("type") not in AUDIO_TYPES:
         return None
-    if p.get("type") == "dialog":
-        return send_dialog_audio(token, chat_id, p, reply_to)
-    text = audio_text(p)
-    tts = shutil.which("edge-tts")
-    if not text or not tts:
-        if not tts:
-            log("::warning::edge-tts o'rnatilmagan — audio qo'shilmadi")
-        return None
-    title = post_title(p)
-    caption = {"farq": f"🔊 {title} — misollar", "ohang": "🔊 Tinglang: juftliklar, oxirida — topishmoq so'z"}.get(
-        p.get("type"), f"🔊 {title} — talaffuz")
-    with tempfile.TemporaryDirectory() as d:
-        mp3 = os.path.join(d, "a.mp3")
-        subprocess.run([tts, "--voice", AUDIO_VOICE, f"--rate={AUDIO_RATE}", "--text", text,
-                        "--write-media", mp3], check=True, timeout=90,
-                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        payload = {
-            "chat_id": chat_id, "caption": caption,
-            "disable_notification": "true",
-            "reply_parameters": json.dumps({"message_id": reply_to, "allow_sending_without_reply": True}),
-        }
-        ffmpeg = shutil.which("ffmpeg")
-        if ffmpeg:
-            ogg = os.path.join(d, "a.ogg")
-            subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", mp3, "-c:a", "libopus", "-b:a", "48k", ogg],
-                           check=True, timeout=60)
-            with open(ogg, "rb") as fh:
-                return send_with_retry(token, "sendVoice", payload, files={"voice": ("talaffuz.ogg", fh.read(), "audio/ogg")})
-        with open(mp3, "rb") as fh:
-            return send_with_retry(token, "sendAudio", {**payload, "title": str(title), "performer": "Doggy"},
-                                   files={"audio": ("talaffuz.mp3", fh.read(), "audio/mpeg")})
-
-
-def send_dialog_audio(token, chat_id, p, reply_to):
-    """💬 Dialogni rollar bo'yicha o'qiydi: har bir ishtirokchiga alohida ovoz, gaplar orasida pauza."""
     tts, ffmpeg = shutil.which("edge-tts"), shutil.which("ffmpeg")
-    if not tts or not ffmpeg:
-        log("::warning::edge-tts yoki ffmpeg yo'q — dialog audiosi qo'shilmadi")
-        return None
-    cast, used = {}, {}
-    for x in p.get("lines") or []:
-        sp = x["speaker"]
-        if sp not in cast:
-            g = x.get("g") or "M"
-            pool = VOICES.get(g) or VOICES["M"]
-            k = used.get(g, 0); used[g] = k + 1
-            cast[sp] = pool[k % len(pool)]
-    with tempfile.TemporaryDirectory() as d:
+    title = post_title(p)
+    if p.get("type") == "dialog":
+        if not tts or not ffmpeg:
+            log("::warning::edge-tts yoki ffmpeg yo'q — dialog audiosi qo'shilmadi")
+            return None
+        cast, used = {}, {}
+        for x in p.get("lines") or []:
+            sp = x["speaker"]
+            if sp not in cast:
+                g = x.get("g") or "M"
+                pool = VOICES.get(g) or VOICES["M"]
+                k = used.get(g, 0); used[g] = k + 1
+                cast[sp] = pool[k % len(pool)]
         parts = []
         sil = os.path.join(d, "sil.mp3")
         subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.7",
@@ -699,13 +665,51 @@ def send_dialog_audio(token, chat_id, p, reply_to):
         ogg = os.path.join(d, "dialog.ogg")
         subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst,
                         "-c:a", "libopus", "-b:a", "48k", "-ar", "48000", ogg], check=True, timeout=120)
+        return {"path": ogg, "mime": "audio/ogg", "kind": "voice", "caption": f"🔊 《{p.get('lesson_title')}》 — dialog ovozi",
+                "text": " / ".join(f"{x['speaker']}: {x['zh']}" for x in p.get("lines") or []),
+                "voice": ", ".join(f"{k}={v}" for k, v in cast.items()) + " · -15%"}
+    text = audio_text(p)
+    if not text or not tts:
+        if not tts:
+            log("::warning::edge-tts o'rnatilmagan — audio qo'shilmadi")
+        return None
+    caption = {"farq": f"🔊 {title} — misollar", "ohang": "🔊 Tinglang: juftliklar, oxirida — topishmoq so'z"}.get(
+        p.get("type"), f"🔊 {title} — talaffuz")
+    mp3 = os.path.join(d, "a.mp3")
+    subprocess.run([tts, "--voice", AUDIO_VOICE, f"--rate={AUDIO_RATE}", "--text", text,
+                    "--write-media", mp3], check=True, timeout=90,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    out = {"path": mp3, "mime": "audio/mpeg", "kind": "audio", "caption": caption, "text": text,
+           "voice": f"{AUDIO_VOICE} · {AUDIO_RATE}"}
+    if ffmpeg:
+        ogg = os.path.join(d, "a.ogg")
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", mp3, "-c:a", "libopus", "-b:a", "48k", ogg],
+                       check=True, timeout=60)
+        out.update(path=ogg, mime="audio/ogg", kind="voice")
+    return out
+
+
+def send_audio(token, chat_id, p, reply_to):
+    """🔊 Post ostiga talaffuz audiosini (ovozli xabar) qo'shadi. Xato bo'lsa — post baribir chiqqan,
+    shuning uchun faqat ogohlantirish yoziladi. Edge TTS (bepul) + ffmpeg (OGG/Opus)."""
+    if p.get("type") not in AUDIO_TYPES or config().get("audio_enabled") is False:
+        return None
+    with tempfile.TemporaryDirectory() as d:
+        a = render_audio(p, d)
+        if not a:
+            return None
         payload = {
-            "chat_id": chat_id, "caption": f"🔊 《{p.get('lesson_title')}》 — dialog ovozi",
+            "chat_id": chat_id, "caption": a["caption"],
             "disable_notification": "true",
             "reply_parameters": json.dumps({"message_id": reply_to, "allow_sending_without_reply": True}),
         }
-        with open(ogg, "rb") as fh:
-            return send_with_retry(token, "sendVoice", payload, files={"voice": ("dialog.ogg", fh.read(), "audio/ogg")})
+        with open(a["path"], "rb") as fh:
+            data = fh.read()
+        if a["kind"] == "voice":
+            name = "dialog.ogg" if p.get("type") == "dialog" else "talaffuz.ogg"
+            return send_with_retry(token, "sendVoice", payload, files={"voice": (name, data, "audio/ogg")})
+        return send_with_retry(token, "sendAudio", {**payload, "title": str(post_title(p)), "performer": "Doggy"},
+                               files={"audio": ("talaffuz.mp3", data, "audio/mpeg")})
 
 
 def send_stroke_gif(token, chat_id, p, reply_to):

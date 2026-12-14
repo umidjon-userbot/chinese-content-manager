@@ -103,7 +103,7 @@ async function onMessage(env, m) {
   if ((m.chat || {}).type !== 'private') return;
   const text = (m.text || '').trim();
   const reply = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
-  if (!text || text.startsWith('/') || !CJK.test(text)) {
+  if (!text || /^\/(lugat|start help)\b/.test(text) || !CJK.test(text)) {
     return reply(`👋 Salom! Men xitoycha lug'atman.\n\n✍️ Xitoycha so'z yoki gap yuboring — masalan <b>你好</b> yoki <b>我喜欢喝茶</b>.\n\n💬 Istalgan chatda ham ishlayman: <code>@${esc((await botName(env)) || 'rest_osbot')} 你好</code> deb yozing va kartochkani do'stingizga yuboring.\n\n📚 Kanal: @${env.CHANNEL}`);
   }
   const { hz, found } = await lookup(env, text);
@@ -111,6 +111,33 @@ async function onMessage(env, m) {
   if (found.length === 1) return reply(card(env, found[0]), buttons(env, found[0].h, found[0].m));
   const py = await pinyinOf(env, hz);
   return reply(`<b>${esc(hz)}</b>\n<i>${esc(py)}</i>\n\n${found.map((e) => `▫️ <b>${esc(e.h)}</b> <i>${esc(e.p)}</i> — ${esc(e.u)}`).join('\n')}\n\nAlohida so'z uchun uni yuboring.`, buttons(env, hz));
+}
+
+// ---------- Eski xizmat bilan birga ishlash ----------
+// Bot ilgari boshqa joyga (FORWARD_URL) ulangan bo'lsa: lug'atga oid narsalarni o'zimiz,
+// qolgan hammasini (buyruqlar, tugmalar, oddiy matn) o'sha joyga o'zgarishsiz uzatamiz.
+function isOurs(env, u) {
+  if (!env.FORWARD_URL) return true;
+  const old = JSON.parse(env.FORWARD_UPDATES || '[]');
+  if (u.inline_query) return true;
+  if (u.message) {
+    const m = u.message, t = (m.text || '').trim();
+    if ((m.chat || {}).type !== 'private') return false;
+    if (/^\/(lugat|start help)\b/.test(t)) return true;
+    return !t.startsWith('/') && CJK.test(t);
+  }
+  return !old.length; // eski xizmat bu turdagi xabarni olmasdi
+}
+
+async function forward(env, raw) {
+  try {
+    const r = await fetch(env.FORWARD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: raw });
+    // Eski xizmat javobni webhook javobi orqali qaytarsa (method:...), uni Telegram'ga o'tkazamiz
+    const body = await r.text();
+    const ct = r.headers.get('Content-Type') || '';
+    if (r.ok && ct.includes('json') && body.includes('"method"')) return new Response(body, { headers: { 'Content-Type': 'application/json' } });
+  } catch (e) { console.log(`uzatish xatosi: ${e.message}`); }
+  return new Response('ok');
 }
 
 let NAME = null;
@@ -126,7 +153,9 @@ export default {
     const url = new URL(request.url);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
-      const u = await request.json().catch(() => null);
+      const raw = await request.text();
+      let u = null; try { u = JSON.parse(raw); } catch (e) { /* */ }
+      if (u && !isOurs(env, u)) return forward(env, raw);
       try {
         if (u && u.inline_query) await onInline(env, u.inline_query);
         else if (u && u.message) await onMessage(env, u.message);

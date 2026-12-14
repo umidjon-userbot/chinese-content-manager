@@ -26,7 +26,7 @@ BOTS = {
 }
 SITE = "https://umidjon-userbot.github.io/chinese-content-manager"
 CHANNEL = "xiaogou_hsk"
-REST_COMMANDS = [{"command": "start", "description": "Lug'at haqida"}]
+REST_COMMANDS = [{"command": "lugat", "description": "Xitoycha lug'at haqida"}]
 CF = "https://api.cloudflare.com/client/v4"
 COMMANDS = [
     {"command": "ertaga", "description": "Ertangi postlar (bekor qilish tugmasi bilan)"},
@@ -58,7 +58,7 @@ def http(method, url, data=None, headers=None, raw=False):
             return e.code, {"raw": body[:300].decode("utf-8", "replace")}
 
 
-def cf(method, path, token, payload=None, multipart=None):
+def cf(method, path, token, payload=None, multipart=None, soft=False):
     headers = {"Authorization": f"Bearer {token}"}
     data = None
     if multipart is not None:
@@ -69,6 +69,8 @@ def cf(method, path, token, payload=None, multipart=None):
         headers["Content-Type"] = "application/json"
     code, j = http(method, CF + path, data, headers)
     if not (200 <= code < 300) or not j.get("success", True):
+        if soft:
+            return None
         errs = [e.get("message") for e in (j.get("errors") or [])] or j
         sys.exit(f"::error::Cloudflare {method} {path.split('/scripts/')[-1]}: {code} {errs}")
     return j.get("result")
@@ -107,7 +109,13 @@ def main():
 
     # 0b) Xavfsizlik: bot allaqachon BOSHQA xizmatga ulangan bo'lsa — buzmaymiz (FORCE_WEBHOOK=1 bilan almashtiriladi)
     info = tg(bot, "getWebhookInfo", {}) or {}
-    if info.get("url") and NAME not in info["url"] and os.environ.get("FORCE_WEBHOOK") != "1":
+    old_updates = info.get("allowed_updates") or []
+    forward = ""   # rest: eski xizmat (masalan Supabase) — bizga tegishli bo'lmagan xabarlar o'shanga uzatiladi
+    if kind == "rest" and info.get("url") and NAME not in info["url"]:
+        forward = info["url"]
+        host = forward.split("/")[2] if "//" in forward else "?"
+        print(f"↪️ Eski manzil saqlanadi: {host} — lug'atga oid bo'lmagan xabarlar unga uzatiladi")
+    elif info.get("url") and NAME not in info["url"] and os.environ.get("FORCE_WEBHOOK") != "1":
         host = info["url"].split("/")[2] if "//" in info["url"] else "?"
         sys.exit(f"::error::Bot hozir boshqa manzilga ulangan ({host}). Uni buzmaslik uchun to'xtadim. "
                  f"Almashtirish kerak bo'lsa — workflow'ni force_webhook bilan ishga tushiring.")
@@ -128,6 +136,16 @@ def main():
             sys.exit(f"::error::Kalit {len(accs)} ta hisobni ko'radi — CF_WORKERS_ACCOUNT_ID secretini qo'shing")
         acc = accs[0]
     print(f"Hisob: {acc[:6]}…")
+    if kind == "rest" and not forward:
+        # Qayta joylashda avvalgi FORWARD_URL va eski update turlarini yo'qotmaymiz
+        st_ = cf("GET", f"/accounts/{acc}/workers/scripts/{NAME}/settings", tok, soft=True) or {}
+        for b in st_.get("bindings") or []:
+            if b.get("name") == "FORWARD_URL":
+                forward = b.get("text") or ""
+            if b.get("name") == "FORWARD_UPDATES":
+                old_updates = json.loads(b.get("text") or "[]")
+        if forward:
+            print(f"↪️ Uzatish davom etadi: {forward.split('/')[2]}")
 
     # 1) Skript + secrets
     script = cfg_b["script"]
@@ -138,6 +156,13 @@ def main():
         {"type": "plain_text", "name": "SITE", "text": SITE},
         {"type": "plain_text", "name": "CHANNEL", "text": CHANNEL},
     ]
+    updates = list(cfg_b["updates"])
+    if forward:
+        old_updates = old_updates or ["message", "edited_message", "callback_query", "inline_query",
+                                      "chosen_inline_result", "pre_checkout_query", "my_chat_member"]
+        updates = sorted(set(updates) | set(old_updates))
+        bindings.append({"type": "plain_text", "name": "FORWARD_URL", "text": forward})
+        bindings.append({"type": "plain_text", "name": "FORWARD_UPDATES", "text": json.dumps(old_updates)})
     if ghtok:
         bindings.append({"type": "secret_text", "name": "GITHUB_TOKEN", "text": ghtok})
     meta = {"main_module": script, "compatibility_date": "2024-09-23", "bindings": bindings}
@@ -167,12 +192,15 @@ def main():
 
     # 4) Telegram webhook
     tg(bot, "setWebhook", {"url": base + "/tg", "secret_token": secret,
-                           "allowed_updates": cfg_b["updates"], "max_connections": 10})
+                           "allowed_updates": updates, "max_connections": 10})
     info = tg(bot, "getWebhookInfo", {}) or {}
     print(f"✅ Webhook: {'ulandi' if info.get('url', '').startswith(base) else 'XATO'} · navbatda {info.get('pending_update_count')} ta")
 
     if kind == "rest":
-        tg(bot, "setMyCommands", {"commands": REST_COMMANDS})
+        # Eski botning buyruqlarini o'chirmay, faqat /lugat qo'shamiz
+        cur = tg(bot, "getMyCommands", {}) or []
+        names = {c["command"] for c in cur}
+        tg(bot, "setMyCommands", {"commands": cur + [c for c in REST_COMMANDS if c["command"] not in names]})
         me = tg(bot, "getMe", {}) or {}
         print(f"✅ Tayyor — @{me.get('username')} (inline: {'yoqilgan' if me.get('supports_inline_queries') else 'BotFather /setinline kerak'})")
         return

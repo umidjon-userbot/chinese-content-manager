@@ -115,14 +115,15 @@ async function role(env, chat) {
 
 // O'qituvchining shaxsiy menyusiga /sessiyalar qo'shiladi (boshqalar ko'rmaydi)
 async function teacherMenu(env, chat) {
-  if (await cget(`tm3-${chat}`)) return;
+  if (await cget(`tm4-${chat}`)) return;
   const cur = (await tg(env, 'getMyCommands', {})).result || [];
   const t = await teacherOf(env, chat);
-  const extra = [{ command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }];
+  const extra = [{ command: 'davomat', description: 'Davomat: bugungi dars' }, { command: 'reja', description: 'HSK dars rejasi' },
+    { command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }];
   if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' });
-  const cmds = cur.filter((c) => !['sessiyalar', 'testlar'].includes(c.command)).concat(extra);
+  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja'].includes(c.command)).concat(extra);
   const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
-  if (r.ok) await cput(`tm3-${chat}`, 1, 86400 * 7);
+  if (r.ok) await cput(`tm4-${chat}`, 1, 86400 * 7);
 }
 
 async function tryCode(env, chat, raw, from = {}) {
@@ -184,6 +185,8 @@ function aboutText(r, isAdmin, bot, CH) {
 • 📋 Har kuni kechqurun: 3 kundan beri mashq qilmaganlar ro'yxati
 • 📚 Darsdan keyin dars xulosasini shu botda tasdiqlash — so'ng guruh chatiga boradi
 • 👥 Guruh chatini ulash: guruhda <code>/ulash KOD</code>, uzish: <code>/uzish</code>
+• 📋 /davomat — bugungi dars davomati tugmalar bilan (botda yoki guruh chatida), Laoshi Zhuli'ga yoziladi
+• 📝 /reja — HSK dars rejasi: takrorlash, yangi so'zlar, dialog, mashqlar (javoblari yashirin), uyga vazifa
 • 🔌 /sessiyalar — guruhlaringizdagi o'quvchilardan kim botga ulangan, keraksizini uzish
 • 📖 Lug'at va inline rejim (pastda)
 <i>Ulanish: HSK Xotira paneli → «Telegramni ulash»</i>
@@ -214,6 +217,8 @@ function aboutText(r, isAdmin, bot, CH) {
 /lugat — lug'atdan foydalanish
 /mavzu — postlarni mavzu bo'yicha qidirish
 /sessiyalar — o'quvchilar ulanishi (o'qituvchi)
+/davomat — davomat (o'qituvchi)
+/reja — dars rejasi (o'qituvchi)
 /testlar — testlarni boshqarish (admin)
 /stop — xabarnomalarni o'chirish va uzilish
 
@@ -254,8 +259,11 @@ async function onInline(env, q) {
 
 // ---------- Shaxsiy xabar ----------
 async function onMessage(env, m) {
-  if ((m.chat || {}).type !== 'private') return;
   const text = (m.text || '').trim();
+  if (/^\/davomat(@\w+)?\b/.test(text)) return attCmd(env, m);   // guruh chatida ham
+  if ((m.chat || {}).type !== 'private') return;
+  const rj = text.match(/^\/reja(?:@\w+)?\s*(.*)$/);
+  if (rj) return rejaCmd(env, m, rj[1]);
   const reply = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
   if (/^\/sessiyalar\b/.test(text)) return sessions(env, m);
   const tm = text.match(/^\/testlar(?:@\w+)?\s*(.*)$/);
@@ -296,8 +304,9 @@ function isOurs(env, u) {
   if (u.callback_query) return /^rs:/.test(String(u.callback_query.data || ''));
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
+    if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
     if ((m.chat || {}).type !== 'private') return false;
-    if (/^\/(lugat|sessiyalar|testlar|mavzu|about|start (help|lugat|about))\b/.test(t)) return true;
+    if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
     return !t.startsWith('/') && CJK.test(t);
   }
@@ -395,6 +404,8 @@ async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (TEST_ACTS.has(act)) return onTestCb(env, cq, act, sid, extra);
   if (act === 'mt' || act === 'mq') return onTopicCb(env, cq, act, sid, extra);
+  if (/^d[MOgvaAFR]$/.test(act)) { const p = String(cq.data).split(':'); return onAttCb(env, cq, act, p[2], p[3], p.slice(4).join(':')); }
+  if (act === 'rL' || act === 'rP') return onRejaCb(env, cq, act, sid, extra);
   if (act === 'gv') {   // admin: boshqa guruhni ochish
     const t = await teacherOf(env, cq.from.id);
     if (!t || t.role !== 'admin') return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Faqat admin uchun', show_alert: true });
@@ -936,6 +947,252 @@ async function lockWatch(env) {
     const kb = [[{ text: '🔓 Blokdan chiqarish', callback_data: `rs:u1:${a.tid}:${a.sid}`.slice(0, 64) }, { text: '👁 Test', callback_data: `rs:tv:${a.tid}` }]];
     for (const c of chats) await tg(env, 'sendMessage', { chat_id: c, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });
   }
+}
+
+// ---------- 📋 /davomat — Laoshi Zhuli davomati botdan (attendance/{gid}/{k}) ----------
+// k = "YYYY-MM-DD" yoki "YYYY-MM-DD_2". Tugma bosilganda holat aylanadi: — → ✅ keldi → ⏰ kechikdi → ❌ kelmadi → —
+async function teacherFb(env, chat) {
+  const t = await teacherOf(env, chat);
+  if (!t) return null;
+  const x = (await sbq(env, `teachers?id=eq.${t.id}&select=fb_uid&limit=1`) || [])[0] || {};
+  return { ...t, fb_uid: x.fb_uid || null };
+}
+const todayKey = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+const ATT_IC = { p: '✅', l: '⏰', a: '❌', e: '🟦' };
+const ATT_NEXT = { '': 'p', p: 'l', l: 'a', a: '', e: 'p' };
+const canGroup = (t, g) => t.role === 'admin' || (t.fb_uid && (g.o === t.fb_uid || g.m.includes(t.fb_uid)));
+
+async function attGroupsMenu(env, t) {
+  const gs = await fbGroups(env);
+  const mine = Object.entries(gs).filter(([, g]) => t.fb_uid && (g.o === t.fb_uid || g.m.includes(t.fb_uid))).sort((p, r) => p[1].n.localeCompare(r[1].n));
+  const kb = mine.map(([gid, g]) => [{ text: `👥 ${g.n}`, callback_data: `rs:dg:${gid}` }]);
+  if (t.role === 'admin') kb.push([{ text: '📂 Boshqa guruhlar', callback_data: 'rs:dO' }]);
+  return { text: `📋 <b>Davomat</b> — ${todayKey().split('-').reverse().join('.')}\n\nGuruhni tanlang.${mine.length ? '' : "\n\nSizga biriktirilgan guruh topilmadi."}`, kb };
+}
+
+async function attView(env, gid, k) {
+  const [gs, studs, day] = await Promise.all([fbGroups(env), fb(env, `groupStudents/${gid}`), fb(env, `attendance/${gid}/${k}`)]);
+  const g = gs[gid] || { n: gid };
+  const rec = (day && day.rec) || {}, meta = (day && day.meta) || {};
+  const list = Object.entries(studs || {}).filter(([, s]) => !s.frozen).sort((p, r) => String(p[1].name).localeCompare(String(r[1].name)));
+  const cnt = { p: 0, l: 0, a: 0, e: 0, n: 0 };
+  for (const [sid] of list) { const st = (rec[sid] || {}).st; if (st) cnt[st]++; else cnt.n++; }
+  const [d, n] = k.split('_');
+  const closed = meta.open === false && meta.closedAt;
+  const text = `📋 <b>${nm(g.n)}</b> · ${d.split('-').reverse().join('.')}${n ? ` · ${n}-dars` : ''}${closed ? ' · 🔒 yakunlangan' : ''}
+✅ ${cnt.p} · ⏰ ${cnt.l} · ❌ ${cnt.a}${cnt.e ? ` · 🟦 ${cnt.e}` : ''} · ▫️ ${cnt.n} belgilanmagan
+
+<i>Bosganda: ▫️ → ✅ keldi → ⏰ kechikdi → ❌ kelmadi</i>`;
+  const kb = [];
+  for (let i = 0; i < list.length && i < 80; i += 2) kb.push(list.slice(i, i + 2).map(([sid, s]) => ({
+    text: `${ATT_IC[(rec[sid] || {}).st] || '▫️'} ${String(s.name || sid).slice(0, 20)}`, callback_data: `rs:da:${gid}:${k}:${sid}`.slice(0, 64) })));
+  if (cnt.n) kb.push([{ text: `✅ Qolgan ${cnt.n} kishi — keldi`, callback_data: `rs:dA:${gid}:${k}` }]);
+  kb.push([{ text: closed ? '🔓 Qayta ochish' : '⏹ Yakunlash', callback_data: `rs:${closed ? 'dR' : 'dF'}:${gid}:${k}` }, { text: '🔄', callback_data: `rs:dv:${gid}:${k}` },
+    { text: n ? '1-dars' : '2-dars', callback_data: `rs:dv:${gid}:${n ? d : d + '_2'}` }]);
+  return { text, kb, g, list, rec, meta };
+}
+
+async function attMeta(env, gid, k, t, meta) {
+  const gs = await fbGroups(env);
+  const [d, n] = k.split('_');
+  const up = { ownerUid: meta.ownerUid || (gs[gid] || {}).o || t.fb_uid, date: d, lesson: +(n || 1), lateMin: meta.lateMin != null ? meta.lateMin : 10 };
+  if (!meta.startedAt) up.startedAt = Date.now();
+  await fb(env, `attendance/${gid}/${k}/meta`, 'PATCH', up);
+}
+
+async function attCmd(env, m) {
+  const t = await teacherFb(env, m.from ? m.from.id : m.chat.id);
+  const priv = m.chat.type === 'private';
+  if (!t) return priv ? tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu buyruq faqat HSK Xotira o'qituvchilari uchun." }) : null;
+  if (!env.FB_SA) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Davomat hali sozlanmagan (Firebase kaliti yo'q)." });
+  let v;
+  if (!priv) {   // guruh chati: HSK Xotira'da shu chatga ulangan guruh
+    const gc = (await sbq(env, `group_chats?chat_id=eq.${m.chat.id}&select=group_code&limit=1`) || [])[0];
+    const sg = gc ? (await sbq(env, `groups?code=eq.${encodeURIComponent(gc.group_code)}&select=zhuli_gid&limit=1`) || [])[0] : null;
+    const gs = await fbGroups(env);
+    if (!sg || !sg.zhuli_gid || !gs[sg.zhuli_gid]) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu chat Laoshi Zhuli guruhiga ulanmagan. Botda /davomat yozib, guruhni tanlang." });
+    if (!canGroup(t, gs[sg.zhuli_gid])) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bu guruh sizga biriktirilmagan.' });
+    v = await attView(env, sg.zhuli_gid, todayKey());
+  } else v = await attGroupsMenu(env, t);
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+}
+
+async function onAttCb(env, cq, act, gid, k, sid) {
+  const ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
+  const t = await teacherFb(env, cq.from.id);
+  if (!t) return ans("Faqat o'qituvchilar uchun", true);
+  const show = (v) => cq.message && tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+  try {
+    if (act === 'dM') { await ans(); return show(await attGroupsMenu(env, t)); }
+    if (act === 'dO') {
+      if (t.role !== 'admin') return ans('Faqat admin uchun', true);
+      const gs = await fbGroups(env);
+      const kb = Object.entries(gs).filter(([, g]) => !(t.fb_uid && (g.o === t.fb_uid || g.m.includes(t.fb_uid)))).sort((p, r) => p[1].n.localeCompare(r[1].n))
+        .slice(0, 60).map(([id, g]) => [{ text: `👥 ${g.n}`, callback_data: `rs:dg:${id}` }]);
+      kb.push([{ text: '⬅️ Mening guruhlarim', callback_data: 'rs:dM' }]);
+      await ans(); return show({ text: '📂 <b>Boshqa guruhlar</b>', kb });
+    }
+    const gs = await fbGroups(env);
+    if (!gs[gid]) return ans('Guruh topilmadi', true);
+    if (!canGroup(t, gs[gid])) return ans('Bu guruh sizga biriktirilmagan', true);
+    if (act === 'dg') { await ans(); return show(await attView(env, gid, todayKey())); }
+    if (act === 'dv') { await ans(); return show(await attView(env, gid, k)); }
+    const cur = await attView(env, gid, k);
+    const by = t.fb_uid || 'telegram-bot';
+    if (act === 'da') {
+      const s = (cur.list.find(([id]) => id === sid) || [])[1];
+      if (!s) return ans("O'quvchi topilmadi", true);
+      const nx = ATT_NEXT[(cur.rec[sid] || {}).st || ''];
+      if (nx) { await attMeta(env, gid, k, t, cur.meta); await fb(env, `attendance/${gid}/${k}/rec/${sid}`, 'PATCH', { st: nx, at: { '.sv': 'timestamp' }, via: 'hand', n: s.name, by }); }
+      else await fb(env, `attendance/${gid}/${k}/rec/${sid}`, 'DELETE');
+      await ans(`${s.name}: ${nx ? { p: '✅ keldi', l: '⏰ kechikdi', a: '❌ kelmadi' }[nx] : '▫️ belgisiz'}`);
+    } else if (act === 'dA') {
+      const up = {};
+      for (const [id, s] of cur.list) if (!cur.rec[id]) up[`${id}`] = { st: 'p', at: { '.sv': 'timestamp' }, via: 'hand', n: s.name, by };
+      await attMeta(env, gid, k, t, cur.meta);
+      if (Object.keys(up).length) await fb(env, `attendance/${gid}/${k}/rec`, 'PATCH', up);
+      await ans(`✅ ${Object.keys(up).length} kishi — keldi`);
+    } else if (act === 'dF') {
+      const up = { [`attendance/${gid}/${k}/meta/open`]: false, [`attendance/${gid}/${k}/meta/closedAt`]: Date.now(), [`attTokens/${gid}/${k}`]: null, [`attTickets/${gid}/${k}`]: null };
+      let n = 0;
+      for (const [id, s] of cur.list) if (!cur.rec[id]) { up[`attendance/${gid}/${k}/rec/${id}`] = { st: 'a', at: Date.now(), via: 'hand', n: s.name, by }; n++; }
+      await attMeta(env, gid, k, t, cur.meta);
+      await fb(env, '', 'PATCH', up);
+      await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'att.finish', byUid: by, byName: `${t.name} (Telegram)`, byEmail: '', targetName: gs[gid].n, groupId: gid, note: k });
+      await ans(`⏹ Yakunlandi${n ? ` · ${n} kishi ❌ deb belgilandi` : ''}`);
+    } else if (act === 'dR') {
+      await fb(env, `attendance/${gid}/${k}/meta`, 'PATCH', { closedAt: null });
+      await ans('🔓 Qayta ochildi');
+    }
+    return show(await attView(env, gid, k));
+  } catch (e) {
+    console.log(`att: ${e.message}`);
+    return ans('Xato: ' + e.message.slice(0, 150), true);
+  }
+}
+
+// ---------- 📝 /reja — HSK dars rejasi (Laoshi Zhuli ma'lumotlari: tools/lesson-words.json, ppt/dialogs/hskN.json) ----------
+const LZ_RAW = 'https://raw.githubusercontent.com/darsliklar/laoshi-zhuli/main';
+const RJ = {};
+async function lzJson(path) {
+  if (RJ[path] && RJ[path].at > Date.now() - 6 * 3600e3) return RJ[path].d;
+  const r = await fetch(`${LZ_RAW}/${path}`, { cf: { cacheTtl: 21600 } });
+  const d = r.ok ? await r.json() : null;
+  RJ[path] = { at: Date.now(), d };
+  return d;
+}
+async function lessonData(lv, ls) {
+  const words = await lzJson('tools/lesson-words.json') || [];
+  const first = {};   // so'z birinchi marta qaysi darsda chiqqan
+  for (const [l, s, h] of words) if (l === lv && (!first[h] || s < first[h])) first[h] = s;
+  const inLs = words.filter((w) => w[0] === lv && w[1] === ls);
+  const seen = new Set(), fresh = [], again = [];
+  for (const w of inLs) { if (seen.has(w[2])) continue; seen.add(w[2]); (first[w[2]] === ls ? fresh : again).push({ h: w[2], p: w[3], u: w[4] }); }
+  const prev = []; const ps = new Set();
+  for (const w of words) if (w[0] === lv && w[1] === ls - 1 && !ps.has(w[2])) { ps.add(w[2]); prev.push({ h: w[2], p: w[3], u: w[4] }); }
+  const lessons = new Set(words.filter((w) => w[0] === lv).map((w) => w[1]));
+  const dl = lv <= 3 ? (await lzJson(`ppt/dialogs/hsk${lv}.json`) || []).find((x) => x.lesson === ls) : null;
+  return { fresh, again, prev, dl, max: Math.max(0, ...lessons) };
+}
+function rejaLevels() {
+  return { text: "📝 <b>Dars rejasi</b>\n\nHSK darajasini tanlang. Yoki to'g'ridan-to'g'ri: <code>/reja HSK1 9</code>",
+    kb: [[1, 2, 3].map((l) => ({ text: `HSK ${l}`, callback_data: `rs:rL:${l}` })), [4, 5, 6].map((l) => ({ text: `HSK ${l}`, callback_data: `rs:rL:${l}` }))] };
+}
+async function rejaLessons(lv) {
+  const words = await lzJson('tools/lesson-words.json') || [];
+  const ls = [...new Set(words.filter((w) => w[0] === lv).map((w) => w[1]))].sort((a, b) => a - b);
+  const dls = lv <= 3 ? (await lzJson(`ppt/dialogs/hsk${lv}.json`) || []) : [];
+  const kb = [];
+  for (let i = 0; i < ls.length; i += 4) kb.push(ls.slice(i, i + 4).map((n) => ({ text: `${n}-dars`, callback_data: `rs:rP:${lv}:${n}` })));
+  kb.push([{ text: '⬅️ Darajalar', callback_data: 'rs:rL:0' }]);
+  const titles = dls.slice(0, 20).map((d) => `${d.lesson}. ${esc(d.title)}`).join('\n');   // ro'yxatda qisqa; rejaning o'zida pinyin bor
+  return { text: `📝 <b>HSK ${lv}</b> — darsni tanlang${titles ? `\n\n${titles}` : ''}`, kb };
+}
+const shuffle = (a, seed) => { const r = a.slice(); let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const wline = (w) => `• <b>${esc(w.h)}</b> <i>${esc(w.p)}</i> — ${esc(w.u)}`;
+
+/** Reja matni: bir nechta xabar (Telegram 4096 belgi chegarasi) */
+async function rejaPlan(env, lv, ls) {
+  const { fresh, again, prev, dl, max } = await lessonData(lv, ls);
+  if (!fresh.length && !again.length && !dl) return [{ text: `HSK ${lv} · ${ls}-dars topilmadi.`, kb: [[{ text: '⬅️ Darslar', callback_data: `rs:rL:${lv}` }]] }];
+  const all = fresh.concat(again);
+  const title = dl ? `${esc(dl.title)}\n<i>${esc(await pinyinOf(env, dl.title))}</i>` : '';
+  const msgs = [];
+  // 1-xabar: sarlavha, vaqt, takrorlash, yangi so'zlar
+  let a = `📝 <b>Dars rejasi · HSK ${lv} · ${ls}-dars</b>${title ? `\n${title}` : ''}\n
+⏱ <b>Vaqt taqsimoti (80 daq)</b>
+1️⃣ Takrorlash — 10 daq
+2️⃣ Yangi so'zlar — 20 daq
+3️⃣ Matn (dialog) — 20 daq
+4️⃣ Mashqlar — 20 daq
+5️⃣ Xulosa va uyga vazifa — 10 daq\n`;
+  if (prev.length) a += `\n🔁 <b>1. Takrorlash</b> (${ls - 1}-dars so'zlaridan)\n${shuffle(prev, ls * 7).slice(0, 6).map(wline).join('\n')}\n<i>Ustoz o'zbekchasini aytadi — o'quvchilar xitoychasini aytadi/yozadi.</i>\n`;
+  a += `\n🆕 <b>2. Yangi so'zlar</b> (${fresh.length} ta)\n${fresh.map(wline).join('\n')}`;
+  if (again.length) a += `\n\n♻️ <b>Qayta uchraydigan so'zlar</b> (${again.length})\n${again.map((w) => `${esc(w.h)} <i>${esc(w.p)}</i>`).join(' · ')}`;
+  msgs.push(a);
+  // 2-xabar: dialoglar
+  if (dl && dl.texts && dl.texts.length) {
+    let b = `💬 <b>3. Matn</b>\n`;
+    for (const tx of dl.texts) {
+      b += `\n<b>课文 ${tx.text_number}</b>${tx.context ? `\n<i>${esc(tx.context)}</i>${tx.context_pinyin ? `\n<i>${esc(tx.context_pinyin)}</i>` : ''}` : ''}\n`;
+      b += tx.lines.map((l) => `${esc(l.speaker)}: ${esc(l.text)}\n      <i>${esc(l.pinyin || '')}</i>`).join('\n') + '\n';
+    }
+    b += `\n<i>Ish tartibi: 1) ustoz o'qiydi → 2) xor bo'lib takrorlash → 3) juftlikda rollarda o'qish → 4) savol-javob.</i>`;
+    msgs.push(b);
+  }
+  // 3-xabar: mashqlar va uyga vazifa
+  const pick = shuffle(fresh.length ? fresh : all, ls * 13 + lv);
+  const m6 = pick.slice(0, 6);
+  const letters = 'ABCDEF';
+  const uz6 = shuffle(m6, ls * 31);
+  let c = `✍️ <b>4. Mashqlar</b>\n\n<b>A) Moslashtiring</b> (so'z — ma'no)\n${m6.map((w, i) => `${i + 1}. ${esc(w.h)} <i>${esc(w.p)}</i>`).join('\n')}\n${uz6.map((w, i) => `${letters[i]}) ${esc(w.u)}`).join('\n')}\n<tg-spoiler>Javob: ${m6.map((w, i) => `${i + 1}–${letters[uz6.indexOf(w)]}`).join(', ')}</tg-spoiler>\n`;
+  // Bo'sh joy: dialog gaplaridan yangi so'z qatnashganlari
+  const lines = dl ? dl.texts.flatMap((t) => t.lines) : [];
+  const gaps = [];
+  for (const l of lines) {
+    const w = fresh.filter((x) => x.h.length >= 2 && l.text.includes(x.h)).sort((p, q) => q.h.length - p.h.length)[0];
+    if (w && !gaps.some((g) => g.w.h === w.h)) gaps.push({ l, w });
+    if (gaps.length >= 4) break;
+  }
+  if (gaps.length) {
+    c += `\n<b>B) Bo'sh joyni to'ldiring</b>\n${gaps.map((g, i) => `${i + 1}. ${esc(g.l.text.replace(g.w.h, '＿＿'))}`).join('\n')}\n<i>So'zlar: ${shuffle(gaps.map((g) => g.w.h), ls).map(esc).join(' · ')}</i>\n<tg-spoiler>Javob: ${gaps.map((g, i) => `${i + 1}) ${esc(g.w.h)}`).join(', ')}</tg-spoiler>\n`;
+  }
+  c += `\n<b>C) Tarjima qiling</b> (o'zbekchadan)\n${pick.slice(6, 10).map((w, i) => `${i + 1}. ${esc(w.u)}`).join('\n')}\n<tg-spoiler>${pick.slice(6, 10).map((w, i) => `${i + 1}) ${esc(w.h)} ${esc(w.p)}`).join(', ')}</tg-spoiler>\n`;
+  if (lines.length) c += `\n<b>D) Rolli o'yin</b>\nJuftlikda dialogni o'z ismlaringiz va ma'lumotlaringiz bilan qayta tuzing (2–3 daq).\n`;
+  c += `\n🏠 <b>5. Uyga vazifa</b>
+• Yangi so'zlarni har birini 3 martadan yozing (ieroglif + pinyin)
+• Shu so'zlardan 3 ta gap tuzing: ${pick.slice(0, 3).map((w) => esc(w.h)).join(', ')}
+• Dialogni ovoz chiqarib 3 marta o'qing va ovozli xabar qilib yuboring
+• HSK Xotira'da ${ls}-dars so'zlarini mashq qiling`;
+  if (ls < max) c += `\n\n➡️ Keyingi dars: ${ls + 1}-dars`;
+  msgs.push(c);
+  const nav = [[...(ls > 1 ? [{ text: `◀️ ${ls - 1}-dars`, callback_data: `rs:rP:${lv}:${ls - 1}` }] : []), ...(ls < max ? [{ text: `${ls + 1}-dars ▶️`, callback_data: `rs:rP:${lv}:${ls + 1}` }] : [])],
+    [{ text: '📚 Darslar', callback_data: `rs:rL:${lv}` }]].filter((r) => r.length);
+  return msgs.map((t, i) => ({ text: t, kb: i === msgs.length - 1 ? nav : null }));
+}
+async function rejaSend(env, chat, parts) {
+  for (const p of parts) {
+    let t = p.text;
+    while (t.length > 4000) {   // juda uzun bo'lsa — qatordan bo'lamiz
+      const cut = t.lastIndexOf('\n', 3900);
+      await tg(env, 'sendMessage', { chat_id: chat, text: t.slice(0, cut), parse_mode: 'HTML' });
+      t = t.slice(cut + 1);
+    }
+    await tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML', ...(p.kb ? { reply_markup: { inline_keyboard: p.kb } } : {}) });
+  }
+}
+async function rejaCmd(env, m, arg) {
+  if (!(await teacherOf(env, m.chat.id))) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu buyruq faqat HSK Xotira o'qituvchilari uchun." });
+  const mm = String(arg || '').match(/(\d)\D+(\d{1,2})/);
+  if (!mm) { const v = rejaLevels(); return tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } }); }
+  return rejaSend(env, m.chat.id, await rejaPlan(env, +mm[1], +mm[2]));
+}
+async function onRejaCb(env, cq, act, a1, a2) {
+  if (!(await teacherOf(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: "Faqat o'qituvchilar uchun", show_alert: true });
+  await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+  const edit = (v) => cq.message && tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+  if (act === 'rL') return edit(+a1 ? await rejaLessons(+a1) : rejaLevels());
+  if (act === 'rP') return rejaSend(env, cq.from.id, await rejaPlan(env, +a1, +a2));
 }
 
 let NAME = null;

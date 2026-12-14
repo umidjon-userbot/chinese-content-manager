@@ -195,6 +195,7 @@ function aboutText(r, isAdmin, bot, CH) {
 • 🏆 Kunlik chellenj natijangiz
 • 📖 Lug'at: xitoycha so'z yoki gap yuboring — pinyin, tarjima, HSK darajasi, misol, yozilishi
 • 💬 Istalgan chatda: <code>@${esc(bot)} 你好</code> — kartochkani do'stingizga yuboring
+• 🗂 /mavzu — kanaldagi postlarni mavzu bo'yicha topish (ovqat, oila, sayohat…) yoki <code>/mavzu choy</code>
 <i>Ulanish: Laoshi Zhuli'dagi shaxsiy kodingizni shu botga yuboring (katta-kichik harf farqsiz). Kodingiz bilan boshqa akkaunt kirmoqchi bo'lsa, sizdan tasdiq so'raladi.</i>
 
 👨‍👩‍👧 <b>Ota-ona uchun</b>
@@ -211,6 +212,7 @@ function aboutText(r, isAdmin, bot, CH) {
 ⚙️ <b>Buyruqlar</b>
 /about — shu ma'lumot
 /lugat — lug'atdan foydalanish
+/mavzu — postlarni mavzu bo'yicha qidirish
 /sessiyalar — o'quvchilar ulanishi (o'qituvchi)
 /testlar — testlarni boshqarish (admin)
 /stop — xabarnomalarni o'chirish va uzilish
@@ -272,6 +274,8 @@ async function onMessage(env, m) {
     return reply(ASK_CODE);
   }
   if (CJK.test(text)) await markUse(env, m.from || { id: m.chat.id });
+  const mz = text.match(/^\/mavzu(?:@\w+)?\s*(.*)$/);
+  if (mz) return topicCmd(env, m, mz[1].trim());
   if (!text || /^\/(lugat|start (help|lugat))\b/.test(text) || !CJK.test(text)) {
     return reply(`👋 Salom! Men xitoycha lug'atman.\n\n✍️ Xitoycha so'z yoki gap yuboring — masalan <b>你好</b> yoki <b>我喜欢喝茶</b>.\n\n💬 Istalgan chatda ham ishlayman: <code>@${esc((await botName(env)) || 'rest_osbot')} 你好</code> deb yozing va kartochkani do'stingizga yuboring.\n\n📚 Kanal: @${env.CHANNEL}`);
   }
@@ -293,7 +297,7 @@ function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if ((m.chat || {}).type !== 'private') return false;
-    if (/^\/(lugat|sessiyalar|testlar|about|start (help|lugat|about))\b/.test(t)) return true;
+    if (/^\/(lugat|sessiyalar|testlar|mavzu|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
     return !t.startsWith('/') && CJK.test(t);
   }
@@ -390,6 +394,7 @@ const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts',
 async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (TEST_ACTS.has(act)) return onTestCb(env, cq, act, sid, extra);
+  if (act === 'mt' || act === 'mq') return onTopicCb(env, cq, act, sid, extra);
   if (act === 'gv') {   // admin: boshqa guruhni ochish
     const t = await teacherOf(env, cq.from.id);
     if (!t || t.role !== 'admin') return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Faqat admin uchun', show_alert: true });
@@ -798,6 +803,141 @@ async function testsCmd(env, m, q) {
   return tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
 }
 
+// ---------- 🗂 Mavzu bo'yicha qidiruv: kanalda chiqqan postlar (data/dict/topics.json) ----------
+const TOPICS = {
+  ovqat: ['🍜 Ovqat va ichimlik', "ovqat taom yemoq yeyish ichmoq ichimlik non choy kofe sut suv go'sht guruch baliq tuxum meva olma sabzavot shirin muzqaymoq restoran oshxona nonushta tushlik qand shakar tuz pishir to'y och"],
+  oila: ['👨‍👩‍👧 Oila va odamlar', "oila ota ona aka uka opa singil buva buvi bola farzand o'g'il qiz er xotin turmush do'st qarindosh odam kishi"],
+  sayohat: ['✈️ Sayohat va transport', "sayohat mehmonxona aeroport samolyot poyezd avtobus taksi mashina velosiped yo'l bilet chipta xarita metro bekat vokzal safar chet"],
+  vaqt: ['⏰ Vaqt va sana', "vaqt soat daqiqa kun hafta oy yil ertaga kecha bugun ertalab kechqurun payt sana dushanba seshanba chorshanba payshanba juma shanba yakshanba hozir oldin keyin"],
+  pul: ["💰 Pul va xarid", "pul narx qimmat arzon sotib sotmoq do'kon bozor xarid yuan to'la karta chegirma"],
+  maktab: ["🎓 Maktab va o'qish", "maktab dars o'qi o'quvchi talaba o'qituvchi sinf imtihon test kitob daftar universitet o'rgan savol javob vazifa til"],
+  ish: ['💼 Ish va kasb', 'ish kasb kompaniya idora ofis xodim shifokor haydovchi ishchi rahbar maosh majlis'],
+  soglik: ["🏥 Sog'liq va tana", "kasal shifokor kasalxona dori og'ri sog'liq sog'lom tana bosh ko'z qo'l oyoq tish isitma"],
+  havo: ['🌤 Ob-havo va tabiat', "havo yomg'ir qor shamol issiq sovuq quyosh bulut fasl bahor yoz kuz qish daraxt gul tog' daryo dengiz osmon"],
+  rang: ['🎨 Ranglar va kiyim', "rang qizil oq qora yashil ko'k sariq kiyim kiymoq ko'ylak shim poyabzal shapka"],
+  hayvon: ['🐼 Hayvonlar', "hayvon mushuk qush panda sigir qo'y tovuq ilon yo'lbars kuchuk it"],
+  uy: ['🏠 Uy va joylar', "uy xona eshik deraza stol stul karavot hojatxona shahar qishloq ko'cha bino joy"],
+  his: ["😊 His-tuyg'ular", "xursand quvon xafa g'amgin sevmoq yoqtir qo'rq jahl charcha hayajon tinch baxt"],
+  sport: ['⚽ Sport va dam olish', "sport futbol basketbol yugur suzmoq o'yin o'yna musiqa qo'shiq kino film rasm sayr dam"],
+  madaniyat: ["🏮 Madaniyat va iboralar", '#chengyu #culture #slang #tarix #komiks #facts #internet madaniyat bayram an\'ana afsona maqol ibora'],
+};
+let TOPICS_CACHE = null;
+async function topicsData(env) {
+  if (TOPICS_CACHE && TOPICS_CACHE.at > Date.now() - 600e3) return TOPICS_CACHE.d;
+  const r = await fetch(`https://raw.githubusercontent.com/${env.REPO}/main/data/dict/topics.json`, { cf: { cacheTtl: 600 } });
+  const d = r.ok ? await r.json() : [];
+  TOPICS_CACHE = { at: Date.now(), d };
+  return d;
+}
+const normUz = (s) => String(s || '').toLowerCase().replace(/[ʼ‘’`ʻ]/g, "'").trim();
+function kwMatch(text, kw) {
+  if (kw.startsWith('#')) return false;
+  const i = text.indexOf(kw);
+  if (i < 0) return false;
+  let j = i;
+  while (j >= 0) {   // so'z boshidan: "it" → "itoat" emas, lekin "ichmoq" → "ich…" bo'ladi
+    const before = j === 0 ? ' ' : text[j - 1];
+    const after = text[j + kw.length] || ' ';
+    if (!/[a-z'ʻ]/.test(before) && (kw.length >= 4 || !/[a-z']/.test(after))) return true;
+    j = text.indexOf(kw, j + 1);
+  }
+  return false;
+}
+async function topicFind(env, key, q) {
+  const d = await topicsData(env);
+  if (key) {
+    const kws = TOPICS[key][1].split(/\s+/);
+    const types = kws.filter((k) => k.startsWith('#')).map((k) => k.slice(1));
+    const sc = (x) => (types.includes(x.k) ? 3 : kws.some((k) => kwMatch(normUz(x.u), k)) ? 2 : kws.some((k) => kwMatch(x.s, k)) ? 1 : 0);
+    return d.map((x) => [sc(x), x]).filter(([n]) => n).sort((p, r) => r[0] - p[0]).map(([, x]) => x);   // tarjimada uchraganlar birinchi
+  }
+  const nq = normUz(q);
+  if (CJK.test(nq)) return d.filter((x) => x.s.includes(nq) || x.t.includes(nq));
+  const sc = (x) => (kwMatch(normUz(x.u), nq) ? 2 : kwMatch(x.s, nq) ? 1 : 0);
+  return d.map((x) => [sc(x), x]).filter(([n]) => n).sort((p, r) => r[0] - p[0]).map(([, x]) => x);
+}
+function topicsKb() {
+  const ks = Object.keys(TOPICS);
+  const kb = [];
+  for (let i = 0; i < ks.length; i += 2) kb.push(ks.slice(i, i + 2).map((k) => ({ text: TOPICS[k][0], callback_data: `rs:mt:${k}:0` })));
+  return kb;
+}
+function topicPage(env, title, found, off, cbBase) {
+  const per = 12, page = found.slice(off, off + per);
+  const ch = env.CHANNEL || 'xiaogou_hsk';
+  const lines = page.map((x) => `• <a href="https://t.me/${ch}/${x.m}">${esc(x.t)}</a>${x.p ? ' <i>' + esc(x.p) + '</i>' : ''}${x.u ? ' — ' + esc(x.u) : ''}`);
+  const nav = [];
+  if (off > 0) nav.push({ text: '◀️ Oldingi', callback_data: `${cbBase}:${Math.max(0, off - per)}`.slice(0, 64) });
+  if (off + per < found.length) nav.push({ text: `Keyingi ▶️ (${found.length - off - per})`, callback_data: `${cbBase}:${off + per}`.slice(0, 64) });
+  const kb = []; if (nav.length) kb.push(nav);
+  kb.push([{ text: '🗂 Mavzular', callback_data: 'rs:mt:_:0' }]);
+  return { text: found.length ? `${title} — <b>${found.length}</b> ta post\n\n${lines.join('\n')}` : `${title}\n\nHozircha bu mavzuda post yo'q 🙈 Boshqa so'z bilan urinib ko'ring.`, kb };
+}
+async function topicCmd(env, m, q) {
+  if (!q) return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: "🗂 <b>Kanaldagi postlar — mavzu bo'yicha</b>\n\nMavzuni tanlang yoki so'z bilan qidiring: <code>/mavzu choy</code>", reply_markup: { inline_keyboard: topicsKb() } });
+  const found = await topicFind(env, null, q);
+  const v = topicPage(env, `🔎 «${esc(q)}»`, found, 0, `rs:mq:${normUz(q).slice(0, 30)}`);
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: v.kb } });
+}
+async function onTopicCb(env, cq, act, a1, a2) {
+  if (!(await role(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: "Avval botga kodingizni yuboring", show_alert: true });
+  await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+  let v;
+  if (act === 'mt' && a1 === '_') v = { text: "🗂 <b>Kanaldagi postlar — mavzu bo'yicha</b>\n\nMavzuni tanlang yoki so'z bilan qidiring: <code>/mavzu choy</code>", kb: topicsKb() };
+  else if (act === 'mt' && TOPICS[a1]) v = topicPage(env, TOPICS[a1][0], await topicFind(env, a1), +a2 || 0, `rs:mt:${a1}`);
+  else if (act === 'mq') v = topicPage(env, `🔎 «${esc(a1)}»`, await topicFind(env, null, a1), +a2 || 0, `rs:mq:${a1}`);
+  else return;
+  if (cq.message) await tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: v.kb } });
+}
+
+// ---------- 🔔 Testda bloklangan o'quvchi — adminlarga darhol xabar (cron har daqiqada) ----------
+// Faol testlar (oxirgi tekshiruvda ishlayotgan/bloklangan bor) har daqiqada, qolganlari 12 tadan navbat bilan.
+// 6 soatdan eski bloklar e'lon qilinmaydi. Takrorlanmasligi uchun dict_events (kind=lock_alert) ga yoziladi.
+async function adminChats(env) {
+  const hit = await cget('admin-chats');
+  if (hit) return JSON.parse(hit);
+  const ad = await sbq(env, 'teachers?role=eq.admin&select=id') || [];
+  const ls = ad.length ? (await sbq(env, `tg_links?teacher_id=in.(${ad.map((x) => x.id).join(',')})&chat_id=not.is.null&select=chat_id`) || []) : [];
+  const out = [...new Set(ls.map((x) => x.chat_id))];
+  await cput('admin-chats', JSON.stringify(out), 600);
+  return out;
+}
+
+async function lockWatch(env) {
+  if (!env.FB_SA || !env.HSKX_SERVICE_KEY) return;
+  const open = (await testList(env)).filter((x) => x.s === 'open');
+  if (!open.length) return;
+  const B = 12, nb = Math.ceil(open.length / B), idx = Math.floor(Date.now() / 60000) % nb;
+  const hot = JSON.parse((await cget('hot-tests')) || '[]');
+  const byId = Object.fromEntries(open.map((x) => [x.id, x]));
+  const ids = [...new Set(hot.filter((id) => byId[id]).concat(open.slice(idx * B, idx * B + B).map((x) => x.id)))].slice(0, 30);
+  const newHot = new Set(hot.filter((id) => byId[id] && !ids.includes(id)));
+  const fresh = Date.now() - 6 * 3600e3;
+  const alerts = [];
+  await Promise.all(ids.map(async (tid) => {
+    const ses = await fb(env, `sessions/${tid}`).catch(() => null) || {};
+    for (const [sid, s] of Object.entries(ses)) {
+      if ((s.status === 'active' || s.status === 'locked') && (s.startedAt || 0) > fresh) newHot.add(tid);
+      if (s.status === 'locked' && (s.startedAt || 0) > fresh) alerts.push({ tid, sid, s, key: `${tid}/${sid}/${s.violations || 0}` });
+    }
+  }));
+  await cput('hot-tests', JSON.stringify([...newHot].slice(0, 20)), 900);
+  if (!alerts.length) return;
+  const chats = await adminChats(env);
+  if (!chats.length) return;
+  for (const a of alerts) {
+    if (await cget(`la-${a.key}`)) continue;
+    const seen = await sbq(env, `dict_events?kind=eq.lock_alert&info=eq.${encodeURIComponent(a.key)}&select=id&limit=1`) || [];
+    await cput(`la-${a.key}`, 1, 86400);
+    if (seen.length) continue;
+    await logEv(env, { kind: 'lock_alert', info: a.key });
+    const t = byId[a.tid] || {};
+    const text = `🔒 <b>${nm(a.s.name)}</b> testda bloklandi\n🧪 ${nm(t.t)}${t.n ? ` · <i>${nm(t.n)}</i>` : ''}${a.s.violations ? `\n⚠️ Testdan chiqishlar: ${a.s.violations}` : ''}\n✍️ Javoblar: ${Object.keys(a.s.answers || {}).length}`;
+    const kb = [[{ text: '🔓 Blokdan chiqarish', callback_data: `rs:u1:${a.tid}:${a.sid}`.slice(0, 64) }, { text: '👁 Test', callback_data: `rs:tv:${a.tid}` }]];
+    for (const c of chats) await tg(env, 'sendMessage', { chat_id: c, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });
+  }
+}
+
 let NAME = null;
 async function botName(env) {
   if (NAME) return NAME;
@@ -807,6 +947,9 @@ async function botName(env) {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    try { await lockWatch(env); } catch (e) { console.log(`lockWatch: ${e.message}`); }
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/admin/')) return adminApi(env, request, url);

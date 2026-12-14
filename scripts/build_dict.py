@@ -57,6 +57,8 @@ def main():
         with open(os.path.join(OUT, f"{i:02d}.json"), "w", encoding="utf-8") as f:
             json.dump(s, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
 
+    build_topics(pub)
+
     # Ieroglif → pinyin (lug'atda yo'q so'zlar uchun)
     try:
         from pypinyin import pinyin, Style
@@ -75,6 +77,44 @@ def main():
             json.dump(cp, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
         print(f"chars.json: {len(cp)} ta ieroglif")
     print(f"Lug'at: {len(d)} ta so'z, {N} bo'lak")
+
+
+def _texts(v, out):
+    """Postdagi barcha matnlarni yig'adi (qidiruv uchun)."""
+    if isinstance(v, str):
+        out.append(v)
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            if k not in ("id", "image", "gif", "audio", "scheduled_at", "status", "sources", "note_admin", "_series", "link",
+                         "examples", "quiz", "lines", "dialog", "created_at", "updated_at", "sent_at", "text_override", "zh", "pinyin", "zh_pinyin"):
+                _texts(x, out)
+    elif isinstance(v, list):
+        for x in v:
+            _texts(x, out)
+
+
+def build_topics(pub):
+    """data/dict/topics.json — kanalda chiqqan postlar (havola bilan) mavzu bo'yicha qidirish uchun."""
+    src = {p.get("id"): p for p in (P.load_json(P.POSTS_F, {"posts": []}).get("posts") or [])}
+    src.update({p.get("id"): p for p in P.load_series()})
+    out = []
+    for it in pub.values():
+        mid = it.get("message_id")
+        p = src.get(it.get("id"))
+        if not mid or not p:
+            continue
+        parts = []
+        _texts(p, parts)
+        s = " ".join(parts).lower()
+        for a in "ʼ‘’`ʻ":
+            s = s.replace(a, "'")
+        uz = (p.get("translation_uz") or p.get("meaning_uz") or p.get("meaning") or p.get("title") or p.get("uz") or "")
+        out.append({"m": mid, "t": str(P.post_title(p))[:40], "p": p.get("pinyin") or "", "u": str(uz)[:60],
+                    "k": p.get("type") or "", "s": s[:1500]})
+    out.sort(key=lambda x: -x["m"])
+    with open(os.path.join(OUT, "topics.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"topics.json: {len(out)} ta post")
 
 
 if __name__ == "__main__":

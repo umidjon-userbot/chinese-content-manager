@@ -21,13 +21,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOTS = {
     "doggy": {"name": "doggy-bot", "script": "bot.js", "token_env": "TELEGRAM_BOT_TOKEN", "cron": "0 16 * * *",
               "updates": ["message", "callback_query", "chat_member"], "needs_github": True},
-    "rest": {"name": "rest-osbot", "script": "rest.js", "token_env": "REST_BOT_TOKEN", "cron": None,
-             "updates": ["message", "inline_query"], "needs_github": False},
+    "rest": {"name": "rest-osbot", "script": "rest.js", "token_env": "REST_BOT_TOKEN", "cron": "* * * * *",
+             "updates": ["message", "inline_query", "callback_query"], "needs_github": False},
 }
 SITE = "https://umidjon-userbot.github.io/chinese-content-manager"
 CHANNEL = "xiaogou_hsk"
 REST_COMMANDS = [{"command": "about", "description": "Bot nimalar qila oladi"},
-                 {"command": "lugat", "description": "Xitoycha lug'at haqida"}]
+                 {"command": "lugat", "description": "Xitoycha lug'at haqida"},
+                 {"command": "mavzu", "description": "Kanal postlari — mavzu bo'yicha"}]
 CF = "https://api.cloudflare.com/client/v4"
 COMMANDS = [
     {"command": "ertaga", "description": "Ertangi postlar (bekor qilish tugmasi bilan)"},
@@ -218,7 +219,7 @@ def main():
     # 2) 21:00 Toshkent = 16:00 UTC
     if cfg_b["cron"]:
         cf("PUT", f"/accounts/{acc}/workers/scripts/{NAME}/schedules", tok, payload=[{"cron": cfg_b["cron"]}])
-        print("✅ Cron: har kuni 21:00 (Toshkent)")
+        print(f"✅ Cron: {cfg_b['cron']}")
 
     # 3) workers.dev manzil
     cf("POST", f"/accounts/{acc}/workers/scripts/{NAME}/subdomain", tok, payload={"enabled": True, "previews_enabled": False})

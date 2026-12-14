@@ -406,6 +406,7 @@ async function onCallback(env, cq) {
   if (act === 'mt' || act === 'mq') return onTopicCb(env, cq, act, sid, extra);
   if (/^d[MOgvaAFR]$/.test(act)) { const p = String(cq.data).split(':'); return onAttCb(env, cq, act, p[2], p[3], p.slice(4).join(':')); }
   if (act === 'rL' || act === 'rP') return onRejaCb(env, cq, act, sid, extra);
+  if (act === 'rA' || act === 'rT') { if (!(await teacherOf(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: "Faqat o'qituvchilar uchun", show_alert: true }); return onReja2Cb(env, cq, act, sid, extra); }
   if (act === 'gv') {   // admin: boshqa guruhni ochish
     const t = await teacherOf(env, cq.from.id);
     if (!t || t.role !== 'admin') return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Faqat admin uchun', show_alert: true });
@@ -1166,7 +1167,7 @@ async function rejaPlan(env, lv, ls) {
 • HSK Xotira'da ${ls}-dars so'zlarini mashq qiling`;
   if (ls < max) c += `\n\n➡️ Keyingi dars: ${ls + 1}-dars`;
   msgs.push(c);
-  const nav = [[...(ls > 1 ? [{ text: `◀️ ${ls - 1}-dars`, callback_data: `rs:rP:${lv}:${ls - 1}` }] : []), ...(ls < max ? [{ text: `${ls + 1}-dars ▶️`, callback_data: `rs:rP:${lv}:${ls + 1}` }] : [])],
+  const nav = [[{ text: '🧪 Test yaratish', callback_data: `rs:rT:${lv}:${ls}` }, ...(lv <= 3 ? [{ text: '🔊 Dialog audiosi', callback_data: `rs:rA:${lv}:${ls}` }] : [])], [...(ls > 1 ? [{ text: `◀️ ${ls - 1}-dars`, callback_data: `rs:rP:${lv}:${ls - 1}` }] : []), ...(ls < max ? [{ text: `${ls + 1}-dars ▶️`, callback_data: `rs:rP:${lv}:${ls + 1}` }] : [])],
     [{ text: '📚 Darslar', callback_data: `rs:rL:${lv}` }]].filter((r) => r.length);
   return msgs.map((t, i) => ({ text: t, kb: i === msgs.length - 1 ? nav : null }));
 }
@@ -1193,6 +1194,60 @@ async function onRejaCb(env, cq, act, a1, a2) {
   const edit = (v) => cq.message && tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
   if (act === 'rL') return edit(+a1 ? await rejaLessons(+a1) : rejaLevels());
   if (act === 'rP') return rejaSend(env, cq.from.id, await rejaPlan(env, +a1, +a2));
+}
+
+// /reja → 🧪 test (Laoshi Zhuli qoralama) va 🔊 dialog audiosi
+const rid = (n) => Array.from({ length: n }, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random() * 31)]).join('');
+async function rejaTest(env, t, lv, ls) {
+  const words = await lzJson('tools/lesson-words.json') || [];
+  const { fresh, again } = await lessonData(lv, ls);
+  const pool = fresh.length >= 4 ? fresh : fresh.concat(again);
+  if (pool.length < 4) return { ok: false, msg: "Bu darsda test uchun so'z yetarli emas (kamida 4 ta kerak)." };
+  const lvAll = []; const seen = new Set();
+  for (const w of words) if (w[0] === lv && !seen.has(w[2])) { seen.add(w[2]); lvAll.push({ h: w[2], p: w[3], u: w[4] }); }
+  const others = (w, k) => { const u = new Set([w[k]]); return shuffle(lvAll.filter((x) => x.h !== w.h), w.h.charCodeAt(0) + ls).filter((x) => !u.has(x[k]) && u.add(x[k])).slice(0, 3); };
+  const pick = shuffle(pool, lv * 100 + ls);
+  const qs = {}, keys = {}, order = [];
+  const add = (q, key) => { let id; do { id = 'q' + rid(6); } while (qs[id]); qs[id] = q; keys[id] = key; order.push(id); };
+  const mk = (w, k, label) => { const opts = shuffle([w, ...others(w, k)], Math.floor(Math.random() * 233280)); return { opts: opts.map((x) => x[k]), c: opts.indexOf(w), label }; };
+  pick.slice(0, 4).forEach((w) => { const m = mk(w, 'u'); add({ type: 'single', text: `${w.h} (${w.p}) — ma'nosi qaysi?`, options: m.opts }, { c: m.c }); });
+  pick.slice(4, 7).forEach((w) => { const m = mk(w, 'h'); add({ type: 'single', text: `«${w.u}» xitoychasi qaysi?`, options: m.opts }, { c: m.c }); });
+  pick.slice(7, 10).forEach((w) => add({ type: 'pinyin', text: `${w.h} — pinyinini yozing (ohang bilan)` }, { accepted: [w.p] }));
+  const tid = rid(10), now = Date.now();
+  const title = `HSK ${lv} / ${ls}-DARS — so'zlar`;
+  const settings = { timeLimit: 15, attempts: 1, shuffleQ: true, shuffleOpt: true, oneByOne: false, allowBack: true, onLeave: 'warn', maxWarn: 3,
+    unlockCode: true, fullscreen: false, noCopy: true, showScore: 'now', showAnswers: 'end', maxScore: 100, partial: false, requireTones: true,
+    tolerance: 3, grid: 'tian', hintAfter: 3, criteria: [{ min: 86, grade: '5' }, { min: 71, grade: '4' }, { min: 56, grade: '3' }, { min: 0, grade: '2' }] };
+  const doc = { title, desc: `${ls}-dars yangi so'zlari bo'yicha ${order.length} ta savol. @rest_osbot /reja orqali yaratildi.`, groupId: null, status: 'draft',
+    startAt: null, endAt: null, settings, order, questions: qs, ownerUid: t.fb_uid, ownerName: t.name, createdAt: now, updatedAt: now, updatedBy: null, shared: null, sourceId: null };
+  const pin = String(Math.floor(1000 + Math.random() * 9000));
+  await fb(env, '', 'PATCH', { [`tests/${tid}`]: doc, [`testKeys/${tid}`]: { answers: keys, pin } });
+  await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'test.create', byUid: t.fb_uid, byName: `${t.name} (Telegram)`, byEmail: '', targetName: title, testId: tid, note: `${order.length} savol (bot)` });
+  await cdel('tests-list2');
+  return { ok: true, tid, title, n: order.length };
+}
+
+async function onReja2Cb(env, cq, act, lv, ls) {
+  const ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
+  if (act === 'rA') {
+    const idx = await getJSON(env, 'data/dict/reja_audio.json');
+    const a = idx[`${lv}-${ls}`];
+    if (!a) return ans(lv > 3 ? "HSK 4–6 darslari uchun dialog matni yo'q" : 'Audio hali tayyorlanmagan — birozdan keyin urinib ko\'ring', true);
+    await ans('🔊 Yuborilmoqda…');
+    const r = await tg(env, 'sendVoice', { chat_id: cq.from.id, voice: `${env.SITE}/${a.f}`, caption: `🔊 HSK ${lv} · ${ls}-dars — dialoglar\n${a.t || ''}${a.s ? ` · ${Math.floor(a.s / 60)}:${String(a.s % 60).padStart(2, '0')}` : ''}\n\nGuruhga uyga tinglash vazifasi qilib forward qiling.` });
+    if (!r.ok) await tg(env, 'sendAudio', { chat_id: cq.from.id, audio: `${env.SITE}/${a.f}`, title: `HSK ${lv} · ${ls}-dars`, performer: 'Laoshi Zhuli' });
+    return;
+  }
+  if (act === 'rT') {
+    if (!env.FB_SA) return ans("Firebase kaliti yo'q", true);
+    const t = await teacherFb(env, cq.from.id);
+    if (!t || !t.fb_uid) return ans("Laoshi Zhuli hisobingiz HSK Xotira'ga bog'lanmagan", true);
+    await ans('🧪 Test tuzilmoqda…');
+    const r = await rejaTest(env, t, +lv, +ls);
+    if (!r.ok) return tg(env, 'sendMessage', { chat_id: cq.from.id, text: r.msg });
+    return tg(env, 'sendMessage', { chat_id: cq.from.id, parse_mode: 'HTML', text: `🧪 <b>${esc(r.title)}</b> — qoralama tayyor (${r.n} ta savol: 4 ta ma'no, 3 ta ieroglif, 3 ta pinyin)\n\nLaoshi Zhuli → Topshiriqlar ro'yxatida turibdi. Ko'rib chiqing, guruhni tanlang va «Ochish» ni bosing. Botdagi /testlar orqali ham boshqarish mumkin.`,
+      reply_markup: { inline_keyboard: [[{ text: "📚 Laoshi Zhuli'da ochish", url: 'https://darsliklar.github.io/laoshi-zhuli/laoshi/#tests' }]] } });
+  }
 }
 
 let NAME = null;

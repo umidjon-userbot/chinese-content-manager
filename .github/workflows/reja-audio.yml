@@ -1,0 +1,34 @@
+name: 🔊 Dars dialoglari audiosi (/reja)
+
+# Laoshi Zhuli darsligidagi HSK 1–3 dialoglari → assets/reja-audio/*.ogg (faqat yangi/o'zgarganlar).
+# Har dushanba 03:37 (Toshkent) darslik yangilangan bo'lsa qayta yasaydi; qo'lda ham ishga tushadi.
+on:
+  schedule:
+    - cron: '37 22 * * 0'
+  workflow_dispatch:
+
+concurrency:
+  group: reja-audio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: edge-tts
+        run: pipx install edge-tts >/dev/null 2>&1 || pip install --user edge-tts >/dev/null 2>&1; echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Audiolar
+        run: python3 scripts/reja_audio.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898499+github-actions[bot]@users.noreply.github.com"
+          git add assets/reja-audio data/dict/reja_audio.json
+          git diff --cached --quiet && { echo "O'zgarish yo'q"; exit 0; }
+          git commit -m "🔊 /reja dialog audiolari yangilandi"   # [skip ci] yo'q — sayt qayta joylansin
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; sleep 5; done

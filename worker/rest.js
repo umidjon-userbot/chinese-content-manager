@@ -365,18 +365,37 @@ async function groupView(env, t, code) {
 async function sessions(env, m) {
   const t = await teacherOf(env, m.chat.id);
   if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu buyruq faqat HSK Xotira o'qituvchilari uchun." });
-  const gs = await sbq(env, `groups?${t.role === 'admin' ? '' : `teacher_id=eq.${t.id}&`}select=code,name&order=name`) || [];
-  if (!gs.length) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Sizga biriktirilgan guruh topilmadi." });
-  for (const g of gs) {
-    const v = await groupView(env, t, g.code);
-    if (v) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', ...(v.kb.length ? { reply_markup: { inline_keyboard: v.kb } } : {}) });
-  }
+  const gs = await sbq(env, `groups?teacher_id=eq.${t.id}&select=code,name&order=name`) || [];
+  if (!gs.length) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Sizga biriktirilgan guruh topilmadi." });
+  for (const g of gs) await sendGroup(env, t, m.chat.id, g.code);
+  if (t.role === 'admin') await sendOtherGroups(env, t, m.chat.id);
 }
 
-const TEST_ACTS = new Set(['tl', 'lk', 'tv', 'sv', 'ts', 'ua', 'u1', 'a5', 'aX', 'ta', 'ff', 'rq', 'rr', 'st', 'so', 'sw', 'su', 'sc', 'sO']);
+async function sendGroup(env, t, chat, code) {
+  const v = await groupView(env, t, code);
+  if (v) await tg(env, 'sendMessage', { chat_id: chat, text: v.text, parse_mode: 'HTML', ...(v.kb.length ? { reply_markup: { inline_keyboard: v.kb } } : {}) });
+}
+
+// Admin: boshqa laoshilarning guruhlari — alohida tugmalar bilan (bosilganda ochiladi)
+async function sendOtherGroups(env, t, chat) {
+  const gs = await sbq(env, `groups?teacher_id=neq.${t.id}&select=code,name,teacher_id&order=name`) || [];
+  if (!gs.length) return;
+  const ts = await sbq(env, 'teachers?select=id,name') || [];
+  const tn = Object.fromEntries(ts.map((x) => [x.id, x.name]));
+  const kb = gs.slice(0, 60).map((g) => [{ text: `👥 ${String(g.name || g.code).slice(0, 28)} · ${String(tn[g.teacher_id] || '—').slice(0, 18)}`, callback_data: `rs:gv:${g.code}`.slice(0, 64) }]);
+  await tg(env, 'sendMessage', { chat_id: chat, text: `🛡 <b>Boshqa laoshilarning guruhlari</b> (${gs.length})\n\nKo'rish uchun guruhni tanlang.`, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });
+}
+
+const TEST_ACTS = new Set(['tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts', 'ua', 'u1', 'a5', 'aX', 'ta', 'ff', 'rq', 'rr', 'st', 'so', 'sw', 'su', 'sc', 'sO']);
 async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (TEST_ACTS.has(act)) return onTestCb(env, cq, act, sid, extra);
+  if (act === 'gv') {   // admin: boshqa guruhni ochish
+    const t = await teacherOf(env, cq.from.id);
+    if (!t || t.role !== 'admin') return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Faqat admin uchun', show_alert: true });
+    await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+    return sendGroup(env, t, cq.from.id, sid);
+  }
   const ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
   const msg = cq.message || {};
   if (act === 'u') {   // o'qituvchi uzadi
@@ -584,20 +603,46 @@ async function settingsView(env, tid) {
   return { text, kb };
 }
 
-async function testsMenu(env, q = '') {
-  const list = (await testList(env)).filter((x) => x.s === 'open' && (!q || x.t.toLowerCase().includes(q.toLowerCase()))).slice(0, 12);
-  const kb = list.map((x) => [{ text: `🧪 ${x.t}`, callback_data: `rs:tv:${x.id}` }]);
-  kb.unshift([{ text: '🔍 Bloklanganlarni topish', callback_data: 'rs:lk' }]);
-  return { text: `🧪 <b>Ochiq testlar</b>${q ? ` — «${esc(q)}»` : ' (oxirgi yangilanganlar)'}\n\nTestni tanlang. Qidirish: <code>/testlar hsk 1</code>`, kb };
+// Avval adminning o'z testlari; boshqa laoshilarniki — «📂 Boshqa laoshilar» orqali
+async function testsMenu(env, a, q = '') {
+  const open = (await testList(env)).filter((x) => x.s === 'open' && (!q || x.t.toLowerCase().includes(q.toLowerCase())));
+  const mine = open.filter((x) => a.fb_uid && x.o === a.fb_uid);
+  const others = open.filter((x) => !(a.fb_uid && x.o === a.fb_uid));
+  const show = q ? mine.concat(others).slice(0, 14) : mine.slice(0, 14);
+  const kb = [[{ text: '🔍 Bloklanganlarni topish', callback_data: 'rs:lk' }]];
+  kb.push(...show.map((x) => [{ text: `🧪 ${x.t}${x.o !== a.fb_uid ? ' · ' + String(x.n || '').slice(0, 14) : ''}`, callback_data: `rs:tv:${x.id}` }]));
+  if (others.length && !q) kb.push([{ text: `📂 Boshqa laoshilar testlari (${others.length})`, callback_data: 'rs:tO' }]);
+  const head = q ? `🧪 <b>Qidiruv: «${esc(q)}»</b> — ${mine.length + others.length} ta` : `🧪 <b>Sizning ochiq testlaringiz</b> (${mine.length})${mine.length ? '' : "\n\nSizda ochiq test yo'q."}`;
+  return { text: `${head}\n\nTestni tanlang. Qidirish: <code>/testlar hsk 1</code>`, kb };
 }
 
-async function lockedScan(env) {
-  const list = (await testList(env)).filter((x) => x.s === 'open').slice(0, 25);
+async function otherTeachers(env, a) {
+  const open = (await testList(env)).filter((x) => x.s === 'open' && x.o !== a.fb_uid);
+  const by = {};
+  for (const x of open) { by[x.o] = by[x.o] || { n: x.n || '—', c: 0 }; by[x.o].c++; }
+  const kb = Object.entries(by).sort((p, r) => String(p[1].n).localeCompare(String(r[1].n)))
+    .map(([uid, v]) => [{ text: `👩‍🏫 ${String(v.n).slice(0, 30)} (${v.c})`, callback_data: `rs:tT:${uid}`.slice(0, 64) }]);
+  kb.push([{ text: '⬅️ Mening testlarim', callback_data: 'rs:tl' }]);
+  return { text: `📂 <b>Boshqa laoshilar</b>\n\nLaoshini tanlang — uning ochiq testlari chiqadi.`, kb };
+}
+
+async function teacherTests(env, uid) {
+  const list = (await testList(env)).filter((x) => x.s === 'open' && x.o === uid);
+  const kb = list.slice(0, 20).map((x) => [{ text: `🧪 ${x.t}`, callback_data: `rs:tv:${x.id}` }]);
+  kb.push([{ text: '⬅️ Boshqa laoshilar', callback_data: 'rs:tO' }, { text: '🏠 Mening testlarim', callback_data: 'rs:tl' }]);
+  return { text: `👩‍🏫 <b>${nm(list[0] && list[0].n)}</b> — ochiq testlar (${list.length})`, kb };
+}
+
+async function lockedScan(env, a) {
+  const open = (await testList(env)).filter((x) => x.s === 'open');
+  const own = (x) => a.fb_uid && x.o === a.fb_uid;
+  const list = open.filter(own).concat(open.filter((x) => !own(x))).slice(0, 25);
   const found = [];
   await Promise.all(list.map(async (x) => {
     const ses = await fb(env, `sessions/${x.id}`).catch(() => null) || {};
-    for (const [sid, s] of Object.entries(ses)) if (s.status === 'locked') found.push({ tid: x.id, t: x.t, sid, n: s.name });
+    for (const [sid, s] of Object.entries(ses)) if (s.status === 'locked') found.push({ tid: x.id, t: x.t, sid, n: s.name, mine: own(x), tn: x.n });
   }));
+  found.sort((p, r) => (r.mine - p.mine) || p.t.localeCompare(r.t));
   const kb = [];
   if (found.length) {
     const tids = [...new Set(found.map((f) => f.tid))];
@@ -605,7 +650,8 @@ async function lockedScan(env) {
     for (const f of found.slice(0, 20)) kb.push([{ text: `🔒 ${String(f.n || f.sid).slice(0, 20)} — ${f.t.slice(0, 20)}`, callback_data: `rs:sv:${f.tid}:${f.sid}`.slice(0, 64) }]);
   }
   kb.push([{ text: '🔄 Qayta tekshirish', callback_data: 'rs:lk' }, { text: '⬅️ Testlar', callback_data: 'rs:tl' }]);
-  return { text: found.length ? `🔒 <b>Bloklangan o'quvchilar: ${found.length}</b>\n\n${found.slice(0, 30).map((f) => `• ${nm(f.n)} — ${nm(f.t)}`).join('\n')}` : "✅ Oxirgi 25 ta ochiq testda bloklangan o'quvchi yo'q.", kb };
+  const sec = (arr, h) => (arr.length ? `<b>${h}</b>\n${arr.slice(0, 20).map((f) => `• ${nm(f.n)} — ${nm(f.t)}${f.mine ? '' : ` <i>(${nm(f.tn)})</i>`}`).join('\n')}\n\n` : '');
+  return { text: found.length ? `🔒 <b>Bloklangan o'quvchilar: ${found.length}</b>\n\n${sec(found.filter((f) => f.mine), '👤 Sizning testlaringiz')}${sec(found.filter((f) => !f.mine), '📂 Boshqa laoshilar')}`.trim() : "✅ Ochiq testlarda bloklangan o'quvchi yo'q (sizniki birinchi, jami 25 ta test tekshirildi).", kb };
 }
 
 async function tlog(env, a, action, info) {
@@ -620,8 +666,10 @@ async function onTestCb(env, cq, act, p1, p2) {
   const show = async (v) => { if (cq.message) await tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } }); };
   const title = async (tid) => (await fb(env, `tests/${tid}/title`)) || tid;
   try {
-    if (act === 'tl') { await ans(); return show(await testsMenu(env)); }
-    if (act === 'lk') { await ans('Tekshirilmoqda…'); return show(await lockedScan(env)); }
+    if (act === 'tl') { await ans(); return show(await testsMenu(env, a)); }
+    if (act === 'tO') { await ans(); return show(await otherTeachers(env, a)); }
+    if (act === 'tT') { await ans(); return show(await teacherTests(env, p1)); }
+    if (act === 'lk') { await ans('Tekshirilmoqda…'); return show(await lockedScan(env, a)); }
     if (act === 'tv') { await ans(); return show(await testView(env, p1)); }
     if (act === 'sv') { await ans(); return show(await studentView(env, p1, p2)); }
     if (act === 'ts') { await ans(); return show(await settingsView(env, p1)); }
@@ -703,7 +751,7 @@ async function onTestCb(env, cq, act, p1, p2) {
 async function testsCmd(env, m, q) {
   const a = await testAdmin(env, m.chat.id);
   if (!a) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: env.FB_SA ? 'Bu buyruq faqat admin uchun.' : "Testlarni boshqarish hali sozlanmagan (FB_SA kaliti yo'q)." });
-  const v = await testsMenu(env, q);
+  const v = await testsMenu(env, a, q);
   return tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
 }
 

@@ -6,10 +6,15 @@
     "2026-W50": {
       "joined": 17,
       "left": 1
+    },
+    "2026-W51": {
+      "joined": 1,
+      "left": 0
     }
   },
   "review_last_date": "2026-12-13",
   "settings": {
-    "menu_v": 1
+    "menu_v": 2,
+    "last_cmd_update_id": 655359852
   }
 }

@@ -92,6 +92,19 @@ def main():
     ghtok, repo = env("BOT_GITHUB_TOKEN"), env("GITHUB_REPOSITORY")
     secret = hmac.new(bot.encode(), b"doggy-bot-webhook", hashlib.sha256).hexdigest()[:48]
 
+    # 0) Kalit tekshiruvi — xato bo'lsa, sababini aniq aytadi
+    c, j = http("GET", CF + "/user/tokens/verify", headers={"Authorization": f"Bearer {tok}"})
+    st = (j.get("result") or {}).get("status")
+    print(f"Kalit: {'faol' if st == 'active' else f'HTTP {c}, holati: {st}'} (uzunligi {len(tok)})")
+    if st != "active":
+        sys.exit("::error::CF_WORKERS_TOKEN haqiqiy emas — kalit to'liq nusxalanganini tekshiring (bo'sh joy, qator uzilishi)")
+    c, j = http("GET", f"{CF}/accounts/{acc}/workers/scripts", headers={"Authorization": f"Bearer {tok}"})
+    print(f"Hisobdagi Worker'lar ro'yxati: HTTP {c}")
+    if c in (401, 403):
+        c2, j2 = http("GET", CF + "/accounts", headers={"Authorization": f"Bearer {tok}"})
+        ids = [a_.get("id", "")[:6] + "…" for a_ in (j2.get("result") or [])]
+        sys.exit(f"::error::Kalit bu hisobga ruxsatsiz. Kalit ko'radigan hisoblar: {ids}; CF_ACCOUNT_ID: {acc[:6]}…")
+
     # 1) Skript + secrets
     meta = {"main_module": "bot.js", "compatibility_date": "2024-09-23", "bindings": [
         {"type": "secret_text", "name": "TELEGRAM_BOT_TOKEN", "text": bot},

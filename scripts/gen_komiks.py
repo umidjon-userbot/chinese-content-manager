@@ -179,7 +179,7 @@ def main():
         if not (use_poll or use_cf):
             print("::error::Kalitlar yo'q (POLLINATIONS_API_KEY yoki CF_ACCOUNT_ID/CF_API_TOKEN)"); sys.exit(1)
     os.makedirs(RAW, exist_ok=True)
-    done = fail = 0
+    done = fail = quota = 0
     for p in posts:
         pid = p["id"]
         paths = []
@@ -196,6 +196,7 @@ def main():
                 time.sleep(2)
             except Exception as e:  # noqa
                 fail += 1
+                quota += "daily free allocation" in str(e) or "429" in str(e)[:12]
                 print(f"::warning::{pid} kadr {n}: {str(e)[:300]}")
         if all(os.path.exists(x) for x in paths) and len(paths) == 4:
             compose(p, paths, os.path.join(ROOT, p["image"]))
@@ -218,8 +219,12 @@ def main():
             time.sleep(2)
         except Exception as e:  # noqa
             fail += 1
+            quota += "daily free allocation" in str(e) or "429" in str(e)[:12]
             print(f"::warning::{p['id']}: {str(e)[:300]}")
     print(f"Tayyor: {done}, xatolar: {fail}")
+    if fail and quota == fail:
+        print("ℹ️ AI kunlik limiti tugagan — ertaga davom etadi (xato emas)")
+        return
     if fail and not done:
         sys.exit(1)
 

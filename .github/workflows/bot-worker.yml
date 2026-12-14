@@ -45,6 +45,7 @@ jobs:
           BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
           REST_BOT_TOKEN: ${{ secrets.REST_BOT_TOKEN }}
           HSKX_SERVICE_KEY: ${{ secrets.HSKX_SERVICE_KEY }}
+          FB_SA: ${{ secrets.FB_SA }}
           FORCE_WEBHOOK: ${{ inputs.force_webhook && '1' || '0' }}
         run: |
           BOTS="${{ inputs.bot }}"

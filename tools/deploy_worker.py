@@ -175,6 +175,16 @@ def main():
             print(f"🔐 Ruxsat: faqat HSK Xotira a'zolari ({sb_url.split('//')[1]})")
         else:
             print("::warning::HSKX_SERVICE_KEY yo'q — lug'at hozircha hammaga ochiq")
+        fsa = os.environ.get("FB_SA", "").strip()
+        if fsa:
+            try:
+                em = json.loads(fsa).get("client_email", "?")
+                bindings.append({"type": "secret_text", "name": "FB_SA", "text": fsa})
+                print(f"🧪 Testlar boshqaruvi: Firebase ({em.split('@')[1] if '@' in em else em})")
+            except Exception:
+                print("::warning::FB_SA JSON emas — testlar boshqaruvi o'chiq")
+        else:
+            print("::warning::FB_SA yo'q — /testlar hozircha ishlamaydi")
     if ghtok:
         bindings.append({"type": "secret_text", "name": "GITHUB_TOKEN", "text": ghtok})
     meta = {"main_module": script, "compatibility_date": "2024-09-23", "bindings": bindings}

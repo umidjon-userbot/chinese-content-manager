@@ -18,6 +18,7 @@ from datetime import datetime, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import publish as P  # noqa: E402
+import bot_cmd  # noqa: E402
 
 STATS_F = os.path.join(P.DATA, "stats.json")
 REPORT_AT = (0, 9)          # dushanba (weekday 0), soat 09:00 dan keyin
@@ -50,11 +51,15 @@ def track_members(token, chat, stats, dry_run):
     """chat_member yangilanishlarini o'qiydi va tasdiqlaydi. Qaytaradi: (qo'shilganlar, chiqqanlar)."""
     try:
         ups = P.send_with_retry(token, "getUpdates", {
-            "timeout": 0, "limit": 100, "allowed_updates": ["chat_member"],
+            "timeout": 0, "limit": 100, "allowed_updates": bot_cmd.ALLOWED,
         }) or []
     except P.TgError as e:
         P.log(f"::warning::getUpdates: {e}")
         return [], []
+    # 🎛 Admin buyruqlari (/obhavo_pauza, /obhavo_davom, /holat) — "o'qildi" deb belgilashdan oldin
+    cmds = bot_cmd.parse(ups, bot_cmd.settings(stats).get("last_cmd_update_id", 0))
+    if cmds and not dry_run:
+        bot_cmd.reply(token, bot_cmd.apply(stats, cmds))
     joined, left = [], []
     for u in ups:
         cm = u.get("chat_member") or {}
@@ -73,7 +78,7 @@ def track_members(token, chat, stats, dry_run):
         # O'qilganini tasdiqlaymiz — keyingi safar takrorlanmasin
         try:
             P.send_with_retry(token, "getUpdates", {"offset": ups[-1]["update_id"] + 1, "timeout": 0, "limit": 1,
-                                                    "allowed_updates": ["chat_member"]})
+                                                    "allowed_updates": bot_cmd.ALLOWED})
         except P.TgError as e:
             P.log(f"::warning::getUpdates tasdiq: {e}")
     if joined or left:
@@ -164,6 +169,8 @@ def main():
         P.log(f"::warning::getChat: {e}")
         return
 
+    if not a.dry_run:
+        bot_cmd.ensure_menu(token, stats)
     joined, left = track_members(token, chat, stats, a.dry_run)
     if joined or left:
         msg = ["👥 <b>Kanal obunachilari</b>"]

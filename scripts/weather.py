@@ -219,6 +219,12 @@ def main():
     ap.add_argument("--no-send", action="store_true")
     a = ap.parse_args()
     day = datetime.now(TZ).date()
+    if not (a.sample or a.no_send or a.admin) and os.environ.get("TELEGRAM_BOT_TOKEN"):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import bot_cmd
+        if bot_cmd.weather_paused(os.environ["TELEGRAM_BOT_TOKEN"].strip()):
+            print("⏸ Ob-havo admin tomonidan to'xtatilgan (/obhavo_davom bilan yoqiladi) — bugun chiqmaydi.")
+            return
     if a.sample:   # o'ylab topilgan sonlar — faqat ko'rinishni tekshirish uchun
         import random
         rnd = random.Random(7)
@@ -230,6 +236,11 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     card(rows, day, a.out)
     text = caption(rows, day)
+    if not a.sample:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import publish as P
+        foot = P.footer_line()   # 👉 kanalga qo'shilish havolasi (boshqa postlardagi kabi)
+        text = f"{text}\n\n{foot}" if foot else text
     print(text)
     if a.sample or a.no_send:
         return

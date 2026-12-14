@@ -10,15 +10,15 @@ on:
         description: "Kimga: admin (sinov) yoki channel (kanal)"
         type: choice
         options: [admin, channel]
-        default: admin
+        default: channel
 
 permissions:
   contents: read
 
 env:
-  # 🧪 SINOV REJIMI: hozir har tong faqat adminga keladi.
-  # Kanalga chiqarish uchun shu qiymatni "channel" ga o'zgartiring.
-  WEATHER_MODE: admin
+  # ▶️ Har tong kanalga chiqadi. To'xtatish: botga /obhavo_pauza, yoqish: /obhavo_davom.
+  # Faqat sinov kerak bo'lsa: "admin".
+  WEATHER_MODE: channel
 
 jobs:
   weather:

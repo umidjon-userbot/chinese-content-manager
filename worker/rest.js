@@ -386,7 +386,7 @@ async function sendOtherGroups(env, t, chat) {
   await tg(env, 'sendMessage', { chat_id: chat, text: `🛡 <b>Boshqa laoshilarning guruhlari</b> (${gs.length})\n\nKo'rish uchun guruhni tanlang.`, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });
 }
 
-const TEST_ACTS = new Set(['tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts', 'ua', 'u1', 'a5', 'aX', 'ta', 'ff', 'rq', 'rr', 'st', 'so', 'sw', 'su', 'sc', 'sO']);
+const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts', 'ua', 'u1', 'a5', 'aX', 'ta', 'ff', 'rq', 'rr', 'st', 'so', 'sw', 'su', 'sc', 'sO']);
 async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (TEST_ACTS.has(act)) return onTestCb(env, cq, act, sid, extra);
@@ -538,12 +538,12 @@ async function testAdmin(env, chat) {
 
 // Testlar ro'yxati (yengil, 5 daqiqa keshda): id, nom, holat, vaqt
 async function testList(env) {
-  const hit = await cget('tests-list');
+  const hit = await cget('tests-list2');
   if (hit) return JSON.parse(hit);
   const all = await (await fetch(`${FB}/tests.json`)).json() || {};   // tests ochiq o'qiladi
   const list = Object.entries(all).map(([id, x]) => ({ id, t: String(x.title || id).slice(0, 60), s: x.status || 'draft',
-    u: x.updatedAt || x.createdAt || 0, o: x.ownerUid || '', n: x.ownerName || '' })).sort((a, b) => b.u - a.u);
-  await cput('tests-list', JSON.stringify(list), 300);
+    u: x.updatedAt || x.createdAt || 0, o: x.ownerUid || '', n: x.ownerName || '', g: x.groupId || '' })).sort((a, b) => b.u - a.u);
+  await cput('tests-list2', JSON.stringify(list), 300);
   return list;
 }
 
@@ -603,17 +603,60 @@ async function settingsView(env, tid) {
   return { text, kb };
 }
 
-// Avval adminning o'z testlari; boshqa laoshilarniki — «📂 Boshqa laoshilar» orqali
+// Laoshi Zhuli guruhlari (Firebase, 5 daqiqa kesh): gid -> {n: nom, o: egasi, m: [a'zo uid]}
+async function fbGroups(env) {
+  const hit = await cget('fb-groups');
+  if (hit) return JSON.parse(hit);
+  const all = await fb(env, 'groups') || {};
+  const out = {};
+  for (const [gid, g] of Object.entries(all)) if (!g.archived) out[gid] = { n: String(g.name || gid).slice(0, 40), o: g.ownerUid || '', m: Object.keys(g.members || {}) };
+  await cput('fb-groups', JSON.stringify(out), 300);
+  return out;
+}
+
+// Laoshining menyusi: avval unga biriktirilgan guruhlar (har birida ochiq testlar soni),
+// keyin «Guruhga biriktirilmagan testlar». uid — o'zi (admin) yoki tanlangan boshqa laoshi.
+async function ownerMenu(env, uid, who, isMe) {
+  const [list, gs] = await Promise.all([testList(env), fbGroups(env)]);
+  const open = list.filter((x) => x.s === 'open');
+  const myG = new Set(Object.entries(gs).filter(([, g]) => g.o === uid || g.m.includes(uid)).map(([gid]) => gid));
+  for (const x of open) if (x.o === uid && x.g && gs[x.g]) myG.add(x.g);   // o'z testi boshqa guruhda bo'lsa ham
+  const cnt = (gid) => open.filter((x) => x.g === gid).length;
+  const gl = [...myG].map((gid) => ({ gid, n: gs[gid].n, c: cnt(gid) })).filter((g) => g.c).sort((p, r) => p.n.localeCompare(r.n));
+  const free = open.filter((x) => x.o === uid && (!x.g || !gs[x.g]));
+  const kb = [];
+  if (isMe) kb.push([{ text: '🔍 Bloklanganlarni topish', callback_data: 'rs:lk' }]);
+  kb.push(...gl.map((g) => [{ text: `👥 ${g.n} (${g.c})`, callback_data: `rs:tg:${g.gid}`.slice(0, 64) }]));
+  if (free.length) kb.push([{ text: `📄 Guruhga biriktirilmagan testlar (${free.length})`, callback_data: `rs:tu:${uid}`.slice(0, 64) }]);
+  if (isMe) kb.push([{ text: '📂 Boshqa laoshilar', callback_data: 'rs:tO' }]);
+  else kb.push([{ text: '⬅️ Boshqa laoshilar', callback_data: 'rs:tO' }, { text: '🏠 Mening testlarim', callback_data: 'rs:tl' }]);
+  const empty = !gl.length && !free.length ? "\n\nOchiq test yo'q." : '';
+  return { text: `🧪 <b>${isMe ? 'Sizning testlaringiz' : nm(who) + ' — testlar'}</b>\n👥 Guruhlar: ${gl.length} · 📄 biriktirilmagan: ${free.length}${empty}\n\nGuruhni tanlang. Qidirish: <code>/testlar hsk 1</code>`, kb };
+}
+
+async function groupTests(env, gid) {
+  const [list, gs] = await Promise.all([testList(env), fbGroups(env)]);
+  const t = list.filter((x) => x.s === 'open' && x.g === gid);
+  const kb = t.slice(0, 25).map((x) => [{ text: `🧪 ${x.t}`, callback_data: `rs:tv:${x.id}` }]);
+  kb.push([{ text: '🏠 Mening testlarim', callback_data: 'rs:tl' }]);
+  return { text: `👥 <b>${nm(gs[gid] ? gs[gid].n : gid)}</b> — ochiq testlar (${t.length})`, kb };
+}
+
+async function freeTests(env, uid) {
+  const [list, gs] = await Promise.all([testList(env), fbGroups(env)]);
+  const t = list.filter((x) => x.s === 'open' && x.o === uid && (!x.g || !gs[x.g]));
+  const kb = t.slice(0, 25).map((x) => [{ text: `🧪 ${x.t}`, callback_data: `rs:tv:${x.id}` }]);
+  kb.push([{ text: '🏠 Mening testlarim', callback_data: 'rs:tl' }]);
+  return { text: `📄 <b>Guruhga biriktirilmagan testlar</b>${t[0] && t[0].n ? ' — ' + nm(t[0].n) : ''} (${t.length})`, kb };
+}
+
 async function testsMenu(env, a, q = '') {
-  const open = (await testList(env)).filter((x) => x.s === 'open' && (!q || x.t.toLowerCase().includes(q.toLowerCase())));
-  const mine = open.filter((x) => a.fb_uid && x.o === a.fb_uid);
-  const others = open.filter((x) => !(a.fb_uid && x.o === a.fb_uid));
-  const show = q ? mine.concat(others).slice(0, 14) : mine.slice(0, 14);
-  const kb = [[{ text: '🔍 Bloklanganlarni topish', callback_data: 'rs:lk' }]];
-  kb.push(...show.map((x) => [{ text: `🧪 ${x.t}${x.o !== a.fb_uid ? ' · ' + String(x.n || '').slice(0, 14) : ''}`, callback_data: `rs:tv:${x.id}` }]));
-  if (others.length && !q) kb.push([{ text: `📂 Boshqa laoshilar testlari (${others.length})`, callback_data: 'rs:tO' }]);
-  const head = q ? `🧪 <b>Qidiruv: «${esc(q)}»</b> — ${mine.length + others.length} ta` : `🧪 <b>Sizning ochiq testlaringiz</b> (${mine.length})${mine.length ? '' : "\n\nSizda ochiq test yo'q."}`;
-  return { text: `${head}\n\nTestni tanlang. Qidirish: <code>/testlar hsk 1</code>`, kb };
+  if (!q) return ownerMenu(env, a.fb_uid || '-', a.name, true);
+  const open = (await testList(env)).filter((x) => x.s === 'open' && x.t.toLowerCase().includes(q.toLowerCase()));
+  const mine = open.filter((x) => x.o === a.fb_uid), others = open.filter((x) => x.o !== a.fb_uid);
+  const kb = mine.concat(others).slice(0, 15).map((x) => [{ text: `🧪 ${x.t}${x.o !== a.fb_uid ? ' · ' + String(x.n || '').slice(0, 14) : ''}`, callback_data: `rs:tv:${x.id}` }]);
+  kb.push([{ text: '🏠 Mening testlarim', callback_data: 'rs:tl' }]);
+  return { text: `🧪 <b>Qidiruv: «${esc(q)}»</b> — ${open.length} ta`, kb };
 }
 
 async function otherTeachers(env, a) {
@@ -623,14 +666,12 @@ async function otherTeachers(env, a) {
   const kb = Object.entries(by).sort((p, r) => String(p[1].n).localeCompare(String(r[1].n)))
     .map(([uid, v]) => [{ text: `👩‍🏫 ${String(v.n).slice(0, 30)} (${v.c})`, callback_data: `rs:tT:${uid}`.slice(0, 64) }]);
   kb.push([{ text: '⬅️ Mening testlarim', callback_data: 'rs:tl' }]);
-  return { text: `📂 <b>Boshqa laoshilar</b>\n\nLaoshini tanlang — uning ochiq testlari chiqadi.`, kb };
+  return { text: `📂 <b>Boshqa laoshilar</b>\n\nLaoshini tanlang — avval uning guruhlari, keyin biriktirilmagan testlari chiqadi.`, kb };
 }
 
 async function teacherTests(env, uid) {
-  const list = (await testList(env)).filter((x) => x.s === 'open' && x.o === uid);
-  const kb = list.slice(0, 20).map((x) => [{ text: `🧪 ${x.t}`, callback_data: `rs:tv:${x.id}` }]);
-  kb.push([{ text: '⬅️ Boshqa laoshilar', callback_data: 'rs:tO' }, { text: '🏠 Mening testlarim', callback_data: 'rs:tl' }]);
-  return { text: `👩‍🏫 <b>${nm(list[0] && list[0].n)}</b> — ochiq testlar (${list.length})`, kb };
+  const n = ((await testList(env)).find((x) => x.o === uid) || {}).n || '—';
+  return ownerMenu(env, uid, n, false);
 }
 
 async function lockedScan(env, a) {
@@ -669,6 +710,8 @@ async function onTestCb(env, cq, act, p1, p2) {
     if (act === 'tl') { await ans(); return show(await testsMenu(env, a)); }
     if (act === 'tO') { await ans(); return show(await otherTeachers(env, a)); }
     if (act === 'tT') { await ans(); return show(await teacherTests(env, p1)); }
+    if (act === 'tg') { await ans(); return show(await groupTests(env, p1)); }
+    if (act === 'tu') { await ans(); return show(await freeTests(env, p1)); }
     if (act === 'lk') { await ans('Tekshirilmoqda…'); return show(await lockedScan(env, a)); }
     if (act === 'tv') { await ans(); return show(await testView(env, p1)); }
     if (act === 'sv') { await ans(); return show(await studentView(env, p1, p2)); }
@@ -738,7 +781,7 @@ async function onTestCb(env, cq, act, p1, p2) {
     if (!Object.keys(up).length) return ans();
     up.updatedAt = Date.now(); up.updatedBy = `${a.name} (Telegram)`;
     await fb(env, `tests/${p1}`, 'PATCH', up);
-    await cdel('tests-list');
+    await cdel('tests-list2');
     await tlog(env, a, 'test.edit', { targetName: test.title, testId: p1, note });
     await ans('✅ Saqlandi');
     return show(await settingsView(env, p1));

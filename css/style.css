@@ -175,6 +175,10 @@ h3 { font-size: 1rem; font-weight: 600; margin-bottom: .75rem; }
 .st-Scheduled { --c: var(--s-scheduled); }
 .st-Published { --c: var(--s-published); }
 .st-Failed { --c: var(--s-failed); }
+.st-Skipped { --c: var(--s-draft); }
+.grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.grid-stats .big { font-size: 1.6rem; display: block; margin: 4px 0; }
+#slist .li { cursor: pointer; }
 .type-badge { font-size: .82rem; white-space: nowrap; }
 
 .banner {

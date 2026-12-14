@@ -45,12 +45,33 @@ def env(k):
     return v
 
 
-def http(method, url, data=None, headers=None, raw=False):
+def http(method, url, data=None, headers=None, raw=False, _try=0):
     req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
     try:
         with urllib.request.urlopen(req, timeout=60) as r:
             body = r.read()
             return r.status, (body if raw else json.loads(body or b"{}"))
+    except urllib.error.URLError as e:
+        if isinstance(e, urllib.error.HTTPError) or _try >= 3:
+            if not isinstance(e, urllib.error.HTTPError):
+                raise
+        else:
+            import time
+            print(f"↻ tarmoq uzildi ({e.reason}), qayta urinish {_try + 1}/3…")
+            time.sleep(3 * (_try + 1))
+            return http(method, url, data, headers, raw, _try + 1)
+        body = e.read()
+        try:
+            return e.code, json.loads(body)
+        except Exception:  # noqa
+            return e.code, {"raw": body[:300].decode("utf-8", "replace")}
+    except ConnectionError as e:
+        if _try >= 3:
+            raise
+        import time
+        print(f"↻ tarmoq uzildi ({e}), qayta urinish {_try + 1}/3…")
+        time.sleep(3 * (_try + 1))
+        return http(method, url, data, headers, raw, _try + 1)
     except urllib.error.HTTPError as e:
         body = e.read()
         try:

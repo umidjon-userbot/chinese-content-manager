@@ -18297,9 +18297,12 @@
       "text_override": null,
       "image": "assets/images/hsk3-534.jpg",
       "scheduled_at": "2026-12-14T15:00:00+05:00",
-      "status": "Scheduled",
+      "status": "Published",
       "created_at": "2026-12-03T14:14:53+05:00",
-      "updated_at": "2026-12-03T14:49:40+05:00"
+      "updated_at": "2026-12-03T14:49:40+05:00",
+      "published_at": "2026-12-14T15:08:14+05:00",
+      "message_id": 497,
+      "status_updated_at": "2026-12-14T15:08:05+05:00"
     },
     {
       "id": "hsk3-535",

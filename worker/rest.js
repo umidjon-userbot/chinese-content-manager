@@ -129,9 +129,16 @@ function isOurs(env, u) {
   return !old.length; // eski xizmat bu turdagi xabarni olmasdi
 }
 
+// HSK Xotira tg-notify webhookni shu kalit bilan tekshiradi: sha256('hskx-hook:' + token)[:48]
+async function forwardSecret(env) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hskx-hook:' + env.TELEGRAM_BOT_TOKEN));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 48);
+}
+
 async function forward(env, raw) {
   try {
-    const r = await fetch(env.FORWARD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: raw });
+    const r = await fetch(env.FORWARD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': await forwardSecret(env) }, body: raw });
+    if (!r.ok) console.log(`uzatish: HTTP ${r.status}`);
     // Eski xizmat javobni webhook javobi orqali qaytarsa (method:...), uni Telegram'ga o'tkazamiz
     const body = await r.text();
     const ct = r.headers.get('Content-Type') || '';

@@ -156,16 +156,20 @@ def render(m):
 
 def send():
     links = sb("GET", "student_tg?chat_id=not.is.null&select=student_id,chat_id") or []
+    zs = {x["id"]: x["zhuli_sid"] for x in (sb("GET", "students?select=id,zhuli_sid&zhuli_sid=not.is.null") or [])}
     paused = {p["zsid"] for p in (sb("GET", "att_pause?status=eq.paused&select=zsid") or [])}
     week_ago = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 6 * 86400))
     sent_users = 0
     for l in links:
-        ms = sb("GET", f"mistakes?student_id=eq.{urllib.parse.quote(l['student_id'])}&done=is.false"
+        z = zs.get(l["student_id"])
+        if not z:
+            continue
+        ms = sb("GET", f"mistakes?zsid=eq.{urllib.parse.quote(z)}&done=is.false"
                        f"&or=(asked_at.is.null,asked_at.lt.{week_ago})&select=*&order=created_at.asc&limit=20") or []
         ms = [m for m in ms if m["zsid"] not in paused]
         if not ms:
             continue
-        total = len(sb("GET", f"mistakes?student_id=eq.{urllib.parse.quote(l['student_id'])}&done=is.false&select=id") or [])
+        total = len(sb("GET", f"mistakes?zsid=eq.{urllib.parse.quote(z)}&done=is.false&select=id") or [])
         pick = ms[:PER_WEEK]
         try:
             tg("sendMessage", {"chat_id": l["chat_id"], "parse_mode": "HTML",

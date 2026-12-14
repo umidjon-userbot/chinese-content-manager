@@ -1423,7 +1423,9 @@ function mkRender(m) {
 async function mistakesCmd(env, m) {
   const st = (await sbq(env, `student_tg?chat_id=eq.${m.chat.id}&select=student_id&limit=1`) || [])[0];
   if (!st) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "📕 Xatolar daftari o'quvchilar uchun. Testlarda xato qilgan savollaringiz shu yerga yig'iladi." });
-  const all = await sbq(env, `mistakes?student_id=eq.${encodeURIComponent(st.student_id)}&done=is.false&select=*&order=asked_at.asc.nullsfirst,created_at.asc&limit=40`) || [];
+  const zs = ((await sbq(env, `students?id=eq.${encodeURIComponent(st.student_id)}&select=zhuli_sid&limit=1`) || [])[0] || {}).zhuli_sid;
+  if (!zs) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "📕 Daftaringiz hali bo'sh." });
+  const all = await sbq(env, `mistakes?zsid=eq.${encodeURIComponent(zs)}&done=is.false&select=*&order=asked_at.asc.nullsfirst,created_at.asc&limit=40`) || [];
   if (!all.length) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "📕 Daftaringiz bo'sh — testlarda xato qilgan savollar yo'q yoki hammasini to'g'riladingiz 🎉" });
   await tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: `📕 <b>Xatolar daftari</b> — ${all.length} ta savol\nHozir ${Math.min(5, all.length)} tasi. To'g'ri javob bergan savol daftardan o'chadi.` });
   for (const x of all.slice(0, 5)) {
@@ -1447,8 +1449,9 @@ async function onPollAnswer(env, pa) {
 
 async function onMkCb(env, cq, id, yes) {
   const st = (await sbq(env, `student_tg?chat_id=eq.${cq.from.id}&select=student_id&limit=1`) || [])[0];
-  const m = (await sbq(env, `mistakes?id=eq.${+id}&select=id,student_id,right_count,wrong_count&limit=1`) || [])[0];
-  if (!st || !m || m.student_id !== st.student_id) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Eskirgan', show_alert: true });
+  const m = (await sbq(env, `mistakes?id=eq.${+id}&select=id,zsid,right_count,wrong_count&limit=1`) || [])[0];
+  const zs = st ? ((await sbq(env, `students?id=eq.${encodeURIComponent(st.student_id)}&select=zhuli_sid&limit=1`) || [])[0] || {}).zhuli_sid : null;
+  if (!st || !m || !zs || m.zsid !== zs) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Eskirgan', show_alert: true });
   await sbq(env, `mistakes?id=eq.${m.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' },
     body: JSON.stringify(yes ? { right_count: m.right_count + 1, done: true } : { wrong_count: m.wrong_count + 1 }) });
   await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: yes ? "✅ Daftardan o'chirildi" : '🔁 Keyingi hafta yana so\'raladi' });

@@ -1,5 +1,5 @@
 // Service worker: hamma narsa network-first (yangi versiya darhol ko'rinadi), oflaynda — kesh.
-const CACHE = 'ccm-v13';
+const CACHE = 'ccm-v14';
 const ASSETS = [
   './',
   'index.html',
@@ -56,12 +56,15 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
-      .then((res) => {
+      .then(async (res) => {
         if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((c) => c.put(url.pathname, copy));
+          return res;
         }
-        return res;
+        // Pages qayta joylanayotganda fayl bir lahza 404 bo'lishi mumkin — keshdagi nusxa bilan ishlaymiz
+        const old = await caches.match(req, { ignoreSearch: true }) || await caches.match(url.pathname);
+        return old || res;
       })
       .catch(() => caches.match(req, { ignoreSearch: true }).then((m) => m || caches.match(url.pathname))),
   );

@@ -63,5 +63,30 @@
   <div id="modal" class="modal" hidden></div>
   <noscript>Bu ilova ishlashi uchun JavaScript yoqilgan bo'lishi kerak.</noscript>
   <script type="module" src="js/app.js"></script>
+  <script>
+    // Ilova ishga tushmasa (masalan, sayt yangilanayotgan paytda fayl yuklanmadi) — abadiy «Yuklanmoqda» o'rniga tugma
+    (function () {
+      var shown = false;
+      function fail(why) {
+        if (shown) return;
+        var app = document.getElementById('app');
+        if (app && !app.classList.contains('loading')) return;
+        shown = true;
+        var m = document.getElementById('main');
+        if (m) m.innerHTML = '<div class="card" style="text-align:center;padding:28px"><p>⚠️ Sayt to\'liq yuklanmadi' + (why ? ' <span class="muted small">(' + String(why).slice(0, 120).replace(/[<>&]/g, '') + ')</span>' : '') + '.</p>' +
+          '<p class="muted small">Ko\'pincha sayt shu daqiqada yangilanayotgan bo\'ladi.</p><button class="btn primary" id="hardReload">↻ Qayta yuklash</button></div>';
+        var b = document.getElementById('hardReload');
+        if (b) b.onclick = function () {
+          var done = function () { location.reload(); };
+          if (window.caches) caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }).then(done, done); else done();
+        };
+      }
+      window.addEventListener('error', function (e) { if (e && e.target && (e.target.tagName === 'SCRIPT')) fail('skript yuklanmadi'); }, true);
+      window.addEventListener('unhandledrejection', function (e) { setTimeout(function () { fail(e && e.reason && e.reason.message); }, 1500); });
+      (function wait(n) {   // parol oynasi ochiq bo'lsa — kutamiz
+        setTimeout(function () { if (document.querySelector('.lock-screen')) return wait(n); fail(''); }, n);
+      })(20000);
+    })();
+  </script>
 </body>
 </html>

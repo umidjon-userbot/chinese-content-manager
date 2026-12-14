@@ -17,7 +17,16 @@ import urllib.request
 import uuid
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAME = "doggy-bot"
+# Botlar: doggy (BotPapa — admin boshqaruvi) va rest (@rest_osbot — lug'at, inline)
+BOTS = {
+    "doggy": {"name": "doggy-bot", "script": "bot.js", "token_env": "TELEGRAM_BOT_TOKEN", "cron": "0 16 * * *",
+              "updates": ["message", "callback_query", "chat_member"], "needs_github": True},
+    "rest": {"name": "rest-osbot", "script": "rest.js", "token_env": "REST_BOT_TOKEN", "cron": None,
+             "updates": ["message", "inline_query"], "needs_github": False},
+}
+SITE = "https://umidjon-userbot.github.io/chinese-content-manager"
+CHANNEL = "xiaogou_hsk"
+REST_COMMANDS = [{"command": "start", "description": "Lug'at haqida"}]
 CF = "https://api.cloudflare.com/client/v4"
 COMMANDS = [
     {"command": "ertaga", "description": "Ertangi postlar (bekor qilish tugmasi bilan)"},
@@ -83,14 +92,25 @@ def multipart(parts):
 
 
 def main():
-    bot = env("TELEGRAM_BOT_TOKEN")
+    kind = sys.argv[sys.argv.index("--bot") + 1] if "--bot" in sys.argv else "doggy"
+    cfg_b = BOTS[kind]
+    NAME = cfg_b["name"]
+    bot = env(cfg_b["token_env"])
     if "--unhook" in sys.argv:
         tg(bot, "deleteWebhook", {"drop_pending_updates": False})
         print("Webhook o'chirildi — bot getUpdates rejimida (report.py).")
         return
     tok = env("CF_WORKERS_TOKEN")
-    ghtok, repo = env("BOT_GITHUB_TOKEN"), env("GITHUB_REPOSITORY")
-    secret = hmac.new(bot.encode(), b"doggy-bot-webhook", hashlib.sha256).hexdigest()[:48]
+    repo = env("GITHUB_REPOSITORY")
+    ghtok = env("BOT_GITHUB_TOKEN") if cfg_b["needs_github"] else ""
+    secret = hmac.new(bot.encode(), f"{NAME}-webhook".encode(), hashlib.sha256).hexdigest()[:48]
+
+    # 0b) Xavfsizlik: bot allaqachon BOSHQA xizmatga ulangan bo'lsa — buzmaymiz (FORCE_WEBHOOK=1 bilan almashtiriladi)
+    info = tg(bot, "getWebhookInfo", {}) or {}
+    if info.get("url") and NAME not in info["url"] and os.environ.get("FORCE_WEBHOOK") != "1":
+        host = info["url"].split("/")[2] if "//" in info["url"] else "?"
+        sys.exit(f"::error::Bot hozir boshqa manzilga ulangan ({host}). Uni buzmaslik uchun to'xtadim. "
+                 f"Almashtirish kerak bo'lsa — workflow'ni force_webhook bilan ishga tushiring.")
 
     # 0) Kalit tekshiruvi — xato bo'lsa, sababini aniq aytadi
     c, j = http("GET", CF + "/user/tokens/verify", headers={"Authorization": f"Bearer {tok}"})
@@ -110,21 +130,27 @@ def main():
     print(f"Hisob: {acc[:6]}…")
 
     # 1) Skript + secrets
-    meta = {"main_module": "bot.js", "compatibility_date": "2024-09-23", "bindings": [
+    script = cfg_b["script"]
+    bindings = [
         {"type": "secret_text", "name": "TELEGRAM_BOT_TOKEN", "text": bot},
-        {"type": "secret_text", "name": "GITHUB_TOKEN", "text": ghtok},
         {"type": "secret_text", "name": "WEBHOOK_SECRET", "text": secret},
         {"type": "plain_text", "name": "REPO", "text": repo},
-    ]}
-    code = open(os.path.join(ROOT, "worker", "bot.js"), "rb").read()
+        {"type": "plain_text", "name": "SITE", "text": SITE},
+        {"type": "plain_text", "name": "CHANNEL", "text": CHANNEL},
+    ]
+    if ghtok:
+        bindings.append({"type": "secret_text", "name": "GITHUB_TOKEN", "text": ghtok})
+    meta = {"main_module": script, "compatibility_date": "2024-09-23", "bindings": bindings}
+    code = open(os.path.join(ROOT, "worker", script), "rb").read()
     cf("PUT", f"/accounts/{acc}/workers/scripts/{NAME}", tok, multipart=multipart([
         ("metadata", "metadata.json", "application/json", json.dumps(meta).encode()),
-        ("bot.js", "bot.js", "application/javascript+module", code)]))
+        (script, script, "application/javascript+module", code)]))
     print("✅ Skript yuklandi")
 
     # 2) 21:00 Toshkent = 16:00 UTC
-    cf("PUT", f"/accounts/{acc}/workers/scripts/{NAME}/schedules", tok, payload=[{"cron": "0 16 * * *"}])
-    print("✅ Cron: har kuni 21:00 (Toshkent)")
+    if cfg_b["cron"]:
+        cf("PUT", f"/accounts/{acc}/workers/scripts/{NAME}/schedules", tok, payload=[{"cron": cfg_b["cron"]}])
+        print("✅ Cron: har kuni 21:00 (Toshkent)")
 
     # 3) workers.dev manzil
     cf("POST", f"/accounts/{acc}/workers/scripts/{NAME}/subdomain", tok, payload={"enabled": True, "previews_enabled": False})
@@ -140,13 +166,16 @@ def main():
     print(f"✅ Manzil: {base}")
 
     # 4) Telegram webhook
-    info = tg(bot, "getWebhookInfo", {}) or {}
-    if info.get("url") and NAME not in info["url"]:
-        print(f"::warning::Bot oldin boshqa webhook'ga ulangan edi — almashtirildi")
     tg(bot, "setWebhook", {"url": base + "/tg", "secret_token": secret,
-                           "allowed_updates": ["message", "callback_query", "chat_member"], "max_connections": 5})
+                           "allowed_updates": cfg_b["updates"], "max_connections": 10})
     info = tg(bot, "getWebhookInfo", {}) or {}
     print(f"✅ Webhook: {'ulandi' if info.get('url', '').startswith(base) else 'XATO'} · navbatda {info.get('pending_update_count')} ta")
+
+    if kind == "rest":
+        tg(bot, "setMyCommands", {"commands": REST_COMMANDS})
+        me = tg(bot, "getMe", {}) or {}
+        print(f"✅ Tayyor — @{me.get('username')} (inline: {'yoqilgan' if me.get('supports_inline_queries') else 'BotFather /setinline kerak'})")
+        return
 
     # 5) Admin menyusi va xabar
     cfg = json.load(open(os.path.join(ROOT, "data", "config.json"), encoding="utf-8"))

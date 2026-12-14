@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yozilishi · 笔顺 · @xiaogou_hsk</title>
+  <meta name="theme-color" content="#D7261E">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <style>
+    :root { --red: #D7261E; --ink: #1e1e1e; --soft: #777; --bg: #faf7f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+    header { background: var(--red); color: #fff; padding: 14px 18px; display: flex; align-items: center; gap: 12px; }
+    header img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; }
+    header b { font-size: 18px; } header small { display: block; opacity: .85; }
+    main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+    form { display: flex; gap: 8px; margin-bottom: 18px; }
+    input { flex: 1; font-size: 20px; padding: 10px 12px; border: 1px solid #ddd; border-radius: 12px; }
+    button { font-size: 16px; padding: 10px 16px; border: 0; border-radius: 12px; background: var(--red); color: #fff; cursor: pointer; }
+    button.ghost { background: #fff; color: var(--red); border: 1px solid var(--red); }
+    .chars { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .ch { background: #fff; border-radius: 18px; padding: 10px 12px 12px; box-shadow: 0 1px 6px rgba(0,0,0,.06); text-align: center; }
+    .py { font-size: 20px; color: var(--soft); min-height: 26px; }
+    .grid { width: 220px; height: 220px; background:
+      linear-gradient(#eee,#eee) center/1px 100% no-repeat, linear-gradient(#eee,#eee) center/100% 1px no-repeat; border: 1px solid #e3e3e3; border-radius: 8px; }
+    .row { display: flex; gap: 8px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+    .msg { text-align: center; color: var(--soft); margin-top: 24px; }
+    footer { text-align: center; margin-top: 28px; }
+    footer a { color: var(--red); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/channel/avatar.jpg" alt="">
+    <div><b>Yozilish tartibi · 笔顺</b><small>Daily Chinese with Doggy 🐶</small></div>
+  </header>
+  <main>
+    <form id="f"><input id="q" placeholder="汉字" maxlength="8" autocomplete="off"><button>Ko'rsatish</button></form>
+    <div class="chars" id="chars"></div>
+    <div class="row">
+      <button id="play">▶️ Qayta ko'rsatish</button>
+      <button class="ghost" id="quiz">✍️ O'zim yozaman</button>
+    </div>
+    <p class="msg" id="msg"></p>
+    <footer><a href="https://t.me/xiaogou_hsk">📚 @xiaogou_hsk — Xitoy tilini Doggy bilan o'rganing</a></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
+  <script>
+    const CJK = /[一-鿿]/;
+    let writers = [];
+    let pinyinMap = null;
+    async function pinyin() {
+      if (pinyinMap) return pinyinMap;
+      try { pinyinMap = await (await fetch('data/dict/chars.json')).json(); } catch { pinyinMap = {}; }
+      return pinyinMap;
+    }
+    async function show(word) {
+      const chars = [...word].filter((c) => CJK.test(c)).slice(0, 8);
+      const box = document.getElementById('chars');
+      const msg = document.getElementById('msg');
+      box.innerHTML = ''; writers = []; msg.textContent = '';
+      if (!chars.length) { msg.textContent = "Xitoycha ieroglif kiriting."; return; }
+      const py = await pinyin();
+      const size = chars.length > 3 ? 150 : 220;
+      chars.forEach((c, i) => {
+        const d = document.createElement('div');
+        d.className = 'ch';
+        d.innerHTML = `<div class="py">${py[c] || ''}</div><div class="grid" id="g${i}" style="width:${size}px;height:${size}px"></div>`;
+        box.appendChild(d);
+        try {
+          writers.push(HanziWriter.create(`g${i}`, c, {
+            width: size, height: size, padding: 8, strokeColor: '#1e1e1e', radicalColor: '#D7261E',
+            strokeAnimationSpeed: 1, delayBetweenStrokes: 220, showOutline: true,
+            onLoadCharDataError: () => { d.querySelector('.grid').textContent = c; },
+          }));
+        } catch (e) { d.querySelector('.grid').textContent = c; }
+      });
+      document.title = `${chars.join('')} · Yozilishi · 笔顺`;
+      play();
+    }
+    async function play() {
+      for (const w of writers) { await w.animateCharacter(); }
+    }
+    document.getElementById('play').onclick = play;
+    document.getElementById('quiz').onclick = () => {
+      writers.forEach((w) => w.quiz({ onComplete: () => { document.getElementById('msg').textContent = "Ajoyib! 👏"; } }));
+      document.getElementById('msg').textContent = "Ieroglifni chiziqma-chiziq chizing (barmoq yoki sichqoncha bilan).";
+    };
+    document.getElementById('f').onsubmit = (e) => {
+      e.preventDefault();
+      const v = document.getElementById('q').value.trim();
+      history.replaceState(null, '', `?c=${encodeURIComponent(v)}`);
+      show(v);
+    };
+    const start = new URLSearchParams(location.search).get('c') || '你好';
+    document.getElementById('q').value = start;
+    show(start);
+  </script>
+</body>
+</html>

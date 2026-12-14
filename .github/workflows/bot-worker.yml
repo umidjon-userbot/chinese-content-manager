@@ -8,6 +8,15 @@ on:
       - 'tools/deploy_worker.py'
   workflow_dispatch:
     inputs:
+      bot:
+        description: "Qaysi bot: doggy (BotPapa) yoki rest (@rest_osbot)"
+        type: choice
+        options: [doggy, rest]
+        default: doggy
+      force_webhook:
+        description: "Bot boshqa xizmatga ulangan bo'lsa ham almashtirish"
+        type: boolean
+        default: false
       unhook:
         description: "Webhook'ni o'chirish (bot eski getUpdates rejimiga qaytadi)"
         type: boolean
@@ -26,14 +35,25 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - name: Joylash
         env:
           CF_WORKERS_ACCOUNT_ID: ${{ secrets.CF_WORKERS_ACCOUNT_ID }}
           CF_WORKERS_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
-          UNHOOK: ${{ inputs.unhook }}
-        run: python3 tools/deploy_worker.py ${{ inputs.unhook && '--unhook' || '' }}
+          REST_BOT_TOKEN: ${{ secrets.REST_BOT_TOKEN }}
+          FORCE_WEBHOOK: ${{ inputs.force_webhook && '1' || '0' }}
+        run: |
+          BOTS="${{ inputs.bot }}"
+          if [ -z "$BOTS" ]; then   # push: o'zgargan Worker fayllariga qarab
+            CH=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+            echo "$CH" | grep -q '^worker/bot.js\|^tools/' && BOTS="doggy"
+            echo "$CH" | grep -q '^worker/rest.js' && BOTS="$BOTS rest"
+            [ -z "$BOTS" ] && BOTS=doggy
+          fi
+          for B in $BOTS; do python3 tools/deploy_worker.py --bot "$B" ${{ inputs.unhook && '--unhook' || '' }}; done
       - name: Xato bo'lsa adminga xabar
         if: failure()
         env:

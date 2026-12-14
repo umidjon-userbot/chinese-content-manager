@@ -1,0 +1,44 @@
+name: Ob-havo (Doggy)
+
+on:
+  # Har kuni 07:28 (Toshkent) — 13 ta shahar, bugun va ertaga. Ma'lumot: Open-Meteo.com (bepul, kalitsiz).
+  schedule:
+    - cron: '28 2 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Kimga: admin (sinov) yoki channel (kanal)"
+        type: choice
+        options: [admin, channel]
+        default: admin
+
+permissions:
+  contents: read
+
+env:
+  # 🧪 SINOV REJIMI: hozir har tong faqat adminga keladi.
+  # Kanalga chiqarish uchun shu qiymatni "channel" ga o'zgartiring.
+  WEATHER_MODE: admin
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shriftlar va Pillow
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core >/dev/null
+          pip install --quiet pillow
+      - name: Ob-havo posti
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          MODE: ${{ inputs.mode || env.WEATHER_MODE }}
+        run: |
+          if [ "$MODE" = "channel" ]; then python3 scripts/weather.py; else python3 scripts/weather.py --admin; fi
+      - name: Xato bo'lsa adminga xabar
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 -c "import sys; sys.path.insert(0,'scripts'); from notify import notify; notify('Ob-havo posti xato bilan tugadi (Open-Meteo yoki Telegram).')"

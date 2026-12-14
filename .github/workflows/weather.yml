@@ -29,7 +29,7 @@ jobs:
       - name: Shriftlar va Pillow
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core >/dev/null
-          pip install --quiet pillow
+          pip install --quiet pillow lunardate
       - name: Ob-havo posti
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

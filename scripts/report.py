@@ -59,7 +59,7 @@ def track_members(token, chat, stats, dry_run):
     # 🎛 Admin buyruqlari (/obhavo_pauza, /obhavo_davom, /holat) — "o'qildi" deb belgilashdan oldin
     cmds = bot_cmd.parse(ups, bot_cmd.settings(stats).get("last_cmd_update_id", 0))
     if cmds and not dry_run:
-        bot_cmd.reply(token, bot_cmd.apply(stats, cmds))
+        bot_cmd.run(token, bot_cmd.apply(stats, cmds))
     joined, left = [], []
     for u in ups:
         cm = u.get("chat_member") or {}
@@ -172,6 +172,8 @@ def main():
     if not a.dry_run:
         bot_cmd.ensure_menu(token, stats)
     joined, left = track_members(token, chat, stats, a.dry_run)
+    if not a.dry_run:
+        bot_cmd.run(token, bot_cmd.evening(stats))   # 📅 21:00 dan keyin — ertangi postlar ro'yxati
     if joined or left:
         msg = ["👥 <b>Kanal obunachilari</b>"]
         if joined:

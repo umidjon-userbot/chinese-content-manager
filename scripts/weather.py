@@ -19,7 +19,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TZ = timezone(timedelta(hours=5))
 CHANNEL = "@xiaogou_hsk"
-SOURCE = "Ma'lumot: Open-Meteo.com"
+SOURCE = "Ma'lumot: Open-Meteo.com, CAMS · Kurs: O'zbekiston Markaziy banki"
 
 CITIES = [  # (xitoycha, bo'g'inlar, o'zbekcha, lat, lon) — Toshkent shahri, viloyat markazlari va Nukus
     ("塔什干", ["tǎ", "shí", "gān"], "Toshkent", 41.31, 69.28),
@@ -76,12 +76,131 @@ WHITE = (255, 255, 255)
 
 
 def num_ruby(n):
-    """1..99 → [(ieroglif, pinyin)] — 14 → 十四 shí sì"""
+    """0..999 → [(ieroglif, pinyin)] — 14 → 十四, 105 → 一百零五, 354 → 三百五十四"""
     if n <= 10:
         return [(NUM_ZH[n], NUM[n])]
+    if n >= 100:
+        h, r = divmod(n, 100)
+        out = [(NUM_ZH[h], NUM[h] if h != 2 else "èr"), ("百", "bǎi")]
+        if r == 0:
+            return out
+        if r < 10:
+            return out + [("零", "líng"), (NUM_ZH[r], NUM[r])]
+        return out + ([(NUM_ZH[1], "yī")] if r < 20 else []) + num_ruby(r)
     t, u = divmod(n, 10)
     out = ([] if t == 1 else [(NUM_ZH[t], NUM[t])]) + [("十", "shí")]
     return out + ([(NUM_ZH[u], NUM[u])] if u else [])
+
+
+# ---------- 🏮 Oy kalendari (农历) va Bahor bayramigacha sanoq ----------
+LUNAR_MONTH = {1: [("正", "zhēng")], 2: [("二", "èr")], 3: [("三", "sān")], 4: [("四", "sì")], 5: [("五", "wǔ")],
+               6: [("六", "liù")], 7: [("七", "qī")], 8: [("八", "bā")], 9: [("九", "jiǔ")], 10: [("十", "shí")],
+               11: [("冬", "dōng")], 12: [("腊", "là")]}
+
+
+def lunar_day(d):
+    if d <= 10:
+        return [("初", "chū"), (NUM_ZH[d], NUM[d])]
+    if d < 20:
+        return [("十", "shí"), (NUM_ZH[d - 10], NUM[d - 10])]
+    if d == 20:
+        return [("二", "èr"), ("十", "shí")]
+    if d < 30:
+        return [("廿", "niàn"), (NUM_ZH[d - 20], NUM[d - 20])]
+    return [("三", "sān"), ("十", "shí")]
+
+
+def lunar_info(day):
+    """(农历 sanasi ruby, Bahor bayramigacha kun) yoki None (kutubxona yo'q bo'lsa)."""
+    try:
+        from lunardate import LunarDate
+    except ImportError:
+        return None
+    frm = getattr(LunarDate, "from_solar_date", None) or LunarDate.fromSolarDate
+    l = frm(day.year, day.month, day.day)
+    ruby_ = [("农", "nóng"), ("历", "lì")] + ([("闰", "rùn")] if l.isLeapMonth else []) \
+        + LUNAR_MONTH[l.month] + [("月", "yuè")] + lunar_day(l.day)
+    to = lambda ld: (getattr(ld, "to_solar_date", None) or ld.toSolarDate)()  # noqa: E731
+    cny = to(LunarDate(day.year, 1, 1))
+    if cny < day:
+        cny = to(LunarDate(day.year + 1, 1, 1))
+    return ruby_, (cny - day).days
+
+
+# ---------- 🧥 Nima kiyamiz ----------
+def clothes(r):
+    """Toshkentning bugungi ob-havosiga qarab: [(ieroglif, pinyin)], o'zbekcha, so'zlar"""
+    if r["max"] <= 0 or r["min"] <= -6:
+        main = ([("穿", "chuān"), ("羽", "yǔ"), ("绒", "róng"), ("服", "fú")], "puxovik kiying", ("羽绒服", "yǔróngfú", "puxovik"))
+    elif r["max"] <= 10:
+        main = ([("穿", "chuān"), ("大", "dà"), ("衣", "yī")], "palto kiying", ("大衣", "dàyī", "palto"))
+    elif r["max"] <= 18:
+        main = ([("穿", "chuān"), ("外", "wài"), ("套", "tào")], "kurtka kiying", ("外套", "wàitào", "kurtka"))
+    elif r["max"] <= 26:
+        main = ([("穿", "chuān"), ("长", "cháng"), ("袖", "xiù")], "uzun yengli kiyim kiying", ("长袖", "chángxiù", "uzun yeng"))
+    else:
+        main = ([("穿", "chuān"), ("短", "duǎn"), ("袖", "xiù")], "kalta yengli kiyim kiying", ("短袖", "duǎnxiù", "kalta yeng"))
+    pairs, uz, words = [("今", "jīn"), ("天", "tiān")] + main[0], main[1], [main[2]]
+    py = "Jīntiān chuān " + main[2][1]
+    if r["state"] == "rain":
+        pairs += [("，", ""), ("带", "dài"), ("伞", "sǎn")]
+        uz += ", soyabon oling"
+        py += ", dài sǎn"
+        words.append(("带伞", "dài sǎn", "soyabon olmoq"))
+    elif r["state"] == "snow":
+        pairs += [("，", ""), ("小", "xiǎo"), ("心", "xīn"), ("路", "lù"), ("滑", "huá")]
+        uz += ", yo'l sirpanchiq — ehtiyot bo'ling"
+        py += ", xiǎoxīn lù huá"
+        words.append(("小心路滑", "xiǎoxīn lù huá", "yo'l sirpanchiq, ehtiyot bo'ling"))
+    elif r["max"] >= 33:
+        pairs += [("，", ""), ("多", "duō"), ("喝", "hē"), ("水", "shuǐ")]
+        uz += ", ko'p suv iching"
+        py += ", duō hē shuǐ"
+        words.append(("多喝水", "duō hē shuǐ", "ko'p suv ichmoq"))
+    return pairs + [("！", "")], "Bugun " + uz + "!", words, py + "!"
+
+
+# ---------- 😷 Havo sifati (Xitoy shkalasi bo'yicha nom) ----------
+def aqi_label(v):
+    for lim, zh, syl, uz in ((50, "优", ["yōu"], "a'lo"), (100, "良", ["liáng"], "yaxshi"),
+                             (150, "轻度污染", ["qīng", "dù", "wū", "rǎn"], "biroz ifloslangan"),
+                             (200, "中度污染", ["zhōng", "dù", "wū", "rǎn"], "ifloslangan"),
+                             (300, "重度污染", ["zhòng", "dù", "wū", "rǎn"], "kuchli ifloslangan")):
+        if v <= lim:
+            return zh, syl, uz
+    return "严重污染", ["yán", "zhòng", "wū", "rǎn"], "juda xavfli"
+
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "xiaogou-hsk-channel/1.0"})
+    return json.loads(urllib.request.urlopen(req, timeout=30).read())
+
+
+def fetch_extra(day):
+    """Toshkent havo sifati va yuan kursi. Biri ishlamasa — o'sha qism shunchaki chiqmaydi."""
+    extra = {}
+    c = CITIES[0]
+    try:
+        d = fetch_json(f"https://air-quality-api.open-meteo.com/v1/air-quality?latitude={c[3]}&longitude={c[4]}"
+                       "&current=us_aqi&timezone=Asia%2FTashkent")
+        v = (d.get("current") or {}).get("us_aqi")
+        if v is not None:
+            extra["aqi"] = int(round(v))
+    except Exception as e:  # noqa
+        print(f"::warning::havo sifati: {e}")
+    try:
+        d = fetch_json(f"https://cbu.uz/uz/arkhiv-kursov-valyut/json/CNY/{day.isoformat()}/")
+        row = d[0] if isinstance(d, list) and d else {}
+        if row.get("Rate"):
+            extra["cny"] = float(row["Rate"])
+            extra["cny_diff"] = float(row.get("Diff") or 0)
+    except Exception as e:  # noqa
+        print(f"::warning::yuan kursi: {e}")
+    return extra
+
+
+def som(v):
+    return f"{v:,.0f}".replace(",", " ")
 
 
 def pyjoin(syl):
@@ -146,11 +265,13 @@ def ruby(d, x, y, pairs, zh_size, py_size, fill=INK, py_fill=SOFT, gap=4, measur
     return cx - x
 
 
-def card(rows, day, out):
+def card(rows, day, out, extra=None):
     """rows: har shahar uchun [bugun, ertaga]. Pinyin har bir ieroglif ustida."""
     from PIL import Image, ImageDraw
-    W, ROW, TOP = 1080, 106, 495
-    H = TOP + ROW * len(rows) + 70
+    extra = extra or {}
+    lunar = lunar_info(day)
+    W, ROW = 1080, 106
+    H = 2400   # vaqtincha; oxirida kesiladi
     img = Image.new("RGB", (W, H), WHITE)
     d = ImageDraw.Draw(img)
     # Qizil sarlavha + logo
@@ -163,23 +284,54 @@ def card(rows, day, out):
     title = [("乌", "wū"), ("兹", "zī"), ("别", "bié"), ("克", "kè"), ("斯", "sī"), ("坦", "tǎn"), ("天", "tiān"), ("气", "qì")]
     ruby(d, 210, 22, title, 62, 24, fill=WHITE, py_fill=(255, 220, 215))
     d.text((W - 40 - d.textlength(CHANNEL, font=font("py", 30)), 140), CHANNEL, font=font("py", 30), fill=WHITE)
-    # Sana va Doggy (Toshkent bugungi holati)
+    # Doggy (Toshkent bugungi holati)
+    dog = Image.open(doggy_image(rows[0][0]["state"])).convert("RGB").resize((205, 205), Image.LANCZOS)
+    img.paste(dog, (W - 245, 200))
+    # Sana: 12月14日 星期一
     date = num_ruby(day.month) + [("月", "yuè")] + num_ruby(day.day) + [("日", "rì")] + [(" ", " ")] \
         + [("星", "xīng"), ("期", "qī"), WEEK[day.weekday()]]
-    ruby(d, 50, 222, date, 44, 22)
-    uz = f"{day.day}-{UZ_MONTH[day.month - 1]}, Ob-havo bugun va ertaga"
-    d.text((52, 322), uz, font=font("py", 26), fill=SOFT)
-    dog = Image.open(doggy_image(rows[0][0]["state"])).convert("RGB").resize((205, 205), Image.LANCZOS)
-    img.paste(dog, (W - 245, 196))
+    ruby(d, 50, 210, date, 44, 22)
+    d.text((52, 300), f"{day.day}-{UZ_MONTH[day.month - 1]}", font=font("py", 24), fill=SOFT)
+    y = 350
+    # 🏮 农历 va 春节还有N天
+    if lunar:
+        lr, left = lunar
+        w = ruby(d, 50, y, lr, 30, 17, fill=INK)
+        cd = [("春", "chūn"), ("节", "jié"), ("还", "hái"), ("有", "yǒu")] + num_ruby(left) + [("天", "tiān")]
+        ruby(d, 50 + w + 30, y, cd, 30, 17, fill=RED)
+        d.text((52, y + 62), f"Xitoy oy kalendari · Bahor bayramigacha {left} kun", font=font("py", 22), fill=SOFT)
+        y += 100
+    # 😷 havo sifati
+    if "aqi" in extra:
+        zh, syl, uz = aqi_label(extra["aqi"])
+        w = ruby(d, 50, y, [("空", "kōng"), ("气", "qì"), ("质", "zhì"), ("量", "liàng"), ("：", "")], 30, 17)
+        ruby(d, 50 + w, y, list(zip(zh, syl)), 30, 17, fill=RED)
+        d.text((52, y + 62), f"Toshkent havosi: {uz} (AQI {extra['aqi']})", font=font("py", 22), fill=SOFT)
+        y += 100
+    # 💴 yuan kursi
+    if "cny" in extra:
+        w = ruby(d, 50, y, [("一", "yī"), ("人", "rén"), ("民", "mín"), ("币", "bì"), ("=", "")], 30, 17)
+        t = f"{som(extra['cny'])} "
+        d.text((50 + w + 6, y + 18), t, font=font("py", 34), fill=INK)
+        ruby(d, 50 + w + 6 + d.textlength(t, font=font("py", 34)), y, [("苏", "sū"), ("姆", "mǔ")], 30, 17)
+        d.text((52, y + 62), f"1 yuan = {som(extra['cny'])} so'm (Markaziy bank kursi)", font=font("py", 22), fill=SOFT)
+        y += 100
+    # 🧥 nima kiyamiz
+    cl, cl_uz, _, _ = clothes(rows[0][0])
+    d.rounded_rectangle([40, y, W - 40, y + 135], radius=24, fill=(253, 238, 236))
+    ruby(d, 70, y + 12, cl, 40, 20, fill=RED)
+    d.text((72, y + 94), cl_uz, font=font("py", 24), fill=INK)
+    y += 160
     # Ustun sarlavhalari: 今天 / 明天
     xc, xt, xm = 50, 400, 720
     for x, pairs, label in ((xt, [("今", "jīn"), ("天", "tiān")], "bugun"), (xm, [("明", "míng"), ("天", "tiān")], "ertaga")):
-        ruby(d, x, 398, pairs, 38, 20, fill=RED)
-        d.text((x + 100, 435), label, font=font("py", 24), fill=SOFT)
-    d.line([40, TOP - 12, W - 40, TOP - 12], fill=RED, width=3)
+        ruby(d, x, y, pairs, 38, 20, fill=RED)
+        d.text((x + 100, y + 37), label, font=font("py", 24), fill=SOFT)
+    top = y + 97
+    d.line([40, top - 12, W - 40, top - 12], fill=RED, width=3)
     fpy = font("py", 32)
     for i, (c, days) in enumerate(zip(CITIES, rows)):
-        y = TOP + i * ROW
+        y = top + i * ROW
         if i % 2:
             d.rectangle([40, y - 6, W - 40, y + ROW - 8], fill=(250, 245, 244))
         ruby(d, xc, y, list(zip(c[0], c[1])), 34, 17)
@@ -188,26 +340,39 @@ def card(rows, day, out):
             ruby(d, x, y, list(zip(r["zh"], r["syl"])), 34, 17, fill=RED)
             t = f"{r['max']}° / {r['min']}°"
             d.text((x + 290 - d.textlength(t, font=fpy), y + 28), t, font=fpy, fill=INK)
-    d.text(((W - d.textlength(SOURCE, font=font("py", 22))) / 2, H - 45), SOURCE, font=font("py", 22), fill=SOFT)
+    H = top + ROW * len(rows) + 60
+    img = img.crop((0, 0, W, H))
+    d = ImageDraw.Draw(img)
+    d.text(((W - d.textlength(SOURCE, font=font("py", 22))) / 2, H - 42), SOURCE, font=font("py", 22), fill=SOFT)
     img.save(out, "JPEG", quality=90)
     return out
 
 
-def caption(rows, day):
+def caption(rows, day, extra=None):
+    extra = extra or {}
     c, (t, m) = CITIES[0], rows[0]
+    cl, cl_uz, cl_words, cl_py = clothes(t)
     lines = [f"🌤 <b>乌兹别克斯坦天气 | O'zbekiston ob-havosi</b> — {day.day}-{UZ_MONTH[day.month - 1]}", "",
-             "Rasmda 13 ta shahar: bugun (今天) va ertaga (明天).", "",
              "💬 " + f"今天{c[0]}{t['zh']}，明天{m['zh']}。",
              f"<i>Jīntiān {pyjoin(c[1])} {' '.join(t['syl'])}, míngtiān {' '.join(m['syl'])}.</i>",
-             f"🇺🇿 Bugun Toshkentda {t['uz']}, ertaga {m['uz']}.", "", "📚 <b>So'zlar:</b>",
-             "▫️ <b>天气</b> <i>tiānqì</i> — ob-havo", "▫️ <b>今天 · 明天</b> <i>jīntiān · míngtiān</i> — bugun · ertaga",
-             "▫️ <b>最高 · 最低</b> <i>zuì gāo · zuì dī</i> — eng yuqori · eng past"]
+             f"🇺🇿 Bugun Toshkentda {t['uz']}, ertaga {m['uz']}.", "",
+             "🧥 " + "".join(z for z, _ in cl), f"<i>{cl_py}</i>", f"🇺🇿 {cl_uz}"]
+    if "aqi" in extra:
+        zh, syl, uz = aqi_label(extra["aqi"])
+        lines += ["", f"😷 空气质量：{zh} <i>kōngqì zhìliàng: {' '.join(syl)}</i> — Toshkent havosi {uz} (AQI {extra['aqi']})"]
+    if "cny" in extra:
+        lines += [f"💴 1 人民币 = {som(extra['cny'])} 苏姆 <i>rénmínbì · sūmǔ</i> — yuan kursi (Markaziy bank)"]
+    lunar = lunar_info(day)
+    if lunar:
+        lines += ["🏮 " + "".join(z for z, _ in lunar[0]) + f" · 春节还有{lunar[1]}天 — Bahor bayramigacha {lunar[1]} kun"]
+    lines += ["", "📚 <b>So'zlar:</b>", "▫️ <b>天气</b> <i>tiānqì</i> — ob-havo"]
     seen = []
     for r in [x for pair in rows for x in pair]:
         if r["zh"] not in seen:
             seen.append(r["zh"])
             lines.append(f"▫️ <b>{r['zh']}</b> <i>{' '.join(r['syl'])}</i> — {r['uz']}")
-    lines += ["", "❓ Sizning shahringiz xitoychada qanday yoziladi? Rasmdan toping!", "", "#ObHavo", f"🌐 {SOURCE}"]
+    lines += [f"▫️ <b>{z}</b> <i>{p}</i> — {u}" for z, p, u in cl_words]
+    lines += ["", "#ObHavo", f"🌐 {SOURCE}"]
     return "\n".join(lines)
 
 
@@ -230,12 +395,15 @@ def main():
         rnd = random.Random(7)
         codes = [0, 0, 1, 2, 3, 2, 61, 71, 45]
         raw = [[{"code": rnd.choice(codes), "max": rnd.randint(2, 12), "min": rnd.randint(-6, 1)} for _ in (0, 1)] for _ in CITIES]
+        raw[0][0] = {"code": 3, "max": 4, "min": -3}
+        extra = {"aqi": 132, "cny": 1755.95, "cny_diff": -5.34}
     else:
         raw = fetch()
+        extra = fetch_extra(day)
     rows = [[describe(w) for w in pair] for pair in raw]
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    card(rows, day, a.out)
-    text = caption(rows, day)
+    card(rows, day, a.out, extra)
+    text = caption(rows, day, extra)
     if not a.sample:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import publish as P

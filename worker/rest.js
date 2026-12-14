@@ -115,15 +115,16 @@ async function role(env, chat) {
 
 // O'qituvchining shaxsiy menyusiga /sessiyalar qo'shiladi (boshqalar ko'rmaydi)
 async function teacherMenu(env, chat) {
-  if (await cget(`tm4-${chat}`)) return;
+  if (await cget(`tm5-${chat}`)) return;
   const cur = (await tg(env, 'getMyCommands', {})).result || [];
   const t = await teacherOf(env, chat);
   const extra = [{ command: 'davomat', description: 'Davomat: bugungi dars' }, { command: 'reja', description: 'HSK dars rejasi' },
+    { command: 'hisobot', description: "Yangi kelgan / ketgan o'quvchilar" },
     { command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }];
   if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' });
-  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja'].includes(c.command)).concat(extra);
+  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot'].includes(c.command)).concat(extra);
   const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
-  if (r.ok) await cput(`tm4-${chat}`, 1, 86400 * 7);
+  if (r.ok) await cput(`tm5-${chat}`, 1, 86400 * 7);
 }
 
 async function tryCode(env, chat, raw, from = {}) {
@@ -187,6 +188,7 @@ function aboutText(r, isAdmin, bot, CH) {
 • 👥 Guruh chatini ulash: guruhda <code>/ulash KOD</code>, uzish: <code>/uzish</code>
 • 📋 /davomat — bugungi dars davomati tugmalar bilan (botda yoki guruh chatida), Laoshi Zhuli'ga yoziladi
 • 📝 /reja — HSK dars rejasi: takrorlash, yangi so'zlar, dialog, mashqlar (javoblari yashirin), uyga vazifa
+• 📊 /hisobot — guruhlaringizga kim yangi keldi, kim ketdi, yangilar nechta darsga keldi, kim ketib qolyapti (har dushanba o'zi ham keladi)
 • 🔌 /sessiyalar — guruhlaringizdagi o'quvchilardan kim botga ulangan, keraksizini uzish
 • 📖 Lug'at va inline rejim (pastda)
 <i>Ulanish: HSK Xotira paneli → «Telegramni ulash»</i>
@@ -219,6 +221,7 @@ function aboutText(r, isAdmin, bot, CH) {
 /sessiyalar — o'quvchilar ulanishi (o'qituvchi)
 /davomat — davomat (o'qituvchi)
 /reja — dars rejasi (o'qituvchi)
+/hisobot — yangi/ketgan o'quvchilar (o'qituvchi, admin — hammasi)
 /testlar — testlarni boshqarish (admin)
 /stop — xabarnomalarni o'chirish va uzilish
 
@@ -262,6 +265,8 @@ async function onMessage(env, m) {
   const text = (m.text || '').trim();
   if (/^\/davomat(@\w+)?\b/.test(text)) return attCmd(env, m);   // guruh chatida ham
   if ((m.chat || {}).type !== 'private') return;
+  const hm = text.match(/^\/hisobot(?:@\w+)?\s*(\d*)/);
+  if (hm) return reportCmd(env, m, hm[1]);
   const rj = text.match(/^\/reja(?:@\w+)?\s*(.*)$/);
   if (rj) return rejaCmd(env, m, rj[1]);
   const reply = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
@@ -306,7 +311,7 @@ function isOurs(env, u) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
     if ((m.chat || {}).type !== 'private') return false;
-    if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|about|start (help|lugat|about))\b/.test(t)) return true;
+    if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|hisobot|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
     return !t.startsWith('/') && CJK.test(t);
   }
@@ -406,6 +411,7 @@ async function onCallback(env, cq) {
   if (act === 'mt' || act === 'mq') return onTopicCb(env, cq, act, sid, extra);
   if (/^d[MOgvaAFR]$/.test(act)) { const p = String(cq.data).split(':'); return onAttCb(env, cq, act, p[2], p[3], p.slice(4).join(':')); }
   if (act === 'rL' || act === 'rP') return onRejaCb(env, cq, act, sid, extra);
+  if (act === 'hA' || act === 'hT') return onReportCb(env, cq, act, sid, extra);
   if (act === 'rA' || act === 'rT') { if (!(await teacherOf(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: "Faqat o'qituvchilar uchun", show_alert: true }); return onReja2Cb(env, cq, act, sid, extra); }
   if (act === 'gv') {   // admin: boshqa guruhni ochish
     const t = await teacherOf(env, cq.from.id);
@@ -1250,6 +1256,147 @@ async function onReja2Cb(env, cq, act, lv, ls) {
   }
 }
 
+// ---------- 📊 /hisobot — laoshilar: yangi kelgan, ketgan, yangilarning darsi, ketib qolayotganlar ----------
+const DAY = 864e5;
+const dkey = (ms) => new Date(ms + 5 * 3600e3).toISOString().slice(0, 10);
+const ddm = (k) => k.slice(8, 10) + '.' + k.slice(5, 7);
+async function fbLogsSince(env, since) {
+  const r = await fbq(env, 'logs', `orderBy=%22at%22&startAt=${since}`).catch(() => null) || {};
+  return Object.values(r);
+}
+// fb() yo'lga .json qo'shadi — so'rov parametrlari uchun alohida
+async function fbq(env, path, query) {
+  const res = await fetch(`${FB}/${path}.json?${query}`, { headers: { Authorization: `Bearer ${await fbToken(env)}` } });
+  if (!res.ok) throw new Error(`Firebase ${res.status}`);
+  return res.json();
+}
+
+async function groupReport(env, gid, g, since, logs) {
+  const from = dkey(Math.min(since, Date.now() - 60 * DAY));
+  const [studs, att] = await Promise.all([fb(env, `groupStudents/${gid}`), fbq(env, `attendance/${gid}`, `orderBy=%22$key%22&startAt=%22${from}%22`).catch(() => ({}))]);
+  const S = studs || {}, A = att || {};
+  const lessons = Object.keys(A).filter((k) => A[k] && (A[k].rec || A[k].meta)).sort();
+  const sinceK = dkey(since);
+  const came = (sid, fromK) => { let held = 0, c = 0; for (const k of lessons) { if (k.slice(0, 10) < fromK) continue; held++; const st = ((A[k].rec || {})[sid] || {}).st; if (st === 'p' || st === 'l') c++; } return { held, c }; };
+  const streak = (sid) => { let n = 0; for (const k of lessons.slice().reverse()) { const st = ((A[k].rec || {})[sid] || {}).st; if (!st) continue; if (st === 'a') n++; else break; } return n; };
+  const active = Object.entries(S).filter(([, s]) => !s.frozen);
+  const fresh = Object.entries(S).filter(([, s]) => (s.addedAt || 0) >= since)
+    .map(([sid, s]) => ({ sid, n: s.name, at: s.addedAt, ...came(sid, dkey(s.addedAt)), frozen: !!s.frozen }));
+  const left = [];
+  for (const [sid, s] of Object.entries(S)) if (s.frozen && (s.frozen.at || 0) >= since) left.push({ n: s.name, at: s.frozen.at, how: 'muzlatildi' });
+  const merges = logs.filter((l) => l.action === 'group.studentMerge' && l.groupId === gid);
+  for (const l of logs) {
+    if (l.action === 'group.studentRemove' && l.groupId === gid && !merges.some((m) => Math.abs((m.at || 0) - (l.at || 0)) < 10e3)) left.push({ n: l.targetName, at: l.at, how: "o'chirildi" });
+    if (l.action === 'group.studentMove' && String(l.note || '').startsWith(g.n + ' → ')) left.push({ n: l.targetName, at: l.at, how: 'boshqa guruhga: ' + String(l.note).split(' → ')[1] });
+  }
+  const risk = [];
+  for (const [sid, s] of active) {
+    const k = streak(sid);
+    const isNew = (s.addedAt || 0) >= since;
+    const c = isNew ? came(sid, dkey(s.addedAt)) : null;
+    if (k >= 2) risk.push({ n: s.name, why: `${k} dars ketma-ket kelmadi` });
+    else if (isNew && c.held >= 2 && c.c / c.held < 0.5) risk.push({ n: s.name, why: `yangi, ${c.c}/${c.held} darsga keldi` });
+  }
+  return { gid, name: g.n, active: active.length, lessons: lessons.filter((k) => k >= sinceK).length, fresh, left, risk };
+}
+
+function fmtGroup(r) {
+  const L = [`👥 <b>${nm(r.name)}</b> · ${r.active} faol · ${r.lessons} dars`];
+  if (r.fresh.length) L.push(`🆕 Yangi: <b>${r.fresh.length}</b>\n${r.fresh.map((x) => `   • ${nm(x.n)} (${ddm(dkey(x.at))}) — ${x.held ? `${x.c}/${x.held} darsga keldi` : "hali dars bo'lmadi"}${x.frozen ? ' · 🧊' : ''}`).join('\n')}`);
+  if (r.left.length) L.push(`🚪 Ketdi: <b>${r.left.length}</b>\n${r.left.map((x) => `   • ${nm(x.n)} — ${x.how} (${ddm(dkey(x.at))})`).join('\n')}`);
+  if (r.risk.length) L.push(`⚠️ Ketib qolyapti: <b>${r.risk.length}</b>\n${r.risk.map((x) => `   • ${nm(x.n)} — ${x.why}`).join('\n')}`);
+  if (L.length === 1) L.push('   O\'zgarish yo\'q ✅');
+  return L.join('\n');
+}
+
+async function teacherReports(env, uid, days) {
+  const since = Date.now() - days * DAY;
+  const [gs, logs] = await Promise.all([fbGroups(env), fbLogsSince(env, since)]);
+  const mine = Object.entries(gs).filter(([, g]) => g.o === uid).sort((p, r) => p[1].n.localeCompare(r[1].n));
+  const reps = await Promise.all(mine.map(([gid, g]) => groupReport(env, gid, g, since, logs)));
+  return reps.filter((r) => r.active || r.left.length || r.fresh.length);   // bo'sh guruhlarsiz
+}
+
+async function adminSummary(env, days) {
+  const since = Date.now() - days * DAY;
+  const [gs, logs, tch] = await Promise.all([fbGroups(env), fbLogsSince(env, since), fb(env, 'teachers')]);
+  const ids = Object.entries(gs).filter(([, g]) => !/arxiv|archive/i.test(g.n));
+  const reps = await Promise.all(ids.map(([gid, g]) => groupReport(env, gid, g, since, logs).then((r) => ({ ...r, o: g.o }))));
+  const by = {};
+  for (const r of reps) { const t = by[r.o] = by[r.o] || { n: ((tch || {})[r.o] || {}).name || '—', g: 0, a: 0, f: 0, l: 0, k: 0 }; t.g++; t.a += r.active; t.f += r.fresh.length; t.l += r.left.length; t.k += r.risk.length; }
+  const rows = Object.entries(by).sort((p, r) => r[1].a - p[1].a);
+  const tot = rows.reduce((s, [, t]) => ({ a: s.a + t.a, f: s.f + t.f, l: s.l + t.l, k: s.k + t.k }), { a: 0, f: 0, l: 0, k: 0 });
+  const text = `📊 <b>Laoshilar hisoboti</b> · oxirgi ${days} kun\n\nJami: ${tot.a} faol · 🆕 +${tot.f} · 🚪 −${tot.l} · ⚠️ ${tot.k}\n\n${rows.map(([, t]) => `👩‍🏫 <b>${nm(t.n)}</b> — ${t.g} guruh · ${t.a} o'quvchi\n   🆕 +${t.f} · 🚪 −${t.l} · ⚠️ ${t.k}`).join('\n\n')}\n\n<i>🆕 yangi qo'shilgan · 🚪 muzlatilgan/o'chirilgan/boshqa guruhga o'tgan · ⚠️ 2+ dars ketma-ket kelmagan yoki yangi bo'lib yarmidan kamiga kelgan</i>`;
+  const kb = rows.slice(0, 20).map(([uid, t]) => [{ text: `👩‍🏫 ${String(t.n).slice(0, 26)} — batafsil`, callback_data: `rs:hT:${uid}:${days}`.slice(0, 64) }]);
+  kb.push([7, 30, 90].map((d) => ({ text: `${d === days ? '● ' : ''}${d} kun`, callback_data: `rs:hA:${d}` })));
+  return { text, kb };
+}
+
+async function sendGroupReports(env, chat, reps, head) {
+  let buf = head;
+  for (const r of reps) {
+    const part = fmtGroup(r);
+    if (buf.length + part.length > 3800) { await tg(env, 'sendMessage', { chat_id: chat, text: buf, parse_mode: 'HTML' }); buf = ''; }
+    buf += (buf ? '\n\n' : '') + part;
+  }
+  if (buf) await tg(env, 'sendMessage', { chat_id: chat, text: buf || "Guruh yo'q", parse_mode: 'HTML' });
+}
+
+async function reportCmd(env, m, arg) {
+  const t = await teacherFb(env, m.chat.id);
+  if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu buyruq faqat HSK Xotira o'qituvchilari uchun." });
+  if (!env.FB_SA) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Firebase kaliti yo'q." });
+  const days = [7, 30, 90].includes(+arg) ? +arg : 30;
+  await tg(env, 'sendChatAction', { chat_id: m.chat.id, action: 'typing' });
+  if (t.role === 'admin') {
+    const v = await adminSummary(env, days);
+    await tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+  }
+  if (t.fb_uid) {
+    const reps = await teacherReports(env, t.fb_uid, days);
+    if (reps.length) await sendGroupReports(env, m.chat.id, reps, `📋 <b>Sizning guruhlaringiz</b> · oxirgi ${days} kun`);
+    else if (t.role !== 'admin') await tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Sizga tegishli guruh topilmadi." });
+  }
+}
+
+async function onReportCb(env, cq, act, a1, a2) {
+  const t = await teacherFb(env, cq.from.id);
+  const ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
+  if (!t || t.role !== 'admin') return ans('Faqat admin uchun', true);
+  await ans('⏳');
+  if (act === 'hA') {
+    const v = await adminSummary(env, +a1 || 30);
+    return cq.message && tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+  }
+  if (act === 'hT') {
+    const tch = await fb(env, `teachers/${a1}/name`);
+    const reps = await teacherReports(env, a1, +a2 || 30);
+    return sendGroupReports(env, cq.from.id, reps, `👩‍🏫 <b>${nm(tch)}</b> · oxirgi ${+a2 || 30} kun`);
+  }
+}
+
+// Har dushanba 09:00 (Toshkent): adminlarga umumiy hisobot, har bir laoshiga — o'z guruhlari (7 kun)
+async function weeklyReport(env) {
+  const wk = dkey(Date.now());
+  if (await cget(`wr-${wk}`)) return;
+  await cput(`wr-${wk}`, 1, 86400);
+  const seen = await sbq(env, `dict_events?kind=eq.weekly_report&info=eq.${wk}&select=id&limit=1`) || [];
+  if (seen.length) return;
+  await logEv(env, { kind: 'weekly_report', info: wk });
+  const links = await sbq(env, 'tg_links?chat_id=not.is.null&select=teacher_id,chat_id') || [];
+  const ts = links.length ? (await sbq(env, `teachers?id=in.(${links.map((l) => l.teacher_id).join(',')})&select=id,name,role,fb_uid`) || []) : [];
+  const v = await adminSummary(env, 7);
+  for (const l of links) {
+    const t = ts.find((x) => x.id === l.teacher_id);
+    if (!t) continue;
+    if (t.role === 'admin') await tg(env, 'sendMessage', { chat_id: l.chat_id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+    else if (t.fb_uid) {
+      const reps = await teacherReports(env, t.fb_uid, 7);
+      if (reps.length) await sendGroupReports(env, l.chat_id, reps, `📋 <b>Haftalik hisobot</b> — guruhlaringiz (7 kun)`);
+    }
+  }
+}
+
 let NAME = null;
 async function botName(env) {
   if (NAME) return NAME;
@@ -1260,6 +1407,11 @@ async function botName(env) {
 
 export default {
   async scheduled(event, env, ctx) {
+    const now = new Date(Date.now() + 5 * 3600e3);   // Toshkent
+    if (now.getUTCDay() === 1 && now.getUTCHours() === 9 && now.getUTCMinutes() < 3) {
+      try { await weeklyReport(env); } catch (e) { console.log(`weeklyReport: ${e.message}`); }
+      return;
+    }
     try { await lockWatch(env); } catch (e) { console.log(`lockWatch: ${e.message}`); }
   },
   async fetch(request, env) {

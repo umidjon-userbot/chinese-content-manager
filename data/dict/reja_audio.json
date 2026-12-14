@@ -1,0 +1,338 @@
+{
+ "1-1": {
+  "f": "assets/reja-audio/hsk1-01.ogg",
+  "h": "1714a95b54c9",
+  "kb": 84,
+  "s": 29,
+  "t": "AI小语，你好！"
+ },
+ "1-10": {
+  "f": "assets/reja-audio/hsk1-10.ogg",
+  "h": "7758b4730e9f",
+  "kb": 203,
+  "s": 64,
+  "t": "这儿的苹果真便宜！"
+ },
+ "1-11": {
+  "f": "assets/reja-audio/hsk1-11.ogg",
+  "h": "c7c940e605cb",
+  "kb": 189,
+  "s": 60,
+  "t": "我读大学呢"
+ },
+ "1-12": {
+  "f": "assets/reja-audio/hsk1-12.ogg",
+  "h": "7c3299f093c4",
+  "kb": 154,
+  "s": 50,
+  "t": "昨天下雪了"
+ },
+ "1-13": {
+  "f": "assets/reja-audio/hsk1-13.ogg",
+  "h": "e773b6809f4d",
+  "kb": 191,
+  "s": 61,
+  "t": "请给我一杯茶"
+ },
+ "1-14": {
+  "f": "assets/reja-audio/hsk1-14.ogg",
+  "h": "8cdb47f010a1",
+  "kb": 203,
+  "s": 64,
+  "t": "我看了一个电影"
+ },
+ "1-15": {
+  "f": "assets/reja-audio/hsk1-15.ogg",
+  "h": "104f5a8dc09b",
+  "kb": 234,
+  "s": 70,
+  "t": "大兴机场见！"
+ },
+ "1-2": {
+  "f": "assets/reja-audio/hsk1-02.ogg",
+  "h": "bbfcf4aca498",
+  "kb": 110,
+  "s": 37,
+  "t": "我叫李文"
+ },
+ "1-3": {
+  "f": "assets/reja-audio/hsk1-03.ogg",
+  "h": "085f131d1aae",
+  "kb": 127,
+  "s": 42,
+  "t": "我是中国人"
+ },
+ "1-4": {
+  "f": "assets/reja-audio/hsk1-04.ogg",
+  "h": "37bf79833f22",
+  "kb": 146,
+  "s": 47,
+  "t": "我有两个孩子"
+ },
+ "1-5": {
+  "f": "assets/reja-audio/hsk1-05.ogg",
+  "h": "5a16892d8907",
+  "kb": 140,
+  "s": 46,
+  "t": "今天我休息"
+ },
+ "1-6": {
+  "f": "assets/reja-audio/hsk1-06.ogg",
+  "h": "a266109da5fd",
+  "kb": 186,
+  "s": 57,
+  "t": "你的手机号是多少？"
+ },
+ "1-7": {
+  "f": "assets/reja-audio/hsk1-07.ogg",
+  "h": "5eb12ee4c9a6",
+  "kb": 166,
+  "s": 53,
+  "t": "我晚上六点半下班"
+ },
+ "1-8": {
+  "f": "assets/reja-audio/hsk1-08.ogg",
+  "h": "15bda894e5fc",
+  "kb": 163,
+  "s": 53,
+  "t": "我爸爸也在医院工作"
+ },
+ "1-9": {
+  "f": "assets/reja-audio/hsk1-09.ogg",
+  "h": "5bab006581d2",
+  "kb": 217,
+  "s": 66,
+  "t": "我明天上午在学校学习"
+ },
+ "2-1": {
+  "f": "assets/reja-audio/hsk2-01.ogg",
+  "h": "9e8c9d62524a",
+  "kb": 318,
+  "s": 96,
+  "t": "烤鸭很好吃"
+ },
+ "2-10": {
+  "f": "assets/reja-audio/hsk2-10.ogg",
+  "h": "0c02b882a8e1",
+  "kb": 415,
+  "s": 116,
+  "t": "我喜欢听音乐，也喜欢看书"
+ },
+ "2-11": {
+  "f": "assets/reja-audio/hsk2-11.ogg",
+  "h": "20c712d5c4f0",
+  "kb": 329,
+  "s": 94,
+  "t": "请不要在这儿抽烟"
+ },
+ "2-12": {
+  "f": "assets/reja-audio/hsk2-12.ogg",
+  "h": "c252b78e3648",
+  "kb": 388,
+  "s": 110,
+  "t": "我已经学了一年汉语了"
+ },
+ "2-13": {
+  "f": "assets/reja-audio/hsk2-13.ogg",
+  "h": "19a4d8d4f2ae",
+  "kb": 430,
+  "s": 123,
+  "t": "我感冒了，头有点儿疼"
+ },
+ "2-14": {
+  "f": "assets/reja-audio/hsk2-14.ogg",
+  "h": "a33a16c896a4",
+  "kb": 417,
+  "s": 115,
+  "t": "北京有很多名胜古迹"
+ },
+ "2-15": {
+  "f": "assets/reja-audio/hsk2-15.ogg",
+  "h": "988bab94c375",
+  "kb": 444,
+  "s": 126,
+  "t": "祝你们一路平安！"
+ },
+ "2-2": {
+  "f": "assets/reja-audio/hsk2-02.ogg",
+  "h": "96a2d123aee6",
+  "kb": 359,
+  "s": 106,
+  "t": "坐出租车去北京大学"
+ },
+ "2-3": {
+  "f": "assets/reja-audio/hsk2-03.ogg",
+  "h": "961d44edbf55",
+  "kb": 438,
+  "s": 128,
+  "t": "我要去西安旅游"
+ },
+ "2-4": {
+  "f": "assets/reja-audio/hsk2-04.ogg",
+  "h": "caf86824863d",
+  "kb": 458,
+  "s": 129,
+  "t": "这件比那件便宜"
+ },
+ "2-5": {
+  "f": "assets/reja-audio/hsk2-05.ogg",
+  "h": "f1a9ffbf34d0",
+  "kb": 354,
+  "s": 104,
+  "t": "请帮我把门打开"
+ },
+ "2-6": {
+  "f": "assets/reja-audio/hsk2-06.ogg",
+  "h": "175e48423465",
+  "kb": 394,
+  "s": 114,
+  "t": "他每天都去游泳"
+ },
+ "2-7": {
+  "f": "assets/reja-audio/hsk2-07.ogg",
+  "h": "6dc6507398cd",
+  "kb": 420,
+  "s": 119,
+  "t": "我给妈妈买了一件礼物"
+ },
+ "2-8": {
+  "f": "assets/reja-audio/hsk2-08.ogg",
+  "h": "d8f56e15473f",
+  "kb": 379,
+  "s": 109,
+  "t": "今天比昨天冷多了"
+ },
+ "2-9": {
+  "f": "assets/reja-audio/hsk2-09.ogg",
+  "h": "a73dc592e38a",
+  "kb": 370,
+  "s": 107,
+  "t": "你的自行车修好了吗"
+ },
+ "3-1": {
+  "f": "assets/reja-audio/hsk3-01.ogg",
+  "h": "6c9acfb9b055",
+  "kb": 387,
+  "s": 110,
+  "t": "好久不见"
+ },
+ "3-10": {
+  "f": "assets/reja-audio/hsk3-10.ogg",
+  "h": "7520d9904ad6",
+  "kb": 495,
+  "s": 135,
+  "t": "遇到困难不要放弃"
+ },
+ "3-11": {
+  "f": "assets/reja-audio/hsk3-11.ogg",
+  "h": "111e36d6cba8",
+  "kb": 417,
+  "s": 116,
+  "t": "你对中国的印象怎么样"
+ },
+ "3-12": {
+  "f": "assets/reja-audio/hsk3-12.ogg",
+  "h": "af5a0875c260",
+  "kb": 514,
+  "s": 141,
+  "t": "我越来越喜欢中国文化了"
+ },
+ "3-13": {
+  "f": "assets/reja-audio/hsk3-13.ogg",
+  "h": "15809843403f",
+  "kb": 453,
+  "s": 127,
+  "t": "我的护照找不到了"
+ },
+ "3-14": {
+  "f": "assets/reja-audio/hsk3-14.ogg",
+  "h": "94e73588ad27",
+  "kb": 508,
+  "s": 138,
+  "t": "我们应该多沟通"
+ },
+ "3-15": {
+  "f": "assets/reja-audio/hsk3-15.ogg",
+  "h": "37ac575ec97a",
+  "kb": 423,
+  "s": 117,
+  "t": "坚持锻炼身体更健康"
+ },
+ "3-16": {
+  "f": "assets/reja-audio/hsk3-16.ogg",
+  "h": "6cc80022f32b",
+  "kb": 522,
+  "s": 142,
+  "t": "科技让生活更美好"
+ },
+ "3-17": {
+  "f": "assets/reja-audio/hsk3-17.ogg",
+  "h": "b8188063c4e6",
+  "kb": 437,
+  "s": 118,
+  "t": "读万卷书，行万里路"
+ },
+ "3-18": {
+  "f": "assets/reja-audio/hsk3-18.ogg",
+  "h": "39137bb7adc4",
+  "kb": 382,
+  "s": 103,
+  "t": "我们的未来不是梦"
+ },
+ "3-2": {
+  "f": "assets/reja-audio/hsk3-02.ogg",
+  "h": "634e5a447a17",
+  "kb": 444,
+  "s": 124,
+  "t": "我想办一张手机卡"
+ },
+ "3-3": {
+  "f": "assets/reja-audio/hsk3-03.ogg",
+  "h": "aab27e485f57",
+  "kb": 489,
+  "s": 135,
+  "t": "我们坐高铁去上海"
+ },
+ "3-4": {
+  "f": "assets/reja-audio/hsk3-04.ogg",
+  "h": "1c665503a393",
+  "kb": 460,
+  "s": 126,
+  "t": "我搬进新家了"
+ },
+ "3-5": {
+  "f": "assets/reja-audio/hsk3-05.ogg",
+  "h": "017d9613ff3c",
+  "kb": 557,
+  "s": 153,
+  "t": "这份工作非常适合我"
+ },
+ "3-6": {
+  "f": "assets/reja-audio/hsk3-06.ogg",
+  "h": "fa7ed16baa51",
+  "kb": 539,
+  "s": 147,
+  "t": "春节是中国的传统节日"
+ },
+ "3-7": {
+  "f": "assets/reja-audio/hsk3-07.ogg",
+  "h": "e332942b8ee5",
+  "kb": 549,
+  "s": 150,
+  "t": "网购既方便又便宜"
+ },
+ "3-8": {
+  "f": "assets/reja-audio/hsk3-08.ogg",
+  "h": "2680061c4a58",
+  "kb": 482,
+  "s": 131,
+  "t": "保护环境，人人有责"
+ },
+ "3-9": {
+  "f": "assets/reja-audio/hsk3-09.ogg",
+  "h": "9d1b119c7aeb",
+  "kb": 513,
+  "s": 142,
+  "t": "中国茶文化博大精深"
+ }
+}

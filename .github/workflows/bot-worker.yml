@@ -1,0 +1,41 @@
+name: Bot Worker (Cloudflare) joylash
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/**'
+      - 'tools/deploy_worker.py'
+  workflow_dispatch:
+    inputs:
+      unhook:
+        description: "Webhook'ni o'chirish (bot eski getUpdates rejimiga qaytadi)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bot-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Joylash
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_WORKERS_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BOT_GITHUB_TOKEN: ${{ secrets.BOT_GITHUB_TOKEN }}
+          UNHOOK: ${{ inputs.unhook }}
+        run: python3 tools/deploy_worker.py ${{ inputs.unhook && '--unhook' || '' }}
+      - name: Xato bo'lsa adminga xabar
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 -c "import sys; sys.path.insert(0,'scripts'); from notify import notify; notify('Bot Worker joylash xato bilan tugadi.')"

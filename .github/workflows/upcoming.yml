@@ -1,0 +1,33 @@
+name: Bot uchun ertangi postlar ro'yxati
+
+on:
+  # 08:03 va 20:33 (Toshkent). Bot (worker/bot.js) 21:00 da shu ro'yxatni adminga yuboradi.
+  schedule:
+    - cron: '3 3 * * *'
+    - cron: '33 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upcoming
+  cancel-in-progress: true
+
+jobs:
+  upcoming:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ro'yxatni yasash
+        run: python3 scripts/upcoming.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/upcoming.json
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -q -m "Bot: ertangi postlar ro'yxati [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1

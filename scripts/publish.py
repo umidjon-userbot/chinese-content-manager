@@ -802,8 +802,8 @@ def run(dry_run, post_id=None):
             log(f"::warning::{result['message']}")
             return result
         due.append((t, match[0]))
-    # ❌ Admin kechki ko'rib chiqishda bekor qilgan postlar (bot tugmasi → data/stats.json → settings.cancelled)
-    cancelled = set(((load_json(os.path.join(DATA, "stats.json"), {}) or {}).get("settings") or {}).get("cancelled") or {})
+    # ❌ Admin bot orqali bekor qilgan postlar (worker/bot.js → data/bot_state.json → cancelled)
+    cancelled = set((load_json(os.path.join(DATA, "bot_state.json"), {}) or {}).get("cancelled") or {})
     for p in ([] if post_id else posts):
         if p.get("status") not in SENDABLE or p.get("id") in pub_ids or p.get("id") in cancelled:
             continue

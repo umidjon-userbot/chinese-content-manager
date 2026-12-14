@@ -413,10 +413,12 @@ def main():
     ap.add_argument("--no-send", action="store_true")
     a = ap.parse_args()
     day = datetime.now(TZ).date()
-    if not (a.sample or a.no_send or a.admin) and os.environ.get("TELEGRAM_BOT_TOKEN"):
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-        import bot_cmd
-        if bot_cmd.weather_paused(os.environ["TELEGRAM_BOT_TOKEN"].strip()):
+    if not (a.sample or a.no_send or a.admin):
+        try:   # ⏸ bot orqali to'xtatilgan bo'lsa (worker/bot.js → data/bot_state.json)
+            paused = json.load(open(os.path.join(ROOT, "data", "bot_state.json"), encoding="utf-8")).get("weather_paused")
+        except (OSError, ValueError):
+            paused = False
+        if paused:
             print("⏸ Ob-havo admin tomonidan to'xtatilgan (/obhavo_davom bilan yoqiladi) — bugun chiqmaydi.")
             return
     if a.sample:   # o'ylab topilgan sonlar — faqat ko'rinishni tekshirish uchun

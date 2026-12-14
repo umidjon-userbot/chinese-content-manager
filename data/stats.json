@@ -8,5 +8,8 @@
       "left": 1
     }
   },
-  "review_last_date": "2026-12-13"
+  "review_last_date": "2026-12-13",
+  "settings": {
+    "menu_v": 1
+  }
 }

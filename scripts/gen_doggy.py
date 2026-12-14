@@ -34,23 +34,67 @@ SAFE_STYLE = ("Cute cartoon white Shiba Inu puppy mascot, rosy red cheeks, curle
               "one puppy only, no text, no letters, blank signs. Scene: the puppy is {scene}.")
 
 
+# Cloudflare akkauntlari: 1-asosiy (CF_ACCOUNT_ID/CF_API_TOKEN), 2-zaxira (CF_AI2_TOKEN — 2-akkaunt kaliti).
+# Birining kunlik bepul limiti (10 000 neuron) tugasa — avtomatik keyingisiga o'tiladi.
+_ACCOUNTS = None
+_CUR = 0
+
+
+def accounts():
+    global _ACCOUNTS
+    if _ACCOUNTS is None:
+        _ACCOUNTS = [(ACC, TOK, "1")] if ACC and TOK else []
+        tok2 = os.environ.get("CF_AI2_TOKEN", "").strip()
+        acc2 = os.environ.get("CF_AI2_ACCOUNT", "").strip()
+        if tok2 and not acc2:
+            try:
+                req = urllib.request.Request("https://api.cloudflare.com/client/v4/accounts",
+                                             headers={"Authorization": f"Bearer {tok2}"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    ids = [x.get("id") for x in (json.load(r).get("result") or [])]
+                acc2 = ids[0] if len(ids) == 1 else ""
+            except Exception as e:  # noqa
+                print(f"::warning::2-akkaunt aniqlanmadi: {e}")
+        if tok2 and acc2 and acc2 != ACC:
+            _ACCOUNTS.append((acc2, tok2, "2"))
+    return _ACCOUNTS
+
+
+def _daily_limit(msg):
+    return "daily free allocation" in msg or "4006" in msg
+
+
 def run(prompt, seed):
-    url = f"https://api.cloudflare.com/client/v4/accounts/{ACC}/ai/run/{MODEL}"
+    global _CUR
     body = json.dumps({"prompt": prompt, "steps": 4}).encode()
-    req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {TOK}", "Content-Type": "application/json"})
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                res = json.load(r)
-            img = (res.get("result") or {}).get("image")
-            if not img:
-                raise RuntimeError(f"rasm yo'q: {str(res)[:200]}")
-            return base64.b64decode(img)
-        except urllib.error.HTTPError as e:
-            msg = e.read().decode(errors="ignore")[:300]
-            if e.code in (429, 500, 502, 503) and attempt < 3:
-                time.sleep(10 * (attempt + 1)); continue
-            raise RuntimeError(f"HTTP {e.code}: {msg}")
+    while True:
+        accs = accounts()
+        if _CUR >= len(accs):
+            raise RuntimeError("HTTP 429: daily free allocation — barcha Cloudflare akkauntlarida kunlik limit tugadi")
+        acc, tok, name = accs[_CUR]
+        url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}"
+        req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    res = json.load(r)
+                img = (res.get("result") or {}).get("image")
+                if not img:
+                    raise RuntimeError(f"rasm yo'q: {str(res)[:200]}")
+                return base64.b64decode(img)
+            except urllib.error.HTTPError as e:
+                msg = e.read().decode(errors="ignore")[:300]
+                if e.code == 429 and _daily_limit(msg):
+                    print(f"ℹ️ Cloudflare {name}-akkaunt: kunlik limit tugadi — keyingisiga o'tilmoqda")
+                    _CUR += 1
+                    break
+                if e.code == 403 and name != "1":
+                    print(f"::warning::Cloudflare {name}-akkaunt kalitida Workers AI ruxsati yo'q")
+                    _CUR += 1
+                    break
+                if e.code in (429, 500, 502, 503) and attempt < 3:
+                    time.sleep(10 * (attempt + 1)); continue
+                raise RuntimeError(f"HTTP {e.code}: {msg}")
 
 
 def run_pollinations(prompt, seed):

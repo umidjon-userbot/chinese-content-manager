@@ -46,6 +46,7 @@ jobs:
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_AI2_TOKEN: ${{ secrets.CF_WORKERS_TOKEN }}   # 2-akkaunt — 1-akkaunt limiti tugasa
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           PROVIDER: ${{ inputs.provider || 'auto' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

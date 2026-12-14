@@ -169,6 +169,11 @@
      "hanzi": "丝绸",
      "pinyin": "sīchóu",
      "uz": "ipak"
+    },
+    {
+     "hanzi": "阿夫拉西阿卜",
+     "pinyin": "Āfūlāxī'ābǔ",
+     "uz": "Afrosiyob"
     }
    ],
    "quiz": {
@@ -193,7 +198,11 @@
    ],
    "image": "assets/images/tarix/tarix-04.jpg",
    "scheduled_at": "2027-02-27T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "link": {
+    "text": "Elchilar zalini 3D muzeyda ko'ring",
+    "url": "https://umidjon-userbot.github.io/afrosiab/"
+   }
   },
   {
    "id": "tarix-05",

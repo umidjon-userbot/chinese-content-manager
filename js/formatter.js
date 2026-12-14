@@ -149,6 +149,7 @@ const SERIES_FMT = {
     if (p.zh) L.push(`${e(p.zh)} <i>${e(p.zh_pinyin || '')}</i>`);
     if (p.text) L.push('', e(p.text));
     if (p.words) L.push('', "🔑 <b>So'zlar:</b>", ...p.words.map((w) => sWord(w)));
+    if (p.link && p.link.url) L.push('', `🏛 <a href="${e(p.link.url)}">${e(p.link.text || p.link.url)}</a>`);
     const [em, name, expl] = TARIX_STATUS[p.trust] || TARIX_STATUS.taxmin;
     L.push('', `${em} <b>${name}</b> — ${e(p.trust_note || expl)}`);
     return [...L, ...sTail(p)].join('\n');

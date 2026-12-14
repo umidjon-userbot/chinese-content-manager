@@ -160,6 +160,22 @@ def clothes(r):
     return pairs + [("！", "")], "Bugun " + uz + "!", words, py + "!"
 
 
+# ---------- 🀄 Kun iborasi: ob-havoga mos chengyu ----------
+IDIOMS = {
+    "sun":   ("风和日丽", ["fēng", "hé", "rì", "lì"], "Shamol mayin, quyosh charaqlagan — ajoyib kun"),
+    "cloud": ("云淡风轻", ["yún", "dàn", "fēng", "qīng"], "Bulutlar siyrak, shamol yengil — osuda kun"),
+    "fog":   ("云雾缭绕", ["yún", "wù", "liáo", "rào"], "Tuman va bulutlar o'ralib turibdi"),
+    "rain":  ("雨过天晴", ["yǔ", "guò", "tiān", "qíng"], "Yomg'irdan keyin havo ochiladi — qiyinchilikdan keyin yaxshi kunlar keladi"),
+    "snow":  ("瑞雪兆丰年", ["ruì", "xuě", "zhào", "fēng", "nián"], "O'z vaqtida yoqqan qor — mo'l hosildan darak"),
+    "hot":   ("烈日炎炎", ["liè", "rì", "yán", "yán"], "Jazirama quyosh kuydirmoqda"),
+    "cold":  ("天寒地冻", ["tiān", "hán", "dì", "dòng"], "Osmon sovuq, yer muzlagan — qahraton qish"),
+}
+
+
+def idiom(r):
+    return IDIOMS.get(r["state"], IDIOMS["cloud"])
+
+
 # ---------- 😷 Havo sifati (Xitoy shkalasi bo'yicha nom) ----------
 def aqi_label(v):
     for lim, zh, syl, uz in ((50, "优", ["yōu"], "a'lo"), (100, "良", ["liáng"], "yaxshi"),
@@ -339,11 +355,35 @@ def card(rows, day, out, extra=None):
 
     # ── 🧥 Nima kiyamiz ──
     cl, cl_uz, _, _ = clothes(rows[0][0])
-    d.rounded_rectangle([40, y, W - 40, y + 135], radius=24, fill=(253, 238, 236))
+    fcl = font("py", 24)
+    cw_ = ruby(d, 0, 0, cl, 36, 18, measure=True)
+    side = 70 + cw_ + 40 + d.textlength(cl_uz, font=fcl) <= W - 70   # tarjima o'ngga sig'adimi
+    bh = 135 if side else 165
+    d.rounded_rectangle([40, y, W - 40, y + bh], radius=24, fill=(253, 238, 236))
     d.text((70, y + 14), "Bugun nima kiyamiz?", font=font("py", 20), fill=SOFT)
     ruby(d, 70, y + 40, cl, 36, 18, fill=RED)
-    w = d.textlength(cl_uz, font=font("py", 24))
-    d.text((W - 70 - w, y + 75), cl_uz, font=font("py", 24), fill=INK)
+    if side:
+        d.text((W - 70 - d.textlength(cl_uz, font=fcl), y + 75), cl_uz, font=fcl, fill=INK)
+    else:
+        d.text((72, y + 118), cl_uz, font=fcl, fill=INK)
+    y += bh + 15
+    # ── 🀄 Kun iborasi ──
+    iz, isyl, iuz = idiom(rows[0][0])
+    d.rounded_rectangle([40, y, W - 40, y + 135], radius=24, fill=(248, 246, 245))
+    d.text((70, y + 14), "Kun iborasi", font=font("py", 20), fill=SOFT)
+    iw = ruby(d, 70, y + 40, list(zip(iz, isyl)), 36, 18, fill=INK)
+    fz = font("py", 22)
+    words_, line_, lines_ = iuz.split(), "", []
+    maxw = W - 110 - (70 + iw + 30)
+    for wd in words_:   # o'ngdagi tarjimani 2 qatorga sig'diramiz
+        t_ = (line_ + " " + wd).strip()
+        if d.textlength(t_, font=fz) > maxw and line_:
+            lines_.append(line_); line_ = wd
+        else:
+            line_ = t_
+    lines_.append(line_)
+    for k, ln in enumerate(lines_[:2]):
+        d.text((W - 70 - d.textlength(ln, font=fz), y + 58 + k * 30 - (15 if len(lines_) > 1 else 0)), ln, font=fz, fill=INK)
     y += 160
     # ── Bugun: shaharlar ikki ustunda ──
     w = ruby(d, 50, y, [("今", "jīn"), ("天", "tiān"), ("各", "gè"), ("地", "dì"), ("天", "tiān"), ("气", "qì")], 36, 18, fill=RED)
@@ -386,6 +426,8 @@ def caption(rows, day, extra=None):
              f"<i>Jīntiān {pyjoin(c[1])} {' '.join(t['syl'])}, míngtiān {' '.join(m['syl'])}.</i>",
              f"🇺🇿 Bugun Toshkentda {t['uz']}, ertaga {m['uz']}.", "",
              "🧥 " + "".join(z for z, _ in cl), f"<i>{cl_py}</i>", f"🇺🇿 {cl_uz}"]
+    iz, isyl, iuz = idiom(t)
+    lines += ["", f"🀄 <b>{iz}</b> <i>{' '.join(isyl)}</i>", f"🇺🇿 {iuz}"]
     if "aqi" in extra:
         zh, syl, uz = aqi_label(extra["aqi"])
         lines += ["", f"😷 空气质量：{zh} <i>kōngqì zhìliàng: {' '.join(syl)}</i> — Toshkent havosi {uz} (AQI {extra['aqi']})"]

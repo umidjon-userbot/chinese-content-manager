@@ -380,6 +380,9 @@ def format_tarix(p):
         lines += ["", esc(p["text"])]
     if p.get("words"):
         lines += ["", "🔑 <b>So'zlar:</b>"] + [_word(w) for w in p["words"]]
+    lk = p.get("link") or {}
+    if lk.get("url"):
+        lines += ["", f"🏛 <a href=\"{esc(lk['url'])}\">{esc(lk.get('text') or lk['url'])}</a>"]
     em, name, expl = TARIX_STATUS.get(p.get("trust"), TARIX_STATUS["taxmin"])
     lines += ["", f"{em} <b>{name}</b> — {esc(p.get('trust_note') or expl)}"]
     return "\n".join(lines + _tail(p))

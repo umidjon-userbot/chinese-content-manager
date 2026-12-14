@@ -275,7 +275,7 @@ def card(rows, day, out, extra=None):
     from PIL import Image, ImageDraw
     extra = extra or {}
     lunar = lunar_info(day)
-    W, ROW = 1080, 98
+    W, ROW = 1080, 96
     H = 2400   # vaqtincha; oxirida kesiladi
     img = Image.new("RGB", (W, H), WHITE)
     d = ImageDraw.Draw(img)
@@ -345,27 +345,30 @@ def card(rows, day, out, extra=None):
     w = d.textlength(cl_uz, font=font("py", 24))
     d.text((W - 70 - w, y + 75), cl_uz, font=font("py", 24), fill=INK)
     y += 160
-    # Ustun sarlavhalari: 今天 / 明天
-    xc, xt, xm = 50, 400, 720
-    for x, pairs, label in ((xt, [("今", "jīn"), ("天", "tiān")], "bugun"), (xm, [("明", "míng"), ("天", "tiān")], "ertaga")):
-        ruby(d, x, y, pairs, 38, 20, fill=RED)
-        d.text((x + 100, y + 37), label, font=font("py", 24), fill=SOFT)
-    top = y + 97
+    # ── Bugun: shaharlar ikki ustunda ──
+    w = ruby(d, 50, y, [("今", "jīn"), ("天", "tiān"), ("各", "gè"), ("地", "dì"), ("天", "tiān"), ("气", "qì")], 36, 18, fill=RED)
+    d.text((50 + w + 16, y + 30), "Bugun viloyatlarda · eng yuqori / eng past", font=font("py", 22), fill=SOFT)
+    top = y + 98
     d.line([40, top - 12, W - 40, top - 12], fill=RED, width=3)
-    fpy = font("py", 32)
+    half = (len(rows) + 1) // 2
+    cw = (W - 80 - 20) / 2
+    fpy, fl = font("py", 30), font("py", 24)
     for i, (c, days) in enumerate(zip(CITIES, rows)):
-        y = top + i * ROW
-        if i % 2:
-            d.rounded_rectangle([40, y - 6, W - 40, y + ROW - 8], radius=14, fill=(250, 246, 245))
-        ruby(d, xc, y, list(zip(c[0], c[1])), 34, 17)
-        d.text((xc + 2, y + 70), c[2], font=font("py", 18), fill=SOFT)
-        for x, r in ((xt, days[0]), (xm, days[1])):
-            ruby(d, x, y, list(zip(r["zh"], r["syl"])), 34, 17, fill=RED)
-            hi, lo = f"{r['max']}°", f" / {r['min']}°"
-            fl = font("py", 26)
-            wl = d.textlength(lo, font=fl)
-            d.text((x + 290 - wl, y + 33), lo, font=fl, fill=SOFT)
-            d.text((x + 290 - wl - d.textlength(hi, font=fpy), y + 26), hi, font=fpy, fill=INK)
+        col, row = divmod(i, half)
+        x0 = 40 + col * (cw + 20)
+        y = top + row * ROW
+        if row % 2:
+            d.rounded_rectangle([x0, y - 6, x0 + cw, y + ROW - 10], radius=14, fill=(250, 246, 245))
+        ruby(d, x0 + 10, y, list(zip(c[0], c[1])), 30, 15, gap=2)
+        d.text((x0 + 12, y + 64), c[2], font=font("py", 17), fill=SOFT)
+        r = days[0]
+        ruby(d, x0 + 215, y, list(zip(r["zh"], r["syl"])), 30, 15, fill=RED, gap=2)
+        hi, lo = f"{r['max']}°", f" / {r['min']}°"
+        wl = d.textlength(lo, font=fl)
+        d.text((x0 + cw - 12 - wl, y + 30), lo, font=fl, fill=SOFT)
+        d.text((x0 + cw - 12 - wl - d.textlength(hi, font=fpy), y + 24), hi, font=fpy, fill=INK)
+    d.line([40 + cw + 10, top - 4, 40 + cw + 10, top + half * ROW - 14], fill=(236, 230, 229), width=2)
+    rows = rows[:half]   # balandlik hisobi uchun
     H = top + ROW * len(rows) + 60
     img = img.crop((0, 0, W, H))
     d = ImageDraw.Draw(img)

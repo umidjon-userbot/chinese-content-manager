@@ -26,7 +26,8 @@ BOTS = {
 }
 SITE = "https://umidjon-userbot.github.io/chinese-content-manager"
 CHANNEL = "xiaogou_hsk"
-REST_COMMANDS = [{"command": "lugat", "description": "Xitoycha lug'at haqida"}]
+REST_COMMANDS = [{"command": "about", "description": "Bot nimalar qila oladi"},
+                 {"command": "lugat", "description": "Xitoycha lug'at haqida"}]
 CF = "https://api.cloudflare.com/client/v4"
 COMMANDS = [
     {"command": "ertaga", "description": "Ertangi postlar (bekor qilish tugmasi bilan)"},

@@ -115,11 +115,11 @@ async function role(env, chat) {
 
 // O'qituvchining shaxsiy menyusiga /sessiyalar qo'shiladi (boshqalar ko'rmaydi)
 async function teacherMenu(env, chat) {
-  if (await cget(`tm-${chat}`)) return;
+  if (await cget(`tm2-${chat}`)) return;
   const cur = (await tg(env, 'getMyCommands', {})).result || [];
   const cmds = cur.filter((c) => c.command !== 'sessiyalar').concat([{ command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }]);
   const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
-  if (r.ok) await cput(`tm-${chat}`, 1, 86400 * 7);
+  if (r.ok) await cput(`tm2-${chat}`, 1, 86400 * 7);
 }
 
 async function tryCode(env, chat, raw, from = {}) {
@@ -169,6 +169,50 @@ async function markUse(env, from) {
 }
 const nm = (x) => esc(String(x || '').trim() || '—');
 
+
+// ---------- /about — bot nimalar qila oladi (rolga qarab "siz" belgisi) ----------
+function aboutText(r, isAdmin, bot, CH) {
+  const me = (x) => (x ? ' 👈 <i>siz</i>' : '');
+  return `🐶 <b>@${esc(bot)} — HSK Xotira va Xitoycha lug'at boti</b>
+
+👩‍🏫 <b>O'qituvchi uchun</b>${me(r === 'teacher' && !isAdmin)}
+• 🔔 O'quvchi uyga vazifani to'liq bajarganda xabar
+• 🎤 Talaffuz chempionatiga yuborilgan ovozlar
+• 📋 Har kuni kechqurun: 3 kundan beri mashq qilmaganlar ro'yxati
+• 📚 Darsdan keyin dars xulosasini shu botda tasdiqlash — so'ng guruh chatiga boradi
+• 👥 Guruh chatini ulash: guruhda <code>/ulash KOD</code>, uzish: <code>/uzish</code>
+• 🔌 /sessiyalar — guruhlaringizdagi o'quvchilardan kim botga ulangan, keraksizini uzish
+• 📖 Lug'at va inline rejim (pastda)
+<i>Ulanish: HSK Xotira paneli → «Telegramni ulash»</i>
+
+👤 <b>O'quvchi uchun</b>${me(r === 'student')}
+• 🔔 Kechqurun eslatma — o'sha kuni mashq qilmagan bo'lsangiz
+• 🎁 Ustozdan sovg'a, 🎙 yangi diktant va 📝 uyga vazifa
+• 📚 Darsdan keyin: bugun nima o'tildi
+• 🏆 Kunlik chellenj natijangiz
+• 📖 Lug'at: xitoycha so'z yoki gap yuboring — pinyin, tarjima, HSK darajasi, misol, yozilishi
+• 💬 Istalgan chatda: <code>@${esc(bot)} 你好</code> — kartochkani do'stingizga yuboring
+<i>Ulanish: Laoshi Zhuli'dagi shaxsiy kodingizni shu botga yuboring (katta-kichik harf farqsiz). Kodingiz bilan boshqa akkaunt kirmoqchi bo'lsa, sizdan tasdiq so'raladi.</i>
+
+👨‍👩‍👧 <b>Ota-ona uchun</b>
+• 📊 Har yakshanba kechqurun farzandingizning haftalik hisoboti
+<i>Ulanish: hisobot sahifasidagi «Telegramda ulash» tugmasi</i>
+
+🛡 <b>Admin uchun</b>${me(isAdmin)}
+• 🔌 /sessiyalar — barcha guruhlar, istalgan o'quvchini uzish
+• 🗓 «Davom etasizmi?» javoblari kechki hisobotda
+• 📢 @xiaogou_hsk kanaliga: kunlik chellenj, 🎧 tinglash mashqi, a'lochilar va e'lonlar
+• 💻 Saytda «Lug'at foydalanuvchilari»: kim ulangan, oxirgi faollik, noto'g'ri kodlar, begona urinishlar
+
+⚙️ <b>Buyruqlar</b>
+/about — shu ma'lumot
+/lugat — lug'atdan foydalanish
+/sessiyalar — o'quvchilar ulanishi (o'qituvchi)
+/stop — xabarnomalarni o'chirish va uzilish
+
+📚 Kanal: @${esc(CH)}`;
+}
+
 const ASK_CODE = "🔐 Lug'at faqat HSK Xotira o'quvchi va o'qituvchilari uchun.\n\n👤 <b>O'quvchi bo'lsangiz</b> — Laoshi Zhuli'dagi shaxsiy kodingizni shu yerga yuboring (masalan <code>AB12CD</code>, katta-kichik harf farqi yo'q).\n👩‍🏫 <b>O'qituvchi bo'lsangiz</b> — HSK Xotira panelida «Telegramni ulash» orqali ulaning.";
 
 // ---------- Inline rejim ----------
@@ -207,6 +251,11 @@ async function onMessage(env, m) {
   const text = (m.text || '').trim();
   const reply = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
   if (/^\/sessiyalar\b/.test(text)) return sessions(env, m);
+  if (/^\/(about|start about)\b/.test(text)) {
+    const r = env.HSKX_SERVICE_KEY ? await role(env, m.chat.id) : null;
+    const t = r === 'teacher' ? await teacherOf(env, m.chat.id) : null;
+    return reply(aboutText(r, !!(t && t.role === 'admin'), (await botName(env)) || 'rest_osbot', env.CHANNEL || 'xiaogou_hsk'));
+  }
   if (!(await role(env, m.chat.id))) {
     if (CODE_RE.test(text)) {
       const r = await tryCode(env, m.chat.id, text, m.from || {});
@@ -237,7 +286,7 @@ function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if ((m.chat || {}).type !== 'private') return false;
-    if (/^\/(lugat|sessiyalar|start (help|lugat))\b/.test(t)) return true;
+    if (/^\/(lugat|sessiyalar|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
     return !t.startsWith('/') && CJK.test(t);
   }

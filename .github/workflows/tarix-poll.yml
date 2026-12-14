@@ -1,0 +1,40 @@
+name: Tarix so'rovnomasi
+
+on:
+  # Har kuni 17:07 (Toshkent): Tarix posti chiqqan kuni — so'rovnoma; keyingi Tarixdan bir kun oldin — yopish.
+  schedule:
+    - cron: '7 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tarix-poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: So'rovnoma
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python3 scripts/tarix_poll.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/tarix_poll.json data/series/tarix.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -q -m "Tarix so'rovnomasi [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Xato bo'lsa adminga xabar
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 -c "import sys; sys.path.insert(0,'scripts'); from notify import notify; notify('Tarix so\'rovnomasi xato bilan tugadi.')"

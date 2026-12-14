@@ -48,7 +48,8 @@
    ],
    "image": "assets/images/tarix/tarix-01.jpg",
    "scheduled_at": "2027-01-09T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "🐫"
   },
   {
    "id": "tarix-02",
@@ -95,7 +96,8 @@
    ],
    "image": "assets/images/tarix/tarix-02.jpg",
    "scheduled_at": "2027-01-23T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "🐎"
   },
   {
    "id": "tarix-03",
@@ -144,7 +146,8 @@
    ],
    "image": "assets/images/tarix/tarix-03.jpg",
    "scheduled_at": "2027-02-13T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "📜"
   },
   {
    "id": "tarix-04",
@@ -202,7 +205,8 @@
    "link": {
     "text": "Elchilar zalini 3D muzeyda ko'ring",
     "url": "https://umidjon-userbot.github.io/afrosiab/"
-   }
+   },
+   "emoji": "🏛"
   },
   {
    "id": "tarix-05",
@@ -250,7 +254,8 @@
    ],
    "image": "assets/images/tarix/tarix-05.jpg",
    "scheduled_at": "2027-03-13T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "💰"
   },
   {
    "id": "tarix-06",
@@ -301,7 +306,8 @@
    ],
    "image": "assets/images/tarix/tarix-06.jpg",
    "scheduled_at": "2027-03-27T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "📄"
   },
   {
    "id": "tarix-07",
@@ -349,7 +355,8 @@
    ],
    "image": "assets/images/tarix/tarix-07.jpg",
    "scheduled_at": "2027-04-03T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "🍵"
   },
   {
    "id": "tarix-08",
@@ -398,7 +405,8 @@
    ],
    "image": "assets/images/tarix/tarix-08.jpg",
    "scheduled_at": "2027-04-10T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "⚔️"
   },
   {
    "id": "tarix-09",
@@ -446,7 +454,8 @@
    ],
    "image": "assets/images/tarix/tarix-09.jpg",
    "scheduled_at": "2027-04-17T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "🏯"
   },
   {
    "id": "tarix-10",
@@ -495,7 +504,8 @@
    ],
    "image": "assets/images/tarix/tarix-10.jpg",
    "scheduled_at": "2027-04-24T16:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "emoji": "🦴"
   }
  ]
 }

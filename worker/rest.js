@@ -1590,7 +1590,7 @@ async function appContact(env, m) {
 // Admin: ariza kartochkasi va tugmalar
 function appCard(a) {
   const lv = a.test_level != null ? (a.test_level ? `HSK ${a.test_level} (test)` : "boshlang'ich (test)") : (a.level || a.target || '');
-  return `📝 <b>Ariza #${a.id}</b> · ${esc(a.name)}\n${lv ? '📊 ' + esc(lv) + '\n' : ''}Holati: <b>${AST[a.status || 'new']}</b>${a.admin_note ? `\n🗒 ${esc(a.admin_note)}` : ''}`;
+  return `📝 <b>Ariza #${a.id}</b> · ${esc(a.name)}\n${lv ? '📊 ' + esc(lv) + '\n' : ''}Holati: <b>${AST[a.status || 'new']}</b>${a.admin_note ? `\n🗒 ${esc(a.admin_note).replace(/\b([A-HJ-NP-Z2-9]{6})\b/g, '<code>$1</code>')}` : ''}`;
 }
 function appKb(a) {
   if (a.status === 'enrolled' || a.status === 'declined') return [[{ text: '🔄 Holatni qayta ochish', callback_data: `rs:aR:${a.id}` }]];
@@ -1660,7 +1660,7 @@ async function onAppCb(env, cq, act, id, x) {
       const r = await appEnroll(env, t, a, x);
       a = await appSet(env, t, a, 'enrolled', ((a.admin_note ? a.admin_note + ' · ' : '') + r.gname + ' · ' + r.code));
       const sent = await notifyApplicant(env, a);
-      return show(`${appCard(a)}\n\n✅ «${esc(r.gname)}» guruhiga qo'shildi · kod <code>${r.code}</code>\n${sent ? '📨 Arizachiga xabar, birinchi dars sanasi va guruh havolasi yuborildi.' : "<i>Arizachi botga ulanmagan — ulanishi bilan hammasi boradi. Hozircha kodni o'zingiz yuboring.</i>"}`, appKb(a));
+      return show(`${appCard(a)}\n\n✅ «${esc(r.gname)}» guruhiga qo'shildi\n🔑 O'quvchi kodi (bosing — nusxa olinadi): <code>${r.code}</code>\n${sent ? '📨 Arizachiga xabar, birinchi dars sanasi va guruh havolasi yuborildi.' : "<i>Arizachi botga ulanmagan — ulanishi bilan hammasi boradi. Hozircha kodni o'zingiz yuboring.</i>"}`, appKb(a));
     }
     if (act === 'ad') { await ans(); return show(`${appCard(a)}\n\n❌ <b>Rad etilsinmi?</b> Arizachiga muloyim xabar boradi.`, [[{ text: '❌ Ha, rad etish', callback_data: `rs:aD:${a.id}` }, { text: '⬅️ Yo\'q', callback_data: `rs:av:${a.id}` }]]); }
     if (act === 'aD') { a = await appSet(env, t, a, 'declined'); await notifyApplicant(env, a); await ans('Rad etildi'); return show(appCard(a), appKb(a)); }
@@ -2084,7 +2084,13 @@ export default {
       const raw = await request.text();
       let u = null; try { u = JSON.parse(raw); } catch (e) { /* */ }
       if (u && u.message && /^\/stop\b/.test(String(u.message.text || '')) && u.message.chat) await cdel(`role-${u.message.chat.id}`);
-      if (u && !(await isOurs(env, u))) return forward(env, raw);
+      if (u && !(await isOurs(env, u))) {
+        const res = await forward(env, raw);
+        // /join, /start va h.k. HSK Xotira'da akkauntni ulashi mumkin — lug'at ruxsati keshini darhol yangilaymiz
+        const pc = u.message && u.message.chat && u.message.chat.type === 'private' ? u.message.chat.id : null;
+        if (pc && (await cget(`role-${pc}`)) === '') await cdel(`role-${pc}`);
+        return res;
+      }
       try {
         if (u && u.inline_query) await onInline(env, u.inline_query);
         else if (u && u.callback_query) await onCallback(env, u.callback_query);

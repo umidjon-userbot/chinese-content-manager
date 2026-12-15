@@ -115,16 +115,16 @@ async function role(env, chat) {
 
 // O'qituvchining shaxsiy menyusiga /sessiyalar qo'shiladi (boshqalar ko'rmaydi)
 async function teacherMenu(env, chat) {
-  if (await cget(`tm5-${chat}`)) return;
+  if (await cget(`tm6-${chat}`)) return;
   const cur = (await tg(env, 'getMyCommands', {})).result || [];
   const t = await teacherOf(env, chat);
   const extra = [{ command: 'davomat', description: 'Davomat: bugungi dars' }, { command: 'reja', description: 'HSK dars rejasi' },
     { command: 'hisobot', description: "Yangi kelgan / ketgan o'quvchilar" },
     { command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }];
-  if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' });
-  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot'].includes(c.command)).concat(extra);
+  if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' }, { command: 'arizalar', description: 'Ochiq arizalar' });
+  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar'].includes(c.command)).concat(extra);
   const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
-  if (r.ok) await cput(`tm5-${chat}`, 1, 86400 * 7);
+  if (r.ok) await cput(`tm6-${chat}`, 1, 86400 * 7);
 }
 
 async function tryCode(env, chat, raw, from = {}) {
@@ -204,12 +204,16 @@ function aboutText(r, isAdmin, bot, CH) {
 • 🗂 /mavzu — kanaldagi postlarni mavzu bo'yicha topish (ovqat, oila, sayohat…) yoki <code>/mavzu choy</code>
 <i>Ulanish: Laoshi Zhuli'dagi shaxsiy kodingizni shu botga yuboring (katta-kichik harf farqsiz). Kodingiz bilan boshqa akkaunt kirmoqchi bo'lsa, sizdan tasdiq so'raladi.</i>
 
+📝 <b>Ariza qoldirganlar uchun</b>
+• Ariza: ${LZ}ariza/ — keyin botga «/start ariza» yozib, telefon raqamingizni ulashing: qaror, birinchi dars sanasi va guruh havolasi shu yerga keladi
+
 👨‍👩‍👧 <b>Ota-ona uchun</b>
 • 📊 Har yakshanba kechqurun farzandingizning haftalik hisoboti
 <i>Ulanish: hisobot sahifasidagi «Telegramda ulash» tugmasi</i>
 
 🛡 <b>Admin uchun</b>${me(isAdmin)}
 • 🔌 /sessiyalar — barcha guruhlar, istalgan o'quvchini uzish
+• 📝 /arizalar — yangi arizalar: qo'ng'iroq qilindi / yangi guruh (sana) / mavjud guruhga qo'shish / rad; arizachiga javob, birinchi dars sanasi va 1 kishilik guruh havolasi avtomatik boradi
 • 🧪 /testlar — Laoshi Zhuli testlari: bloklangan o'quvchini ochish (bittasini yoki hammasini), vaqt qo'shish, qayta topshirishga ruxsat, yakunlash; test sozlamalari (vaqt limiti, chiqib ketsa nima bo'lishi, ochish/yopish)
 • 🗓 «Davom etasizmi?» javoblari kechki hisobotda
 • 📢 @xiaogou_hsk kanaliga: kunlik chellenj, 🎧 tinglash mashqi, a'lochilar va e'lonlar
@@ -273,6 +277,9 @@ async function onMessage(env, m) {
   const rj = text.match(/^\/reja(?:@\w+)?\s*(.*)$/);
   if (rj) return rejaCmd(env, m, rj[1]);
   const reply = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
+  if (m.contact) return appContact(env, m);
+  if (/^\/start(@\w+)?\s+ariza/.test(text)) return appStart(env, m);
+  if (/^\/arizalar\b/.test(text)) return appsCmd(env, m);
   if (/^\/sessiyalar\b/.test(text)) return sessions(env, m);
   const tm = text.match(/^\/testlar(?:@\w+)?\s*(.*)$/);
   if (tm) return testsCmd(env, m, tm[1].trim());
@@ -314,6 +321,7 @@ function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
+    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+ariza/.test(t) || /^\/arizalar\b/.test(t))) return true;
     if ((m.chat || {}).type !== 'private') return false;
     if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
@@ -417,6 +425,7 @@ async function onCallback(env, cq) {
   if (act === 'rL' || act === 'rP') return onRejaCb(env, cq, act, sid, extra);
   if (act === 'hA' || act === 'hT') return onReportCb(env, cq, act, sid, extra);
   if (act === 'mk') return onMkCb(env, cq, sid, extra === 'y');
+  if (/^a[kvcwWeEdDR]$/.test(act)) return onAppCb(env, cq, act, sid, extra);
   if (act === 'rA' || act === 'rT') { if (!(await teacherOf(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: "Faqat o'qituvchilar uchun", show_alert: true }); return onReja2Cb(env, cq, act, sid, extra); }
   if (act === 'gv') {   // admin: boshqa guruhni ochish
     const t = await teacherOf(env, cq.from.id);
@@ -1458,6 +1467,241 @@ async function onMkCb(env, cq, id, yes) {
   if (cq.message) await tg(env, 'editMessageReplyMarkup', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [] } });
 }
 
+// ---------- 📝 Arizalar: ariza egasi botga ulanadi, admin tugmalar bilan hal qiladi, javob avtomatik ----------
+// Ariza sahifasi: https://darsliklar.github.io/laoshi-zhuli/ariza/ → applications (HSK Xotira).
+// Holatlar Laoshi Zhuli bilan bir xil: new · called · waiting · enrolled · declined.
+const LZ = 'https://darsliklar.github.io/laoshi-zhuli/';
+const INST = { uz: 'Samarqand Konfutsiy instituti', ru: 'Институт Конфуция в Самарканде' };
+const CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const ph9 = (s) => String(s || '').replace(/\D/g, '').slice(-9);
+const WD = ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
+const fmtD = (d) => `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`;
+const AST = { new: '🆕 yangi', called: "📞 qo'ng'iroq qilindi", waiting: '⏳ yangi guruhni kutmoqda', enrolled: '✅ guruhga qabul qilindi', declined: '✗ rad etildi' };
+
+async function isAdminChat(env, chat) { const t = await teacherFb(env, chat); return t && t.role === 'admin' ? t : null; }
+const appGet = async (env, id) => (await sbq(env, `applications?id=eq.${+id}&select=id,name,phone,lang,status,admin_note,test_level,level,course,target,created_at&limit=1`) || [])[0];
+
+// Guruhning keyingi darsi (HSK Xotira groups.sched: {days:[1..7], time:"16:00", room})
+async function nextLesson(env, gid) {
+  const g = (await sbq(env, `groups?zhuli_gid=eq.${encodeURIComponent(gid)}&select=code,name,sched&limit=1`) || [])[0];
+  if (!g || !g.sched || !g.sched.time || !(g.sched.days || []).length) return { g };
+  const now = new Date(Date.now() + 5 * 3600e3);
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i));
+    const iso = d.getUTCDay() === 0 ? 7 : d.getUTCDay();
+    const [h, mi] = String(g.sched.time).split(':').map(Number);
+    if (!g.sched.days.includes(iso)) continue;
+    if (i === 0 && now.getUTCHours() * 60 + now.getUTCMinutes() > h * 60 + mi - 60) continue;
+    return { g, date: d, time: g.sched.time, room: g.sched.room };
+  }
+  return { g };
+}
+
+async function inviteLink(env, groupCode, appId) {
+  const gc = (await sbq(env, `group_chats?group_code=eq.${encodeURIComponent(groupCode)}&chat_id=not.is.null&select=chat_id&limit=1`) || [])[0];
+  if (!gc) return null;
+  const r = await tg(env, 'createChatInviteLink', { chat_id: gc.chat_id, member_limit: 1, expire_date: Math.floor(Date.now() / 1000) + 14 * 86400, name: `Ariza #${appId}` });
+  return r.ok ? r.result.invite_link : null;
+}
+
+// Ariza egasiga holatiga mos xabar (bir marta; app_links.last_status/last_note bilan)
+async function notifyApplicant(env, a, force = false) {
+  const l = (await sbq(env, `app_links?app_id=eq.${a.id}&select=*&limit=1`) || [])[0];
+  if (!l) return false;
+  const st = a.status || 'new';
+  if (!force && l.last_status === st && (l.last_note || '') === (a.admin_note || '')) return false;
+  const ru = a.lang === 'ru';
+  const up = { last_status: st, last_note: a.admin_note || '' };
+  let text = null, kb = null;
+  if (st === 'waiting') {
+    const m = String(a.admin_note || '').match(/(\d{2}\.\d{2}\.\d{4})/);
+    if (m) up.start_date = m[1].split('.').reverse().join('-');
+    text = ru ? `⏳ <b>Ваша заявка #${a.id} рассмотрена.</b>\n\nМы набираем новую группу.${m ? `\n📅 Занятия начнутся <b>${m[1]}</b> — точное время сообщим здесь.` : ' Как только группа будет готова, сообщим здесь.'}`
+      : `⏳ <b>Arizangiz #${a.id} ko'rib chiqildi.</b>\n\nYangi guruh yig'ilyapti.${m ? `\n📅 Darslar <b>${m[1]}</b> da boshlanadi — aniq vaqtini shu yerda xabar qilamiz.` : " Guruh tayyor bo'lishi bilan shu yerda xabar beramiz."}`;
+  } else if (st === 'enrolled') {
+    const code = (String(a.admin_note || '').match(/([A-HJ-NP-Z2-9]{6})\s*$/) || [])[1];
+    const c = code ? await fb(env, `codes/${await sha('code:' + code)}`).catch(() => null) : null;
+    const gid = c && c.g;
+    const gs = gid ? await fbGroups(env) : {};
+    const nl = gid ? await nextLesson(env, gid) : {};
+    const gname = (gs[gid] || {}).n || (nl.g || {}).name || String(a.admin_note || '').split(' · ').slice(-2, -1)[0] || '';
+    if (nl.date) up.start_date = nl.date.toISOString().slice(0, 10);
+    const inv = nl.g && nl.g.code ? (l.invite_link || await inviteLink(env, nl.g.code, a.id)) : null;
+    if (inv) up.invite_link = inv;
+    const when = nl.date ? `${WD[nl.date.getUTCDay()]}, ${fmtD(nl.date)} · ${nl.time}${nl.room ? (ru ? ` · каб. ${nl.room}` : ` · ${nl.room}-xona`) : ''}` : '';
+    text = ru ? `🎉 <b>Здравствуйте, ${esc(a.name)}!</b>\nВы зачислены в группу «${esc(gname)}» — ${INST.ru}.\n${when ? `\n📅 Первое занятие: <b>${when}</b>` : ''}${code ? `\n🔑 Ваш личный код: <code>${code}</code>` : ''}\n📚 Тесты и результаты: ${LZ}laoshi/?portal=${gid || ''}\n🎮 HSK Xotira: ${LZ}hsk-xotira/\n\nНикому не сообщайте код. До встречи на уроке! 再见！`
+      : `🎉 <b>Assalomu alaykum, ${esc(a.name)}!</b>\nSiz ${INST.uz}ning «${esc(gname)}» guruhiga qabul qilindingiz.\n${when ? `\n📅 Birinchi dars: <b>${when}</b>` : ''}${code ? `\n🔑 Shaxsiy kodingiz: <code>${code}</code>` : ''}\n📚 Testlar va natijalar: ${LZ}laoshi/?portal=${gid || ''}\n🎮 HSK Xotira (so'z o'yinlari): ${LZ}hsk-xotira/\n\nKodni hech kimga bermang. Darsda ko'rishguncha! 再见！`;
+    kb = [];
+    if (inv) kb.push([{ text: ru ? '👥 Вступить в группу (ссылка на 1 человека)' : "👥 Guruh chatiga qo'shilish (1 kishilik havola)", url: inv }]);
+    if (code) kb.push([{ text: ru ? '📖 Открыть словарь в боте' : "📖 Lug'atni botda ochish", callback_data: `rs:ak:${a.id}` }]);
+  } else if (st === 'declined') {
+    text = ru ? `Спасибо за заявку #${a.id}. К сожалению, сейчас подходящей группы нет — мы свяжемся с вами, когда она появится.` : `Arizangiz #${a.id} uchun rahmat. Afsuski, hozircha mos guruh yo'q — mos guruh ochilganda siz bilan bog'lanamiz.`;
+  }
+  if (text) await tg(env, 'sendMessage', { chat_id: l.chat_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb && kb.length ? { reply_markup: { inline_keyboard: kb } } : {}) });
+  await sbq(env, `app_links?app_id=eq.${a.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(up) });
+  return !!text;
+}
+
+// Ariza egasi: /start ariza → raqamni ulashish → arizalar bog'lanadi
+async function appStart(env, m) {
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML',
+    text: "📝 <b>Ariza javobi</b>\n\nArizangiz bo'yicha javobni (qabul, guruh, birinchi dars sanasi) shu yerda olish uchun pastdagi tugma orqali <b>arizada yozgan telefon raqamingizni</b> ulashing.\n\n<i>Отправьте номер телефона из заявки — ответ придёт сюда.</i>",
+    reply_markup: { keyboard: [[{ text: '📱 Raqamni ulashish · Отправить номер', request_contact: true }]], resize_keyboard: true, one_time_keyboard: true } });
+}
+async function appContact(env, m) {
+  const c = m.contact;
+  const rm = { remove_keyboard: true };
+  if (!c || c.user_id !== m.from.id) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Iltimos, tugma orqali o'zingizning raqamingizni ulashing.", reply_markup: rm });
+  const all = await sbq(env, `applications?select=id,phone,name,lang,status,admin_note&order=id.desc&limit=300`) || [];
+  const mine = all.filter((a) => ph9(a.phone) && ph9(a.phone) === ph9(c.phone_number)).slice(0, 5);
+  if (!mine.length) return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', reply_markup: rm,
+    text: `Bu raqam bilan ariza topilmadi 🤔\n\nAriza qoldirish: ${LZ}ariza/\nAgar boshqa raqam yozgan bo'lsangiz — o'sha raqamli Telegram'dan kiring yoki admin bilan bog'laning.` });
+  for (const a of mine) await sbq(env, 'app_links?on_conflict=app_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ app_id: a.id, chat_id: m.chat.id }) });
+  const a = mine[0];
+  await tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', reply_markup: rm,
+    text: `✅ Ulandingiz, ${esc(a.name)}!\n\nAriza #${a.id} · holati: <b>${AST[a.status || 'new']}</b>\nQaror chiqishi bilan shu yerga xabar keladi.` });
+  if (a.status && a.status !== 'new' && a.status !== 'called') await notifyApplicant(env, a, true);
+  for (const ch of await adminChats(env)) await tg(env, 'sendMessage', { chat_id: ch, text: `🔗 Ariza #${a.id} (${a.name}) egasi botga ulandi — qarorlar unga avtomatik boradi.` });
+}
+
+// Admin: ariza kartochkasi va tugmalar
+function appCard(a) {
+  const lv = a.test_level != null ? (a.test_level ? `HSK ${a.test_level} (test)` : "boshlang'ich (test)") : (a.level || a.target || '');
+  return `📝 <b>Ariza #${a.id}</b> · ${esc(a.name)}\n${lv ? '📊 ' + esc(lv) + '\n' : ''}Holati: <b>${AST[a.status || 'new']}</b>${a.admin_note ? `\n🗒 ${esc(a.admin_note)}` : ''}`;
+}
+function appKb(a) {
+  if (a.status === 'enrolled' || a.status === 'declined') return [[{ text: '🔄 Holatni qayta ochish', callback_data: `rs:aR:${a.id}` }]];
+  return [[{ text: "📞 Qo'ng'iroq qilindi", callback_data: `rs:ac:${a.id}` }, { text: '⏳ Yangi guruh', callback_data: `rs:aw:${a.id}` }],
+    [{ text: "✅ Mavjud guruhga qo'shish", callback_data: `rs:ae:${a.id}:0` }], [{ text: '❌ Rad etish', callback_data: `rs:ad:${a.id}` }]];
+}
+async function appSet(env, t, a, status, note) {
+  await sbq(env, `applications?id=eq.${a.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify({ status, ...(note != null ? { admin_note: note.slice(0, 500) } : {}), handled_by: `${t.name} (Telegram)`, handled_at: new Date().toISOString() }) });
+  return appGet(env, a.id);
+}
+async function appEnroll(env, t, a, gid) {
+  const gs = await fbGroups(env);
+  const g = gs[gid]; if (!g) throw new Error('Guruh topilmadi');
+  const studs = await fb(env, `groupStudents/${gid}`) || {};
+  const used = new Set(Object.values(studs).map((s) => s.code));
+  let code;
+  for (let i = 0; i < 20 && !code; i++) {
+    const c = Array.from({ length: 6 }, () => CODE_ALPHA[Math.floor(Math.random() * CODE_ALPHA.length)]).join('');
+    if (used.has(c)) continue;
+    if (!(await fb(env, `codes/${await sha('code:' + c)}`))) code = c;
+  }
+  if (!code) throw new Error('Kod yaratilmadi');
+  const sid = rid(10), name = String(a.name).trim().replace(/\s+/g, ' ').slice(0, 80);
+  await fb(env, '', 'PATCH', { [`groupStudents/${gid}/${sid}`]: { name, code, addedAt: Date.now() },
+    [`roster/${gid}/${await sha(gid + ':' + code)}`]: { s: sid, n: name }, [`codes/${await sha('code:' + code)}`]: { g: gid } });
+  await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'group.students', byUid: t.fb_uid || 'telegram-bot', byName: `${t.name} (Telegram)`, byEmail: '', targetName: g.n, groupId: gid, note: `+1 (ariza #${a.id})` });
+  await cdel('fb-groups');
+  return { code, gname: g.n };
+}
+
+async function onAppCb(env, cq, act, id, x) {
+  const ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
+  if (act === 'ak') {   // arizachi: lug'atni ochish → kod yuborish taklifi
+    await ans();
+    return tg(env, 'sendMessage', { chat_id: cq.from.id, text: "📖 Lug'atni ochish uchun yuqoridagi shaxsiy kodingizni shu yerga yuboring (avval HSK Xotira'ga bir marta kiring)." });
+  }
+  const t = await isAdminChat(env, cq.from.id);
+  if (!t) return ans('Faqat admin uchun', true);
+  let a = await appGet(env, id);
+  if (!a) return ans('Ariza topilmadi', true);
+  const show = (text, kb) => cq.message && tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });
+  const linked = async () => !!((await sbq(env, `app_links?app_id=eq.${a.id}&select=app_id&limit=1`) || [])[0]);
+  try {
+    if (act === 'av') { await ans(); return show(appCard(a), appKb(a)); }
+    if (act === 'ac') { a = await appSet(env, t, a, 'called'); await ans("📞 Qo'ng'iroq qilindi"); return show(appCard(a), appKb(a)); }
+    if (act === 'aw') {   // yangi guruh: boshlanish sanasi
+      await ans();
+      const now = new Date(Date.now() + 5 * 3600e3), kb = [];
+      const days = []; for (let i = 1; i <= 21 && days.length < 12; i++) { const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + i)); if (d.getUTCDay() !== 0) days.push(d); }
+      for (let i = 0; i < days.length; i += 3) kb.push(days.slice(i, i + 3).map((d) => ({ text: `${WD[d.getUTCDay()]} ${fmtD(d).slice(0, 5)}`, callback_data: `rs:aW:${a.id}:${d.toISOString().slice(0, 10).replace(/-/g, '')}` })));
+      kb.push([{ text: "📅 Sana hali aniq emas", callback_data: `rs:aW:${a.id}:0` }], [{ text: '⬅️ Orqaga', callback_data: `rs:av:${a.id}` }]);
+      return show(`${appCard(a)}\n\n⏳ <b>Yangi guruh darslari qachon boshlanadi?</b>`, kb);
+    }
+    if (act === 'aW') {
+      const d = x && x !== '0' ? `${x.slice(6, 8)}.${x.slice(4, 6)}.${x.slice(0, 4)}` : '';
+      const note = d ? `Yangi guruh: ${d}` : 'Yangi guruh: sana keyinroq';
+      a = await appSet(env, t, a, 'waiting', a.admin_note && !/^Yangi guruh:/.test(a.admin_note) ? `${a.admin_note} · ${note}` : note);
+      const sent = await notifyApplicant(env, a);
+      await ans(sent ? '✅ Arizachiga xabar yuborildi' : '⏳ Saqlandi');
+      return show(appCard(a) + (await linked() ? '' : "\n\n<i>Arizachi hali botga ulanmagan — ulanishi bilan xabar boradi.</i>"), appKb(a));
+    }
+    if (act === 'ae') {   // mavjud guruh tanlash
+      await ans();
+      const gs = await fbGroups(env);
+      const want = a.test_level != null ? String(Math.max(1, a.test_level)) : (String(a.level || a.target || '').match(/hsk\s*([1-6])/i) || [])[1];
+      const list = Object.entries(gs).filter(([, g]) => !/arxiv|archive/i.test(g.n))
+        .sort((p, r) => (want ? (new RegExp('hsk\\s*-?\\s*' + want, 'i').test(r[1].n) - new RegExp('hsk\\s*-?\\s*' + want, 'i').test(p[1].n)) : 0) || p[1].n.localeCompare(r[1].n));
+      const off = +x || 0, page = list.slice(off, off + 12);
+      const kb = page.map(([gid, g]) => [{ text: `👥 ${g.n}`, callback_data: `rs:aE:${a.id}:${gid}` }]);
+      const nav = []; if (off) nav.push({ text: '◀️', callback_data: `rs:ae:${a.id}:${Math.max(0, off - 12)}` }); if (off + 12 < list.length) nav.push({ text: '▶️', callback_data: `rs:ae:${a.id}:${off + 12}` });
+      if (nav.length) kb.push(nav);
+      kb.push([{ text: '⬅️ Orqaga', callback_data: `rs:av:${a.id}` }]);
+      return show(`${appCard(a)}\n\n✅ <b>Qaysi guruhga qo'shamiz?</b>${want ? `\n<i>HSK ${want} guruhlari yuqorida</i>` : ''}`, kb);
+    }
+    if (act === 'aE') {
+      if (a.status === 'enrolled') return ans('Allaqachon qabul qilingan', true);
+      await ans("⏳ Qo'shilmoqda…");
+      const r = await appEnroll(env, t, a, x);
+      a = await appSet(env, t, a, 'enrolled', ((a.admin_note ? a.admin_note + ' · ' : '') + r.gname + ' · ' + r.code));
+      const sent = await notifyApplicant(env, a);
+      return show(`${appCard(a)}\n\n✅ «${esc(r.gname)}» guruhiga qo'shildi · kod <code>${r.code}</code>\n${sent ? '📨 Arizachiga xabar, birinchi dars sanasi va guruh havolasi yuborildi.' : "<i>Arizachi botga ulanmagan — ulanishi bilan hammasi boradi. Hozircha kodni o'zingiz yuboring.</i>"}`, appKb(a));
+    }
+    if (act === 'ad') { await ans(); return show(`${appCard(a)}\n\n❌ <b>Rad etilsinmi?</b> Arizachiga muloyim xabar boradi.`, [[{ text: '❌ Ha, rad etish', callback_data: `rs:aD:${a.id}` }, { text: '⬅️ Yo\'q', callback_data: `rs:av:${a.id}` }]]); }
+    if (act === 'aD') { a = await appSet(env, t, a, 'declined'); await notifyApplicant(env, a); await ans('Rad etildi'); return show(appCard(a), appKb(a)); }
+    if (act === 'aR') { a = await appSet(env, t, a, 'called'); await ans('Qayta ochildi'); return show(appCard(a), appKb(a)); }
+  } catch (e) { console.log(`app: ${e.message}`); return ans('Xato: ' + e.message.slice(0, 150), true); }
+}
+
+async function appsCmd(env, m) {
+  const t = await isAdminChat(env, m.chat.id);
+  if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bu buyruq faqat admin uchun.' });
+  const list = await sbq(env, `applications?or=(status.is.null,status.in.(new,called,waiting))&select=id,name,status,test_level,level,target&order=id.desc&limit=15`) || [];
+  if (!list.length) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "📝 Ochiq ariza yo'q ✅" });
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: `📝 <b>Ochiq arizalar</b> (${list.length})\n\nArizani tanlang:`,
+    reply_markup: { inline_keyboard: list.map((a) => [{ text: `#${a.id} · ${String(a.name).slice(0, 24)} · ${AST[a.status || 'new']}`, callback_data: `rs:av:${a.id}` }]) } });
+}
+
+// Cron (har daqiqa): yangi ariza → adminga tugmalar; saytdagi o'zgarishlar → arizachiga; birinchi dars oldidan eslatma
+async function appWatch(env) {
+  if (!env.HSKX_SERVICE_KEY) return;
+  const seen = +((await cget('app-seen')) || 0) || Math.max(0, ...((await sbq(env, 'dict_events?kind=eq.app_seen&select=info&order=id.desc&limit=20')) || []).map((e) => +e.info || 0));
+  const fresh = await sbq(env, `applications?id=gt.${seen}&select=id,name,status,test_level,level,target,admin_note&order=id.asc&limit=10`) || [];
+  if (!seen && fresh.length) {   // birinchi ishga tushish: eski arizalar uchun xabar yubormaymiz
+    const mx = Math.max(...fresh.map((a) => a.id), (((await sbq(env, 'applications?select=id&order=id.desc&limit=1')) || [])[0] || {}).id || 0);
+    await logEv(env, { kind: 'app_seen', info: String(mx) }); await cput('app-seen', mx, 86400); return;
+  }
+  if (fresh.length) {
+    const chats = await adminChats(env);
+    for (const a of fresh) for (const c of chats) await tg(env, 'sendMessage', { chat_id: c, text: `${appCard(a)}\n\n⬆️ Batafsil — yuqoridagi xabarda. Amallar:`, parse_mode: 'HTML', reply_markup: { inline_keyboard: appKb(a) } });
+    const mx = fresh[fresh.length - 1].id;
+    await logEv(env, { kind: 'app_seen', info: String(mx) }); await cput('app-seen', mx, 86400);
+  }
+  // Saytda (Laoshi Zhuli → Arizalar) qilingan o'zgarishlar
+  const links = await sbq(env, 'app_links?select=app_id,last_status,last_note,start_date,reminded,chat_id') || [];
+  if (!links.length) return;
+  const apps = await sbq(env, `applications?id=in.(${links.map((l) => l.app_id).join(',')})&select=id,name,phone,lang,status,admin_note`) || [];
+  for (const a of apps) {
+    const l = links.find((x) => x.app_id === a.id);
+    if ((a.status || 'new') !== (l.last_status || 'new') || (a.admin_note || '') !== (l.last_note || '')) await notifyApplicant(env, a);
+  }
+  // Ertaga birinchi dars — eslatma (har kuni 18:00 dan keyin bir marta)
+  const loc = new Date(Date.now() + 5 * 3600e3);
+  if (loc.getUTCHours() >= 18) {
+    const tom = new Date(Date.UTC(loc.getUTCFullYear(), loc.getUTCMonth(), loc.getUTCDate() + 1)).toISOString().slice(0, 10);
+    for (const l of links.filter((x) => x.start_date === tom && x.reminded !== tom)) {
+      const a = apps.find((x) => x.id === l.app_id);
+      if (!a || !['enrolled', 'waiting'].includes(a.status)) continue;
+      await tg(env, 'sendMessage', { chat_id: l.chat_id, text: a.lang === 'ru' ? `⏰ Напоминание: завтра первое занятие! Ждём вас 📚` : `⏰ Eslatma: ertaga birinchi darsingiz! Sizni kutamiz 📚` });
+      await sbq(env, `app_links?app_id=eq.${l.app_id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ reminded: tom }) });
+    }
+  }
+}
+
 let NAME = null;
 async function botName(env) {
   if (NAME) return NAME;
@@ -1473,6 +1717,7 @@ export default {
       try { await weeklyReport(env); } catch (e) { console.log(`weeklyReport: ${e.message}`); }
       return;
     }
+    try { await appWatch(env); } catch (e) { console.log(`appWatch: ${e.message}`); }
     try { await lockWatch(env); } catch (e) { console.log(`lockWatch: ${e.message}`); }
   },
   async fetch(request, env) {

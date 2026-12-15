@@ -2,8 +2,12 @@ name: Ob-havo (Doggy)
 
 on:
   # Har kuni 07:28 (Toshkent) — 13 ta shahar, bugun va ertaga. Ma'lumot: Open-Meteo.com (bepul, kalitsiz).
+  # GitHub jadvalni ba'zan kechiktiradi yoki o'tkazib yuboradi — shuning uchun zaxira vaqtlar bor;
+  # bugun post allaqachon chiqqan bo'lsa, zaxira ishga tushirish hech narsa qilmaydi.
   schedule:
-    - cron: '28 2 * * *'
+    - cron: '28 2 * * *'    # 07:28
+    - cron: '7 3 * * *'     # 08:07 zaxira
+    - cron: '41 3 * * *'    # 08:41 zaxira
   workflow_dispatch:
     inputs:
       mode:
@@ -14,6 +18,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   # ▶️ Har tong kanalga chiqadi. To'xtatish: botga /obhavo_pauza, yoqish: /obhavo_davom.
@@ -25,12 +30,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Bugun chiqqanmi? (zaxira jadval uchun)
+        id: chk
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(TZ=Asia/Tashkent date -d 'today 00:00' -u +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/weather.yml/runs?created=>=$since&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.conclusion == \"success\" or .status == \"in_progress\" or .status == \"queued\")] | length")
+          echo "bugungi boshqa ishga tushirishlar: $n"
+          if [ "$n" != "0" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.chk.outputs.skip != '1'
       - name: Shriftlar va Pillow
+        if: steps.chk.outputs.skip != '1'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk fonts-dejavu-core >/dev/null
           pip install --quiet pillow lunardate
       - name: Ob-havo posti
+        if: steps.chk.outputs.skip != '1'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}

@@ -1,23 +1,6 @@
 {
-  "generated_at": "2026-12-15T17:08:20+05:00",
+  "generated_at": "2026-12-16T03:55:18+05:00",
   "days": {
-    "2026-12-15": [
-      {
-        "id": "hsk1-107",
-        "time": "17:00",
-        "label": "🎯 HSK so'zlari — 老师"
-      },
-      {
-        "id": "hsk2-400",
-        "time": "18:00",
-        "label": "🎯 HSK so'zlari — 门"
-      },
-      {
-        "id": "hsk3-538",
-        "time": "19:00",
-        "label": "🎯 HSK so'zlari — 不但"
-      }
-    ],
     "2026-12-16": [
       {
         "id": "hsk1-108",
@@ -135,6 +118,63 @@
         "id": "hsk3-544",
         "time": "19:00",
         "label": "🎯 HSK so'zlari — 才"
+      }
+    ],
+    "2026-12-18": [
+      {
+        "id": "hsk1-114",
+        "time": "09:00",
+        "label": "🎯 HSK so'zlari — 妈妈"
+      },
+      {
+        "id": "hsk2-407",
+        "time": "10:00",
+        "label": "🎯 HSK so'zlari — 那样"
+      },
+      {
+        "id": "hsk3-545",
+        "time": "11:00",
+        "label": "🎯 HSK so'zlari — 菜单"
+      },
+      {
+        "id": "hsk4-1009",
+        "time": "12:00",
+        "label": "🎯 HSK so'zlari — 白酒"
+      },
+      {
+        "id": "hsk1-115",
+        "time": "13:00",
+        "label": "🎯 HSK so'zlari — 吗"
+      },
+      {
+        "id": "hsk2-408",
+        "time": "14:00",
+        "label": "🎯 HSK so'zlari — 奶茶"
+      },
+      {
+        "id": "hsk3-546",
+        "time": "15:00",
+        "label": "🎯 HSK so'zlari — 参加"
+      },
+      {
+        "id": "dlg-h1-02-1",
+        "time": "16:00",
+        "label": "💬 Kunlik dialog — 我叫李文"
+      },
+      {
+        "id": "hsk1-116",
+        "time": "17:00",
+        "label": "🎯 HSK so'zlari — 买"
+      },
+      {
+        "id": "hsk2-409",
+        "time": "18:00",
+        "label": "🎯 HSK so'zlari — 奶奶"
+      },
+      {
+        "id": "hsk3-547",
+        "time": "19:00",
+        "label": "🎯 HSK so'zlari — 草"
       }
     ]
   },

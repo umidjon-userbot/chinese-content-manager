@@ -64,7 +64,64 @@ async function unknownCard(env, hz) {
   return `<b>${esc(hz)}</b>${none ? '' : `  <i>${esc(py)}</i>`}\n\n🔎 Bu ${none ? "ieroglif juda kam uchraydi — u lug'atda ham, pinyin jadvalida ham yo'q" : "so'z lug'atda hali yo'q (pinyin har bir ieroglif bo'yicha berildi, ohang o'zgarishlarisiz)"}.\n\n📚 @${env.CHANNEL}`;
 }
 
+// ---------- Til: o'zbekcha (asl) yoki xitoycha (xitoylik laoshilar uchun) ----------
+// /til → dict_events (kind='lang'); tanlanmagan bo'lsa Telegram tili (zh*) bo'yicha. Chiquvchi matn, tugmalar va buyruqlar
+// data/dict/bot_zh.json lug'ati bo'yicha (asl o'zbekcha bo'laklar → xitoycha) almashtiriladi.
+const CBQ = new Map(), LCODE = new Map();
+let ZH_DICT = null, ZH_AT = 0;
+async function zhDict(env) {
+  if (ZH_DICT && Date.now() - ZH_AT < 600e3) return ZH_DICT;
+  const j = await getJSON(env, 'data/dict/bot_zh.json').catch(() => ({}));
+  const pairs = Object.entries(j || {}).filter(([a, b]) => a.length >= 3 && b).sort((x, y) => y[0].length - x[0].length);
+  ZH_DICT = pairs; ZH_AT = Date.now();
+  return pairs;
+}
+async function langOf(env, chat) {
+  if (!chat || chat < 0) return 'uz';
+  const k = `lang-${chat}`, hit = await cget(k);
+  if (hit !== null) return hit || (/^zh/.test(LCODE.get(+chat) || '') ? 'zh' : 'uz');
+  let l = '';
+  if (env.HSKX_SERVICE_KEY) { const r = (await sbq(env, `dict_events?kind=eq.lang&chat_id=eq.${chat}&select=info&order=id.desc&limit=1`) || [])[0]; l = r ? r.info : ''; }
+  await cput(k, l, 3600);
+  return l || (/^zh/.test(LCODE.get(+chat) || '') ? 'zh' : 'uz');
+}
+function trZh(pairs, t) {
+  if (typeof t !== 'string' || !t) return t;
+  for (const [a, b] of pairs) if (t.includes(a)) t = t.split(a).join(b);
+  return t;
+}
+async function localize(env, method, p) {
+  if (!p || typeof p !== 'object') return p;
+  const chat = p.chat_id || (p.scope && p.scope.chat_id) || CBQ.get(p.callback_query_id);
+  if (!chat || (await langOf(env, chat)) !== 'zh') return p;
+  const D = await zhDict(env);
+  if (!D.length) return p;
+  const q = { ...p };
+  for (const f of ['text', 'caption']) if (q[f]) q[f] = trZh(D, q[f]);
+  if (q.reply_markup) {
+    const rm = JSON.parse(JSON.stringify(q.reply_markup));
+    for (const k of ['inline_keyboard', 'keyboard']) if (rm[k]) rm[k] = rm[k].map((row) => row.map((b) => ({ ...b, text: trZh(D, b.text) })));
+    q.reply_markup = rm;
+  }
+  if (q.commands) q.commands = q.commands.map((c) => ({ ...c, description: trZh(D, c.description) }));
+  return q;
+}
+async function langCmd(env, chat, cur) {
+  return tg(env, 'sendMessage', { chat_id: chat, text: cur === 'zh' ? '🌐 界面语言 / Interfeys tili' : '🌐 Interfeys tili / 界面语言',
+    reply_markup: { inline_keyboard: [[{ text: (cur === 'uz' ? '✅ ' : '') + "🇺🇿 O'zbekcha", callback_data: 'rs:lg:uz' }, { text: (cur === 'zh' ? '✅ ' : '') + '🇨🇳 中文', callback_data: 'rs:lg:zh' }]] } });
+}
+async function setLang(env, cq, l) {
+  const chat = cq.from.id;
+  if (env.HSKX_SERVICE_KEY) await logEv(env, { chat_id: chat, username: cq.from.username || null, kind: 'lang', info: l });
+  await cput(`lang-${chat}`, l, 3600);
+  await cdel(`tm8-${chat}`);
+  await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: l === 'zh' ? '✅ 已切换为中文' : "✅ O'zbek tiliga o'tildi" });
+  if (cq.message) await tg(env, 'editMessageText', { chat_id: chat, message_id: cq.message.message_id, text: l === 'zh' ? '🌐 界面语言：中文\n\n/about — 机器人功能说明' : "🌐 Interfeys tili: o'zbekcha\n\n/about — bot imkoniyatlari" });
+  if ((await role(env, chat)) === 'teacher') await teacherMenu(env, chat);
+}
+
 async function tg(env, method, payload) {
+  payload = await localize(env, method, payload);
   const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/${method}`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
   });
@@ -123,12 +180,12 @@ async function teacherMenu(env, chat) {
   const cur = (await tg(env, 'getMyCommands', {})).result || [];
   const t = await teacherOf(env, chat);
   const extra = [{ command: 'davomat', description: 'Davomat: bugungi dars' }, { command: 'reja', description: 'HSK dars rejasi' },
-    { command: 'sinov', description: 'Sinov kirishi berish' }, { command: 'sinovlar', description: 'Sinovlar: uzaytirish/yopish' },
+    { command: 'til', description: 'Til: oʻzbekcha / 中文' }, { command: 'sinov', description: 'Sinov kirishi berish' }, { command: 'sinovlar', description: 'Sinovlar: uzaytirish/yopish' },
     { command: 'hisobot', description: "Yangi kelgan / ketgan o'quvchilar" },
     { command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }];
   if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' }, { command: 'arizalar', description: 'Ochiq arizalar' },
     { command: 'elon', description: "E'lon yuborish" }, { command: 'soatlar', description: 'Oylik dars soni (ustozlar)' });
-  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar', 'elon', 'soatlar', 'sinov', 'sinovlar'].includes(c.command)).concat(extra);
+  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar', 'elon', 'soatlar', 'sinov', 'sinovlar', 'til'].includes(c.command)).concat(extra);
   const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
   if (r.ok) await cput(`tm8-${chat}`, 1, 86400 * 7);
 }
@@ -197,7 +254,7 @@ function aboutText(r, isAdmin, bot, CH) {
 • 📊 /hisobot — guruhlaringizga kim yangi keldi, kim ketdi, yangilar nechta darsga keldi, kim ketib qolyapti (har dushanba o'zi ham keladi)
 • 🔌 /sessiyalar — guruhlaringizdagi o'quvchilardan kim botga ulangan, keraksizini uzish
 • 📖 Lug'at va inline rejim (pastda)
-<i>Ulanish: HSK Xotira paneli → «Telegramni ulash»</i>
+<i>Ulanish: Laoshi Zhuli → yuqoridagi ⋯ menyu → «📲 Telegram bot»</i>
 
 👤 <b>O'quvchi uchun</b>${me(r === 'student')}
 • 🔔 Kechqurun eslatma — o'sha kuni mashq qilmagan bo'lsangiz
@@ -239,11 +296,12 @@ function aboutText(r, isAdmin, bot, CH) {
 /hisobot — yangi/ketgan o'quvchilar (o'qituvchi, admin — hammasi)
 /testlar — testlarni boshqarish (admin)
 /stop — xabarnomalarni o'chirish va uzilish
+/til — interfeys tili: o'zbekcha / xitoycha
 
 📚 Kanal: @${esc(CH)}`;
 }
 
-const ASK_CODE = "🔐 Lug'at faqat HSK Xotira o'quvchi va o'qituvchilari uchun.\n\n👤 <b>O'quvchi bo'lsangiz</b> — Laoshi Zhuli'dagi shaxsiy kodingizni shu yerga yuboring (masalan <code>AB12CD</code>, katta-kichik harf farqi yo'q).\n👩‍🏫 <b>O'qituvchi bo'lsangiz</b> — HSK Xotira panelida «Telegramni ulash» orqali ulaning.";
+const ASK_CODE = "🔐 Lug'at faqat HSK Xotira o'quvchi va o'qituvchilari uchun.\n\n👤 <b>O'quvchi bo'lsangiz</b> — Laoshi Zhuli'dagi shaxsiy kodingizni shu yerga yuboring (masalan <code>AB12CD</code>, katta-kichik harf farqi yo'q).\n👩‍🏫 <b>O'qituvchi bo'lsangiz</b> — Laoshi Zhuli → ⋯ menyu → «📲 Telegram bot» orqali ulaning.";
 
 // ---------- Inline rejim ----------
 async function onInline(env, q) {
@@ -288,6 +346,7 @@ async function onMessage(env, m) {
   const reply = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
   if (m.contact) return appContact(env, m);
   if (/^\/start(@\w+)?\s+ariza/.test(text)) return appStart(env, m);
+  if (/^\/(til|lang)\b/.test(text)) return langCmd(env, m.chat.id, await langOf(env, m.chat.id));
   if (/^\/arizalar\b/.test(text)) return appsCmd(env, m);
   if (/^\/elon\b/.test(text)) return elonCmd(env, m);
   if (/^\/bekor\b/.test(text)) { await cdel(elonKey(m.chat.id)); await cdel(trKey(m.chat.id)); return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bekor qilindi.' }); }
@@ -340,7 +399,7 @@ async function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
-    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar)\b/.test(t))) return true;
+    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar|til|lang)\b/.test(t))) return true;
     if ((m.chat || {}).type === 'private' && !t.startsWith('/') && ((await elonGet(env, m.chat.id)) || (await cget(trKey(m.chat.id))))) return true;   // e'lon / sinov matni
     if ((m.chat || {}).type !== 'private') return false;
     if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
@@ -439,6 +498,7 @@ async function sendOtherGroups(env, t, chat) {
 const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts', 'ua', 'u1', 'a5', 'aX', 'ta', 'ff', 'rq', 'rr', 'st', 'so', 'sw', 'su', 'sc', 'sO']);
 async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
+  if (act === 'lg') return setLang(env, cq, sid === 'zh' ? 'zh' : 'uz');
   if (TEST_ACTS.has(act)) return onTestCb(env, cq, act, sid, extra);
   if (act === 'mt' || act === 'mq') return onTopicCb(env, cq, act, sid, extra);
   if (/^d[MOgvaAFR]$/.test(act)) { const p = String(cq.data).split(':'); return onAttCb(env, cq, act, p[2], p[3], p.slice(4).join(':')); }
@@ -2084,6 +2144,9 @@ export default {
       const raw = await request.text();
       let u = null; try { u = JSON.parse(raw); } catch (e) { /* */ }
       if (u && u.message && /^\/stop\b/.test(String(u.message.text || '')) && u.message.chat) await cdel(`role-${u.message.chat.id}`);
+      { const fr = u && ((u.message && u.message.from) || (u.callback_query && u.callback_query.from) || (u.inline_query && u.inline_query.from));
+        if (fr && fr.language_code) LCODE.set(fr.id, fr.language_code);
+        if (u && u.callback_query) { CBQ.set(u.callback_query.id, u.callback_query.from.id); if (CBQ.size > 500) CBQ.delete(CBQ.keys().next().value); } }
       if (u && !(await isOurs(env, u))) {
         const res = await forward(env, raw);
         // /join, /start va h.k. HSK Xotira'da akkauntni ulashi mumkin — lug'at ruxsati keshini darhol yangilaymiz

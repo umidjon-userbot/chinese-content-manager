@@ -115,16 +115,17 @@ async function role(env, chat) {
 
 // O'qituvchining shaxsiy menyusiga /sessiyalar qo'shiladi (boshqalar ko'rmaydi)
 async function teacherMenu(env, chat) {
-  if (await cget(`tm6-${chat}`)) return;
+  if (await cget(`tm7-${chat}`)) return;
   const cur = (await tg(env, 'getMyCommands', {})).result || [];
   const t = await teacherOf(env, chat);
   const extra = [{ command: 'davomat', description: 'Davomat: bugungi dars' }, { command: 'reja', description: 'HSK dars rejasi' },
     { command: 'hisobot', description: "Yangi kelgan / ketgan o'quvchilar" },
     { command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }];
-  if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' }, { command: 'arizalar', description: 'Ochiq arizalar' });
-  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar'].includes(c.command)).concat(extra);
+  if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' }, { command: 'arizalar', description: 'Ochiq arizalar' },
+    { command: 'elon', description: "E'lon yuborish" }, { command: 'soatlar', description: 'Oylik dars soni (ustozlar)' });
+  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar', 'elon', 'soatlar'].includes(c.command)).concat(extra);
   const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
-  if (r.ok) await cput(`tm6-${chat}`, 1, 86400 * 7);
+  if (r.ok) await cput(`tm7-${chat}`, 1, 86400 * 7);
 }
 
 async function tryCode(env, chat, raw, from = {}) {
@@ -213,6 +214,8 @@ function aboutText(r, isAdmin, bot, CH) {
 
 🛡 <b>Admin uchun</b>${me(isAdmin)}
 • 🔌 /sessiyalar — barcha guruhlar, istalgan o'quvchini uzish
+• 📣 /elon — e'lon: hamma, darajalar (HSK 1/2/3/4+) yoki aniq guruhlarga, guruh chatlariga ham; yuborishdan oldin ko'rib chiqish
+• ⏱ /soatlar — har bir ustoz oyda nechta dars o'tgani (o'rinbosarlik ham), Excel jadvali bilan; har oyning 1-sanasida o'zi keladi
 • 📝 /arizalar — yangi arizalar: qo'ng'iroq qilindi / yangi guruh (sana) / mavjud guruhga qo'shish / rad; arizachiga javob, birinchi dars sanasi va 1 kishilik guruh havolasi avtomatik boradi
 • 🧪 /testlar — Laoshi Zhuli testlari: bloklangan o'quvchini ochish (bittasini yoki hammasini), vaqt qo'shish, qayta topshirishga ruxsat, yakunlash; test sozlamalari (vaqt limiti, chiqib ketsa nima bo'lishi, ochish/yopish)
 • 🗓 «Davom etasizmi?» javoblari kechki hisobotda
@@ -280,6 +283,11 @@ async function onMessage(env, m) {
   if (m.contact) return appContact(env, m);
   if (/^\/start(@\w+)?\s+ariza/.test(text)) return appStart(env, m);
   if (/^\/arizalar\b/.test(text)) return appsCmd(env, m);
+  if (/^\/elon\b/.test(text)) return elonCmd(env, m);
+  if (/^\/bekor\b/.test(text)) { await cdel(elonKey(m.chat.id)); return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bekor qilindi.' }); }
+  { const es = await elonGet(env, m.chat.id); if (es && es.stage === 'text' && !text.startsWith('/')) return elonText(env, m, es); }
+  const sm = text.match(/^\/soatlar(?:@\w+)?\s*(\S*)/);
+  if (sm) return hoursCmd(env, m, sm[1]);
   if (/^\/sessiyalar\b/.test(text)) return sessions(env, m);
   const tm = text.match(/^\/testlar(?:@\w+)?\s*(.*)$/);
   if (tm) return testsCmd(env, m, tm[1].trim());
@@ -312,7 +320,7 @@ async function onMessage(env, m) {
 // ---------- Eski xizmat bilan birga ishlash ----------
 // Bot ilgari boshqa joyga (FORWARD_URL) ulangan bo'lsa: lug'atga oid narsalarni o'zimiz,
 // qolgan hammasini (buyruqlar, tugmalar, oddiy matn) o'sha joyga o'zgarishsiz uzatamiz.
-function isOurs(env, u) {
+async function isOurs(env, u) {
   if (!env.FORWARD_URL) return true;
   const old = JSON.parse(env.FORWARD_UPDATES || '[]');
   if (u.inline_query) return true;
@@ -321,7 +329,8 @@ function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
-    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+ariza/.test(t) || /^\/arizalar\b/.test(t))) return true;
+    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+ariza/.test(t) || /^\/(arizalar|elon|bekor|soatlar)\b/.test(t))) return true;
+    if ((m.chat || {}).type === 'private' && !t.startsWith('/') && (await elonGet(env, m.chat.id))) return true;   // e'lon matni
     if ((m.chat || {}).type !== 'private') return false;
     if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
@@ -426,6 +435,8 @@ async function onCallback(env, cq) {
   if (act === 'hA' || act === 'hT') return onReportCb(env, cq, act, sid, extra);
   if (act === 'mk') return onMkCb(env, cq, sid, extra === 'y');
   if (/^a[kvcwWeEdDR]$/.test(act)) return onAppCb(env, cq, act, sid, extra);
+  if (/^e[XALGSCPYB]$/.test(act)) return onElonCb(env, cq, act, sid);
+  if (act === 'hs') { if (!(await isAdminChat(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Faqat admin uchun', show_alert: true }); await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: '⏳' }); return hoursSend(env, cq.from.id, sid); }
   if (act === 'rA' || act === 'rT') { if (!(await teacherOf(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: "Faqat o'qituvchilar uchun", show_alert: true }); return onReja2Cb(env, cq, act, sid, extra); }
   if (act === 'gv') {   // admin: boshqa guruhni ochish
     const t = await teacherOf(env, cq.from.id);
@@ -1702,6 +1713,151 @@ async function appWatch(env) {
   }
 }
 
+// ---------- ⏱ /soatlar — oylik dars soni har bir ustoz bo'yicha (davomatdan) + CSV (Excel) ----------
+// Darsni kim o'tgan: o'sha kuni davomatni eng ko'p belgilagan (rec.by), bo'lmasa guruh egasi (o'rinbosar ham to'g'ri hisoblanadi).
+async function monthHours(env, ym) {
+  const [y, mo] = ym.split('-').map(Number);
+  const start = `${ym}-01`, end = `${y}-${String(mo).padStart(2, '0')}-31_9`;
+  const [gs, tch] = await Promise.all([fbGroups(env), fb(env, 'teachers')]);
+  const rows = [];   // {date, group, teacher, present, total}
+  await Promise.all(Object.entries(gs).map(async ([gid, g]) => {
+    const att = await fbq(env, `attendance/${gid}`, `orderBy=%22$key%22&startAt=%22${start}%22&endAt=%22${end}%22`).catch(() => ({})) || {};
+    for (const [k, d] of Object.entries(att)) {
+      if (!d || (!d.rec && !d.meta)) continue;
+      const recs = Object.values(d.rec || {});
+      if (!recs.length) continue;   // hech kim belgilanmagan — dars o'tilmagan deb hisoblanadi
+      const by = {}; for (const r of recs) if (r.by) by[r.by] = (by[r.by] || 0) + 1;
+      const who = Object.entries(by).sort((p, r) => r[1] - p[1])[0];
+      const uid = who ? who[0] : (d.meta && d.meta.ownerUid) || g.o;
+      rows.push({ date: k.slice(0, 10), n: +(k.split('_')[1] || 1), gid, group: g.n, uid, teacher: ((tch || {})[uid] || {}).name || '—',
+        present: recs.filter((r) => r.st === 'p' || r.st === 'l').length, total: recs.length, sub: uid !== g.o });
+    }
+  }));
+  rows.sort((p, r) => p.teacher.localeCompare(r.teacher) || p.date.localeCompare(r.date) || p.group.localeCompare(r.group));
+  return rows;
+}
+const UZ_MONTH = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+async function hoursSend(env, chat, ym) {
+  const rows = await monthHours(env, ym);
+  const [y, mo] = ym.split('-').map(Number);
+  const title = `${UZ_MONTH[mo - 1]} ${y}`;
+  if (!rows.length) return tg(env, 'sendMessage', { chat_id: chat, text: `⏱ ${title}: davomat qilingan dars topilmadi.` });
+  const by = {};
+  for (const r of rows) { const t = by[r.uid] = by[r.uid] || { n: r.teacher, l: 0, g: {}, sub: 0 }; t.l++; t.g[r.group] = (t.g[r.group] || 0) + 1; if (r.sub) t.sub++; }
+  const list = Object.values(by).sort((p, r) => r.l - p.l);
+  const text = `⏱ <b>Dars soni — ${title}</b>\n<i>davomat qilingan darslar bo'yicha</i>\n\n${list.map((t) => `👩‍🏫 <b>${nm(t.n)}</b> — <b>${t.l}</b> dars${t.sub ? ` (shundan ${t.sub} tasi o'rinbosar sifatida)` : ''}\n${Object.entries(t.g).map(([g, c]) => `   • ${nm(g)}: ${c}`).join('\n')}`).join('\n\n')}\n\nJami: ${rows.length} dars · 📎 batafsil jadval — ilovada (Excel'da ochiladi)`;
+  await tg(env, 'sendMessage', { chat_id: chat, text: text.slice(0, 4000), parse_mode: 'HTML' });
+  const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  const csv = '﻿' + [['Ustoz', 'Sana', 'Dars', 'Guruh', 'Kelgan', 'Belgilangan', "O'rinbosar"].map(q).join(';'),
+    ...rows.map((r) => [r.teacher, r.date.split('-').reverse().join('.'), r.n, r.group, r.present, r.total, r.sub ? 'ha' : ''].map(q).join(';')),
+    '', [q('Jami'), '', q(rows.length)].join(';'), ...list.map((t) => [q(t.n), '', q(t.l)].join(';'))].join('\r\n');
+  const fd = new FormData();
+  fd.append('chat_id', String(chat));
+  fd.append('caption', `⏱ Dars soni — ${title} (${rows.length} dars)`);
+  fd.append('document', new Blob([csv], { type: 'text/csv' }), `dars-soatlari-${ym}.csv`);
+  await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendDocument`, { method: 'POST', body: fd });
+}
+async function hoursCmd(env, m, arg) {
+  const t = await isAdminChat(env, m.chat.id);
+  if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bu buyruq faqat admin uchun.' });
+  const loc = new Date(Date.now() + 5 * 3600e3);
+  const cur = `${loc.getUTCFullYear()}-${String(loc.getUTCMonth() + 1).padStart(2, '0')}`;
+  const prevD = new Date(Date.UTC(loc.getUTCFullYear(), loc.getUTCMonth() - 1, 1));
+  const prev = `${prevD.getUTCFullYear()}-${String(prevD.getUTCMonth() + 1).padStart(2, '0')}`;
+  const ym = /^\d{4}-\d{2}$/.test(arg) ? arg : null;
+  if (!ym) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: '⏱ Qaysi oy?', reply_markup: { inline_keyboard: [[
+    { text: `📅 ${UZ_MONTH[prevD.getUTCMonth()]}`, callback_data: `rs:hs:${prev}` }, { text: `📅 ${UZ_MONTH[loc.getUTCMonth()]} (hozirgacha)`, callback_data: `rs:hs:${cur}` }]] } });
+  await tg(env, 'sendChatAction', { chat_id: m.chat.id, action: 'upload_document' });
+  return hoursSend(env, m.chat.id, ym);
+}
+
+// ---------- 📣 /elon — admin e'loni: o'quvchilarga (daraja/guruh bo'yicha) va guruh chatlariga ----------
+// Yuborish HSK Xotira navbati orqali (notify_queue → tg-notify, ~10 daqiqa ichida), Telegram chegaralariga tushmaslik uchun.
+const elonKey = (c) => `elon-${c}`;
+async function elonGet(env, c) { const s = await cget(elonKey(c)); return s ? JSON.parse(s) : null; }
+async function elonPut(env, c, st) { await cput(elonKey(c), JSON.stringify(st), 3600); }
+
+async function elonRecipients(env, st) {
+  const gs = await sbq(env, 'groups?select=code,name,level') || [];
+  let codes = gs.map((g) => g.code);
+  if (!st.all) codes = gs.filter((g) => st.groups.includes(g.code) || st.levels.includes(String(Math.min(g.level || 0, 4)))).map((g) => g.code);
+  if (!codes.length) return { students: [], chats: [] };
+  const studs = await sbq(env, `students?group_code=in.(${codes.map(encodeURIComponent).join(',')})&frozen_at=is.null&select=id`) || [];
+  const ids = studs.map((s) => s.id);
+  let chats = [];
+  for (let i = 0; i < ids.length; i += 80) {
+    const part = await sbq(env, `student_tg?student_id=in.(${ids.slice(i, i + 80).map(encodeURIComponent).join(',')})&chat_id=not.is.null&select=chat_id`) || [];
+    chats = chats.concat(part.map((x) => x.chat_id));
+  }
+  const gchats = st.chats ? ((await sbq(env, `group_chats?group_code=in.(${codes.map(encodeURIComponent).join(',')})&chat_id=not.is.null&select=chat_id`)) || []).map((x) => x.chat_id) : [];
+  return { students: [...new Set(chats)], chats: [...new Set(gchats)], ngroups: codes.length };
+}
+
+async function elonMenu(env, st) {
+  const gs = await sbq(env, 'groups?select=code,name,level&order=name') || [];
+  const on = (b) => (b ? '✅ ' : '▫️ ');
+  const kb = [[{ text: on(st.all) + 'Hamma guruhlar', callback_data: 'rs:eA' }],
+    ['1', '2', '3', '4'].map((l) => ({ text: on(st.levels.includes(l)) + `HSK ${l}${l === '4' ? '+' : ''}`, callback_data: `rs:eL:${l}` }))];
+  if (st.showGroups) for (let i = 0; i < gs.length && i < 40; i += 2) kb.push(gs.slice(i, i + 2).map((g) => ({ text: on(st.groups.includes(g.code)) + String(g.name).slice(0, 22), callback_data: `rs:eG:${g.code}`.slice(0, 64) })));
+  else kb.push([{ text: `👥 Aniq guruhlarni tanlash${st.groups.length ? ` (${st.groups.length})` : ''}`, callback_data: 'rs:eS' }]);
+  kb.push([{ text: on(st.chats) + 'Guruh chatlariga ham', callback_data: 'rs:eC' }]);
+  kb.push([{ text: "👁 Ko'rib chiqish", callback_data: 'rs:eP' }, { text: '❌ Bekor', callback_data: 'rs:eX' }]);
+  return { text: `📣 <b>E'lon</b>\n\n${esc(st.text).slice(0, 600)}${st.text.length > 600 ? '…' : ''}\n\n<b>Kimga yuboramiz?</b>`, kb };
+}
+
+async function elonCmd(env, m) {
+  const t = await isAdminChat(env, m.chat.id);
+  if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bu buyruq faqat admin uchun.' });
+  await elonPut(env, m.chat.id, { stage: 'text', levels: [], groups: [], all: false, chats: true });
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: "📣 <b>Yangi e'lon</b>\n\nE'lon matnini bitta xabar qilib yuboring.\nBekor qilish: /bekor" });
+}
+async function elonText(env, m, st) {
+  st.text = String(m.text || m.caption || '').trim().slice(0, 3500);
+  if (st.text.length < 3) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Matn juda qisqa. Qaytadan yuboring yoki /bekor." });
+  st.stage = 'aud';
+  await elonPut(env, m.chat.id, st);
+  const v = await elonMenu(env, st);
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+}
+async function onElonCb(env, cq, act, x) {
+  const ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
+  const t = await isAdminChat(env, cq.from.id);
+  if (!t) return ans('Faqat admin uchun', true);
+  const st = await elonGet(env, cq.from.id);
+  if (!st || !st.text) return ans("E'lon eskirgan — /elon ni qaytadan bosing", true);
+  const show = (v) => cq.message && tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+  const tog = (arr, v) => (arr.includes(v) ? arr.filter((z) => z !== v) : arr.concat([v]));
+  if (act === 'eX') { await cdel(elonKey(cq.from.id)); await ans('Bekor qilindi'); return show({ text: "📣 E'lon bekor qilindi.", kb: [] }); }
+  if (act === 'eA') st.all = !st.all;
+  if (act === 'eL') st.levels = tog(st.levels, x);
+  if (act === 'eG') st.groups = tog(st.groups, x);
+  if (act === 'eS') st.showGroups = !st.showGroups;
+  if (act === 'eC') st.chats = !st.chats;
+  if (act === 'eP' || act === 'eY') {
+    if (!st.all && !st.levels.length && !st.groups.length) return ans('Avval kimga yuborishni tanlang', true);
+    const r = await elonRecipients(env, st);
+    if (act === 'eP') {
+      await ans();
+      await elonPut(env, cq.from.id, st);
+      return show({ text: `📣 <b>Ko'rib chiqish</b>\n\n${esc(st.text)}\n\n———\n👤 O'quvchilar (botga ulangan): <b>${r.students.length}</b>\n💬 Guruh chatlari: <b>${r.chats.length}</b>\n👥 Guruhlar: ${r.ngroups || 0}\n\nYuboraymi?`.slice(0, 4000),
+        kb: [[{ text: `📤 Yuborish (${r.students.length + r.chats.length})`, callback_data: 'rs:eY' }], [{ text: "✏️ Qabul qiluvchilarni o'zgartirish", callback_data: 'rs:eB' }, { text: '❌ Bekor', callback_data: 'rs:eX' }]] });
+    }
+    const all = r.students.concat(r.chats);
+    if (!all.length) return ans("Qabul qiluvchi yo'q", true);
+    const txt = `📣 <b>E'lon</b>\n\n${esc(st.text)}`;
+    for (let i = 0; i < all.length; i += 200) await sbq(env, 'notify_queue', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(all.slice(i, i + 200).map((c) => ({ chat_id: c, text: txt }))) });
+    await sbq(env, 'rpc/_kick_notify', { method: 'POST', body: '{}' }).catch(() => null);
+    await logEv(env, { chat_id: cq.from.id, kind: 'elon', info: `${r.students.length} o'quvchi, ${r.chats.length} chat · ${st.all ? 'hamma' : [...st.levels.map((l) => 'HSK' + l), ...st.groups].join(',')}`.slice(0, 300) });
+    await cdel(elonKey(cq.from.id));
+    await ans('📤 Navbatga qo\'yildi');
+    return show({ text: `📤 <b>E'lon yuborildi</b>\n\n👤 ${r.students.length} o'quvchi · 💬 ${r.chats.length} guruh chati\n<i>HSK Xotira navbati orqali bir necha daqiqada yetib boradi.</i>`, kb: [] });
+  }
+  if (act === 'eB') { /* menyuga qaytish */ }
+  await elonPut(env, cq.from.id, st);
+  await ans();
+  return show(await elonMenu(env, st));
+}
+
 let NAME = null;
 async function botName(env) {
   if (NAME) return NAME;
@@ -1713,6 +1869,14 @@ async function botName(env) {
 export default {
   async scheduled(event, env, ctx) {
     const now = new Date(Date.now() + 5 * 3600e3);   // Toshkent
+    if (now.getUTCDate() === 1 && now.getUTCHours() === 9 && now.getUTCMinutes() >= 5 && now.getUTCMinutes() < 8) {
+      const pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)), ym = pm.toISOString().slice(0, 7);
+      if (!(await cget(`hrs-${ym}`)) && !((await sbq(env, `dict_events?kind=eq.hours_report&info=eq.${ym}&select=id&limit=1`)) || []).length) {
+        await cput(`hrs-${ym}`, 1, 86400); await logEv(env, { kind: 'hours_report', info: ym });
+        for (const c of await adminChats(env)) { try { await hoursSend(env, c, ym); } catch (e) { console.log(`hours: ${e.message}`); } }
+      }
+      return;
+    }
     if (now.getUTCDay() === 1 && now.getUTCHours() === 9 && now.getUTCMinutes() < 3) {
       try { await weeklyReport(env); } catch (e) { console.log(`weeklyReport: ${e.message}`); }
       return;
@@ -1728,7 +1892,7 @@ export default {
       const raw = await request.text();
       let u = null; try { u = JSON.parse(raw); } catch (e) { /* */ }
       if (u && u.message && /^\/stop\b/.test(String(u.message.text || '')) && u.message.chat) await cdel(`role-${u.message.chat.id}`);
-      if (u && !isOurs(env, u)) return forward(env, raw);
+      if (u && !(await isOurs(env, u))) return forward(env, raw);
       try {
         if (u && u.inline_query) await onInline(env, u.inline_query);
         else if (u && u.callback_query) await onCallback(env, u.callback_query);

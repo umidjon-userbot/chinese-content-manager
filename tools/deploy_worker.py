@@ -29,7 +29,13 @@ CHANNEL = "xiaogou_hsk"
 REST_COMMANDS = [{"command": "about", "description": "Bot nimalar qila oladi"},
                  {"command": "lugat", "description": "Xitoycha lug'at haqida"},
                  {"command": "mavzu", "description": "Kanal postlari — mavzu bo'yicha"},
-                 {"command": "xatolar", "description": "Xatolar daftari (testdagi xatolarim)"}]
+                 {"command": "xatolar", "description": "Xatolar daftari (testdagi xatolarim)"},
+                 {"command": "til", "description": "Til / 语言: o'zbekcha · 中文"}]
+REST_COMMANDS_ZH = [{"command": "about", "description": "机器人功能说明"},
+                    {"command": "lugat", "description": "汉语词典说明"},
+                    {"command": "mavzu", "description": "按主题查找频道帖子"},
+                    {"command": "xatolar", "description": "错题本"},
+                    {"command": "til", "description": "界面语言：乌兹别克语 / 中文"}]
 CF = "https://api.cloudflare.com/client/v4"
 COMMANDS = [
     {"command": "ertaga", "description": "Ertangi postlar (bekor qilish tugmasi bilan)"},
@@ -246,6 +252,7 @@ def main():
         cur = tg(bot, "getMyCommands", {}) or []
         names = {c["command"] for c in cur}
         tg(bot, "setMyCommands", {"commands": cur + [c for c in REST_COMMANDS if c["command"] not in names]})
+        tg(bot, "setMyCommands", {"commands": REST_COMMANDS_ZH, "language_code": "zh"})   # Telegram tili xitoycha bo'lganlarga
         me = tg(bot, "getMe", {}) or {}
         print(f"✅ Tayyor — @{me.get('username')} (inline: {'yoqilgan' if me.get('supports_inline_queries') else 'BotFather /setinline kerak'})")
         return

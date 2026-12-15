@@ -1987,8 +1987,8 @@ async function trialOpen(env, m, token) {
 📖 <b>Lug'at</b> — shu botga xitoycha so'z yoki gap yozing (masalan 你好), istalgan chatda: <code>@${bot} 你好</code>
 🗂 /mavzu — kanal postlari mavzu bo'yicha
 📚 <b>Laoshi Zhuli</b> (testlar): ${LZ}laoshi/?portal=${x.gid}
-🎮 <b>HSK Xotira</b> (so'z o'yinlari): ${LZ}hsk-xotira/
-🔑 Ikkalasiga kirish kodi: <code>${x.code}</code>
+🔑 Laoshi Zhuli kodi: <code>${x.code}</code>
+🎮 <b>HSK Xotira</b> (so'z o'yinlari, kod shart emas): ${LZ}hsk-xotira/
 📢 Kanal: @${env.CHANNEL || 'xiaogou_hsk'}
 
 Kodni hech kimga bermang. Yoqsa — kursga yoziling: ${LZ}ariza/` });

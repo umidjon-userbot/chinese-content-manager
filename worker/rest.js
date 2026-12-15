@@ -109,23 +109,28 @@ async function role(env, chat) {
       if (s && s.length && !s[0].frozen_at) r = 'student';
     }
   }
+  if (!r) {
+    const tr = (await sbq(env, `trials?chat_id=eq.${chat}&status=eq.active&expires_at=gt.${new Date().toISOString()}&select=id&limit=1`) || [])[0];
+    if (tr) r = 'trial';
+  }
   await cput(`role-${chat}`, r, r ? 300 : 60);
   return r || null;
 }
 
 // O'qituvchining shaxsiy menyusiga /sessiyalar qo'shiladi (boshqalar ko'rmaydi)
 async function teacherMenu(env, chat) {
-  if (await cget(`tm7-${chat}`)) return;
+  if (await cget(`tm8-${chat}`)) return;
   const cur = (await tg(env, 'getMyCommands', {})).result || [];
   const t = await teacherOf(env, chat);
   const extra = [{ command: 'davomat', description: 'Davomat: bugungi dars' }, { command: 'reja', description: 'HSK dars rejasi' },
+    { command: 'sinov', description: 'Sinov kirishi berish' }, { command: 'sinovlar', description: 'Sinovlar: uzaytirish/yopish' },
     { command: 'hisobot', description: "Yangi kelgan / ketgan o'quvchilar" },
     { command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }];
   if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' }, { command: 'arizalar', description: 'Ochiq arizalar' },
     { command: 'elon', description: "E'lon yuborish" }, { command: 'soatlar', description: 'Oylik dars soni (ustozlar)' });
-  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar', 'elon', 'soatlar'].includes(c.command)).concat(extra);
+  const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar', 'elon', 'soatlar', 'sinov', 'sinovlar'].includes(c.command)).concat(extra);
   const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
-  if (r.ok) await cput(`tm7-${chat}`, 1, 86400 * 7);
+  if (r.ok) await cput(`tm8-${chat}`, 1, 86400 * 7);
 }
 
 async function tryCode(env, chat, raw, from = {}) {
@@ -214,6 +219,7 @@ function aboutText(r, isAdmin, bot, CH) {
 
 🛡 <b>Admin uchun</b>${me(isAdmin)}
 • 🔌 /sessiyalar — barcha guruhlar, istalgan o'quvchini uzish
+• 🎟 /sinov — kurs o'quvchisi bo'lmaganga sinov kirishi (lug'at + Laoshi Zhuli + HSK Xotira), muddatni o'zingiz tanlaysiz; /sinovlar — uzaytirish yoki muddatidan oldin yopish; tugaganda sizdan so'raladi. Laoshilarga ruxsatni admin beradi
 • 📣 /elon — e'lon: hamma, darajalar (HSK 1/2/3/4+) yoki aniq guruhlarga, guruh chatlariga ham; yuborishdan oldin ko'rib chiqish
 • ⏱ /soatlar — har bir ustoz oyda nechta dars o'tgani (o'rinbosarlik ham), Excel jadvali bilan; har oyning 1-sanasida o'zi keladi
 • 📝 /arizalar — yangi arizalar: qo'ng'iroq qilindi / yangi guruh (sana) / mavjud guruhga qo'shish / rad; arizachiga javob, birinchi dars sanasi va 1 kishilik guruh havolasi avtomatik boradi
@@ -284,7 +290,12 @@ async function onMessage(env, m) {
   if (/^\/start(@\w+)?\s+ariza/.test(text)) return appStart(env, m);
   if (/^\/arizalar\b/.test(text)) return appsCmd(env, m);
   if (/^\/elon\b/.test(text)) return elonCmd(env, m);
-  if (/^\/bekor\b/.test(text)) { await cdel(elonKey(m.chat.id)); return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bekor qilindi.' }); }
+  if (/^\/bekor\b/.test(text)) { await cdel(elonKey(m.chat.id)); await cdel(trKey(m.chat.id)); return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bekor qilindi.' }); }
+  const trm = text.match(/^\/start(?:@\w+)?\s+tr_([a-z0-9]{8,20})$/);
+  if (trm) return trialOpen(env, m, trm[1]);
+  if (/^\/sinovlar\b/.test(text)) return trialCmd(env, m, true);
+  if (/^\/sinov\b/.test(text)) return trialCmd(env, m, false);
+  { const ts = await cget(trKey(m.chat.id)); if (ts && !text.startsWith('/')) return trialText(env, m, JSON.parse(ts), text); }
   { const es = await elonGet(env, m.chat.id); if (es && es.stage === 'text' && !text.startsWith('/')) return elonText(env, m, es); }
   const sm = text.match(/^\/soatlar(?:@\w+)?\s*(\S*)/);
   if (sm) return hoursCmd(env, m, sm[1]);
@@ -329,8 +340,8 @@ async function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
-    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+ariza/.test(t) || /^\/(arizalar|elon|bekor|soatlar)\b/.test(t))) return true;
-    if ((m.chat || {}).type === 'private' && !t.startsWith('/') && (await elonGet(env, m.chat.id))) return true;   // e'lon matni
+    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar)\b/.test(t))) return true;
+    if ((m.chat || {}).type === 'private' && !t.startsWith('/') && ((await elonGet(env, m.chat.id)) || (await cget(trKey(m.chat.id))))) return true;   // e'lon / sinov matni
     if ((m.chat || {}).type !== 'private') return false;
     if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
@@ -436,6 +447,7 @@ async function onCallback(env, cq) {
   if (act === 'mk') return onMkCb(env, cq, sid, extra === 'y');
   if (/^a[kvcwWeEdDR]$/.test(act)) return onAppCb(env, cq, act, sid, extra);
   if (/^e[XALGSCPYB]$/.test(act)) return onElonCb(env, cq, act, sid);
+  if (/^y[nclPpvxez]$/.test(act)) return onTrialCb(env, cq, act, sid, extra);
   if (act === 'hs') { if (!(await isAdminChat(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: 'Faqat admin uchun', show_alert: true }); await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: '⏳' }); return hoursSend(env, cq.from.id, sid); }
   if (act === 'rA' || act === 'rT') { if (!(await teacherOf(env, cq.from.id))) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: "Faqat o'qituvchilar uchun", show_alert: true }); return onReja2Cb(env, cq, act, sid, extra); }
   if (act === 'gv') {   // admin: boshqa guruhni ochish
@@ -1592,22 +1604,10 @@ async function appSet(env, t, a, status, note) {
 }
 async function appEnroll(env, t, a, gid) {
   const gs = await fbGroups(env);
-  const g = gs[gid]; if (!g) throw new Error('Guruh topilmadi');
-  const studs = await fb(env, `groupStudents/${gid}`) || {};
-  const used = new Set(Object.values(studs).map((s) => s.code));
-  let code;
-  for (let i = 0; i < 20 && !code; i++) {
-    const c = Array.from({ length: 6 }, () => CODE_ALPHA[Math.floor(Math.random() * CODE_ALPHA.length)]).join('');
-    if (used.has(c)) continue;
-    if (!(await fb(env, `codes/${await sha('code:' + c)}`))) code = c;
-  }
-  if (!code) throw new Error('Kod yaratilmadi');
-  const sid = rid(10), name = String(a.name).trim().replace(/\s+/g, ' ').slice(0, 80);
-  await fb(env, '', 'PATCH', { [`groupStudents/${gid}/${sid}`]: { name, code, addedAt: Date.now() },
-    [`roster/${gid}/${await sha(gid + ':' + code)}`]: { s: sid, n: name }, [`codes/${await sha('code:' + code)}`]: { g: gid } });
-  await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'group.students', byUid: t.fb_uid || 'telegram-bot', byName: `${t.name} (Telegram)`, byEmail: '', targetName: g.n, groupId: gid, note: `+1 (ariza #${a.id})` });
+  if (!gs[gid]) throw new Error('Guruh topilmadi');
+  const r = await addStudentFb(env, t, gid, a.name, `+1 (ariza #${a.id})`);
   await cdel('fb-groups');
-  return { code, gname: g.n };
+  return { code: r.code, gname: gs[gid].n };
 }
 
 async function onAppCb(env, cq, act, id, x) {
@@ -1858,6 +1858,197 @@ async function onElonCb(env, cq, act, x) {
   return show(await elonMenu(env, st));
 }
 
+// ---------- 🎟 Sinov (trial) kirishi: lug'at + Laoshi Zhuli «🎟 Sinov» guruhi, muddatni admin (yoki ruxsatli laoshi) belgilaydi ----------
+const TRIAL_GROUP = '🎟 Sinov';
+async function addStudentFb(env, t, gid, name, note) {
+  const gs = await fbGroups(env);
+  const studs = await fb(env, `groupStudents/${gid}`) || {};
+  const used = new Set(Object.values(studs).map((s) => s.code));
+  let code;
+  for (let i = 0; i < 20 && !code; i++) {
+    const c = Array.from({ length: 6 }, () => CODE_ALPHA[Math.floor(Math.random() * CODE_ALPHA.length)]).join('');
+    if (!used.has(c) && !(await fb(env, `codes/${await sha('code:' + c)}`))) code = c;
+  }
+  if (!code) throw new Error('Kod yaratilmadi');
+  const sid = rid(10); name = String(name).trim().replace(/\s+/g, ' ').slice(0, 80);
+  await fb(env, '', 'PATCH', { [`groupStudents/${gid}/${sid}`]: { name, code, addedAt: Date.now() },
+    [`roster/${gid}/${await sha(gid + ':' + code)}`]: { s: sid, n: name }, [`codes/${await sha('code:' + code)}`]: { g: gid } });
+  await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'group.students', byUid: t.fb_uid || 'telegram-bot', byName: `${t.name} (Telegram)`, byEmail: '', targetName: (gs[gid] || {}).n || '', groupId: gid, note });
+  return { code, sid, gname: (gs[gid] || {}).n || '' };
+}
+async function freezeFb(env, gid, sid, code, name, on, by) {
+  await fb(env, '', 'PATCH', on
+    ? { [`groupStudents/${gid}/${sid}/frozen`]: { at: Date.now(), by: by || 'telegram-bot' }, [`roster/${gid}/${await sha(gid + ':' + code)}`]: null, [`codes/${await sha('code:' + code)}`]: null }
+    : { [`groupStudents/${gid}/${sid}/frozen`]: null, [`roster/${gid}/${await sha(gid + ':' + code)}`]: { s: sid, n: name }, [`codes/${await sha('code:' + code)}`]: { g: gid } });
+}
+async function trialGroup(env, t) {
+  const gs = await fbGroups(env);
+  const ex = Object.entries(gs).find(([, g]) => g.n === TRIAL_GROUP);
+  if (ex) return ex[0];
+  const gid = rid(10);
+  await fb(env, '', 'PATCH', { [`groups/${gid}`]: { name: TRIAL_GROUP, note: "Bot orqali berilgan sinov kirishlari (@rest_osbot /sinov). Muddat tugaganda o'quvchi muzlatiladi.", ownerUid: t.fb_uid, ownerName: t.name, createdAt: Date.now() },
+    [`roster/${gid}/_owner`]: t.fb_uid });
+  await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'group.create', byUid: t.fb_uid, byName: `${t.name} (Telegram)`, byEmail: '', targetName: TRIAL_GROUP, groupId: gid });
+  await cdel('fb-groups');
+  return gid;
+}
+async function canTrial(env, chat) {
+  const t = await teacherFb(env, chat);
+  if (!t) return null;
+  if (t.role === 'admin') return t;
+  const p = (await sbq(env, `trial_teachers?teacher_id=eq.${t.id}&select=teacher_id&limit=1`) || [])[0];
+  return p ? t : null;
+}
+const trKey = (c) => `sinov-${c}`;
+const dmy = (iso) => { const d = new Date(new Date(iso).getTime() + 5 * 3600e3); return `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`; };
+const daysLeft = (iso) => Math.ceil((new Date(iso) - Date.now()) / 864e5);
+function trialCard(x, bot) {
+  const st = x.status === 'closed' ? '🔒 yopilgan' : daysLeft(x.expires_at) > 0 ? `🟢 ${daysLeft(x.expires_at)} kun qoldi` : '⏰ muddati tugagan — qaror kutilmoqda';
+  return `🎟 <b>${esc(x.name)}</b> · ${st}\n📅 ${dmy(x.created_at)} → ${dmy(x.expires_at)} (${x.days} kun)\n👤 Bergan: ${esc(x.created_by_name || '—')}\n${x.chat_id ? '✅ Botga ulangan' : `🔗 Havola: https://t.me/${bot}?start=tr_${x.token}`}${x.code ? `\n🔑 Laoshi Zhuli kodi: <code>${x.code}</code>` : ''}`;
+}
+function trialKb(x) {
+  const kb = [[3, 7, 14, 30].map((d) => ({ text: `+${d} kun`, callback_data: `rs:yx:${x.id}:${d}` })), [{ text: '✏️ Boshqa muddat', callback_data: `rs:ye:${x.id}` }]];
+  if (x.status !== 'closed') kb.push([{ text: '🔒 Hozir yopish', callback_data: `rs:yz:${x.id}` }]);
+  kb.push([{ text: '📋 Barcha sinovlar', callback_data: 'rs:yl' }]);
+  return kb;
+}
+async function trialsList(env, t) {
+  const mine = t.role === 'admin' ? '' : `created_by=eq.${t.id}&`;
+  const list = await sbq(env, `trials?${mine}or=(status.eq.active,closed_at.gt.${new Date(Date.now() - 14 * 864e5).toISOString()})&select=*&order=created_at.desc&limit=25`) || [];
+  const kb = list.map((x) => [{ text: `${x.status === 'closed' ? '🔒' : daysLeft(x.expires_at) > 0 ? '🟢' : '⏰'} ${String(x.name).slice(0, 22)} · ${x.status === 'closed' ? 'yopilgan' : daysLeft(x.expires_at) > 0 ? daysLeft(x.expires_at) + ' kun' : 'tugagan'}`, callback_data: `rs:yv:${x.id}` }]);
+  kb.push([{ text: '➕ Yangi sinov', callback_data: 'rs:yn' }]);
+  if (t.role === 'admin') kb.push([{ text: '👩‍🏫 Laoshilarga ruxsat', callback_data: 'rs:yP' }]);
+  return { text: `🎟 <b>Sinov kirishlari</b> (${list.length})\n\nSinov — lug'at, /mavzu, Laoshi Zhuli va HSK Xotira. Muddat tugaganda kirish to'xtaydi va sizdan uzaytirish yoki yopish so'raladi.`, kb };
+}
+async function trialCmd(env, m, list) {
+  const t = await canTrial(env, m.chat.id);
+  if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Sinov berish huquqi faqat admin va admin ruxsat bergan laoshilarda." });
+  if (!env.FB_SA) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Firebase kaliti yo'q." });
+  if (list) { const v = await trialsList(env, t); return tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } }); }
+  await cput(trKey(m.chat.id), JSON.stringify({ stage: 'name' }), 1800);
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: "🎟 <b>Yangi sinov kirishi</b>\n\nKimga? <b>Ism va familiyasini</b> yozing.\nBekor qilish: /bekor" });
+}
+async function trialCreate(env, chat, t, name, days) {
+  const gid = await trialGroup(env, t);
+  const s = await addStudentFb(env, t, gid, name, `+1 (sinov ${days} kun)`);
+  const token = rid(14);
+  const exp = new Date(Date.now() + days * 864e5).toISOString();
+  await sbq(env, 'trials', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ token, name, days, status: 'active', created_at: new Date().toISOString(), expires_at: exp, created_by: t.id, created_by_name: t.name, gid, sid: s.sid, code: s.code }) });
+  const x = (await sbq(env, `trials?token=eq.${token}&select=*&limit=1`) || [])[0];
+  const bot = (await botName(env)) || 'rest_osbot';
+  await tg(env, 'sendMessage', { chat_id: chat, parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+    text: `✅ <b>Sinov yaratildi</b>\n\n${trialCard(x, bot)}\n\n👇 Shu havolani ${esc(name)}ga yuboring — u bosib botga kirsa, hammasi ochiladi:\nhttps://t.me/${bot}?start=tr_${token}`, reply_markup: { inline_keyboard: trialKb(x) } });
+}
+async function trialText(env, m, st, text) {
+  const t = await canTrial(env, m.chat.id);
+  if (!t) { await cdel(trKey(m.chat.id)); return; }
+  if (st.stage === 'name') {
+    if (text.length < 2) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Ismni yozing (kamida 2 harf).' });
+    await cput(trKey(m.chat.id), JSON.stringify({ stage: 'days', name: text.slice(0, 80) }), 1800);
+    return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: `🎟 <b>${esc(text)}</b> — necha kunlik sinov?\nTugmani bosing yoki kunlar sonini yozing (1–180).`,
+      reply_markup: { inline_keyboard: [[3, 7, 14, 30].map((d) => ({ text: `${d} kun`, callback_data: `rs:yc:${d}` }))] } });
+  }
+  const n = parseInt(text, 10);
+  if (!(n >= 1 && n <= 180)) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Kunlar sonini raqam bilan yozing (1–180).' });
+  await cdel(trKey(m.chat.id));
+  if (st.stage === 'days') return trialCreate(env, m.chat.id, t, st.name, n);
+  if (st.stage === 'ext') return trialExtend(env, m.chat.id, t, st.id, n, null);
+}
+async function trialAllowed(env, t, x) { return t.role === 'admin' || x.created_by === t.id; }
+async function trialExtend(env, chat, t, id, days, cq) {
+  const x = (await sbq(env, `trials?id=eq.${+id}&select=*&limit=1`) || [])[0];
+  if (!x || !(await trialAllowed(env, t, x))) return tg(env, 'sendMessage', { chat_id: chat, text: 'Sinov topilmadi.' });
+  const base = Math.max(Date.now(), new Date(x.expires_at).getTime());
+  const exp = new Date(base + days * 864e5).toISOString();
+  if (x.status === 'closed' || new Date(x.expires_at) < new Date()) await freezeFb(env, x.gid, x.sid, x.code, x.name, false);
+  await sbq(env, `trials?id=eq.${x.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ expires_at: exp, days: x.days + days, status: 'active', asked_at: null, closed_at: null }) });
+  if (x.chat_id) { await cdel(`role-${x.chat_id}`); await tg(env, 'sendMessage', { chat_id: x.chat_id, text: `⏳ Sinov kirishingiz uzaytirildi — ${dmy(exp)} gacha. Davom eting! 加油！` }); }
+  const y = { ...x, expires_at: exp, days: x.days + days, status: 'active' };
+  const v = { text: `${trialCard(y, (await botName(env)) || 'rest_osbot')}\n\n✅ +${days} kun qo'shildi`, kb: trialKb(y) };
+  if (cq && cq.message) return tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: v.kb } });
+  return tg(env, 'sendMessage', { chat_id: chat, text: v.text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: v.kb } });
+}
+async function trialClose(env, t, x) {
+  if (x.status !== 'closed' && new Date(x.expires_at) > new Date()) await freezeFb(env, x.gid, x.sid, x.code, x.name, true, t ? t.fb_uid : null);
+  else if (x.status !== 'closed' && !x.asked_at) await freezeFb(env, x.gid, x.sid, x.code, x.name, true, t ? t.fb_uid : null);
+  await sbq(env, `trials?id=eq.${x.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ status: 'closed', closed_at: new Date().toISOString() }) });
+  if (x.chat_id) { await cdel(`role-${x.chat_id}`); await tg(env, 'sendMessage', { chat_id: x.chat_id, text: `🎟 Sinov kirishingiz yakunlandi. Qatnashganingiz uchun rahmat!\n\nKursga yozilish: ${LZ}ariza/` }); }
+}
+async function trialOpen(env, m, token) {
+  const x = (await sbq(env, `trials?token=eq.${encodeURIComponent(token)}&select=*&limit=1`) || [])[0];
+  if (!x || x.status === 'closed') return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu sinov havolasi eskirgan yoki yopilgan." });
+  if (x.chat_id && +x.chat_id !== +m.chat.id) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu havola boshqa Telegram akkauntda allaqachon ishlatilgan." });
+  if (new Date(x.expires_at) < new Date()) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Sinov muddati tugagan. Uzaytirish uchun sizga havola bergan ustozga murojaat qiling." });
+  if (!x.chat_id) await sbq(env, `trials?id=eq.${x.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ chat_id: m.chat.id }) });
+  await cdel(`role-${m.chat.id}`);
+  const bot = (await botName(env)) || 'rest_osbot';
+  await tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+    text: `🎟 <b>Xush kelibsiz, ${esc(x.name)}!</b>\nSinov kirishi ${dmy(x.expires_at)} gacha ochiq.\n
+📖 <b>Lug'at</b> — shu botga xitoycha so'z yoki gap yozing (masalan 你好), istalgan chatda: <code>@${bot} 你好</code>
+🗂 /mavzu — kanal postlari mavzu bo'yicha
+📚 <b>Laoshi Zhuli</b> (testlar): ${LZ}laoshi/?portal=${x.gid}
+🎮 <b>HSK Xotira</b> (so'z o'yinlari): ${LZ}hsk-xotira/
+🔑 Ikkalasiga kirish kodi: <code>${x.code}</code>
+📢 Kanal: @${env.CHANNEL || 'xiaogou_hsk'}
+
+Kodni hech kimga bermang. Yoqsa — kursga yoziling: ${LZ}ariza/` });
+  if (x.created_by) {
+    const l = (await sbq(env, `tg_links?teacher_id=eq.${x.created_by}&chat_id=not.is.null&select=chat_id&limit=1`) || [])[0];
+    if (l) await tg(env, 'sendMessage', { chat_id: l.chat_id, text: `✅ ${x.name} sinov kirishini ochdi (${dmy(x.expires_at)} gacha).` });
+  }
+}
+// Cron: muddati tugaganlar → kirish to'xtaydi (muzlatiladi), bergan laoshi va adminlardan qaror so'raladi
+async function trialWatch(env) {
+  const due = await sbq(env, `trials?status=eq.active&asked_at=is.null&expires_at=lt.${new Date().toISOString()}&select=*&limit=10`) || [];
+  if (!due.length) return;
+  const admins = await adminChats(env);
+  const bot = (await botName(env)) || 'rest_osbot';
+  for (const x of due) {
+    await sbq(env, `trials?id=eq.${x.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ asked_at: new Date().toISOString() }) });
+    try { await freezeFb(env, x.gid, x.sid, x.code, x.name, true); } catch (e) { console.log(`trial freeze: ${e.message}`); }
+    if (x.chat_id) await cdel(`role-${x.chat_id}`);
+    const to = new Set(admins);
+    if (x.created_by) { const l = (await sbq(env, `tg_links?teacher_id=eq.${x.created_by}&chat_id=not.is.null&select=chat_id&limit=1`) || [])[0]; if (l) to.add(l.chat_id); }
+    for (const c of to) await tg(env, 'sendMessage', { chat_id: c, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, text: `⏰ <b>Sinov muddati tugadi</b> — kirish vaqtincha to'xtatildi\n\n${trialCard({ ...x, asked_at: 1 }, bot)}\n\nUzaytiramizmi yoki yopamizmi?`, reply_markup: { inline_keyboard: trialKb(x) } });
+  }
+}
+async function onTrialCb(env, cq, act, a1, a2) {
+  const ans = (text, alert = false) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(text ? { text, show_alert: alert } : {}) });
+  const t = await canTrial(env, cq.from.id);
+  if (!t) return ans("Ruxsat yo'q", true);
+  const show = (v) => cq.message && tg(env, 'editMessageText', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, text: v.text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: { inline_keyboard: v.kb } });
+  const bot = (await botName(env)) || 'rest_osbot';
+  try {
+    if (act === 'yn') { await ans(); await cput(trKey(cq.from.id), JSON.stringify({ stage: 'name' }), 1800); return tg(env, 'sendMessage', { chat_id: cq.from.id, parse_mode: 'HTML', text: '🎟 Kimga? <b>Ism va familiyasini</b> yozing. Bekor: /bekor' }); }
+    if (act === 'yc') {
+      const st = JSON.parse((await cget(trKey(cq.from.id))) || 'null');
+      if (!st || !st.name) return ans('Eskirgan — /sinov ni qaytadan bosing', true);
+      await cdel(trKey(cq.from.id)); await ans('⏳ Yaratilmoqda…');
+      return trialCreate(env, cq.from.id, t, st.name, +a1);
+    }
+    if (act === 'yl') { await ans(); return show(await trialsList(env, t)); }
+    if (act === 'yP' || act === 'yp') {
+      if (t.role !== 'admin') return ans('Faqat admin uchun', true);
+      if (act === 'yp') {
+        const ex = (await sbq(env, `trial_teachers?teacher_id=eq.${a1}&select=teacher_id`) || []).length;
+        if (ex) await sbq(env, `trial_teachers?teacher_id=eq.${a1}`, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+        else await sbq(env, 'trial_teachers', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ teacher_id: a1, granted_by: t.name }) });
+      }
+      const ts = await sbq(env, 'teachers?role=neq.admin&select=id,name&order=name') || [];
+      const ok = new Set(((await sbq(env, 'trial_teachers?select=teacher_id')) || []).map((x) => x.teacher_id));
+      await ans(act === 'yp' ? '✅ Saqlandi' : '');
+      return show({ text: "👩‍🏫 <b>Sinov berish huquqi</b>\n\nBelgilangan laoshilar /sinov orqali o'zi sinov bera oladi, muddatni tanlaydi, uzaytiradi va yopadi (faqat o'zi berganlarini).",
+        kb: ts.map((x) => [{ text: `${ok.has(x.id) ? '✅' : '▫️'} ${String(x.name).slice(0, 30)}`, callback_data: `rs:yp:${x.id}` }]).concat([[{ text: '⬅️ Sinovlar', callback_data: 'rs:yl' }]]) });
+    }
+    const x = (await sbq(env, `trials?id=eq.${+a1}&select=*&limit=1`) || [])[0];
+    if (!x || !(await trialAllowed(env, t, x))) return ans('Sinov topilmadi', true);
+    if (act === 'yv') { await ans(); return show({ text: trialCard(x, bot), kb: trialKb(x) }); }
+    if (act === 'yx') { await ans(`+${a2} kun`); return trialExtend(env, cq.from.id, t, x.id, +a2, cq); }
+    if (act === 'ye') { await ans(); await cput(trKey(cq.from.id), JSON.stringify({ stage: 'ext', id: x.id }), 1800); return tg(env, 'sendMessage', { chat_id: cq.from.id, text: `${x.name}: necha kun qo'shamiz? Raqam yozing (1–180).` }); }
+    if (act === 'yz') { await trialClose(env, t, x); await ans('🔒 Yopildi'); return show({ text: trialCard({ ...x, status: 'closed' }, bot) + '\n\n🔒 Yopildi: kirish to\'xtatildi, Laoshi Zhuli\'da muzlatildi.', kb: [[{ text: '♻️ Qayta ochish (+7 kun)', callback_data: `rs:yx:${x.id}:7` }], [{ text: '📋 Barcha sinovlar', callback_data: 'rs:yl' }]] }); }
+  } catch (e) { console.log(`trial: ${e.message}`); return ans('Xato: ' + e.message.slice(0, 150), true); }
+}
+
 let NAME = null;
 async function botName(env) {
   if (NAME) return NAME;
@@ -1882,6 +2073,7 @@ export default {
       return;
     }
     try { await appWatch(env); } catch (e) { console.log(`appWatch: ${e.message}`); }
+    try { await trialWatch(env); } catch (e) { console.log(`trialWatch: ${e.message}`); }
     try { await lockWatch(env); } catch (e) { console.log(`lockWatch: ${e.message}`); }
   },
   async fetch(request, env) {

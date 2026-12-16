@@ -19,7 +19,7 @@ import uuid
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Botlar: doggy (BotPapa — admin boshqaruvi) va rest (@rest_osbot — lug'at, inline)
 BOTS = {
-    "doggy": {"name": "doggy-bot", "script": "bot.js", "token_env": "TELEGRAM_BOT_TOKEN", "cron": "0 16 * * *",
+    "doggy": {"name": "doggy-bot", "script": "bot.js", "token_env": "TELEGRAM_BOT_TOKEN", "cron": ["0 16 * * *", "28 2 * * *"],
               "updates": ["message", "callback_query", "chat_member"], "needs_github": True},
     "rest": {"name": "rest-osbot", "script": "rest.js", "token_env": "REST_BOT_TOKEN", "cron": "* * * * *",
              "updates": ["message", "inline_query", "callback_query", "poll_answer"], "needs_github": False},
@@ -225,8 +225,9 @@ def main():
 
     # 2) 21:00 Toshkent = 16:00 UTC
     if cfg_b["cron"]:
-        cf("PUT", f"/accounts/{acc}/workers/scripts/{NAME}/schedules", tok, payload=[{"cron": cfg_b["cron"]}])
-        print(f"✅ Cron: {cfg_b['cron']}")
+        crons = cfg_b["cron"] if isinstance(cfg_b["cron"], list) else [cfg_b["cron"]]
+        cf("PUT", f"/accounts/{acc}/workers/scripts/{NAME}/schedules", tok, payload=[{"cron": c} for c in crons])
+        print(f"✅ Cron: {', '.join(crons)}")
 
     # 3) workers.dev manzil
     cf("POST", f"/accounts/{acc}/workers/scripts/{NAME}/subdomain", tok, payload={"enabled": True, "previews_enabled": False})

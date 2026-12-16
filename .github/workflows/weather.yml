@@ -3,11 +3,15 @@ name: Ob-havo (Doggy)
 on:
   # Har kuni 07:28 (Toshkent) — 13 ta shahar, bugun va ertaga. Ma'lumot: Open-Meteo.com (bepul, kalitsiz).
   # GitHub jadvalni ba'zan kechiktiradi yoki o'tkazib yuboradi — shuning uchun zaxira vaqtlar bor;
-  # bugun post allaqachon chiqqan bo'lsa, zaxira ishga tushirish hech narsa qilmaydi.
+  # bugun post allaqachon chiqqan (yoki undan oldingi ishga tushirish ketayotgan) bo'lsa, keyingisi hech narsa qilmaydi.
   schedule:
     - cron: '28 2 * * *'    # 07:28
     - cron: '7 3 * * *'     # 08:07 zaxira
     - cron: '41 3 * * *'    # 08:41 zaxira
+  # Asosiy ishga tushirish: doggy-bot (Cloudflare cron 07:28) shu faylni commit qiladi.
+  push:
+    branches: [main]
+    paths: ['triggers/weather.txt']
   workflow_dispatch:
     inputs:
       mode:
@@ -18,7 +22,7 @@ on:
 
 permissions:
   contents: read
-  actions: read
+  actions: write   # o'zini bekor qilishi uchun (keraksiz ishga tushirish «success» bo'lib sanalmasin)
 
 env:
   # ▶️ Har tong kanalga chiqadi. To'xtatish: botga /obhavo_pauza, yoqish: /obhavo_davom.
@@ -32,15 +36,20 @@ jobs:
     steps:
       - name: Bugun chiqqanmi? (zaxira jadval uchun)
         id: chk
-        if: github.event_name == 'schedule'
+        if: github.event_name != 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          since=$(TZ=Asia/Tashkent date -d 'today 00:00' -u +%Y-%m-%dT%H:%M:%SZ)
+          since=$(date -u -d "$(TZ=Asia/Tashkent date +%F) 00:00 +0500" +%Y-%m-%dT%H:%M:%SZ)   # Toshkent bo'yicha bugun
           n=$(gh api "repos/${{ github.repository }}/actions/workflows/weather.yml/runs?created=>=$since&per_page=50" \
-            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.conclusion == \"success\" or .status == \"in_progress\" or .status == \"queued\")] | length")
+            --jq "[.workflow_runs[] | select(.id < ${{ github.run_id }}) | select(.conclusion == \"success\" or .status == \"in_progress\" or .status == \"queued\")] | length")
           echo "bugungi boshqa ishga tushirishlar: $n"
-          if [ "$n" != "0" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "$n" != "0" ]; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+            # «success» bo'lib qolsa, keyingi ishga tushirishlar uni «chiqqan post» deb sanaydi — shuning uchun bekor qilamiz
+            gh run cancel ${{ github.run_id }} -R ${{ github.repository }} || true
+            sleep 20
+          fi
       - uses: actions/checkout@v4
         if: steps.chk.outputs.skip != '1'
       - name: Shriftlar va Pillow

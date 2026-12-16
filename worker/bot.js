@@ -232,6 +232,22 @@ export default {
 
   // 21:00 (Toshkent) — ertangi ro'yxat adminlarga
   async scheduled(event, env, ctx) {
+    // 07:28 (Toshkent) — ob-havo workflow'ini ishga tushirish: triggers/weather.txt commit qilinadi (push → weather.yml).
+    // GitHub'ning o'z jadvali ba'zan soatlab kechikadi yoki o'tkazib yuboriladi; Cloudflare cron esa aniq.
+    if (event.cron === '28 2 * * *') {
+      ctx.waitUntil((async () => {
+        const path = 'triggers/weather.txt';
+        const cur = await gh(env, `${path}?ref=main`);
+        const sha = cur.ok ? (await cur.json()).sha : undefined;
+        const stamp = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 16).replace('T', ' ');
+        const r = await gh(env, path, { method: 'PUT', body: JSON.stringify({ message: `ob-havo: kunlik ishga tushirish ${stamp}`, content: b64encode(`${stamp} (Toshkent)\n`), branch: 'main', ...(sha ? { sha } : {}) }) });
+        if (!r.ok) {
+          console.log(`weather kick: ${r.status} ${await r.text()}`);
+          for (const a of await admins(env)) await send(env, a, `⚠️ Ob-havo postini ishga tushirib bo'lmadi (GitHub ${r.status}).`);
+        }
+      })());
+      return;
+    }
     ctx.waitUntil((async () => {
       const [adm, { data: state }, { data: up }] = await Promise.all([
         admins(env), readJSON(env, STATE_PATH, {}), readJSON(env, 'data/upcoming.json', {})]);

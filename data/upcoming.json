@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:11:34+05:00",
+  "generated_at": "2026-12-17T03:44:15+05:00",
   "days": {
     "2026-12-17": [
       {
@@ -113,6 +113,63 @@
         "id": "hsk3-547",
         "time": "19:00",
         "label": "🎯 HSK so'zlari — 草"
+      }
+    ],
+    "2026-12-19": [
+      {
+        "id": "hsk1-117",
+        "time": "09:00",
+        "label": "🎯 HSK so'zlari — 卖"
+      },
+      {
+        "id": "hsk2-410",
+        "time": "10:00",
+        "label": "🎯 HSK so'zlari — 男孩儿"
+      },
+      {
+        "id": "hsk3-548",
+        "time": "11:00",
+        "label": "🎯 HSK so'zlari — 草地"
+      },
+      {
+        "id": "hsk4-1010",
+        "time": "12:00",
+        "label": "🎯 HSK so'zlari — 办公"
+      },
+      {
+        "id": "hsk1-118",
+        "time": "13:00",
+        "label": "🎯 HSK so'zlari — 忙"
+      },
+      {
+        "id": "hsk2-411",
+        "time": "14:00",
+        "label": "🎯 HSK so'zlari — 鸟"
+      },
+      {
+        "id": "hsk3-549",
+        "time": "15:00",
+        "label": "🎯 HSK so'zlari — 层"
+      },
+      {
+        "id": "dlg-h1-02-2",
+        "time": "16:00",
+        "label": "💬 Kunlik dialog — 我叫李文"
+      },
+      {
+        "id": "hsk1-119",
+        "time": "17:00",
+        "label": "🎯 HSK so'zlari — 猫"
+      },
+      {
+        "id": "hsk2-412",
+        "time": "18:00",
+        "label": "🎯 HSK so'zlari — 女孩儿"
+      },
+      {
+        "id": "hsk3-550",
+        "time": "19:00",
+        "label": "🎯 HSK so'zlari — 查"
       }
     ]
   },

@@ -1,27 +1,7 @@
 {
-  "generated_at": "2026-12-16T03:55:18+05:00",
+  "generated_at": "2026-12-16T12:25:57+05:00",
   "days": {
     "2026-12-16": [
-      {
-        "id": "hsk1-108",
-        "time": "09:00",
-        "label": "🎯 HSK so'zlari — 了"
-      },
-      {
-        "id": "hsk2-401",
-        "time": "10:00",
-        "label": "🎯 HSK so'zlari — 门口"
-      },
-      {
-        "id": "hsk3-539",
-        "time": "11:00",
-        "label": "🎯 HSK so'zlari — 不见"
-      },
-      {
-        "id": "hsk4-1007",
-        "time": "12:00",
-        "label": "🎯 HSK so'zlari — 按时"
-      },
       {
         "id": "hsk1-109",
         "time": "13:00",

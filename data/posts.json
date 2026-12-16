@@ -58661,7 +58661,7 @@
         "HSK4"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk4-1793.jpg",
       "scheduled_at": "2027-07-25T14:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-09T11:52:18+05:00",
@@ -60709,7 +60709,7 @@
         "HSK4"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk4-1857.jpg",
       "scheduled_at": "2027-08-10T14:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-09T11:52:18+05:00",
@@ -64965,7 +64965,7 @@
         "HSK4"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk4-1990.jpg",
       "scheduled_at": "2027-09-12T18:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-09T11:52:18+05:00",
@@ -64997,7 +64997,7 @@
         "HSK4"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk4-1991.jpg",
       "scheduled_at": "2027-09-13T10:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-09T11:52:18+05:00",

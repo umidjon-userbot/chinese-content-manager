@@ -39,6 +39,27 @@ jobs:
         continue-on-error: true
         run: pipx install edge-tts >/dev/null 2>&1 || pip install --user edge-tts >/dev/null 2>&1; echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
+      # ubuntu-latest'da ffmpeg endi oldindan o'rnatilmagan — dialog audiosi (OGG) uchun kerak.
+      # Statik ffmpeg bir marta yuklanib keshda saqlanadi (har 15 daqiqada apt o'rnatmaslik uchun).
+      - name: ffmpeg (kesh)
+        id: ffc
+        uses: actions/cache@v4
+        with:
+          path: ~/ffmpeg-bin
+          key: ffmpeg-static-amd64-v1
+      - name: ffmpeg o'rnatish
+        continue-on-error: true
+        run: |
+          if command -v ffmpeg >/dev/null; then echo "ffmpeg bor"; exit 0; fi
+          if [ ! -x ~/ffmpeg-bin/ffmpeg ]; then
+            mkdir -p ~/ffmpeg-bin /tmp/ff
+            curl -sSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C /tmp/ff --strip-components=1 \
+              && cp /tmp/ff/ffmpeg /tmp/ff/ffprobe ~/ffmpeg-bin/ \
+              || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          fi
+          [ -x ~/ffmpeg-bin/ffmpeg ] && echo "$HOME/ffmpeg-bin" >> "$GITHUB_PATH"
+          (command -v ffmpeg || ls ~/ffmpeg-bin) && echo ok
+
       - name: Postlarni yuborish
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

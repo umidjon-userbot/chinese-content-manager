@@ -474,7 +474,7 @@ async function groupView(env, t, code) {
 async function sessions(env, m) {
   const t = await teacherOf(env, m.chat.id);
   if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Bu buyruq faqat HSK Xotira o'qituvchilari uchun." });
-  const gs = await sbq(env, `groups?teacher_id=eq.${t.id}&select=code,name&order=name`) || [];
+  const gs = await liveSb(env, await sbq(env, `groups?teacher_id=eq.${t.id}&select=code,name,zhuli_gid&order=name`) || []);
   if (!gs.length) await tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Sizga biriktirilgan guruh topilmadi." });
   for (const g of gs) await sendGroup(env, t, m.chat.id, g.code);
   if (t.role === 'admin') await sendOtherGroups(env, t, m.chat.id);
@@ -487,7 +487,7 @@ async function sendGroup(env, t, chat, code) {
 
 // Admin: boshqa laoshilarning guruhlari — alohida tugmalar bilan (bosilganda ochiladi)
 async function sendOtherGroups(env, t, chat) {
-  const gs = await sbq(env, `groups?teacher_id=neq.${t.id}&select=code,name,teacher_id&order=name`) || [];
+  const gs = await liveSb(env, await sbq(env, `groups?teacher_id=neq.${t.id}&select=code,name,teacher_id,zhuli_gid&order=name`) || []);
   if (!gs.length) return;
   const ts = await sbq(env, 'teachers?select=id,name') || [];
   const tn = Object.fromEntries(ts.map((x) => [x.id, x.name]));
@@ -732,6 +732,12 @@ async function fbGroups(env) {
   for (const [gid, g] of Object.entries(all)) if (!g.archived) out[gid] = { n: String(g.name || gid).slice(0, 40), o: g.ownerUid || '', m: Object.keys(g.members || {}) };
   await cput('fb-groups', JSON.stringify(out), 300);
   return out;
+}
+// HSK Xotira (Supabase) guruhlari ichidan Laoshi Zhuli'da arxivlanganlarini olib tashlash (arxivdan chiqarilsa — yana ko'rinadi)
+async function liveSb(env, gs) {
+  if (!env.FB_SA || !gs || !gs.length) return gs || [];
+  const fg = await fbGroups(env).catch(() => null);
+  return fg ? gs.filter((g) => !g.zhuli_gid || fg[g.zhuli_gid]) : gs;
 }
 
 // Laoshining menyusi: avval unga biriktirilgan guruhlar (har birida ochiq testlar soni),
@@ -1838,7 +1844,7 @@ async function elonGet(env, c) { const s = await cget(elonKey(c)); return s ? JS
 async function elonPut(env, c, st) { await cput(elonKey(c), JSON.stringify(st), 3600); }
 
 async function elonRecipients(env, st) {
-  const gs = await sbq(env, 'groups?select=code,name,level') || [];
+  const gs = await liveSb(env, await sbq(env, 'groups?select=code,name,level,zhuli_gid') || []);
   let codes = gs.map((g) => g.code);
   if (!st.all) codes = gs.filter((g) => st.groups.includes(g.code) || st.levels.includes(String(Math.min(g.level || 0, 4)))).map((g) => g.code);
   if (!codes.length) return { students: [], chats: [] };
@@ -1854,7 +1860,7 @@ async function elonRecipients(env, st) {
 }
 
 async function elonMenu(env, st) {
-  const gs = await sbq(env, 'groups?select=code,name,level&order=name') || [];
+  const gs = await liveSb(env, await sbq(env, 'groups?select=code,name,level,zhuli_gid&order=name') || []);
   const on = (b) => (b ? '✅ ' : '▫️ ');
   const kb = [[{ text: on(st.all) + 'Hamma guruhlar', callback_data: 'rs:eA' }],
     ['1', '2', '3', '4'].map((l) => ({ text: on(st.levels.includes(l)) + `HSK ${l}${l === '4' ? '+' : ''}`, callback_data: `rs:eL:${l}` }))];

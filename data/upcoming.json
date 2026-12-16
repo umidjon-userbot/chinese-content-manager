@@ -1,48 +1,6 @@
 {
-  "generated_at": "2026-12-16T12:25:57+05:00",
+  "generated_at": "2026-12-16T19:11:34+05:00",
   "days": {
-    "2026-12-16": [
-      {
-        "id": "hsk1-109",
-        "time": "13:00",
-        "label": "🎯 HSK so'zlari — 冷"
-      },
-      {
-        "id": "hsk2-402",
-        "time": "14:00",
-        "label": "🎯 HSK so'zlari — 门票"
-      },
-      {
-        "id": "hsk3-540",
-        "time": "15:00",
-        "label": "🎯 HSK so'zlari — 不用"
-      },
-      {
-        "id": "dlg-h1-01-2",
-        "time": "16:00",
-        "label": "💬 Kunlik dialog — AI小语，你好！"
-      },
-      {
-        "id": "farq-01",
-        "time": "16:30",
-        "label": "🤔 Farqi nima? — 会 · 能 · 可以"
-      },
-      {
-        "id": "hsk1-110",
-        "time": "17:00",
-        "label": "🎯 HSK so'zlari — 里"
-      },
-      {
-        "id": "hsk2-403",
-        "time": "18:00",
-        "label": "🎯 HSK so'zlari — 面"
-      },
-      {
-        "id": "hsk3-541",
-        "time": "19:00",
-        "label": "🎯 HSK so'zlari — 不同"
-      }
-    ],
     "2026-12-17": [
       {
         "id": "hsk1-111",
@@ -163,67 +121,67 @@
       "name": "🔤 Ieroglif kaliti",
       "left": 8,
       "last": "30.03.2027",
-      "days": 104
+      "days": 103
     },
     {
       "name": "💬 Kunlik dialog",
-      "left": 142,
+      "left": 141,
       "last": "06.05.2027",
-      "days": 141
+      "days": 140
     },
     {
       "name": "↔️ Antonim va sinonim",
       "left": 8,
       "last": "05.04.2027",
-      "days": 110
+      "days": 109
     },
     {
       "name": "🤔 Farqi nima?",
-      "left": 30,
+      "left": 29,
       "last": "28.03.2027",
-      "days": 102
+      "days": 101
     },
     {
       "name": "🐶 Doggy komiksi",
       "left": 8,
       "last": "20.03.2027",
-      "days": 94
+      "days": 93
     },
     {
       "name": "📏 O'lchov so'zlari",
       "left": 8,
       "last": "02.04.2027",
-      "days": 107
+      "days": 106
     },
     {
       "name": "🧠 Ieroglif hikoyasi",
       "left": 8,
       "last": "08.04.2027",
-      "days": 113
+      "days": 112
     },
     {
       "name": "🎧 Ohang mashqi",
       "left": 8,
       "last": "01.04.2027",
-      "days": 106
+      "days": 105
     },
     {
       "name": "📜 Tarix",
       "left": 10,
       "last": "24.04.2027",
-      "days": 129
+      "days": 128
     },
     {
       "name": "❌ O'zbeklar ko'p qiladigan xato",
       "left": 10,
       "last": "26.02.2027",
-      "days": 72
+      "days": 71
     },
     {
       "name": "🀄 Bir ieroglif, ko'p so'z",
       "left": 8,
       "last": "06.04.2027",
-      "days": 111
+      "days": 110
     }
   ]
 }

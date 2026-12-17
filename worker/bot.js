@@ -234,6 +234,17 @@ export default {
   async scheduled(event, env, ctx) {
     // 07:28 (Toshkent) — ob-havo workflow'ini ishga tushirish: triggers/weather.txt commit qilinadi (push → weather.yml).
     // GitHub'ning o'z jadvali ba'zan soatlab kechikadi yoki o'tkazib yuboriladi; Cloudflare cron esa aniq.
+    // 🚨 Har soatda: @rest_osbot (nosozlik signalini yuboruvchi) tirikmi? U o'chsa — kanal boti orqali adminlarga xabar
+    if (event.cron === '17 * * * *') {
+      ctx.waitUntil((async () => {
+        const ping = async () => { try { const r = await fetch('https://rest-osbot.narzullayevumidjon976.workers.dev/health'); return r.ok; } catch (e) { return false; } };
+        if (await ping()) return;
+        await new Promise((r) => setTimeout(r, 20000));
+        if (await ping()) return;
+        for (const a of await admins(env)) await send(env, a, "🚨 Nosozlik: @rest_osbot javob bermayapti (Cloudflare Worker). Lug'at, davomat va boshqa signallar ishlamasligi mumkin.");
+      })());
+      return;
+    }
     if (event.cron === '28 2 * * *') {
       ctx.waitUntil((async () => {
         const path = 'triggers/weather.txt';

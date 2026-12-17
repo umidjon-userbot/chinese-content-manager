@@ -418,12 +418,12 @@ async function forwardSecret(env) {
 async function forward(env, raw) {
   try {
     const r = await fetch(env.FORWARD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': await forwardSecret(env) }, body: raw });
-    if (!r.ok) console.log(`uzatish: HTTP ${r.status}`);
+    if (!r.ok) { console.log(`uzatish: HTTP ${r.status}`); if (r.status >= 500) await cput('fwd-fail', +(await cget('fwd-fail') || 0) + 1, 1800); }
     // Eski xizmat javobni webhook javobi orqali qaytarsa (method:...), uni Telegram'ga o'tkazamiz
     const body = await r.text();
     const ct = r.headers.get('Content-Type') || '';
     if (r.ok && ct.includes('json') && body.includes('"method"')) return new Response(body, { headers: { 'Content-Type': 'application/json' } });
-  } catch (e) { console.log(`uzatish xatosi: ${e.message}`); }
+  } catch (e) { console.log(`uzatish xatosi: ${e.message}`); await cput('fwd-fail', +(await cget('fwd-fail') || 0) + 1, 1800); }
   return new Response('ok');
 }
 
@@ -2115,6 +2115,88 @@ async function onTrialCb(env, cq, act, a1, a2) {
   } catch (e) { console.log(`trial: ${e.message}`); return ans('Xato: ' + e.message.slice(0, 150), true); }
 }
 
+// ---------- 🚨 Nosozlik signali: har 10 daqiqada tekshiruv, muammo 2 marta ketma-ket ko'rinsa — adminga; tuzalsa — «tiklandi» ----------
+const GH_REPO = 'umidjon-userbot/chinese-content-manager';
+const WATCH_SITES = [['Laoshi Zhuli sayti', 'https://darsliklar.github.io/laoshi-zhuli/'], ['HSK Xotira sayti', 'https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/'],
+  ['Kanal sayti (kontent menejer)', 'https://umidjon-userbot.github.io/chinese-content-manager/']];
+async function healthProblems(env) {
+  const P = {};   // kalit → izoh
+  // 1) HSK Xotira avtomatikasi (Supabase cron, xabarlar navbati)
+  if (env.HSKX_SERVICE_KEY) {
+    try {
+      const h = await sbq(env, 'rpc/sys_health', { method: 'POST', body: '{}' });
+      if (!h) P['sb'] = "HSK Xotira bazasi (Supabase) javob bermayapti";
+      else {
+        for (const f of h.cron_fail || []) P[`cron:${f.jobname}`] = `Avtomatik vazifa «${f.jobname}» xato bilan tugadi (${f.n} marta)${f.msg ? ': ' + String(f.msg).slice(0, 120) : ''}`;
+        for (const j of h.cron_stuck || []) P[`stuck:${j}`] = `Avtomatik vazifa «${j}» 20 daqiqadan beri tugamayapti`;
+        if (h.cron_last && Date.now() - new Date(h.cron_last) > 25 * 60e3) P['cronstop'] = "HSK Xotira avtomatik vazifalari to'xtab qolgan (25+ daqiqa)";
+        if (h.queue_old > 0) P['queue'] = `${h.queue_old} ta xabar 40 daqiqadan beri yuborilmay turibdi (eslatmalar, xulosalar)`;
+      }
+    } catch (e) { P['sb'] = `HSK Xotira bazasi: ${String(e.message).slice(0, 100)}`; }
+  }
+  // 2) Saytlar
+  await Promise.all(WATCH_SITES.map(async ([n, u]) => {
+    try { const r = await fetch(u, { method: 'GET', cf: { cacheTtl: 0 } }); if (r.status >= 400) P[`site:${u}`] = `${n} ochilmayapti (HTTP ${r.status})`; }
+    catch (e) { P[`site:${u}`] = `${n} ochilmayapti`; }
+  }));
+  // 3) Telegram botlar (webhook xatolari)
+  for (const [n, tok] of [['@rest_osbot', env.TELEGRAM_BOT_TOKEN], ['Kanal boti (BotPapa)', env.DOGGY_BOT_TOKEN]]) {
+    if (!tok) continue;
+    try {
+      const w = ((await (await fetch(`https://api.telegram.org/bot${tok}/getWebhookInfo`)).json()) || {}).result || {};
+      if (!w.url) P[`tg:${n}`] = `${n}: webhook o'rnatilmagan — bot xabarlarni olmayapti`;
+      else if (w.last_error_date && Date.now() / 1000 - w.last_error_date < 15 * 60 && (w.pending_update_count || 0) > 3)
+        P[`tg:${n}`] = `${n}: xabarlar yetib bormayapti (${w.pending_update_count} ta kutmoqda) — ${String(w.last_error_message || '').slice(0, 80)}`;
+    } catch (e) { /* Telegram'ning o'zi bir lahza javob bermasa — e'tiborsiz */ }
+  }
+  // 4) GitHub workflow'lar (kanal postlari, ob-havo)
+  if (env.GH_TOKEN) {
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/actions/runs?per_page=40`, { headers: { Authorization: `Bearer ${env.GH_TOKEN}`, 'User-Agent': 'rest-osbot', Accept: 'application/vnd.github+json' } });
+      if (r.ok) {
+        const runs = ((await r.json()).workflow_runs || []).filter((x) => x.status === 'completed');
+        const byName = {};
+        for (const x of runs) (byName[x.name] = byName[x.name] || []).push(x);
+        for (const [n, xs] of Object.entries(byName)) {
+          const last = xs.slice(0, 2);
+          if (last.length === 2 && last.every((x) => x.conclusion === 'failure') && Date.now() - new Date(last[0].created_at) < 6 * 3600e3)
+            P[`gh:${n}`] = `GitHub: «${n}» oxirgi 2 marta xato bilan tugadi`;
+        }
+        const t = new Date(Date.now() + 5 * 3600e3), hm = t.getUTCHours() * 60 + t.getUTCMinutes();
+        if (hm >= 8 * 60 + 50 && hm < 12 * 60) {
+          const since = Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - 5 * 3600e3;
+          const ok = runs.some((x) => /Ob-havo/i.test(x.name) && x.conclusion === 'success' && new Date(x.created_at) >= since);
+          if (!ok) P['weather'] = "Bugungi ob-havo posti hali chiqmagan";
+        }
+      }
+    } catch (e) { /* GitHub API vaqtincha javob bermasa — e'tiborsiz */ }
+  }
+  // 5) HSK Xotira botiga uzatish xatolari
+  const ff = +(await cget('fwd-fail') || 0);
+  if (ff >= 5) P['fwd'] = `HSK Xotira boti (eslatmalar, /join) javob bermayapti — ${ff} ta xabar uzatilmadi`;
+  return P;
+}
+async function healthWatch(env) {
+  const P = await healthProblems(env);
+  const last = ((await sbq(env, 'dict_events?kind=eq.health&select=info&order=id.desc&limit=1')) || [])[0];
+  let st = { seen: [], alerted: [] };
+  try { if (last) st = JSON.parse(last.info); } catch (e) { /* bo'sh holat */ }
+  const keys = Object.keys(P), seen = new Set(st.seen || []), alerted = new Set(st.alerted || []);
+  const fresh = keys.filter((k) => seen.has(k) && !alerted.has(k));           // 2-marta ketma-ket — haqiqiy muammo
+  const fixed = [...alerted].filter((k) => !P[k]);
+  const nowAlerted = keys.filter((k) => alerted.has(k) || fresh.includes(k));
+  if (fresh.length || fixed.length) {
+    const lines = [];
+    if (fresh.length) lines.push('🚨 <b>Nosozlik</b>\n\n' + fresh.map((k) => '• ' + esc(P[k])).join('\n'));
+    if (fixed.length) lines.push('✅ <b>Tiklandi</b> — endi ishlayapti:\n\n' + fixed.map((k) => '• ' + esc(st.text && st.text[k] ? st.text[k] : k)).join('\n'));
+    for (const c of await adminChats(env)) await tg(env, 'sendMessage', { chat_id: c, parse_mode: 'HTML', text: lines.join('\n\n') });
+  }
+  const next = { seen: keys, alerted: nowAlerted, text: Object.fromEntries(nowAlerted.map((k) => [k, P[k]])) };
+  if (JSON.stringify(next.seen) !== JSON.stringify(st.seen) || JSON.stringify(next.alerted) !== JSON.stringify(st.alerted || []))
+    await logEv(env, { kind: 'health', info: JSON.stringify(next) });
+  if (+(await cget('fwd-fail') || 0)) await cdel('fwd-fail');
+}
+
 let NAME = null;
 async function botName(env) {
   if (NAME) return NAME;
@@ -2138,12 +2220,14 @@ export default {
       try { await weeklyReport(env); } catch (e) { console.log(`weeklyReport: ${e.message}`); }
       return;
     }
+    if (now.getUTCMinutes() % 10 === 3) { try { await healthWatch(env); } catch (e) { console.log(`healthWatch: ${e.message}`); } return; }
     try { await appWatch(env); } catch (e) { console.log(`appWatch: ${e.message}`); }
     try { await trialWatch(env); } catch (e) { console.log(`trialWatch: ${e.message}`); }
     try { await lockWatch(env); } catch (e) { console.log(`lockWatch: ${e.message}`); }
   },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/health') return new Response('ok');
     if (url.pathname.startsWith('/admin/')) return adminApi(env, request, url);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });

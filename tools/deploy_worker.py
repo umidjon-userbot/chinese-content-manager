@@ -19,7 +19,7 @@ import uuid
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Botlar: doggy (BotPapa — admin boshqaruvi) va rest (@rest_osbot — lug'at, inline)
 BOTS = {
-    "doggy": {"name": "doggy-bot", "script": "bot.js", "token_env": "TELEGRAM_BOT_TOKEN", "cron": ["0 16 * * *", "28 2 * * *"],
+    "doggy": {"name": "doggy-bot", "script": "bot.js", "token_env": "TELEGRAM_BOT_TOKEN", "cron": ["0 16 * * *", "28 2 * * *", "17 * * * *"],
               "updates": ["message", "callback_query", "chat_member"], "needs_github": True},
     "rest": {"name": "rest-osbot", "script": "rest.js", "token_env": "REST_BOT_TOKEN", "cron": "* * * * *",
              "updates": ["message", "inline_query", "callback_query", "poll_answer"], "needs_github": False},
@@ -204,6 +204,11 @@ def main():
             print(f"🔐 Ruxsat: faqat HSK Xotira a'zolari ({sb_url.split('//')[1]})")
         else:
             print("::warning::HSKX_SERVICE_KEY yo'q — lug'at hozircha hammaga ochiq")
+        # 🚨 Nosozlik signali: kanal boti webhook'i va GitHub workflow'larini tekshirish uchun
+        if os.environ.get("TELEGRAM_BOT_TOKEN", "").strip():
+            bindings.append({"type": "secret_text", "name": "DOGGY_BOT_TOKEN", "text": os.environ["TELEGRAM_BOT_TOKEN"].strip()})
+        if os.environ.get("BOT_GITHUB_TOKEN", "").strip():
+            bindings.append({"type": "secret_text", "name": "GH_TOKEN", "text": os.environ["BOT_GITHUB_TOKEN"].strip()})
         fsa = os.environ.get("FB_SA", "").strip()
         if fsa:
             try:

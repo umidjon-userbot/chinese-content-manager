@@ -1,33 +1,6 @@
 {
-  "generated_at": "2026-12-17T14:36:29+05:00",
+  "generated_at": "2026-12-18T00:52:18+05:00",
   "days": {
-    "2026-12-17": [
-      {
-        "id": "hsk3-543",
-        "time": "15:00",
-        "label": "🎯 HSK so'zlari — 不行"
-      },
-      {
-        "id": "dlg-h1-01-3",
-        "time": "16:00",
-        "label": "💬 Kunlik dialog — AI小语，你好！"
-      },
-      {
-        "id": "hsk1-113",
-        "time": "17:00",
-        "label": "🎯 HSK so'zlari — 六"
-      },
-      {
-        "id": "hsk2-406",
-        "time": "18:00",
-        "label": "🎯 HSK so'zlari — 那么"
-      },
-      {
-        "id": "hsk3-544",
-        "time": "19:00",
-        "label": "🎯 HSK so'zlari — 才"
-      }
-    ],
     "2026-12-18": [
       {
         "id": "hsk1-114",
@@ -141,6 +114,68 @@
         "time": "19:00",
         "label": "🎯 HSK so'zlari — 查"
       }
+    ],
+    "2026-12-20": [
+      {
+        "id": "hsk1-120",
+        "time": "09:00",
+        "label": "🎯 HSK so'zlari — 没关系"
+      },
+      {
+        "id": "hsk2-413",
+        "time": "10:00",
+        "label": "🎯 HSK so'zlari — 旁边"
+      },
+      {
+        "id": "hsk3-551",
+        "time": "11:00",
+        "label": "🎯 HSK so'zlari — 差"
+      },
+      {
+        "id": "hsk4-1011",
+        "time": "12:00",
+        "label": "🎯 HSK so'zlari — 办理"
+      },
+      {
+        "id": "hsk1-121",
+        "time": "13:00",
+        "label": "🎯 HSK so'zlari — 没事"
+      },
+      {
+        "id": "hsk2-414",
+        "time": "14:00",
+        "label": "🎯 HSK so'zlari — 跑"
+      },
+      {
+        "id": "hsk3-552",
+        "time": "15:00",
+        "label": "🎯 HSK so'zlari — 差不多"
+      },
+      {
+        "id": "dlg-h1-02-3",
+        "time": "16:00",
+        "label": "💬 Kunlik dialog — 我叫李文"
+      },
+      {
+        "id": "farq-02",
+        "time": "16:30",
+        "label": "🤔 Farqi nima? — 二 · 两"
+      },
+      {
+        "id": "hsk1-122",
+        "time": "17:00",
+        "label": "🎯 HSK so'zlari — 没有"
+      },
+      {
+        "id": "hsk2-415",
+        "time": "18:00",
+        "label": "🎯 HSK so'zlari — 跑步"
+      },
+      {
+        "id": "hsk3-553",
+        "time": "19:00",
+        "label": "🎯 HSK so'zlari — 尝"
+      }
     ]
   },
   "reserve": [
@@ -148,67 +183,67 @@
       "name": "🔤 Ieroglif kaliti",
       "left": 8,
       "last": "30.03.2027",
-      "days": 103
+      "days": 102
     },
     {
       "name": "💬 Kunlik dialog",
-      "left": 141,
+      "left": 140,
       "last": "06.05.2027",
-      "days": 140
+      "days": 139
     },
     {
       "name": "↔️ Antonim va sinonim",
       "left": 8,
       "last": "05.04.2027",
-      "days": 109
+      "days": 108
     },
     {
       "name": "🤔 Farqi nima?",
       "left": 29,
       "last": "28.03.2027",
-      "days": 101
+      "days": 100
     },
     {
       "name": "🐶 Doggy komiksi",
       "left": 8,
       "last": "20.03.2027",
-      "days": 93
+      "days": 92
     },
     {
       "name": "📏 O'lchov so'zlari",
       "left": 8,
       "last": "02.04.2027",
-      "days": 106
+      "days": 105
     },
     {
       "name": "🧠 Ieroglif hikoyasi",
       "left": 8,
       "last": "08.04.2027",
-      "days": 112
+      "days": 111
     },
     {
       "name": "🎧 Ohang mashqi",
       "left": 8,
       "last": "01.04.2027",
-      "days": 105
+      "days": 104
     },
     {
       "name": "📜 Tarix",
       "left": 10,
       "last": "24.04.2027",
-      "days": 128
+      "days": 127
     },
     {
       "name": "❌ O'zbeklar ko'p qiladigan xato",
       "left": 10,
       "last": "26.02.2027",
-      "days": 71
+      "days": 70
     },
     {
       "name": "🀄 Bir ieroglif, ko'p so'z",
       "left": 8,
       "last": "06.04.2027",
-      "days": 110
+      "days": 109
     }
   ]
 }

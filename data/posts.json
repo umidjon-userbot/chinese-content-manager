@@ -39604,7 +39604,7 @@
         "HSK4"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk4-1197.jpg",
       "scheduled_at": "2027-02-26T14:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-08T22:52:34+05:00",
@@ -57940,7 +57940,7 @@
         "HSK4"
       ],
       "text_override": null,
-      "image": null,
+      "image": "assets/images/hsk4-1770.jpg",
       "scheduled_at": "2027-07-19T18:00:00+05:00",
       "status": "Scheduled",
       "created_at": "2026-12-09T11:52:18+05:00",

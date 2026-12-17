@@ -249,7 +249,7 @@ export default {
         if (await ping()) return;
         await new Promise((r) => setTimeout(r, 20000));
         if (await ping()) return;
-        for (const a of await admins(env)) await send(env, a, "🚨 Nosozlik: @rest_osbot javob bermayapti (Cloudflare Worker). Lug'at, davomat va boshqa signallar ishlamasligi mumkin.\n<i>(${last.replace(/[<>&]/g, "")})</i>");
+        for (const a of await admins(env)) await send(env, a, `🚨 Nosozlik: @rest_osbot javob bermayapti (Cloudflare Worker). Lug'at, davomat va boshqa signallar ishlamasligi mumkin.\n<i>(${last.replace(/[<>&]/g, '')})</i>`);
       })());
       return;
     }

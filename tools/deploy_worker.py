@@ -221,6 +221,8 @@ def main():
             print("::warning::FB_SA yo'q — /testlar hozircha ishlamaydi")
     if ghtok:
         bindings.append({"type": "secret_text", "name": "GITHUB_TOKEN", "text": ghtok})
+    if kind == "doggy":   # workers.dev → workers.dev fetch bloklanadi (1042), shuning uchun service binding
+        bindings.append({"type": "service", "name": "REST", "service": BOTS["rest"]["name"], "environment": "production"})
     meta = {"main_module": script, "compatibility_date": "2024-09-23", "bindings": bindings}
     code = open(os.path.join(ROOT, "worker", script), "rb").read()
     cf("PUT", f"/accounts/{acc}/workers/scripts/{NAME}", tok, multipart=multipart([

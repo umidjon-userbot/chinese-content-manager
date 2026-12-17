@@ -238,11 +238,18 @@ export default {
     // Soatlik cron (:28). 02:28 UTC = 07:28 Toshkent — ob-havo; qolgan soatlarda — @rest_osbot tekshiruvi.
     if (event.cron === '28 * * * *' && new Date().getUTCHours() !== 2) {
       ctx.waitUntil((async () => {
-        const ping = async () => { try { const r = await fetch('https://rest-osbot.narzullayevumidjon976.workers.dev/health'); return r.ok; } catch (e) { return false; } };
+        // Bir akkauntdagi workers.dev'ga to'g'ridan-to'g'ri fetch Cloudflare'da bloklanadi (1042) — service binding orqali
+        let last = '';
+        const ping = async () => {
+          try {
+            const r = env.REST ? await env.REST.fetch('https://rest/health') : await fetch('https://rest-osbot.narzullayevumidjon976.workers.dev/health');
+            last = `HTTP ${r.status}`; return r.ok;
+          } catch (e) { last = String(e && e.message || e).slice(0, 80); return false; }
+        };
         if (await ping()) return;
         await new Promise((r) => setTimeout(r, 20000));
         if (await ping()) return;
-        for (const a of await admins(env)) await send(env, a, "🚨 Nosozlik: @rest_osbot javob bermayapti (Cloudflare Worker). Lug'at, davomat va boshqa signallar ishlamasligi mumkin.");
+        for (const a of await admins(env)) await send(env, a, "🚨 Nosozlik: @rest_osbot javob bermayapti (Cloudflare Worker). Lug'at, davomat va boshqa signallar ishlamasligi mumkin.\n<i>(${last.replace(/[<>&]/g, "")})</i>");
       })());
       return;
     }

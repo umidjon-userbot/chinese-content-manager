@@ -1221,6 +1221,21 @@ async function rejaLessons(lv) {
 const shuffle = (a, seed) => { const r = a.slice(); let s = seed; for (let i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; const j = Math.floor((s / 233280) * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
 const wline = (w) => `• <b>${esc(w.h)}</b> <i>${esc(w.p)}</i> — ${esc(w.u)}`;
 
+/** Grammatika: har bir mavzu o'z so'zi birinchi chiqqan darsda (data/dict/grammar.json) */
+async function rejaGrammar(env, lv, ls) {
+  const g = await getJSON(env, 'data/dict/grammar.json').catch(() => []);
+  const words = await lzJson('tools/lesson-words.json') || [];
+  if (!Array.isArray(g) || !g.length) return [];
+  const out = [];
+  for (const x of g) {
+    let best = null;
+    for (const w of words) if (x.w.includes(w[2]) && (!best || w[0] < best[0] || (w[0] === best[0] && w[1] < best[1]))) best = w;
+    if (best && best[0] === lv && best[1] === ls) out.push(x);
+  }
+  return out;
+}
+const gline = (x) => `▫️ <b>${esc(x.t)}</b>\n<code>${esc(x.f)}</code>\n${esc(x.e)}\n${x.ex.map((e) => `  ${esc(e[0])}\n  <i>${esc(e[1])}</i> — ${esc(e[2])}`).join('\n')}`;
+
 /** Reja matni: bir nechta xabar (Telegram 4096 belgi chegarasi) */
 async function rejaPlan(env, lv, ls) {
   const { fresh, again, prev, dl, max } = await lessonData(lv, ls);
@@ -1240,6 +1255,9 @@ async function rejaPlan(env, lv, ls) {
   a += `\n🆕 <b>2. Yangi so'zlar</b> (${fresh.length} ta)\n${fresh.map(wline).join('\n')}`;
   if (again.length) a += `\n\n♻️ <b>Qayta uchraydigan so'zlar</b> (${again.length})\n${again.map((w) => `${esc(w.h)} <i>${esc(w.p)}</i>`).join(' · ')}`;
   msgs.push(a);
+  // Grammatika
+  const gr = await rejaGrammar(env, lv, ls);
+  if (gr.length) msgs.push(`📐 <b>Grammatika</b> (${gr.length} ta mavzu)\n\n${gr.map(gline).join('\n\n')}\n\n<i>Ustoz qolipni doskaga yozadi → misollarni o'qiydi → o'quvchilar shu qolipda 2 tadan gap tuzadi.</i>`);
   // 2-xabar: dialoglar
   if (dl && dl.texts && dl.texts.length) {
     let b = `💬 <b>3. Matn</b>\n`;

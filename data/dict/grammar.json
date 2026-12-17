@@ -1,0 +1,1032 @@
+[
+{
+"id": "shi",
+"w": [
+"是"
+],
+"t": "是 — «-dir» (bog'lovchi fe'l)",
+"f": "A 是 B · A 不是 B",
+"e": "Ikki otni tenglashtiradi: «A — B». Inkori faqat 不是 (没是 bo'lmaydi). Sifat bilan ishlatilmaydi: 我很忙, 我是忙 emas.",
+"ex": [
+[
+"我是学生。",
+"Wǒ shì xuésheng.",
+"Men talabaman."
+],
+[
+"他不是老师。",
+"Tā bú shì lǎoshī.",
+"U o'qituvchi emas."
+]
+]
+},
+{
+"id": "ma",
+"w": [
+"吗"
+],
+"t": "吗 — «-mi?» savoli",
+"f": "Darak gap + 吗？",
+"e": "Har qanday darak gapning oxiriga 吗 qo'shilsa, «ha/yo'q» savoli bo'ladi. So'z tartibi o'zgarmaydi.",
+"ex": [
+[
+"你是学生吗？",
+"Nǐ shì xuésheng ma?",
+"Sen talabamisan?"
+],
+[
+"你忙吗？",
+"Nǐ máng ma?",
+"Bandmisan?"
+]
+]
+},
+{
+"id": "ne",
+"w": [
+"呢",
+"你呢"
+],
+"t": "呢 — «...chi?» (qisqa qayta savol)",
+"f": "Ot / olmosh + 呢？",
+"e": "Oldingi savolni qaytarmasdan boshqa odamga yo'naltiradi: «Senchi?» Gapning oxirida keladi.",
+"ex": [
+[
+"我很好，你呢？",
+"Wǒ hěn hǎo, nǐ ne?",
+"Men yaxshiman, senchi?"
+],
+[
+"我是中国人，他呢？",
+"Wǒ shì Zhōngguórén, tā ne?",
+"Men xitoylikman, uchi?"
+]
+]
+},
+{
+"id": "shenme",
+"w": [
+"什么",
+"谁",
+"哪",
+"哪儿",
+"几",
+"多少",
+"怎么",
+"怎么样",
+"什么时候",
+"哪里"
+],
+"t": "Savol so'zlari — joyi o'zgarmaydi",
+"f": "Javob turadigan joyga savol so'zi qo'yiladi",
+"e": "Xitoychada savol so'zi gap boshiga ko'chmaydi: javob qayerda bo'lsa, savol so'zi ham o'sha yerda. Bunday savolga 吗 qo'shilmaydi.",
+"ex": [
+[
+"你叫什么名字？",
+"Nǐ jiào shénme míngzi?",
+"Isming nima?"
+],
+[
+"这是谁？",
+"Zhè shì shéi?",
+"Bu kim?"
+]
+]
+},
+{
+"id": "de",
+"w": [
+"的"
+],
+"t": "的 — qaratqich («-ning»)",
+"f": "A 的 B → A ning B si",
+"e": "Egalik va aniqlovchini bog'laydi: 我的书 — mening kitobim. Yaqin odam va jamoa oldidan ko'pincha tushib qoladi: 我妈妈, 我们学校.",
+"ex": [
+[
+"这是我的书。",
+"Zhè shì wǒ de shū.",
+"Bu mening kitobim."
+],
+[
+"她是我的朋友。",
+"Tā shì wǒ de péngyou.",
+"U mening do'stim."
+]
+]
+},
+{
+"id": "bu",
+"w": [
+"不"
+],
+"t": "不 — inkor",
+"f": "不 + fe'l / sifat",
+"e": "Hozirgi va kelasi zamon, odat va xohishni inkor qiladi. 4-ton oldida bú deb aytiladi: 不是 bú shì.",
+"ex": [
+[
+"我不忙。",
+"Wǒ bù máng.",
+"Men band emasman."
+],
+[
+"他不去。",
+"Tā bú qù.",
+"U bormaydi."
+]
+]
+},
+{
+"id": "hen",
+"w": [
+"很"
+],
+"t": "Sifatli gap: 很 + sifat",
+"f": "Ega + 很 + sifat",
+"e": "Sifat bevosita kesim bo'ladi, 是 kerak emas. 很 ko'pincha «juda» ma'nosini bermaydi — gapni tugallaydi.",
+"ex": [
+[
+"我很好。",
+"Wǒ hěn hǎo.",
+"Men yaxshiman."
+],
+[
+"汉语很难吗？",
+"Hànyǔ hěn nán ma?",
+"Xitoy tili qiyinmi?"
+]
+]
+},
+{
+"id": "ye_dou",
+"w": [
+"也",
+"都"
+],
+"t": "也 va 都 — fe'ldan oldin",
+"f": "Ega + 也 / 都 + fe'l",
+"e": "也 «ham», 都 «hammasi» — doim fe'l yoki sifatdan oldin turadi. Ikkalasi birga bo'lsa: 也都.",
+"ex": [
+[
+"我也是学生。",
+"Wǒ yě shì xuésheng.",
+"Men ham talabaman."
+],
+[
+"我们都很忙。",
+"Wǒmen dōu hěn máng.",
+"Hammamiz bandmiz."
+]
+]
+},
+{
+"id": "nar",
+"w": [
+"哪",
+"国"
+],
+"t": "哪国人 — qaysi davlatdan",
+"f": "你是哪国人？ — 我是 + davlat + 人",
+"e": "Davlat nomi + 人 = o'sha davlat fuqarosi: 中国人, 法国人.",
+"ex": [
+[
+"你是哪国人？",
+"Nǐ shì nǎ guó rén?",
+"Qaysi davlatdansan?"
+],
+[
+"我是乌兹别克斯坦人。",
+"Wǒ shì Wūzībiékèsītǎn rén.",
+"Men o'zbekistonlikman."
+]
+]
+},
+{
+"id": "you",
+"w": [
+"有",
+"没有"
+],
+"t": "有 — bor, 没有 — yo'q",
+"f": "Ega + 有 / 没有 + ot",
+"e": "有 ning inkori faqat 没有 (不有 bo'lmaydi). Joy + 有 + narsa — «...da ... bor».",
+"ex": [
+[
+"我有一个哥哥。",
+"Wǒ yǒu yí ge gēge.",
+"Mening bitta akam bor."
+],
+[
+"他没有手机。",
+"Tā méiyǒu shǒujī.",
+"Uning telefoni yo'q."
+]
+]
+},
+{
+"id": "ji_duoshao",
+"w": [
+"几",
+"多少"
+],
+"t": "几 va 多少 — «nechta / qancha»",
+"f": "几 + hisob so'zi (10 gacha) · 多少 (har qanday son)",
+"e": "几 kichik sonlar uchun va hisob so'zi bilan keladi; 多少 katta sonlar uchun, hisob so'zisiz ham bo'ladi.",
+"ex": [
+[
+"你家有几口人？",
+"Nǐ jiā yǒu jǐ kǒu rén?",
+"Oilangiz necha kishi?"
+],
+[
+"你们班有多少学生？",
+"Nǐmen bān yǒu duōshao xuésheng?",
+"Sinfingizda nechta o'quvchi bor?"
+]
+]
+},
+{
+"id": "liang",
+"w": [
+"个",
+"两",
+"口",
+"只",
+"本",
+"件",
+"杯",
+"块",
+"斤",
+"条",
+"张",
+"位",
+"次",
+"间"
+],
+"t": "Hisob so'zlari (量词)",
+"f": "Son / 这 / 那 + hisob so'zi + ot",
+"e": "Son ot bilan to'g'ridan-to'g'ri ishlatilmaydi: orada hisob so'zi bo'ladi. 个 — umumiy, 本 — kitob, 只 — hayvon, 件 — kiyim. «2 ta» — 两个 (二个 emas).",
+"ex": [
+[
+"我有两本书。",
+"Wǒ yǒu liǎng běn shū.",
+"Mening ikkita kitobim bor."
+],
+[
+"这件衣服很好看。",
+"Zhè jiàn yīfu hěn hǎokàn.",
+"Bu kiyim chiroyli."
+]
+]
+},
+{
+"id": "sui",
+"w": [
+"岁",
+"多大"
+],
+"t": "Yosh so'rash",
+"f": "你多大？ · 你几岁？(bola) · 您多大年纪？(katta)",
+"e": "Yoshda 是 tushib qoladi: 我二十岁. 几岁 — 10 yoshgacha bolaga.",
+"ex": [
+[
+"你今年多大？",
+"Nǐ jīnnián duō dà?",
+"Bu yil necha yoshdasan?"
+],
+[
+"我女儿五岁。",
+"Wǒ nǚ'ér wǔ suì.",
+"Qizim besh yoshda."
+]
+]
+},
+{
+"id": "date",
+"w": [
+"号",
+"月",
+"星期",
+"今天",
+"日"
+],
+"t": "Sana va hafta kunlari",
+"f": "年 → 月 → 号 → 星期",
+"e": "Katta birlikdan kichigiga: 2026年12月17号星期四. Hafta kunlari: 星期一 (dushanba) ... 星期六, 星期日/天 (yakshanba). Sanada 是 tushib qoladi.",
+"ex": [
+[
+"今天几月几号？",
+"Jīntiān jǐ yuè jǐ hào?",
+"Bugun nechanchi sana?"
+],
+[
+"明天星期五。",
+"Míngtiān xīngqīwǔ.",
+"Ertaga juma."
+]
+]
+},
+{
+"id": "hui",
+"w": [
+"会"
+],
+"t": "会 — o'rganib bilmoq / ehtimol",
+"f": "会 + fe'l",
+"e": "O'rganilgan mahorat: 会说汉语. Kelajakdagi ehtimol: 明天会下雨. Inkori — 不会.",
+"ex": [
+[
+"我会说汉语。",
+"Wǒ huì shuō Hànyǔ.",
+"Men xitoycha gapira olaman."
+],
+[
+"他不会做饭。",
+"Tā bú huì zuò fàn.",
+"U ovqat qila olmaydi."
+]
+]
+},
+{
+"id": "xiang",
+"w": [
+"想"
+],
+"t": "想 — xohlamoq / o'ylamoq",
+"f": "想 + fe'l",
+"e": "«...moqchiman» — 想 + fe'l. Inkori: 不想. Ot bilan: 想家 — uyni sog'inmoq.",
+"ex": [
+[
+"我想喝茶。",
+"Wǒ xiǎng hē chá.",
+"Choy ichmoqchiman."
+],
+[
+"你想去哪儿？",
+"Nǐ xiǎng qù nǎr?",
+"Qayerga bormoqchisan?"
+]
+]
+},
+{
+"id": "zai",
+"w": [
+"在"
+],
+"t": "在 — «...da» (joy) va «-yapti»",
+"f": "Ega + 在 + joy (+ fe'l)",
+"e": "在 + joy fe'ldan oldin keladi: 我在家吃饭 (uyda ovqatlanaman). Yolg'iz fe'l bo'lsa — «...da bo'lmoq»: 他在学校.",
+"ex": [
+[
+"我在学校学习汉语。",
+"Wǒ zài xuéxiào xuéxí Hànyǔ.",
+"Men maktabda xitoy tili o'qiyman."
+],
+[
+"你妈妈在家吗？",
+"Nǐ māma zài jiā ma?",
+"Onang uydami?"
+]
+]
+},
+{
+"id": "fangwei",
+"w": [
+"前",
+"后",
+"上",
+"下",
+"里",
+"外",
+"前边",
+"后边",
+"上边",
+"下边",
+"里边",
+"外边",
+"左边",
+"右边",
+"旁边",
+"中间"
+],
+"t": "Joy so'zlari: 上 / 下 / 里 / 前 / 后",
+"f": "Narsa + 上 / 下 / 里 / 前边 …",
+"e": "O'zbekchadagi «ustida, ostida, ichida» kabi — narsadan keyin keladi: 桌子上 (stol ustida), 椅子下边 (stul ostida).",
+"ex": [
+[
+"书在桌子上。",
+"Shū zài zhuōzi shang.",
+"Kitob stol ustida."
+],
+[
+"猫在椅子下边。",
+"Māo zài yǐzi xiàbian.",
+"Mushuk stul ostida."
+]
+]
+},
+{
+"id": "time",
+"w": [
+"点",
+"分",
+"半",
+"现在"
+],
+"t": "Vaqt: 点 · 分 · 半",
+"f": "Soat + 点 + daqiqa + 分 · 半 — yarim",
+"e": "8:30 — 八点半, 10:05 — 十点零五分. Vaqt so'zi fe'ldan oldin keladi: 我七点起床.",
+"ex": [
+[
+"现在几点？",
+"Xiànzài jǐ diǎn?",
+"Hozir soat necha?"
+],
+[
+"我们八点半上课。",
+"Wǒmen bā diǎn bàn shàngkè.",
+"Biz 8:30 da darsga kiramiz."
+]
+]
+},
+{
+"id": "neng",
+"w": [
+"能",
+"可以"
+],
+"t": "能 va 可以 — qila olmoq / mumkin",
+"f": "能 / 可以 + fe'l",
+"e": "能 — imkoniyat yoki qobiliyat (bugun kela olaman). 可以 — ruxsat (bu yerda o'tirish mumkinmi?). Ruxsatni inkor qilishda 不能 ko'proq ishlatiladi.",
+"ex": [
+[
+"明天你能来吗？",
+"Míngtiān nǐ néng lái ma?",
+"Ertaga kela olasanmi?"
+],
+[
+"这里可以坐吗？",
+"Zhèli kěyǐ zuò ma?",
+"Bu yerga o'tirsa bo'ladimi?"
+]
+]
+},
+{
+"id": "le1",
+"w": [
+"了"
+],
+"t": "了 — tugallangan ish / yangi holat",
+"f": "Fe'l + 了 · Gap + 了",
+"e": "Fe'ldan keyin — ish bajarildi: 我买了两本书. Gap oxirida — holat o'zgardi: 下雨了 (yomg'ir yog'a boshladi). Inkori — 没 + fe'l (了 tushadi).",
+"ex": [
+[
+"我买了一个苹果。",
+"Wǒ mǎile yí ge píngguǒ.",
+"Bitta olma sotib oldim."
+],
+[
+"他没去学校。",
+"Tā méi qù xuéxiào.",
+"U maktabga bormadi."
+]
+]
+},
+{
+"id": "zhengzai",
+"w": [
+"正在",
+"正"
+],
+"t": "正在 — ayni paytda «-yapti»",
+"f": "(正)在 + fe'l (+ 呢)",
+"e": "Ish hozir davom etayotganini bildiradi. Gap oxirida 呢 qo'shish mumkin.",
+"ex": [
+[
+"我正在看书呢。",
+"Wǒ zhèngzài kàn shū ne.",
+"Men hozir kitob o'qiyapman."
+],
+[
+"他们在吃饭。",
+"Tāmen zài chī fàn.",
+"Ular ovqatlanyapti."
+]
+]
+},
+{
+"id": "taile",
+"w": [
+"太"
+],
+"t": "太…了 — juda (his-hayajon)",
+"f": "太 + sifat + 了",
+"e": "Kuchli his yoki ortiqchalikni bildiradi: 太好了! (ajoyib!), 太贵了 (juda qimmat).",
+"ex": [
+[
+"太好了！",
+"Tài hǎo le!",
+"Juda zo'r!"
+],
+[
+"这件衣服太贵了。",
+"Zhè jiàn yīfu tài guì le.",
+"Bu kiyim juda qimmat."
+]
+]
+},
+{
+"id": "youdianr",
+"w": [
+"有点儿",
+"一点儿",
+"点儿"
+],
+"t": "有点儿 va 一点儿",
+"f": "有点儿 + sifat (salbiy) · sifat / fe'l + 一点儿",
+"e": "有点儿 — «sal» (ko'pincha norozilik): 有点儿冷. 一点儿 — «ozgina», sifat yoki fe'ldan keyin: 便宜一点儿 (sal arzonroq), 喝一点儿水.",
+"ex": [
+[
+"今天有点儿冷。",
+"Jīntiān yǒudiǎnr lěng.",
+"Bugun sal sovuq."
+],
+[
+"能便宜一点儿吗？",
+"Néng piányi yìdiǎnr ma?",
+"Sal arzonroq bo'ladimi?"
+]
+]
+},
+{
+"id": "juede",
+"w": [
+"觉得"
+],
+"t": "觉得 — «deb o'ylayman / his qilaman»",
+"f": "Ega + 觉得 + gap",
+"e": "Fikr yoki his: 我觉得汉语不难. 认为 — rasmiyroq fikr.",
+"ex": [
+[
+"我觉得这个菜很好吃。",
+"Wǒ juéde zhège cài hěn hǎochī.",
+"Menimcha bu taom mazali."
+],
+[
+"你觉得怎么样？",
+"Nǐ juéde zěnmeyàng?",
+"Qalay deb o'ylaysan?"
+]
+]
+},
+{
+"id": "yixia",
+"w": [
+"一下"
+],
+"t": "Fe'l + 一下 — «bir ...b ko'rmoq»",
+"f": "Fe'l + 一下",
+"e": "Ishni yumshatadi va qisqa ekanini bildiradi: 等一下 (bir oz kuting), 看一下 (bir ko'rib qo'ying). Takror fe'l ham shunday: 看看.",
+"ex": [
+[
+"请等一下。",
+"Qǐng děng yíxià.",
+"Bir oz kuting."
+],
+[
+"我看看。",
+"Wǒ kànkan.",
+"Bir ko'ray-chi."
+]
+]
+},
+{
+"id": "buyao",
+"w": [
+"不要",
+"别"
+],
+"t": "不要 / 别 — «...ma!» (taqiq)",
+"f": "不要 / 别 + fe'l (+ 了)",
+"e": "Buyruq inkori: 别说话 (gapirma). 别…了 — boshlangan ishni to'xtatish: 别看电视了.",
+"ex": [
+[
+"上课不要说话。",
+"Shàngkè búyào shuō huà.",
+"Darsda gapirmang."
+],
+[
+"别看手机了！",
+"Bié kàn shǒujī le!",
+"Telefonga qarashni bas qil!"
+]
+]
+},
+{
+"id": "jiu_ba",
+"w": [
+"吧"
+],
+"t": "吧 — taklif / taxmin",
+"f": "Gap + 吧",
+"e": "Taklif: 我们走吧 (ketdik). Taxmin bilan savol: 你是老师吧？ (Siz o'qituvchimisiz-a?)",
+"ex": [
+[
+"我们一起去吧。",
+"Wǒmen yìqǐ qù ba.",
+"Birga boraylik."
+],
+[
+"你是新同学吧？",
+"Nǐ shì xīn tóngxué ba?",
+"Sen yangi sinfdoshmisan-a?"
+]
+]
+},
+{
+"id": "guo",
+"w": [
+"过"
+],
+"t": "过 — tajriba («...gan»)",
+"f": "Fe'l + 过 · 没 + fe'l + 过",
+"e": "Hayotda bir marta bo'lsa ham qilinganini bildiradi: 我去过中国 (Xitoyda bo'lganman). Inkori: 没去过.",
+"ex": [
+[
+"你吃过烤鸭吗？",
+"Nǐ chīguo kǎoyā ma?",
+"Qovurilgan o'rdak yeganmisan?"
+],
+[
+"我没去过北京。",
+"Wǒ méi qùguo Běijīng.",
+"Pekinda bo'lmaganman."
+]
+]
+},
+{
+"id": "zhe",
+"w": [
+"着"
+],
+"t": "着 — holat davomi («-ib turibdi»)",
+"f": "Fe'l + 着",
+"e": "Ish natijasida yuzaga kelgan holat davom etadi: 门开着 (eshik ochiq turibdi), 他穿着红衣服.",
+"ex": [
+[
+"门开着。",
+"Mén kāizhe.",
+"Eshik ochiq turibdi."
+],
+[
+"她笑着说。",
+"Tā xiàozhe shuō.",
+"U kulib gapirdi."
+]
+]
+},
+{
+"id": "de2",
+"w": [
+"得"
+],
+"t": "得 — daraja to'ldiruvchisi",
+"f": "Fe'l + 得 + baho",
+"e": "Ish qanday bajarilganini baholaydi: 他跑得很快 (u tez yuguradi). Ob'ekt bo'lsa fe'l takrorlanadi: 他说汉语说得很好.",
+"ex": [
+[
+"你汉语说得很好。",
+"Nǐ Hànyǔ shuō de hěn hǎo.",
+"Xitoychani yaxshi gapirasan."
+],
+[
+"他跑得不快。",
+"Tā pǎo de bú kuài.",
+"U tez yugurmaydi."
+]
+]
+},
+{
+"id": "bi",
+"w": [
+"比"
+],
+"t": "比 — qiyoslash («...dan ko'ra»)",
+"f": "A 比 B + sifat (+ farq)",
+"e": "A 比 B 高 — A B dan baland. Farq oxirida: 高一点儿, 大两岁. 比 bilan 很 ishlatilmaydi; kuchaytirish — 更 yoki 还.",
+"ex": [
+[
+"今天比昨天冷。",
+"Jīntiān bǐ zuótiān lěng.",
+"Bugun kechagidan sovuq."
+],
+[
+"哥哥比我大三岁。",
+"Gēge bǐ wǒ dà sān suì.",
+"Akam mendan uch yosh katta."
+]
+]
+},
+{
+"id": "yinwei",
+"w": [
+"因为",
+"所以"
+],
+"t": "因为…所以… — chunki … shuning uchun",
+"f": "因为 + sabab，所以 + natija",
+"e": "Ikkalasi birga yoki alohida ishlatiladi. Xitoychada sabab odatda birinchi keladi.",
+"ex": [
+[
+"因为下雨，所以我没去。",
+"Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.",
+"Yomg'ir yog'gani uchun bormadim."
+],
+[
+"我很累，所以想休息。",
+"Wǒ hěn lèi, suǒyǐ xiǎng xiūxi.",
+"Charchadim, shuning uchun dam olmoqchiman."
+]
+]
+},
+{
+"id": "suiran",
+"w": [
+"虽然",
+"但是",
+"但"
+],
+"t": "虽然…但是… — garchi … lekin",
+"f": "虽然 + A，但是 + B",
+"e": "Ikki qarama-qarshi fikrni bog'laydi. 但是 o'rniga 可是 ham bo'ladi.",
+"ex": [
+[
+"虽然很贵，但是很好看。",
+"Suīrán hěn guì, dànshì hěn hǎokàn.",
+"Garchi qimmat bo'lsa ham, chiroyli."
+],
+[
+"汉语虽然难，但是很有意思。",
+"Hànyǔ suīrán nán, dànshì hěn yǒu yìsi.",
+"Xitoy tili qiyin, lekin qiziq."
+]
+]
+},
+{
+"id": "haishi",
+"w": [
+"还是",
+"或者"
+],
+"t": "还是 va 或者 — «yoki»",
+"f": "Savolda 还是 · darak gapda 或者",
+"e": "还是 — tanlov savoli: 茶还是咖啡？ 或者 — darak gapda: 星期六或者星期天都可以.",
+"ex": [
+[
+"你喝茶还是喝咖啡？",
+"Nǐ hē chá háishi hē kāfēi?",
+"Choy ichasanmi yoki qahva?"
+],
+[
+"我们坐地铁或者打车。",
+"Wǒmen zuò dìtiě huòzhě dǎ chē.",
+"Metroda yoki taksida boramiz."
+]
+]
+},
+{
+"id": "yao_le",
+"w": [
+"快要",
+"要"
+],
+"t": "(快)要…了 — tez orada",
+"f": "(快)要 + fe'l + 了",
+"e": "Ish tez orada bo'lishini bildiradi: 快要下雨了 (yomg'ir yog'ay deb turibdi). 要 yolg'iz — «kerak / xohlayman».",
+"ex": [
+[
+"火车快要开了。",
+"Huǒchē kuàiyào kāi le.",
+"Poyezd jo'nay deb turibdi."
+],
+[
+"我要一杯茶。",
+"Wǒ yào yì bēi chá.",
+"Menga bir stakan choy kerak."
+]
+]
+},
+{
+"id": "yijing",
+"w": [
+"已经"
+],
+"t": "已经…了 — allaqachon",
+"f": "已经 + fe'l + 了",
+"e": "Ish oldinroq bajarilgan yoki holat yetib kelgan: 我已经吃了.",
+"ex": [
+[
+"我已经到了。",
+"Wǒ yǐjīng dào le.",
+"Men allaqachon yetib keldim."
+],
+[
+"他已经二十岁了。",
+"Tā yǐjīng èrshí suì le.",
+"U allaqachon yigirma yoshda."
+]
+]
+},
+{
+"id": "li",
+"w": [
+"离"
+],
+"t": "离 — masofa («...dan»)",
+"f": "A 离 B + 远 / 近",
+"e": "Ikki joy orasidagi masofa: 学校离我家很近.",
+"ex": [
+[
+"你家离学校远吗？",
+"Nǐ jiā lí xuéxiào yuǎn ma?",
+"Uying maktabdan uzoqmi?"
+],
+[
+"机场离这儿不远。",
+"Jīchǎng lí zhèr bù yuǎn.",
+"Aeroport bu yerdan uzoq emas."
+]
+]
+},
+{
+"id": "cong",
+"w": [
+"从",
+"往",
+"到"
+],
+"t": "从…到… · 往 — yo'nalish",
+"f": "从 A 到 B · 往 + tomon + fe'l",
+"e": "从 — «...dan», 到 — «...gacha»: 从八点到十点. 往 — «tomon»: 往前走 (to'g'riga yuring).",
+"ex": [
+[
+"我从九点到五点工作。",
+"Wǒ cóng jiǔ diǎn dào wǔ diǎn gōngzuò.",
+"Men 9 dan 5 gacha ishlayman."
+],
+[
+"一直往前走。",
+"Yìzhí wǎng qián zǒu.",
+"To'g'riga yuravering."
+]
+]
+},
+{
+"id": "ci",
+"w": [
+"次"
+],
+"t": "次 — marta (necha marta)",
+"f": "Fe'l + son + 次",
+"e": "Ish necha marta bajarilganini bildiradi: 去过两次. Tartib: 第一次 — birinchi marta.",
+"ex": [
+[
+"我去过两次上海。",
+"Wǒ qùguo liǎng cì Shànghǎi.",
+"Shanxayda ikki marta bo'lganman."
+],
+[
+"这是我第一次来中国。",
+"Zhè shì wǒ dì-yī cì lái Zhōngguó.",
+"Xitoyga birinchi marta keldim."
+]
+]
+},
+{
+"id": "zui_geng",
+"w": [
+"最",
+"更"
+],
+"t": "最 — eng, 更 — yanada",
+"f": "最 / 更 + sifat",
+"e": "最好 — eng yaxshi; 更好 — yanada yaxshi. 比 bilan 更 ishlatsa bo'ladi: 他比我更高.",
+"ex": [
+[
+"你最喜欢什么颜色？",
+"Nǐ zuì xǐhuan shénme yánsè?",
+"Qaysi rangni eng ko'p yoqtirasan?"
+],
+[
+"这个更便宜。",
+"Zhège gèng piányi.",
+"Bunisi yanada arzon."
+]
+]
+},
+{
+"id": "rang",
+"w": [
+"让"
+],
+"t": "让 — «...ga ...tirmoq» (buyurmoq)",
+"f": "A 让 B + fe'l",
+"e": "Birov boshqasiga ish buyurishi yoki ruxsat berishi: 妈妈让我早点儿睡觉.",
+"ex": [
+[
+"老师让我们读课文。",
+"Lǎoshī ràng wǒmen dú kèwén.",
+"O'qituvchi bizga matnni o'qitdi."
+],
+[
+"让我想一想。",
+"Ràng wǒ xiǎng yi xiǎng.",
+"Bir o'ylab ko'ray."
+]
+]
+},
+{
+"id": "dir",
+"w": [
+"进来",
+"出去",
+"回去",
+"过来",
+"进去",
+"出来",
+"下来",
+"上来",
+"上去",
+"下去",
+"过去"
+],
+"t": "来 va 去 — yo'nalish",
+"f": "Fe'l + 来 (bu yoqqa) / 去 (u yoqqa)",
+"e": "来 — so'zlovchi tomon, 去 — undan uzoqqa: 进来 (kiring — ichkariga, men tomon), 出去 (chiqib keting).",
+"ex": [
+[
+"请进来。",
+"Qǐng jìnlai.",
+"Kiring."
+],
+[
+"他回家去了。",
+"Tā huí jiā qù le.",
+"U uyiga ketdi."
+]
+]
+},
+{
+"id": "result",
+"w": [
+"完",
+"听懂",
+"写错",
+"买到",
+"做好",
+"想好",
+"学会",
+"看见",
+"听见",
+"拿错",
+"考完",
+"见到"
+],
+"t": "Natija to'ldiruvchisi: 完 / 好 / 到 / 见 / 懂",
+"f": "Fe'l + 完 / 好 / 到 / 见 / 懂 / 错",
+"e": "Ish natijasini ko'rsatadi: 做完 (qilib bo'ldim), 听懂 (eshitib tushundim), 写错 (xato yozdim), 买到 (sotib olishga erishdim). Inkori: 没 + fe'l + natija.",
+"ex": [
+[
+"我听懂了。",
+"Wǒ tīngdǒng le.",
+"Eshitib tushundim."
+],
+[
+"作业你做完了吗？",
+"Zuòyè nǐ zuòwán le ma?",
+"Uy vazifasini qilib bo'ldingmi?"
+]
+]
+},
+{
+"id": "jiu_cai",
+"w": [
+"就",
+"才"
+],
+"t": "就 va 才 — erta / kech",
+"f": "Vaqt + 就 (erta, oson) · vaqt + 才 (kech, qiyin)",
+"e": "就 — kutilganidan erta: 他七点就来了. 才 — kutilganidan kech: 他十点才来.",
+"ex": [
+[
+"我六点就起床了。",
+"Wǒ liù diǎn jiù qǐchuáng le.",
+"Soat oltidayoq turdim."
+],
+[
+"他十点才到。",
+"Tā shí diǎn cái dào.",
+"U faqat soat o'nda yetib keldi."
+]
+]
+}
+]

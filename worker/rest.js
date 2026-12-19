@@ -2225,6 +2225,8 @@ async function botName(env) {
 
 export default {
   async scheduled(event, env, ctx) {
+    // Apply the same pause and quiet hours as the Zhuli queue. Leave incoming commands online.
+    if (await sbq(env, 'rpc/zl_auto_open', { method: 'POST', body: '{}' }) !== true) return;
     const now = new Date(Date.now() + 5 * 3600e3);   // Toshkent
     if (now.getUTCDate() === 1 && now.getUTCHours() === 9 && now.getUTCMinutes() >= 5 && now.getUTCMinutes() < 8) {
       const pm = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)), ym = pm.toISOString().slice(0, 7);

@@ -1,59 +1,7 @@
 {
-  "generated_at": "2026-12-18T14:24:36+05:00",
+  "generated_at": "2026-12-19T14:02:30+05:00",
   "days": {
-    "2026-12-18": [
-      {
-        "id": "hsk3-546",
-        "time": "15:00",
-        "label": "🎯 HSK so'zlari — 参加"
-      },
-      {
-        "id": "dlg-h1-02-1",
-        "time": "16:00",
-        "label": "💬 Kunlik dialog — 我叫李文"
-      },
-      {
-        "id": "hsk1-116",
-        "time": "17:00",
-        "label": "🎯 HSK so'zlari — 买"
-      },
-      {
-        "id": "hsk2-409",
-        "time": "18:00",
-        "label": "🎯 HSK so'zlari — 奶奶"
-      },
-      {
-        "id": "hsk3-547",
-        "time": "19:00",
-        "label": "🎯 HSK so'zlari — 草"
-      }
-    ],
     "2026-12-19": [
-      {
-        "id": "hsk1-117",
-        "time": "09:00",
-        "label": "🎯 HSK so'zlari — 卖"
-      },
-      {
-        "id": "hsk2-410",
-        "time": "10:00",
-        "label": "🎯 HSK so'zlari — 男孩儿"
-      },
-      {
-        "id": "hsk3-548",
-        "time": "11:00",
-        "label": "🎯 HSK so'zlari — 草地"
-      },
-      {
-        "id": "hsk4-1010",
-        "time": "12:00",
-        "label": "🎯 HSK so'zlari — 办公"
-      },
-      {
-        "id": "hsk1-118",
-        "time": "13:00",
-        "label": "🎯 HSK so'zlari — 忙"
-      },
       {
         "id": "hsk2-411",
         "time": "14:00",
@@ -146,6 +94,73 @@
         "time": "19:00",
         "label": "🎯 HSK so'zlari — 尝"
       }
+    ],
+    "2026-12-21": [
+      {
+        "id": "hsk1-123",
+        "time": "09:00",
+        "label": "🎯 HSK so'zlari — 妹妹"
+      },
+      {
+        "id": "toc-01",
+        "time": "09:00",
+        "label": "📚 Kanal mundarijasi — Kanal mundarijasi"
+      },
+      {
+        "id": "hsk2-416",
+        "time": "10:00",
+        "label": "🎯 HSK so'zlari — 票"
+      },
+      {
+        "id": "hsk3-554",
+        "time": "11:00",
+        "label": "🎯 HSK so'zlari — 常"
+      },
+      {
+        "id": "hsk4-1012",
+        "time": "12:00",
+        "label": "🎯 HSK so'zlari — 办事"
+      },
+      {
+        "id": "hsk1-124",
+        "time": "13:00",
+        "label": "🎯 HSK so'zlari — 们"
+      },
+      {
+        "id": "hsk2-417",
+        "time": "14:00",
+        "label": "🎯 HSK so'zlari — 妻子"
+      },
+      {
+        "id": "hsk3-555",
+        "time": "15:00",
+        "label": "🎯 HSK so'zlari — 常见"
+      },
+      {
+        "id": "dlg-h1-03-1",
+        "time": "16:00",
+        "label": "💬 Kunlik dialog — 我是中国人"
+      },
+      {
+        "id": "xato-01",
+        "time": "16:30",
+        "label": "❌ O'zbeklar ko'p qiladigan xato — Sifatdan oldin 很"
+      },
+      {
+        "id": "hsk1-125",
+        "time": "17:00",
+        "label": "🎯 HSK so'zlari — 米饭"
+      },
+      {
+        "id": "hsk2-418",
+        "time": "18:00",
+        "label": "🎯 HSK so'zlari — 起来"
+      },
+      {
+        "id": "hsk3-556",
+        "time": "19:00",
+        "label": "🎯 HSK so'zlari — 常用"
+      }
     ]
   },
   "reserve": [
@@ -153,67 +168,67 @@
       "name": "🔤 Ieroglif kaliti",
       "left": 8,
       "last": "30.03.2027",
-      "days": 102
+      "days": 101
     },
     {
       "name": "💬 Kunlik dialog",
-      "left": 140,
+      "left": 139,
       "last": "06.05.2027",
-      "days": 139
+      "days": 138
     },
     {
       "name": "↔️ Antonim va sinonim",
       "left": 8,
       "last": "05.04.2027",
-      "days": 108
+      "days": 107
     },
     {
       "name": "🤔 Farqi nima?",
       "left": 29,
       "last": "28.03.2027",
-      "days": 100
+      "days": 99
     },
     {
       "name": "🐶 Doggy komiksi",
       "left": 8,
       "last": "20.03.2027",
-      "days": 92
+      "days": 91
     },
     {
       "name": "📏 O'lchov so'zlari",
       "left": 8,
       "last": "02.04.2027",
-      "days": 105
+      "days": 104
     },
     {
       "name": "🧠 Ieroglif hikoyasi",
       "left": 8,
       "last": "08.04.2027",
-      "days": 111
+      "days": 110
     },
     {
       "name": "🎧 Ohang mashqi",
       "left": 8,
       "last": "01.04.2027",
-      "days": 104
+      "days": 103
     },
     {
       "name": "📜 Tarix",
       "left": 10,
       "last": "24.04.2027",
-      "days": 127
+      "days": 126
     },
     {
       "name": "❌ O'zbeklar ko'p qiladigan xato",
       "left": 10,
       "last": "26.02.2027",
-      "days": 70
+      "days": 69
     },
     {
       "name": "🀄 Bir ieroglif, ko'p so'z",
       "left": 8,
       "last": "06.04.2027",
-      "days": 109
+      "days": 108
     }
   ]
 }

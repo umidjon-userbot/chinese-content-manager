@@ -137,10 +137,20 @@ def main():
     a = ap.parse_args()
 
     now = datetime.now(TZ)
+    # The scheduler may deliver yesterday's job after midnight (Asia/Tashkent).
+    automatic = os.environ.get("GITHUB_ACTIONS") == "true" and not (a.force or a.dry_run or a.date)
+    if automatic and not 20 <= now.hour < 23:
+        log("Kechikkan ish o'tkazildi. Test faqat Toshkent bo'yicha 20:00–22:59 da chiqadi.")
+        return
     today = a.date or now.strftime("%Y-%m-%d")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", today):
         log(f"::error::Sana noto'g'ri: {today}"); sys.exit(1)
     qlog = load("quiz_log.json", {"days": {}})
+    # Keep the actual message IDs of the accidental midnight quiz.
+    previous = qlog["days"].get(today, {})
+    if (automatic and today == "2026-12-19" and
+            previous.get("sent_at") == "2026-12-19T00:42:50+05:00"):
+        qlog.setdefault("late_runs", {})[today] = qlog["days"].pop(today)
     if today in qlog["days"] and not a.force and not a.dry_run:
         log(f"Bugungi quiz allaqachon yuborilgan ({today})"); return
 

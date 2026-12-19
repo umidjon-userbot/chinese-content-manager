@@ -1,38 +1,6 @@
 {
-  "generated_at": "2026-12-19T14:02:30+05:00",
+  "generated_at": "2026-12-20T00:13:56+05:00",
   "days": {
-    "2026-12-19": [
-      {
-        "id": "hsk2-411",
-        "time": "14:00",
-        "label": "🎯 HSK so'zlari — 鸟"
-      },
-      {
-        "id": "hsk3-549",
-        "time": "15:00",
-        "label": "🎯 HSK so'zlari — 层"
-      },
-      {
-        "id": "dlg-h1-02-2",
-        "time": "16:00",
-        "label": "💬 Kunlik dialog — 我叫李文"
-      },
-      {
-        "id": "hsk1-119",
-        "time": "17:00",
-        "label": "🎯 HSK so'zlari — 猫"
-      },
-      {
-        "id": "hsk2-412",
-        "time": "18:00",
-        "label": "🎯 HSK so'zlari — 女孩儿"
-      },
-      {
-        "id": "hsk3-550",
-        "time": "19:00",
-        "label": "🎯 HSK so'zlari — 查"
-      }
-    ],
     "2026-12-20": [
       {
         "id": "hsk1-120",
@@ -161,6 +129,68 @@
         "time": "19:00",
         "label": "🎯 HSK so'zlari — 常用"
       }
+    ],
+    "2026-12-22": [
+      {
+        "id": "hsk1-126",
+        "time": "09:00",
+        "label": "🎯 HSK so'zlari — 面包"
+      },
+      {
+        "id": "hsk2-419",
+        "time": "10:00",
+        "label": "🎯 HSK so'zlari — 前面"
+      },
+      {
+        "id": "hsk3-557",
+        "time": "11:00",
+        "label": "🎯 HSK so'zlari — 常常"
+      },
+      {
+        "id": "hsk4-1013",
+        "time": "12:00",
+        "label": "🎯 HSK so'zlari — 棒"
+      },
+      {
+        "id": "hsk1-127",
+        "time": "13:00",
+        "label": "🎯 HSK so'zlari — 面条儿"
+      },
+      {
+        "id": "hsk2-420",
+        "time": "14:00",
+        "label": "🎯 HSK so'zlari — 晴"
+      },
+      {
+        "id": "hsk3-558",
+        "time": "15:00",
+        "label": "🎯 HSK so'zlari — 衬衫"
+      },
+      {
+        "id": "dlg-h1-03-2",
+        "time": "16:00",
+        "label": "💬 Kunlik dialog — 我是中国人"
+      },
+      {
+        "id": "bushou-01",
+        "time": "16:30",
+        "label": "🔤 Ieroglif kaliti — 氵"
+      },
+      {
+        "id": "hsk1-128",
+        "time": "17:00",
+        "label": "🎯 HSK so'zlari — 明年"
+      },
+      {
+        "id": "hsk2-421",
+        "time": "18:00",
+        "label": "🎯 HSK so'zlari — 球"
+      },
+      {
+        "id": "hsk3-559",
+        "time": "19:00",
+        "label": "🎯 HSK so'zlari — 成绩"
+      }
     ]
   },
   "reserve": [
@@ -168,67 +198,67 @@
       "name": "🔤 Ieroglif kaliti",
       "left": 8,
       "last": "30.03.2027",
-      "days": 101
+      "days": 100
     },
     {
       "name": "💬 Kunlik dialog",
-      "left": 139,
+      "left": 138,
       "last": "06.05.2027",
-      "days": 138
+      "days": 137
     },
     {
       "name": "↔️ Antonim va sinonim",
       "left": 8,
       "last": "05.04.2027",
-      "days": 107
+      "days": 106
     },
     {
       "name": "🤔 Farqi nima?",
       "left": 29,
       "last": "28.03.2027",
-      "days": 99
+      "days": 98
     },
     {
       "name": "🐶 Doggy komiksi",
       "left": 8,
       "last": "20.03.2027",
-      "days": 91
+      "days": 90
     },
     {
       "name": "📏 O'lchov so'zlari",
       "left": 8,
       "last": "02.04.2027",
-      "days": 104
+      "days": 103
     },
     {
       "name": "🧠 Ieroglif hikoyasi",
       "left": 8,
       "last": "08.04.2027",
-      "days": 110
+      "days": 109
     },
     {
       "name": "🎧 Ohang mashqi",
       "left": 8,
       "last": "01.04.2027",
-      "days": 103
+      "days": 102
     },
     {
       "name": "📜 Tarix",
       "left": 10,
       "last": "24.04.2027",
-      "days": 126
+      "days": 125
     },
     {
       "name": "❌ O'zbeklar ko'p qiladigan xato",
       "left": 10,
       "last": "26.02.2027",
-      "days": 69
+      "days": 68
     },
     {
       "name": "🀄 Bir ieroglif, ko'p so'z",
       "left": 8,
       "last": "06.04.2027",
-      "days": 108
+      "days": 107
     }
   ]
 }

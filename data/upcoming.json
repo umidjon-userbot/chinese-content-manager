@@ -1,38 +1,6 @@
 {
-  "generated_at": "2026-12-20T14:14:43+05:00",
+  "generated_at": "2026-12-21T00:26:55+05:00",
   "days": {
-    "2026-12-20": [
-      {
-        "id": "hsk3-552",
-        "time": "15:00",
-        "label": "🎯 HSK so'zlari — 差不多"
-      },
-      {
-        "id": "dlg-h1-02-3",
-        "time": "16:00",
-        "label": "💬 Kunlik dialog — 我叫李文"
-      },
-      {
-        "id": "farq-02",
-        "time": "16:30",
-        "label": "🤔 Farqi nima? — 二 · 两"
-      },
-      {
-        "id": "hsk1-122",
-        "time": "17:00",
-        "label": "🎯 HSK so'zlari — 没有"
-      },
-      {
-        "id": "hsk2-415",
-        "time": "18:00",
-        "label": "🎯 HSK so'zlari — 跑步"
-      },
-      {
-        "id": "hsk3-553",
-        "time": "19:00",
-        "label": "🎯 HSK so'zlari — 尝"
-      }
-    ],
     "2026-12-21": [
       {
         "id": "hsk1-123",
@@ -161,74 +129,147 @@
         "time": "19:00",
         "label": "🎯 HSK so'zlari — 成绩"
       }
+    ],
+    "2026-12-23": [
+      {
+        "id": "hsk1-129",
+        "time": "09:00",
+        "label": "🎯 HSK so'zlari — 明天"
+      },
+      {
+        "id": "hsk2-422",
+        "time": "10:00",
+        "label": "🎯 HSK so'zlari — 让"
+      },
+      {
+        "id": "hsk3-560",
+        "time": "11:00",
+        "label": "🎯 HSK so'zlari — 城市"
+      },
+      {
+        "id": "hsk4-1014",
+        "time": "12:00",
+        "label": "🎯 HSK so'zlari — 保护"
+      },
+      {
+        "id": "hsk1-130",
+        "time": "13:00",
+        "label": "🎯 HSK so'zlari — 名字"
+      },
+      {
+        "id": "hsk2-423",
+        "time": "14:00",
+        "label": "🎯 HSK so'zlari — 肉"
+      },
+      {
+        "id": "hsk3-561",
+        "time": "15:00",
+        "label": "🎯 HSK so'zlari — 迟到"
+      },
+      {
+        "id": "dlg-h1-03-3",
+        "time": "16:00",
+        "label": "💬 Kunlik dialog — 我是中国人"
+      },
+      {
+        "id": "farq-03",
+        "time": "16:30",
+        "label": "🤔 Farqi nima? — 再 · 又"
+      },
+      {
+        "id": "hsk1-131",
+        "time": "17:00",
+        "label": "🎯 HSK so'zlari — 哪"
+      },
+      {
+        "id": "hsk2-424",
+        "time": "18:00",
+        "label": "🎯 HSK so'zlari — 商场"
+      },
+      {
+        "id": "hsk3-562",
+        "time": "19:00",
+        "label": "🎯 HSK so'zlari — 出发"
+      }
     ]
   },
   "reserve": [
     {
       "name": "🔤 Ieroglif kaliti",
+      "type": "bushou",
       "left": 8,
       "last": "30.03.2027",
-      "days": 100
+      "days": 99
     },
     {
       "name": "💬 Kunlik dialog",
-      "left": 138,
+      "type": "dialog",
+      "left": 137,
       "last": "06.05.2027",
-      "days": 137
+      "days": 136
     },
     {
       "name": "↔️ Antonim va sinonim",
+      "type": "fanyi",
       "left": 8,
       "last": "05.04.2027",
-      "days": 106
+      "days": 105
     },
     {
       "name": "🤔 Farqi nima?",
-      "left": 29,
+      "type": "farq",
+      "left": 28,
       "last": "28.03.2027",
-      "days": 98
+      "days": 97
     },
     {
       "name": "🐶 Doggy komiksi",
+      "type": "komiks",
       "left": 8,
       "last": "20.03.2027",
-      "days": 90
+      "days": 89
     },
     {
       "name": "📏 O'lchov so'zlari",
+      "type": "liangci",
       "left": 8,
       "last": "02.04.2027",
-      "days": 103
-    },
-    {
-      "name": "🧠 Ieroglif hikoyasi",
-      "left": 8,
-      "last": "08.04.2027",
-      "days": 109
-    },
-    {
-      "name": "🎧 Ohang mashqi",
-      "left": 8,
-      "last": "01.04.2027",
       "days": 102
     },
     {
+      "name": "🧠 Ieroglif hikoyasi",
+      "type": "mnemonika",
+      "left": 8,
+      "last": "08.04.2027",
+      "days": 108
+    },
+    {
+      "name": "🎧 Ohang mashqi",
+      "type": "ohang",
+      "left": 8,
+      "last": "01.04.2027",
+      "days": 101
+    },
+    {
       "name": "📜 Tarix",
+      "type": "tarix",
       "left": 10,
       "last": "24.04.2027",
-      "days": 125
+      "days": 124
     },
     {
       "name": "❌ O'zbeklar ko'p qiladigan xato",
+      "type": "xato",
       "left": 10,
       "last": "26.02.2027",
-      "days": 68
+      "days": 67
     },
     {
       "name": "🀄 Bir ieroglif, ko'p so'z",
+      "type": "yizi",
       "left": 8,
       "last": "06.04.2027",
-      "days": 107
+      "days": 106
     }
   ]
 }

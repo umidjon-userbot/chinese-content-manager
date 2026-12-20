@@ -1186,7 +1186,7 @@ async function renderBot(el) {
       <p class="muted small">Tugmalar uchun token'da <b>Actions: Read and write</b> bo'lishi kerak. <a href="${U.esc(actionsUrl())}" target="_blank" rel="noopener">Actions ↗</a></p>
       <h3 class="mt">📚 Seriyalar zaxirasi</h3>
       <p class="muted small">🤖 — AI uchun tayyor prompt (nusxalab ChatGPT/Gemini'ga bering) · 📥 — AI javobini qo'yib, seriyaga qo'shish (ID va sanalar o'zi qo'yiladi)</p>
-      <ul class="list">${(up.reserve || []).map((r) => { const ty = r.type || typeByName(r.name); return `<li class="li"><span class="li-hanzi">${U.esc(r.name)}</span>
+      <ul class="list st-res">${(up.reserve || []).map((r) => { const ty = r.type || typeByName(r.name); return `<li class="li"><span class="li-hanzi">${U.esc(r.name)}</span>
         <span class="li-meta">${r.left} ta · ${U.esc(r.last)} gacha</span>${r.days < 7 ? '<span class="badge st-Failed">7 kundan kam</span>' : r.days < 21 ? '<span class="badge st-Draft">3 haftadan kam</span>' : ''}${ty ? `<span class="st-btns"><button class="btn small ghost" data-sp="${U.esc(ty)}" title="AI uchun prompt">🤖 Prompt</button><button class="btn small" data-si="${U.esc(ty)}" title="AI javobini joylashtirish" ${dis}>📥 Joylash</button></span>` : ''}</li>`; }).join('') || '<div class="empty">—</div>'}</ul>
     </div>
     <div class="card">

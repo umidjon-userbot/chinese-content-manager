@@ -268,7 +268,7 @@ function aboutText(r, isAdmin, bot, CH) {
 <i>Ulanish: Laoshi Zhuli'dagi shaxsiy kodingizni shu botga yuboring (katta-kichik harf farqsiz). Kodingiz bilan boshqa akkaunt kirmoqchi bo'lsa, sizdan tasdiq so'raladi.</i>
 
 📝 <b>Ariza qoldirganlar uchun</b>
-• Ariza: ${LZ}ariza/ — keyin botga «/start ariza» yozib, telefon raqamingizni ulashing: qaror, birinchi dars sanasi va guruh havolasi shu yerga keladi
+• Ariza: ${LZ}ariza/ — keyin botga «/start ariza_123» (123 o‘rniga ariza raqamingiz) yozib, telefon raqamingizni ulashing: qaror, birinchi dars sanasi va guruh havolasi shu yerga keladi
 
 👨‍👩‍👧 <b>Ota-ona uchun</b>
 • 📊 Har yakshanba kechqurun farzandingizning haftalik hisoboti
@@ -1644,32 +1644,43 @@ async function notifyApplicant(env, a, force = false) {
   } else if (st === 'declined') {
     text = ru ? `Спасибо за заявку #${a.id}. К сожалению, сейчас подходящей группы нет — мы свяжемся с вами, когда она появится.` : `Arizangiz #${a.id} uchun rahmat. Afsuski, hozircha mos guruh yo'q — mos guruh ochilganda siz bilan bog'lanamiz.`;
   }
-  if (text) await tg(env, 'sendMessage', { chat_id: l.chat_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb && kb.length ? { reply_markup: { inline_keyboard: kb } } : {}) });
+  if (text && !(await tg(env, 'sendMessage', { chat_id: l.chat_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb && kb.length ? { reply_markup: { inline_keyboard: kb } } : {}) })).ok) return false;
   await sbq(env, `app_links?app_id=eq.${a.id}`, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify(up) });
   return !!text;
 }
 
-// Ariza egasi: /start ariza → raqamni ulashish → arizalar bog'lanadi
-async function appStart(env, m) {
-  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML',
-    text: "📝 <b>Ariza javobi</b>\n\nArizangiz bo'yicha javobni (qabul, guruh, birinchi dars sanasi) shu yerda olish uchun pastdagi tugma orqali <b>arizada yozgan telefon raqamingizni</b> ulashing.\n\n<i>Отправьте номер телефона из заявки — ответ придёт сюда.</i>",
-    reply_markup: { keyboard: [[{ text: '📱 Raqamni ulashish · Отправить номер', request_contact: true }]], resize_keyboard: true, one_time_keyboard: true } });
+// Bind exactly the application selected in the private deep link.
+async function appBind(env,m,target,phone) {
+  if(m.chat.type!=='private'||m.chat.id!==m.from.id)return;
+  const chat=m.chat.id;
+  const say=(text,reply_markup={remove_keyboard:true})=>tg(env,'sendMessage',{chat_id:chat,text,reply_markup});
+  const res=await sbq(env,'rpc/bot_app_contact',{method:'POST',body:JSON.stringify({p_chat:chat,p_target:target,p_phone:phone})});
+  if(res.state==='ask')return say(`📝 Ariza #${target}\nArizada ko‘rsatilgan o‘z telefon raqamingizni 10 daqiqa ichida ulashing.\nОтправьте свой номер из заявки.`,
+    {keyboard:[[{text:'📱 Raqamni ulashish · Отправить номер',request_contact:true}]],resize_keyboard:true,one_time_keyboard:true});
+  if(res.state==='wrong')return say(`Ariza #${res.id} dagi raqam mos kelmadi. Boshqa ariza ulanmagan. Arizadagi raqam bilan kiring yoki adminga murojaat qiling.`);
+  if(res.state==='conflict')return say('Ariza boshqa akkauntga ulangan. Admin bilan bog‘laning.');
+  if(!['known','linked'].includes(res.state))return say('Ariza sahifasidagi «Javobni Telegram’da olish» tugmasini qayta bosing yoki /start ariza_123 shaklida o‘z ariza raqamingizni yozing.');
+  const a=await appGet(env,res.id);
+  if(!a)return say('Ariza topilmadi.');
+  const status=a.status||'new';
+  const waiting=['new','called'].includes(status);
+  await say(`✅ Ariza #${a.id} ${res.state==='linked'?'ulandi':'avval ulangan'}.\nHolati · ${AST[status]||status}${waiting?'\nQaror chiqqanda xabar beramiz.':''}`);
+  if(!waiting)await notifyApplicant(env,a);
+  if(res.state==='linked')for(const ch of await adminChats(env))if(String(ch)!==String(chat))
+    await tg(env,'sendMessage',{chat_id:ch,text:`🔗 Ariza #${a.id} egasi botga ulandi.`});
 }
-async function appContact(env, m) {
-  const c = m.contact;
-  const rm = { remove_keyboard: true };
-  if (!c || c.user_id !== m.from.id) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Iltimos, tugma orqali o'zingizning raqamingizni ulashing.", reply_markup: rm });
-  const all = await sbq(env, `applications?select=id,phone,name,lang,status,admin_note&order=id.desc&limit=300`) || [];
-  const mine = all.filter((a) => ph9(a.phone) && ph9(a.phone) === ph9(c.phone_number)).slice(0, 5);
-  if (!mine.length) return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', reply_markup: rm,
-    text: `Bu raqam bilan ariza topilmadi 🤔\n\nAriza qoldirish: ${LZ}ariza/\nAgar boshqa raqam yozgan bo'lsangiz — o'sha raqamli Telegram'dan kiring yoki admin bilan bog'laning.` });
-  for (const a of mine) await sbq(env, 'app_links?on_conflict=app_id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify({ app_id: a.id, chat_id: m.chat.id }) });
-  const a = mine[0];
-  await tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', reply_markup: rm,
-    text: `✅ Ulandingiz, ${esc(a.name)}!\n\nAriza #${a.id} · holati: <b>${AST[a.status || 'new']}</b>\nQaror chiqishi bilan shu yerga xabar keladi.` });
-  if (a.status && a.status !== 'new' && a.status !== 'called') await notifyApplicant(env, a, true);
-  for (const ch of await adminChats(env)) await tg(env, 'sendMessage', { chat_id: ch, text: `🔗 Ariza #${a.id} (${a.name}) egasi botga ulandi — qarorlar unga avtomatik boradi.` });
+async function appStart(env,m){
+  const id=String(m.text||'').trim().match(/^\/start(?:@\w+)?\s+ariza_(\d{1,12})$/);
+  return appBind(env,m,id?Number(id[1]):null,null);
 }
+async function appContact(env,m){
+  if(m.chat.type!=='private')return;
+  if(!m.contact?.phone_number||m.contact.user_id!==m.from.id)
+    return tg(env,'sendMessage',{chat_id:m.chat.id,text:'Faqat o‘z raqamingizni tugma orqali ulashing.'});
+  return appBind(env,m,null,m.contact.phone_number);
+}
+
+
 
 // Admin: ariza kartochkasi va tugmalar
 function appCard(a) {
@@ -1744,7 +1755,7 @@ async function onAppCb(env, cq, act, id, x) {
       const r = await appEnroll(env, t, a, x);
       a = await appSet(env, t, a, 'enrolled', ((a.admin_note ? a.admin_note + ' · ' : '') + r.gname + ' · ' + r.code));
       const sent = await notifyApplicant(env, a);
-      return show(`${appCard(a)}\n\n✅ «${esc(r.gname)}» guruhiga qo'shildi\n🔑 O'quvchi kodi (bosing — nusxa olinadi): <code>${r.code}</code>\n${sent ? '📨 Arizachiga xabar, birinchi dars sanasi va guruh havolasi yuborildi.' : "<i>Arizachi botga ulanmagan — ulanishi bilan hammasi boradi. Hozircha kodni o'zingiz yuboring.</i>"}`, appKb(a));
+      return show(`${appCard(a)}\n\n✅ «${esc(r.gname)}» guruhiga qo'shildi\n🔑 O'quvchi kodi (bosing — nusxa olinadi): <code>${r.code}</code>\n${sent ? '📨 Arizachiga xabar, birinchi dars sanasi va guruh havolasi yuborildi.' : (await linked()) ? 'Arizachi ulangan. Yangi xabar yuborilgani tasdiqlanmadi.' : "<i>Arizachi botga ulanmagan — ulanishi bilan hammasi boradi. Hozircha kodni o'zingiz yuboring.</i>"}`, appKb(a));
     }
     if (act === 'ad') { await ans(); return show(`${appCard(a)}\n\n❌ <b>Rad etilsinmi?</b> Arizachiga muloyim xabar boradi.`, [[{ text: '❌ Ha, rad etish', callback_data: `rs:aD:${a.id}` }, { text: '⬅️ Yo\'q', callback_data: `rs:av:${a.id}` }]]); }
     if (act === 'aD') { a = await appSet(env, t, a, 'declined'); await notifyApplicant(env, a); await ans('Rad etildi'); return show(appCard(a), appKb(a)); }

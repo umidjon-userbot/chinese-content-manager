@@ -8,6 +8,7 @@ import { getGh, setGh, clearGh, hasGh, testGh, readJSON as ghRead, writeFile as 
 import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength, seriesTitle, TARIX_STATUS } from './formatter.js';
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
+import { renderSchedule } from './schedule.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
 import { typeByName, promptDialog, importDialog } from './series-tool.js';
@@ -1749,6 +1750,10 @@ const VIEWS = {
   quiz: renderQuiz,
   quick: renderQuick,
   series: renderSeries,
+  jadval: (el) => renderSchedule(el, {
+    toast, confirmBox, updateChrome, hasGh, rerender: () => route(),
+    saveToRepo: async (msg) => { const payload = exportPayload(); await ghWrite('data/posts.json', JSON.stringify(payload, null, 2) + '\n', msg); markSaved(payload); updateChrome(); },
+  }),
   bot: renderBot,
   lugat: renderDict,
 };

@@ -72,7 +72,7 @@ def check(now):
         no_img = [p.get("id") for dt, p in left
                   if p.get("image") and dt - now < timedelta(days=3)
                   and not os.path.isfile(os.path.join(ROOT, str(p["image"]).lstrip("/")))]
-        out.append({"file": name, "name": NAMES.get(typ, name), "left": len(left), "days": days,
+        out.append({"file": name, "type": typ, "name": NAMES.get(typ, name), "left": len(left), "days": days,
                     "last": last.astimezone(TZ).strftime("%d.%m.%Y") if last else "—", "no_image": no_img})
     return out
 

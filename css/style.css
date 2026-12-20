@@ -452,3 +452,8 @@ body.locked .app, body.locked .toasts { display: none; }
 .lock-card label.check { justify-content: center; }
 .lock-card .lock-msg { min-height: 1.2em; color: #c0392b; font-size: .9rem; }
 .lock-card .btn { justify-content: center; padding: 12px; }
+
+/* 📚 Seriyalar: prompt va joylashtirish */
+.st-btns { margin-left: auto; display: inline-flex; gap: 6px; }
+.modal-card.st-modal { max-width: 720px; max-height: 92vh; overflow: auto; }
+.st-list { max-height: 260px; overflow: auto; margin-top: 8px; }

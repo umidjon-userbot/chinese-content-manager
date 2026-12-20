@@ -10,6 +10,7 @@ import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanz
 import { renderMonth, renderWeek } from './calendar.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
+import { typeByName, promptDialog, importDialog } from './series-tool.js';
 import { getTg, setTg, clearTg, hasTg, testTg, sendDirect, messageLink, TOKEN_RE } from './telegram.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1184,8 +1185,9 @@ async function renderBot(el) {
       </div>
       <p class="muted small">Tugmalar uchun token'da <b>Actions: Read and write</b> bo'lishi kerak. <a href="${U.esc(actionsUrl())}" target="_blank" rel="noopener">Actions ↗</a></p>
       <h3 class="mt">📚 Seriyalar zaxirasi</h3>
-      <ul class="list">${(up.reserve || []).map((r) => `<li class="li"><span class="li-hanzi">${U.esc(r.name)}</span>
-        <span class="li-meta">${r.left} ta · ${U.esc(r.last)} gacha</span>${r.days < 7 ? '<span class="badge st-Failed">7 kundan kam</span>' : r.days < 21 ? '<span class="badge st-Draft">3 haftadan kam</span>' : ''}</li>`).join('') || '<div class="empty">—</div>'}</ul>
+      <p class="muted small">🤖 — AI uchun tayyor prompt (nusxalab ChatGPT/Gemini'ga bering) · 📥 — AI javobini qo'yib, seriyaga qo'shish (ID va sanalar o'zi qo'yiladi)</p>
+      <ul class="list">${(up.reserve || []).map((r) => { const ty = r.type || typeByName(r.name); return `<li class="li"><span class="li-hanzi">${U.esc(r.name)}</span>
+        <span class="li-meta">${r.left} ta · ${U.esc(r.last)} gacha</span>${r.days < 7 ? '<span class="badge st-Failed">7 kundan kam</span>' : r.days < 21 ? '<span class="badge st-Draft">3 haftadan kam</span>' : ''}${ty ? `<span class="st-btns"><button class="btn small ghost" data-sp="${U.esc(ty)}" title="AI uchun prompt">🤖 Prompt</button><button class="btn small" data-si="${U.esc(ty)}" title="AI javobini joylashtirish" ${dis}>📥 Joylash</button></span>` : ''}</li>`; }).join('') || '<div class="empty">—</div>'}</ul>
     </div>
     <div class="card">
       <h3>❌ Postlarni bekor qilish</h3>
@@ -1200,6 +1202,8 @@ async function renderBot(el) {
     </div>
   </div>`;
   $('#botReload').addEventListener('click', () => renderBot(el));
+  $$('[data-sp]', el).forEach((b) => b.addEventListener('click', () => promptDialog(b.dataset.sp, toast)));
+  $$('[data-si]', el).forEach((b) => b.addEventListener('click', () => importDialog(b.dataset.si, toast, () => renderBot(el))));
   $('#wToggle')?.addEventListener('click', async (e) => {
     e.currentTarget.disabled = true;
     try {

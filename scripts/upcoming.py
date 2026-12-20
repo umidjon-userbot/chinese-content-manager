@@ -37,7 +37,7 @@ def main():
                 {"id": p["id"], "time": local.strftime("%H:%M"), "label": label(p)})
     for v in days.values():
         v.sort(key=lambda x: (x["time"], x["id"]))
-    reserve = [{"name": r["name"], "left": r.get("left"), "last": r.get("last"), "days": r.get("days")}
+    reserve = [{"name": r["name"], "type": r.get("type"), "left": r.get("left"), "last": r.get("last"), "days": r.get("days")}
                for r in series_check.check(datetime.now(series_check.TZ)) if not r.get("error")]
     doc = {"generated_at": P.iso(t), "days": days, "reserve": reserve}
     old = P.load_json(OUT, {})

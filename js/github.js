@@ -5,7 +5,9 @@ import { state } from './storage.js';
 const K_GH = 'ccm.gh.v1';
 const API = 'https://api.github.com';
 
-export function getGh() { try { return localStorage.getItem(K_GH) || ''; } catch { return ''; } }
+let MEM = '';   // Laoshi Zhuli Kabinetidan kelgan kalit (faqat xotirada)
+export function setMemGh(t) { MEM = String(t || '').trim(); }
+export function getGh() { try { return localStorage.getItem(K_GH) || MEM; } catch { return MEM; } }
 export function setGh(t) { try { localStorage.setItem(K_GH, String(t).trim()); } catch { /* storage yo'q */ } }
 export function clearGh() { try { localStorage.removeItem(K_GH); } catch { /* */ } }
 export function hasGh() { return Boolean(getGh()); }

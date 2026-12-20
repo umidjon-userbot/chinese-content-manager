@@ -5,6 +5,8 @@ const ITER = 210000;
 const HASH = '1606672e86ed198aad0e723dfe6f841ca7d270ff55becd120be55f9bbf7aa46a';
 
 const K_AUTH = 'ccm.auth.v1';
+import { zhuliBridge } from './bridge.js';
+import { setMemGh } from './github.js';
 
 function hex(buf) { return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join(''); }
 function unhex(s) { return new Uint8Array(s.match(/../g).map((x) => parseInt(x, 16))); }
@@ -26,7 +28,14 @@ export function lock() {
 }
 
 /** Parol oynasi: to'g'ri kiritilguncha kutadi */
-export function requireUnlock() {
+export async function requireUnlock() {
+  // Laoshi Zhuli Kabineti ichida: admin u yerda kirgan — parol so'ralmaydi, GitHub kaliti Kabinetdan keladi
+  const z = await zhuliBridge();
+  if (z && z.gh) setMemGh(z.gh);
+  if (z && z.ok) { document.body.classList.remove('locked'); return; }
+  return requireUnlockPw();
+}
+function requireUnlockPw() {
   if (isUnlocked()) { document.body.classList.remove('locked'); return Promise.resolve(); }
   document.body.classList.add('locked');
   return new Promise((resolve) => {

@@ -1,37 +1,7 @@
 {
-  "generated_at": "2026-12-20T00:13:56+05:00",
+  "generated_at": "2026-12-20T14:14:43+05:00",
   "days": {
     "2026-12-20": [
-      {
-        "id": "hsk1-120",
-        "time": "09:00",
-        "label": "🎯 HSK so'zlari — 没关系"
-      },
-      {
-        "id": "hsk2-413",
-        "time": "10:00",
-        "label": "🎯 HSK so'zlari — 旁边"
-      },
-      {
-        "id": "hsk3-551",
-        "time": "11:00",
-        "label": "🎯 HSK so'zlari — 差"
-      },
-      {
-        "id": "hsk4-1011",
-        "time": "12:00",
-        "label": "🎯 HSK so'zlari — 办理"
-      },
-      {
-        "id": "hsk1-121",
-        "time": "13:00",
-        "label": "🎯 HSK so'zlari — 没事"
-      },
-      {
-        "id": "hsk2-414",
-        "time": "14:00",
-        "label": "🎯 HSK so'zlari — 跑"
-      },
       {
         "id": "hsk3-552",
         "time": "15:00",

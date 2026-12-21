@@ -1,0 +1,298 @@
+[
+ {
+  "id": "komiks-09",
+  "title_zh": "我的生日",
+  "title_uz": "Tug'ilgan kunim",
+  "panels": [
+   {
+    "scene": "The puppy wakes up in bed and looks at a blank wall calendar with one day circled in red.",
+    "zh": "今天是我的生日！",
+    "pinyin": "Jīntiān shì wǒ de shēngrì!",
+    "uz": "Bugun mening tug'ilgan kunim!"
+   },
+   {
+    "scene": "The puppy sits alone at the table looking a little sad, an empty plate in front of it.",
+    "zh": "可是……没有人记得。",
+    "pinyin": "Kěshì…… méiyǒu rén jìde.",
+    "uz": "Lekin... hech kim eslamadi."
+   },
+   {
+    "scene": "The doorbell rings; the puppy opens the door, surprised.",
+    "zh": "谁呀？",
+    "pinyin": "Shéi ya?",
+    "uz": "Kim u?"
+   },
+   {
+    "scene": "A small cat friend and a little bird stand at the door holding a red gift box.",
+    "zh": "生日快乐！",
+    "pinyin": "Shēngrì kuàilè!",
+    "uz": "Tug'ilgan kuning bilan!"
+   },
+   {
+    "scene": "Everyone around a small cake with candles, the puppy smiling with closed eyes, making a wish.",
+    "zh": "许个愿吧！",
+    "pinyin": "Xǔ ge yuàn ba!",
+    "uz": "Tilak tila!"
+   },
+   {
+    "scene": "The puppy hugs its friends, small red hearts floating above them.",
+    "zh": "谢谢你们，我的好朋友！",
+    "pinyin": "Xièxie nǐmen, wǒ de hǎo péngyou!",
+    "uz": "Rahmat sizlarga, aziz do'stlarim!"
+   }
+  ]
+ },
+ {
+  "id": "komiks-10",
+  "title_zh": "坐地铁",
+  "title_uz": "Metroda",
+  "panels": [
+   {
+    "scene": "The puppy stands in front of a blank subway map on a wall, scratching its head, confused.",
+    "zh": "去天安门坐几号线？",
+    "pinyin": "Qù Tiān'ānmén zuò jǐ hào xiàn?",
+    "uz": "Tyananmenga nechanchi liniyada boriladi?"
+   },
+   {
+    "scene": "A kind old panda in a uniform points to the left, smiling.",
+    "zh": "坐一号线，往那边走。",
+    "pinyin": "Zuò yī hào xiàn, wǎng nàbian zǒu.",
+    "uz": "Birinchi liniyaga o'tiring, u tomonga yuring."
+   },
+   {
+    "scene": "The puppy sits happily in a subway car holding a handle, a few passengers around.",
+    "zh": "太好了，人不多！",
+    "pinyin": "Tài hǎo le, rén bù duō!",
+    "uz": "Zo'r, odam kam ekan!"
+   },
+   {
+    "scene": "The puppy waves goodbye from the platform as the train leaves, a little dizzy but happy.",
+    "zh": "我到了！谢谢！",
+    "pinyin": "Wǒ dào le! Xièxie!",
+    "uz": "Yetib keldim! Rahmat!"
+   }
+  ]
+ },
+ {
+  "id": "komiks-11",
+  "title_zh": "买衣服",
+  "title_uz": "Kiyim olish",
+  "panels": [
+   {
+    "scene": "The puppy in a clothes shop holds up a red sweater, eyes shining.",
+    "zh": "这件毛衣真漂亮！",
+    "pinyin": "Zhè jiàn máoyī zhēn piàoliang!",
+    "uz": "Bu sviter juda chiroyli!"
+   },
+   {
+    "scene": "The puppy tries the sweater on; it is far too big and covers its paws.",
+    "zh": "哎呀，太大了。",
+    "pinyin": "Āiyā, tài dà le.",
+    "uz": "Voy, juda katta ekan."
+   },
+   {
+    "scene": "A friendly cat shop assistant hands over a much smaller red sweater.",
+    "zh": "试试这件小的吧。",
+    "pinyin": "Shìshi zhè jiàn xiǎo de ba.",
+    "uz": "Mana bu kichigini kiyib ko'ring."
+   },
+   {
+    "scene": "The puppy wears the perfectly fitting sweater, posing proudly in front of a mirror.",
+    "zh": "正好！我要这件。",
+    "pinyin": "Zhènghǎo! Wǒ yào zhè jiàn.",
+    "uz": "Ayni o'zi! Shuni olaman."
+   }
+  ]
+ },
+ {
+  "id": "komiks-12",
+  "title_zh": "看医生",
+  "title_uz": "Shifokorda",
+  "panels": [
+   {
+    "scene": "The puppy lies in bed with a thermometer in its mouth, looking sick.",
+    "zh": "我好像发烧了。",
+    "pinyin": "Wǒ hǎoxiàng fāshāo le.",
+    "uz": "Isitmam chiqqanga o'xshaydi."
+   },
+   {
+    "scene": "The puppy walks into a small clinic, holding its tummy.",
+    "zh": "医生，我肚子疼。",
+    "pinyin": "Yīshēng, wǒ dùzi téng.",
+    "uz": "Doktor, qornim og'riyapti."
+   },
+   {
+    "scene": "A friendly bear doctor with a stethoscope listens to the puppy's chest.",
+    "zh": "昨天吃什么了？",
+    "pinyin": "Zuótiān chī shénme le?",
+    "uz": "Kecha nima yegandingiz?"
+   },
+   {
+    "scene": "The puppy remembers: a thought cloud shows a huge pile of ice cream cones.",
+    "zh": "我吃了五个冰淇淋……",
+    "pinyin": "Wǒ chīle wǔ ge bīngqílín……",
+    "uz": "Beshta muzqaymoq yegandim..."
+   },
+   {
+    "scene": "The bear doctor laughs and hands over a small cup of warm water.",
+    "zh": "多喝热水，少吃冰的！",
+    "pinyin": "Duō hē rè shuǐ, shǎo chī bīng de!",
+    "uz": "Ko'proq iliq suv iching, muzdek narsalarni kamroq yeng!"
+   },
+   {
+    "scene": "The puppy, healthy again, plays outside in the sun, a little cloud with an ice cream crossed out above it.",
+    "zh": "我再也不吃那么多了！",
+    "pinyin": "Wǒ zài yě bù chī nàme duō le!",
+    "uz": "Endi hech qachon buncha ko'p yemayman!"
+   }
+  ]
+ },
+ {
+  "id": "komiks-13",
+  "title_zh": "过春节",
+  "title_uz": "Bahor bayrami",
+  "panels": [
+   {
+    "scene": "The puppy sticks red paper decorations (completely blank) on a front door.",
+    "zh": "快过年了！",
+    "pinyin": "Kuài guònián le!",
+    "uz": "Yangi yil yaqin!"
+   },
+   {
+    "scene": "The puppy and a family of animals make dumplings together at a table.",
+    "zh": "我们一起包饺子吧。",
+    "pinyin": "Wǒmen yìqǐ bāo jiǎozi ba.",
+    "uz": "Keling, birga chuchvara tugaylik."
+   },
+   {
+    "scene": "The puppy holds up a funny, badly shaped dumpling; everyone laughs.",
+    "zh": "我的饺子像小狗！",
+    "pinyin": "Wǒ de jiǎozi xiàng xiǎogǒu!",
+    "uz": "Mening chuchvaram kuchukchaga o'xshaydi!"
+   },
+   {
+    "scene": "Grandpa panda gives the puppy a red envelope; the puppy bows politely.",
+    "zh": "新年好！谢谢爷爷！",
+    "pinyin": "Xīnnián hǎo! Xièxie yéye!",
+    "uz": "Yangi yil bilan! Rahmat, bobojon!"
+   },
+   {
+    "scene": "At night everyone watches colorful fireworks in the sky, the puppy covering its ears but smiling.",
+    "zh": "哇，好漂亮的烟花！",
+    "pinyin": "Wā, hǎo piàoliang de yānhuā!",
+    "uz": "Voy, qanday chiroyli mushakbozlik!"
+   },
+   {
+    "scene": "The whole family sits around a round table full of food, raising cups.",
+    "zh": "祝大家新年快乐！",
+    "pinyin": "Zhù dàjiā xīnnián kuàilè!",
+    "uz": "Hammaga yangi yil muborak!"
+   }
+  ]
+ },
+ {
+  "id": "komiks-14",
+  "title_zh": "下雪了",
+  "title_uz": "Qor yog'di",
+  "panels": [
+   {
+    "scene": "The puppy looks out of a window, amazed by falling snowflakes.",
+    "zh": "哇，下雪了！",
+    "pinyin": "Wā, xià xuě le!",
+    "uz": "Voy, qor yog'yapti!"
+   },
+   {
+    "scene": "The puppy runs outside wearing a red scarf and hat, jumping in the snow.",
+    "zh": "快出去玩儿！",
+    "pinyin": "Kuài chūqu wánr!",
+    "uz": "Tezroq tashqariga o'ynagani!"
+   },
+   {
+    "scene": "The puppy builds a snowman that looks just like a dog.",
+    "zh": "我做了一个雪狗！",
+    "pinyin": "Wǒ zuòle yí ge xuě gǒu!",
+    "uz": "Qordan it yasadim!"
+   },
+   {
+    "scene": "Back inside, the puppy drinks hot milk wrapped in a blanket, shivering and smiling.",
+    "zh": "好冷啊，但是很开心！",
+    "pinyin": "Hǎo lěng a, dànshì hěn kāixīn!",
+    "uz": "Juda sovuq, lekin juda xursandman!"
+   }
+  ]
+ },
+ {
+  "id": "komiks-15",
+  "title_zh": "我迷路了",
+  "title_uz": "Adashib qoldim",
+  "panels": [
+   {
+    "scene": "The puppy walks in a busy old Chinese street with a small backpack, looking around.",
+    "zh": "这儿是哪儿？",
+    "pinyin": "Zhèr shì nǎr?",
+    "uz": "Bu qayer?"
+   },
+   {
+    "scene": "The puppy looks at a phone whose screen is blank and black.",
+    "zh": "糟糕，手机没电了！",
+    "pinyin": "Zāogāo, shǒujī méi diàn le!",
+    "uz": "Ana xolos, telefon o'chib qoldi!"
+   },
+   {
+    "scene": "The puppy politely asks a rabbit selling buns at a small stall.",
+    "zh": "请问，火车站怎么走？",
+    "pinyin": "Qǐngwèn, huǒchēzhàn zěnme zǒu?",
+    "uz": "Kechirasiz, vokzalga qanday boriladi?"
+   },
+   {
+    "scene": "The rabbit points straight ahead and then to the right.",
+    "zh": "一直走，然后往右拐。",
+    "pinyin": "Yìzhí zǒu, ránhòu wǎng yòu guǎi.",
+    "uz": "To'g'ri boring, keyin o'ngga buriling."
+   },
+   {
+    "scene": "The rabbit also gives the puppy a warm steamed bun.",
+    "zh": "饿了吧？给你一个包子。",
+    "pinyin": "È le ba? Gěi nǐ yí ge bāozi.",
+    "uz": "Qorning ochgandir? Mana senga bitta bauzi."
+   },
+   {
+    "scene": "The puppy arrives at a big train station, waving back happily with the bun in its paw.",
+    "zh": "中国人真热情！",
+    "pinyin": "Zhōngguó rén zhēn rèqíng!",
+    "uz": "Xitoyliklar juda mehribon!"
+   }
+  ]
+ },
+ {
+  "id": "komiks-16",
+  "title_zh": "考试",
+  "title_uz": "Imtihon",
+  "panels": [
+   {
+    "scene": "The puppy studies late at night at a desk piled with books, yawning.",
+    "zh": "明天考试，我要复习。",
+    "pinyin": "Míngtiān kǎoshì, wǒ yào fùxí.",
+    "uz": "Ertaga imtihon, takrorlashim kerak."
+   },
+   {
+    "scene": "In the morning the puppy oversleeps; an alarm clock (no numbers) is ringing on the floor.",
+    "zh": "啊！迟到了！",
+    "pinyin": "Ā! Chídào le!",
+    "uz": "Voy! Kechikdim!"
+   },
+   {
+    "scene": "The puppy sits in a classroom writing on a blank test paper, concentrating hard.",
+    "zh": "这个我会！",
+    "pinyin": "Zhège wǒ huì!",
+    "uz": "Buni bilaman!"
+   },
+   {
+    "scene": "The puppy holds up a blank paper with a big red check mark, jumping with joy.",
+    "zh": "我考了一百分！",
+    "pinyin": "Wǒ kǎole yìbǎi fēn!",
+    "uz": "Yuz ball oldim!"
+   }
+  ]
+ }
+]

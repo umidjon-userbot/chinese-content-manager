@@ -6,7 +6,7 @@
 //   /obhavo_pauza  — ob-havo postini to'xtatish
 //   /obhavo_davom  — ob-havo postini qayta yoqish
 //   /holat         — umumiy holat va seriyalar zaxirasi
-// Har kuni 08:02 (Toshkent) — bugungi ro'yxat: rasmi tayyormi, muammo bormi, kechagi natija (cron).
+// Har kuni 08:28 (Toshkent) — bugungi ro'yxat: rasmi tayyormi, muammo bormi, kechagi natija (cron).
 // Har kuni 21:00 (Toshkent) — ertangi ro'yxat o'zi keladi (cron).
 // Tugmalar: ❌ bekor qilish · ⏩ ertaga (bir kunga surish) · ↩️ qaytarish.
 // Kanalga kim qo'shilgani / chiqqani — adminga darhol.
@@ -330,12 +330,21 @@ export default {
     return new Response('🐶 doggy-bot ishlayapti');
   },
 
-  // 08:02 — bugungi ro'yxat, 21:00 (Toshkent) — ertangi ro'yxat adminlarga
+  // 08:28 — bugungi ro'yxat (soatlik cron ichida), 21:00 (Toshkent) — ertangi ro'yxat adminlarga
   async scheduled(event, env, ctx) {
     // 07:28 (Toshkent) — ob-havo workflow'ini ishga tushirish: triggers/weather.txt commit qilinadi (push → weather.yml).
     // GitHub'ning o'z jadvali ba'zan soatlab kechikadi yoki o'tkazib yuboriladi; Cloudflare cron esa aniq.
     // 🚨 Har soatda: @rest_osbot (nosozlik signalini yuboruvchi) tirikmi? U o'chsa — kanal boti orqali adminlarga xabar
     // Soatlik cron (:28). 02:28 UTC = 07:28 Toshkent — ob-havo; qolgan soatlarda — @rest_osbot tekshiruvi.
+    if (event.cron === '28 * * * *' && new Date().getUTCHours() === 3) {
+      // 08:28 (Toshkent) — bugungi ro'yxat adminlarga (alohida cron qo'shib bo'lmaydi: bepul rejada akkauntga 5 ta)
+      ctx.waitUntil((async () => {
+        const [adm, { data: state }, { data: up }] = await Promise.all([
+          admins(env), readJSON(env, STATE_PATH, {}), readJSON(env, 'data/upcoming.json', {})]);
+        const p = await morning(env, state || {}, up || {});
+        for (const a of adm) await send(env, a, p.text, p.kb);
+      })());
+    }
     if (event.cron === '28 * * * *' && new Date().getUTCHours() !== 2) {
       ctx.waitUntil((async () => {
         // Bir akkauntdagi workers.dev'ga to'g'ridan-to'g'ri fetch Cloudflare'da bloklanadi (1042) — service binding orqali
@@ -371,8 +380,7 @@ export default {
       const [adm, { data: state }, { data: up }] = await Promise.all([
         admins(env), readJSON(env, STATE_PATH, {}), readJSON(env, 'data/upcoming.json', {})]);
       let p;
-      if (event.cron === '2 3 * * *') p = await morning(env, state || {}, up || {});   // 08:02 Toshkent
-      else {
+      {
         const key = dayKey(addDays(local(), 1));
         p = preview(state || {}, up || {}, key, 'Ertaga chiqadigan postlar', await imageReady(env, dayItems(state || {}, up || {}, key)));
       }

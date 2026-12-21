@@ -19,7 +19,7 @@ import uuid
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Botlar: doggy (BotPapa — admin boshqaruvi) va rest (@rest_osbot — lug'at, inline)
 BOTS = {
-    "doggy": {"name": "doggy-bot", "script": "bot.js", "token_env": "TELEGRAM_BOT_TOKEN", "cron": ["0 16 * * *", "28 * * * *"],   # Cloudflare bepul rejasi: akkauntga 5 ta cron — shuning uchun soatlik bitta
+    "doggy": {"name": "doggy-bot", "script": "bot.js", "token_env": "TELEGRAM_BOT_TOKEN", "cron": ["0 16 * * *", "2 3 * * *", "28 * * * *"],   # Cloudflare bepul rejasi: akkauntga 5 ta cron (rest bilan jami 4)
               "updates": ["message", "callback_query", "chat_member"], "needs_github": True},
     "rest": {"name": "rest-osbot", "script": "rest.js", "token_env": "REST_BOT_TOKEN", "cron": "* * * * *",
              "updates": ["message", "inline_query", "callback_query", "poll_answer"], "needs_github": False},
@@ -38,8 +38,8 @@ REST_COMMANDS_ZH = [{"command": "about", "description": "机器人功能说明"}
                     {"command": "til", "description": "界面语言：乌兹别克语 / 中文"}]
 CF = "https://api.cloudflare.com/client/v4"
 COMMANDS = [
-    {"command": "ertaga", "description": "Ertangi postlar (bekor qilish tugmasi bilan)"},
-    {"command": "bugun", "description": "Bugungi qolgan postlar"},
+    {"command": "ertaga", "description": "Ertangi postlar (⏩ surish, ❌ bekor qilish)"},
+    {"command": "bugun", "description": "Bugungi postlar: rasm, muammo, ⏩ surish"},
     {"command": "obhavo_pauza", "description": "Ob-havo postini to'xtatish"},
     {"command": "obhavo_davom", "description": "Ob-havo postini qayta yoqish"},
     {"command": "holat", "description": "Kanal holati"},

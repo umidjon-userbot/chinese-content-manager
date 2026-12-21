@@ -6,13 +6,15 @@
 //   /obhavo_pauza  — ob-havo postini to'xtatish
 //   /obhavo_davom  — ob-havo postini qayta yoqish
 //   /holat         — umumiy holat va seriyalar zaxirasi
+// Har kuni 08:02 (Toshkent) — bugungi ro'yxat: rasmi tayyormi, muammo bormi, kechagi natija (cron).
 // Har kuni 21:00 (Toshkent) — ertangi ro'yxat o'zi keladi (cron).
+// Tugmalar: ❌ bekor qilish · ⏩ ertaga (bir kunga surish) · ↩️ qaytarish.
 // Kanalga kim qo'shilgani / chiqqani — adminga darhol.
 //
 // Ma'lumot GitHub repodan o'qiladi va yoziladi:
 //   data/config.json    — admin_chat_ids (o'qish)
 //   data/upcoming.json  — ertangi postlar va zaxira (upcoming.yml yangilaydi; o'qish)
-//   data/bot_state.json — weather_paused, cancelled, members (shu Worker yozadi)
+//   data/bot_state.json — weather_paused, cancelled, postponed, members (shu Worker yozadi)
 // Joylash: .github/workflows/bot-worker.yml (tools/deploy_worker.py).
 // Secrets: TELEGRAM_BOT_TOKEN, GITHUB_TOKEN, WEBHOOK_SECRET · o'zgaruvchi: REPO ("owner/name")
 
@@ -106,23 +108,95 @@ async function admins(env) {
 }
 
 // ---------- Ko'rinishlar ----------
-function preview(state, up, key, title) {
+const UZ_DOW = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+const short = (label) => String(label || '').replace(/^\S+\s+/, '').replace(/^HSK so'zlari — /, '').slice(0, 26);
+const plusDay = (iso) => {   // "2026-12-22T10:00:00+05:00" → bir kun keyin, xuddi shu vaqt
+  const d = new Date(Date.parse(iso) + 86400000);
+  const l = local(d);
+  return `${dayKey(l)}T${l.toISOString().slice(11, 16)}:00+05:00`;
+};
+
+/** upcoming.json + bot_state: surilgan postlarni yangi kuniga ko'chirib, berilgan kun ro'yxati */
+function dayItems(state, up, key) {
+  const moved = state.postponed || {};
+  const all = Object.values(up.days || {}).flat();
+  const seen = new Set();
+  const out = [];
+  for (const it of all) {
+    if (seen.has(it.id)) continue;
+    seen.add(it.id);
+    const at = moved[it.id] || it.at;
+    const k = at ? dayKey(local(new Date(Date.parse(at)))) : null;
+    const time = at ? local(new Date(Date.parse(at))).toISOString().slice(11, 16) : it.time;
+    if ((k || '') !== key) continue;
+    if (at && Date.parse(at) < Date.now() - 60000) continue;   // vaqti o'tgan (allaqachon chiqqan) — ko'rsatmaymiz
+    out.push({ ...it, at, time, moved: Boolean(moved[it.id]) });
+  }
+  // upcoming.json'da yo'q, lekin surilib shu kunga kelganlar bo'lmaydi — ular ham upcoming.json'da (0–2 kun)
+  return out.sort((a, b) => a.time.localeCompare(b.time) || a.id.localeCompare(b.id));
+}
+
+/** Rasm repoda bormi (raw.githubusercontent — ochiq repo, token kerak emas) */
+async function imageReady(env, items) {
+  const res = {};
+  await Promise.all(items.filter((it) => it.image).slice(0, 30).map(async (it) => {
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${env.REPO}/main/${it.image}`, { method: 'HEAD' });
+      res[it.id] = r.ok;
+    } catch { res[it.id] = null; }
+  }));
+  return res;
+}
+
+function preview(state, up, key, title, imgs = null, summary = null) {
   const cancelled = state.cancelled || {};
-  const items = ((up.days || {})[key] || []);
+  const items = dayItems(state, up, key);
   const L = [`📅 <b>${title} — ${uzDate(key)}</b>`, ''];
+  if (summary) L.push(summary, '');
   L.push(`07:28 · 🌤 Ob-havo${state.weather_paused ? " — ⏸ to'xtatilgan" : ''}`);
   const rows = [];
+  let bad = 0;
   for (const it of items) {
     const off = Boolean(cancelled[it.id]);
-    const line = `${it.time} · ${esc(it.label)}`;
-    L.push(off ? `<s>${line}</s> ❌` : line);
-    const btn = (off ? `↩️ Qaytarish: ${it.time} ${it.label}` : `❌ ${it.time} ${it.label}`).slice(0, 60);
-    rows.push([{ text: btn, callback_data: `${off ? 'u' : 'c'}:${it.id}`.slice(0, 64) }]);
+    const marks = [];
+    if (it.moved) marks.push('⏩ surilgan');
+    if (imgs && it.image && imgs[it.id] === false) marks.push("🖼 rasm yo'q");
+    for (const p of it.problems || []) marks.push(`⚠️ ${esc(p)}`);
+    if (!off && marks.some((m) => !m.startsWith('⏩'))) bad++;
+    const line = `${it.time} · ${esc(it.label)}${marks.length ? ` — ${marks.join(', ')}` : imgs ? ' ✅' : ''}`;
+    L.push(off ? `<s>${it.time} · ${esc(it.label)}</s> ❌` : line);
+    const name = `${it.time} ${short(it.label)}`;
+    if (off) rows.push([{ text: `↩️ Qaytarish: ${name}`.slice(0, 60), callback_data: `u:${it.id}`.slice(0, 64) }]);
+    else {
+      const r = [{ text: `⏩ ${name} → ertaga`.slice(0, 60), callback_data: `p:${it.id}`.slice(0, 64) }];
+      if (it.moved) r.push({ text: '↩️ joyiga', callback_data: `r:${it.id}`.slice(0, 64) });
+      r.push({ text: '❌', callback_data: `c:${it.id}`.slice(0, 64) });
+      rows.push(r);
+    }
   }
   if (!items.length) L.push("(boshqa post yo'q)");
-  L.push('', "Postni bekor qilish uchun uning tugmasini bosing.");
+  if (imgs) L.push('', bad ? `⚠️ <b>${bad} ta postda muammo</b> — kerak bo'lsa ⏩ bilan ertaga suring.` : '✅ <b>Hammasi tayyor.</b>');
+  L.push('', "⏩ — postni ertaga xuddi shu vaqtga surish · ❌ — bekor qilish.");
   if (up.generated_at) L.push(`<i>Ro'yxat yangilangan: ${esc(String(up.generated_at).slice(0, 16).replace('T', ' '))}</i>`);
   return { text: L.join('\n'), kb: { inline_keyboard: rows } };
+}
+
+function yesterdayLine(up) {
+  const s = up.summary;
+  if (!s || !s.date) return null;
+  const f = s.failed || [];
+  const L = [`Kecha (${uzDate(s.date)}): ✅ ${s.sent} ta chiqdi${f.length ? ` · ❌ ${f.length} ta yuborilmadi` : ' · xato yo\'q'}`];
+  for (const x of f.slice(0, 5)) L.push(`  ❌ ${esc(x.id)}: ${esc(x.error)}`);
+  return L.join('\n');
+}
+
+async function morning(env, state, up) {
+  const key = dayKey(local());
+  const items = dayItems(state, up, key);
+  const imgs = await imageReady(env, items);
+  const d = local();
+  const p = preview(state, up, key, `Xayrli tong! Bugun, ${UZ_DOW[d.getUTCDay()]}`, imgs, yesterdayLine(up));
+  return p;
 }
 
 function statusText(state, up) {
@@ -134,7 +208,9 @@ function statusText(state, up) {
     L.push('', '📚 <b>Seriyalar zaxirasi:</b>');
     for (const r of up.reserve) L.push(`${r.days < 7 ? '🔴' : r.days < 21 ? '🟡' : '•'} ${esc(r.name)}: ${r.left} ta, ${esc(r.last)} gacha`);
   }
-  L.push('', 'Buyruqlar: /ertaga · /bugun · /obhavo_pauza · /obhavo_davom · /holat');
+  const mv = Object.keys(state.postponed || {});
+  if (mv.length) L.push(`⏩ Surilgan: ${esc(mv.sort().join(', '))}`);
+  L.push('', 'Buyruqlar: /bugun · /ertaga · /obhavo_pauza · /obhavo_davom · /holat');
   return L.join('\n');
 }
 
@@ -154,9 +230,14 @@ async function onMessage(env, m, adm) {
   }
   const [{ data: state }, { data: up }] = await Promise.all([readJSON(env, STATE_PATH, {}), readJSON(env, 'data/upcoming.json', {})]);
   const today = local();
-  if (cmd === 'ertaga' || cmd === 'bugun') {
-    const key = dayKey(cmd === 'ertaga' ? addDays(today, 1) : today);
-    const p = preview(state || {}, up || {}, key, cmd === 'ertaga' ? 'Ertaga chiqadigan postlar' : 'Bugungi postlar');
+  if (cmd === 'bugun') {
+    const p = await morning(env, state || {}, up || {});
+    return send(env, chat, p.text, p.kb);
+  }
+  if (cmd === 'ertaga') {
+    const key = dayKey(addDays(today, 1));
+    const items = dayItems(state || {}, up || {}, key);
+    const p = preview(state || {}, up || {}, key, 'Ertaga chiqadigan postlar', await imageReady(env, items));
     return send(env, chat, p.text, p.kb);
   }
   return send(env, chat, statusText(state || {}, up || {}));
@@ -167,21 +248,40 @@ async function onCallback(env, q, adm) {
     return tg(env, 'answerCallbackQuery', { callback_query_id: q.id, text: 'Faqat admin uchun' });
   }
   const [kind, id] = String(q.data || '').split(/:(.*)/s);
-  if (!id || (kind !== 'c' && kind !== 'u')) return tg(env, 'answerCallbackQuery', { callback_query_id: q.id });
+  if (!id || !['c', 'u', 'p', 'r'].includes(kind)) return tg(env, 'answerCallbackQuery', { callback_query_id: q.id });
+  const { data: up0 } = await readJSON(env, 'data/upcoming.json', {});
+  const up = up0 || {};
+  const item = Object.values(up.days || {}).flat().find((it) => it.id === id);
+  let note = '';
   const state = await updateState(env, (s) => {
     s.cancelled = s.cancelled || {};
-    if (kind === 'c') { if (s.cancelled[id]) return false; s.cancelled[id] = new Date().toISOString(); }
-    else { if (!s.cancelled[id]) return false; delete s.cancelled[id]; }
-    // 3 kundan eski bekor qilishlarni tozalash
+    s.postponed = s.postponed || {};
+    if (kind === 'c') { if (s.cancelled[id]) return false; s.cancelled[id] = new Date().toISOString(); note = '❌ Bekor qilindi'; }
+    else if (kind === 'u') { if (!s.cancelled[id]) return false; delete s.cancelled[id]; note = '↩️ Qaytarildi'; }
+    else if (kind === 'p') {
+      const base = s.postponed[id] || (item && item.at);
+      if (!base) { note = "Vaqti topilmadi"; return false; }
+      s.postponed[id] = plusDay(base);
+      note = `⏩ ${s.postponed[id].slice(0, 16).replace('T', ' ')} ga surildi`;
+    } else {
+      if (!s.postponed[id]) return false;
+      delete s.postponed[id]; note = '↩️ Asl vaqtiga qaytdi';
+    }
+    // eski yozuvlarni tozalash: bekor qilingan — 3 kun, surilgan — vaqti o'tganiga 2 kun bo'lsa
     for (const [k, v] of Object.entries(s.cancelled)) if (Date.now() - Date.parse(v) > 3 * 86400000) delete s.cancelled[k];
+    for (const [k, v] of Object.entries(s.postponed)) if (Date.now() - Date.parse(v) > 2 * 86400000) delete s.postponed[k];
     return true;
-  }, kind === 'c' ? `Bot: ${id} bekor qilindi` : `Bot: ${id} qaytarildi`);
-  await tg(env, 'answerCallbackQuery', { callback_query_id: q.id, text: (kind === 'c' ? '❌ Bekor qilindi: ' : '↩️ Qaytarildi: ') + id });
-  const { data: up } = await readJSON(env, 'data/upcoming.json', {});
-  const key = Object.keys((up && up.days) || {}).find((k) => up.days[k].some((it) => it.id === id)) || dayKey(addDays(local(), 1));
-  const isToday = key === dayKey(local());
-  const p = preview(state, up || {}, key, isToday ? 'Bugungi postlar' : 'Ertaga chiqadigan postlar');
+  }, `Bot: ${id} — ${{ c: 'bekor qilindi', u: 'qaytarildi', p: 'ertaga surildi', r: 'asl vaqtiga qaytdi' }[kind]}`);
+  await tg(env, 'answerCallbackQuery', { callback_query_id: q.id, text: `${note || 'OK'}: ${id}`.slice(0, 190) });
+  // xabar qaysi kun haqida edi — sarlavhadan emas, xabar matnidagi sanadan bilamiz
   const msg = q.message || {};
+  const today = dayKey(local());
+  const tomorrow = dayKey(addDays(local(), 1));
+  const isToday = /Bugun|Xayrli tong/.test(msg.text || '');
+  const key = isToday ? today : tomorrow;
+  let p;
+  if (isToday) p = await morning(env, state, up);
+  else p = preview(state, up, key, 'Ertaga chiqadigan postlar', await imageReady(env, dayItems(state, up, key)));
   if (msg.chat && msg.message_id) {
     await tg(env, 'editMessageText', { chat_id: msg.chat.id, message_id: msg.message_id, text: p.text, parse_mode: 'HTML', reply_markup: p.kb });
   }
@@ -230,7 +330,7 @@ export default {
     return new Response('🐶 doggy-bot ishlayapti');
   },
 
-  // 21:00 (Toshkent) — ertangi ro'yxat adminlarga
+  // 08:02 — bugungi ro'yxat, 21:00 (Toshkent) — ertangi ro'yxat adminlarga
   async scheduled(event, env, ctx) {
     // 07:28 (Toshkent) — ob-havo workflow'ini ishga tushirish: triggers/weather.txt commit qilinadi (push → weather.yml).
     // GitHub'ning o'z jadvali ba'zan soatlab kechikadi yoki o'tkazib yuboriladi; Cloudflare cron esa aniq.
@@ -270,7 +370,12 @@ export default {
     ctx.waitUntil((async () => {
       const [adm, { data: state }, { data: up }] = await Promise.all([
         admins(env), readJSON(env, STATE_PATH, {}), readJSON(env, 'data/upcoming.json', {})]);
-      const p = preview(state || {}, up || {}, dayKey(addDays(local(), 1)), 'Ertaga chiqadigan postlar');
+      let p;
+      if (event.cron === '2 3 * * *') p = await morning(env, state || {}, up || {});   // 08:02 Toshkent
+      else {
+        const key = dayKey(addDays(local(), 1));
+        p = preview(state || {}, up || {}, key, 'Ertaga chiqadigan postlar', await imageReady(env, dayItems(state || {}, up || {}, key)));
+      }
       for (const a of adm) await send(env, a, p.text, p.kb);
     })());
   },

@@ -832,11 +832,14 @@ def run(dry_run, post_id=None):
             return result
         due.append((t, match[0]))
     # ❌ Admin bot orqali bekor qilgan postlar (worker/bot.js → data/bot_state.json → cancelled)
-    cancelled = set((load_json(os.path.join(DATA, "bot_state.json"), {}) or {}).get("cancelled") or {})
+    bot_state = load_json(os.path.join(DATA, "bot_state.json"), {}) or {}
+    cancelled = set(bot_state.get("cancelled") or {})
+    # ⏩ Admin bot orqali keyinroqqa surgan postlar: {id: yangi vaqt}
+    postponed = bot_state.get("postponed") or {}
     for p in ([] if post_id else posts):
         if p.get("status") not in SENDABLE or p.get("id") in pub_ids or p.get("id") in cancelled:
             continue
-        dt = parse_dt(p.get("scheduled_at"))
+        dt = parse_dt(postponed.get(p.get("id"))) or parse_dt(p.get("scheduled_at"))
         if not dt or dt > t:
             continue
         if t - dt > WINDOW:
@@ -938,6 +941,14 @@ def apply_result(result):
 
     changed = False
     if not result.get("dry_run"):
+        # ⏩ Bot orqali surilgan vaqtni posts.json ga ham yozamiz — dashboard ham yangi vaqtni ko'rsin
+        moved = (load_json(os.path.join(DATA, "bot_state.json"), {}) or {}).get("postponed") or {}
+        for pid, at in moved.items():
+            p = by_id.get(pid)
+            if p and p.get("status") in SENDABLE and parse_dt(at) and p.get("scheduled_at") != at:
+                p["scheduled_at"] = at
+                p["status_updated_at"] = ts
+                changed = True
         for s in result["sent"]:
             if s["id"] not in ids:
                 items.append(s)

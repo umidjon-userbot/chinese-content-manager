@@ -503,3 +503,11 @@ body.locked .app, body.locked .toasts { display: none; }
 #skind { display: flex; flex-wrap: wrap; gap: 6px; border: none; overflow: visible; }
 #skind button { border: 1px solid var(--border); border-radius: 999px; white-space: nowrap; padding: 6px 12px; }
 #sshow { justify-self: start; }
+
+/* Tezkor post: tugmalar */
+.q-btns { display: grid; gap: 6px; }
+.q-btn { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px; }
+.tg-btn { margin-top: 4px; background: rgba(255,255,255,.55); border-radius: 8px; text-align: center; padding: 7px; font-size: 13px; font-weight: 600; color: #2a6fb0; }
+[data-theme="dark"] .tg-btn { background: rgba(255,255,255,.08); color: #7fb6ff; }
+#qlater { margin: 4px 0 8px; }
+@media (max-width: 640px) { .q-btn { grid-template-columns: 1fr; } }

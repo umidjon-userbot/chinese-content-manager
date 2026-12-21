@@ -73,12 +73,17 @@ function absoluteImage(image, settings) {
 /**
  * Postni yuboradi. files — qurilmadan tanlangan rasm fayllar (File[]), ular URL'dan ustun.
  * 1 ta rasm: sendPhoto; 2–10 ta: albom (sendMediaGroup). Matn caption'ga sig'masa — alohida xabar.
+ * opts: { chatId — boshqa chat (masalan, admin), silent — ovozsiz, buttons — [{text,url}] }
  */
-export async function sendDirect(text, image, settings, files = []) {
-  const { token, chatId } = getTg();
+export async function sendDirect(text, image, settings, files = [], opts = {}) {
+  const { token } = getTg();
+  const chatId = opts.chatId || getTg().chatId;
   if (!token || !chatId) throw new Error("Bot token va kanal ID kiritilmagan");
+  const silent = opts.silent ? { disable_notification: true } : {};
+  const btns = (opts.buttons || []).filter((b) => b && b.text && /^https:\/\//.test(b.url));
+  const markup = btns.length ? { inline_keyboard: btns.map((b) => [{ text: b.text, url: b.url }]) } : null;
   const list = [...(files || [])].slice(0, 10);
-  if (!list.length) return sendByUrl(token, chatId, text, image, settings);
+  if (!list.length) return sendByUrl(token, chatId, text, image, settings, silent, markup);
   const fits = String(text).trim() && tgLength(text) <= CAPTION_LIMIT;
   const hasText = Boolean(String(text).trim());
   let last;
@@ -87,39 +92,48 @@ export async function sendDirect(text, image, settings, files = []) {
     fd.append('chat_id', chatId);
     fd.append('photo', list[0], list[0].name || 'image.jpg');
     if (fits) { fd.append('caption', text); fd.append('parse_mode', 'HTML'); }
+    if (opts.silent) fd.append('disable_notification', 'true');
+    if (markup && (fits || !hasText)) fd.append('reply_markup', JSON.stringify(markup));
     last = await call(token, 'sendPhoto', fd);
+    if (markup && !fits && !hasText) return last;
+    if (fits) return last;
   } else {
     const fd = new FormData();
     fd.append('chat_id', chatId);
+    if (opts.silent) fd.append('disable_notification', 'true');
     const media = list.map((f, i) => {
       fd.append(`f${i}`, f, f.name || `image${i}.jpg`);
       const m = { type: 'photo', media: `attach://f${i}` };
-      if (i === 0 && fits) { m.caption = text; m.parse_mode = 'HTML'; }
+      if (i === 0 && fits && !markup) { m.caption = text; m.parse_mode = 'HTML'; }
       return m;
     });
     fd.append('media', JSON.stringify(media));
     const res = await call(token, 'sendMediaGroup', fd);
     last = Array.isArray(res) ? res[0] : res;
+    if (fits && !markup) return last;
   }
-  if (hasText && !fits) {
+  // Albomga tugma qo'yib bo'lmaydi — matn (yoki faqat tugma) alohida xabarda
+  if (hasText || markup) {
     last = await call(token, 'sendMessage', {
-      chat_id: chatId, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+      chat_id: chatId, text: hasText ? text : '👇', parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+      ...silent, ...(markup ? { reply_markup: markup } : {}),
     });
   }
   return last;
 }
 
 /** Postni yuboradi. Rasm bo'lsa — sendPhoto (matn sig'sa caption), aks holda sendMessage. Oxirgi xabarni qaytaradi */
-async function sendByUrl(token, chatId, text, image, settings) {
+async function sendByUrl(token, chatId, text, image, settings, silent = {}, markup = null) {
   const photo = absoluteImage(image, settings);
+  const rm = markup ? { reply_markup: markup } : {};
   if (photo) {
     if (tgLength(text) <= CAPTION_LIMIT) {
-      return call(token, 'sendPhoto', { chat_id: chatId, photo, caption: text, parse_mode: 'HTML' });
+      return call(token, 'sendPhoto', { chat_id: chatId, photo, caption: text, parse_mode: 'HTML', ...silent, ...rm });
     }
-    await call(token, 'sendPhoto', { chat_id: chatId, photo });
+    await call(token, 'sendPhoto', { chat_id: chatId, photo, ...silent });
   }
   return call(token, 'sendMessage', {
-    chat_id: chatId, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true },
+    chat_id: chatId, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...silent, ...rm,
   });
 }
 

@@ -1,0 +1,51 @@
+name: Tezkor post navbati
+
+# Dashboard → Tezkor post → «⏰ Keyinroq yuborish». Har 15 daqiqada (kecha-kunduz) data/quick_queue.json tekshiriladi.
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  push:
+    branches: [main]
+    paths: ['data/quick_queue.json']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: quick
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Navbatni tekshirish
+        id: chk
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, datetime as dt
+          try: items = json.load(open('data/quick_queue.json')).get('items') or []
+          except FileNotFoundError: items = []
+          now = dt.datetime.now(dt.timezone.utc)
+          due = [x for x in items if not x.get('sent_at') and not x.get('cancelled') and not x.get('error') and dt.datetime.fromisoformat(str(x['at']).replace('Z','+00:00')) <= now]
+          print('due=' + str(len(due)))
+          PY
+      - name: Yuborish
+        if: steps.chk.outputs.due != '0'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+        run: python3 scripts/quick_send.py
+      - name: Commit
+        if: steps.chk.outputs.due != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/quick_queue.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Tezkor post navbati yangilandi [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1

@@ -4,12 +4,12 @@ import {
   resetToServer, clearLocal, getPost, upsertPost, deletePost, exportPayload, backupPayload,
   restoreBackup, applyPublished, seriesPosts, markSaved,
 } from './storage.js';
-import { getGh, setGh, clearGh, hasGh, testGh, readJSON as ghRead, writeFile as ghWrite, updateJSON as ghUpdate, dispatch as ghDispatch, actionsUrl } from './github.js';
+import { getGh, setGh, clearGh, hasGh, testGh, readJSON as ghRead, writeFile as ghWrite, writeBinary as ghWriteBin, updateJSON as ghUpdate, dispatch as ghDispatch, actionsUrl } from './github.js';
 import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength, seriesTitle, TARIX_STATUS } from './formatter.js';
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import { renderSchedule } from './schedule.js';
-import { renderSeriesEditor, newKomiks } from './series-edit.js';
+import { renderSeriesEditor, newKomiks, imageToB64 } from './series-edit.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
 import { typeByName, promptDialog, importDialog } from './series-tool.js';
@@ -309,7 +309,7 @@ function imagePicker(host, onChange, { multiple = true } = {}) {
 function renderQuick(el) {
   el.innerHTML = `
   <div class="page-head"><div><h1>Tezkor post <span class="zh">快速发布</span></h1>
-    <p class="sub">Matn yozing, rasm qo'shing va darhol kanalga jo'nating. Post bazaga saqlanmaydi.</p></div>
+    <p class="sub">Matn, rasm va havola tugmasi — darhol, keyinroq, ovozsiz yoki faqat adminga (sinov) yuboring.</p></div>
     <div class="row"><span class="pill ${hasTg() ? 'ok' : 'warn'}">${hasTg() ? `📡 ${U.esc(getTg().chatId)}` : '🔑 Bot ulanmagan'}</span></div></div>
   <div class="editor">
     <form class="card form" id="qform" autocomplete="off">
@@ -328,8 +328,15 @@ function renderQuick(el) {
       <div class="emoji-bar">${EMOJIS.map((e) => `<button type="button" class="emoji-btn" data-emoji="${e}">${e}</button>`).join('')}</div>
       <div class="section-title">Rasmlar <span class="muted small">(ixtiyoriy · 2 tadan ko'p bo'lsa — albom)</span></div>
       <div id="qpick"></div>
+      <div class="section-title">🔗 Havola tugmalari <span class="muted small">(ixtiyoriy · post ostida chiqadi)</span></div>
+      <div class="q-btns">${[1, 2].map((i) => `<div class="q-btn"><input name="bt${i}" placeholder="Tugma matni, masalan: 📝 Testni ochish" maxlength="60"><input name="bu${i}" type="url" placeholder="https://..." maxlength="500"></div>`).join('')}</div>
       <label class="check"><input type="checkbox" name="footer" checked> Oxiriga kanal havolasini qo'shish</label>
+      <label class="check"><input type="checkbox" name="silent"> 🔕 Ovozsiz yuborish <span class="muted small">— obunachilarga ovozli bildirishnoma bormaydi</span></label>
       <label class="check"><input type="checkbox" name="keep"> Jo'natilgandan keyin matnni tozalamaslik</label>
+      <div class="section-title">Qayerga</div>
+      <div class="seg" id="qdest"><button type="button" data-dest="channel" class="on">📡 Kanalga</button><button type="button" data-dest="admin">👤 Faqat adminga (sinov)</button></div>
+      <label class="check mt"><input type="checkbox" name="later"> ⏰ Keyinroq yuborish</label>
+      <div id="qlater" hidden><input type="datetime-local" name="at" step="300"> <span class="muted small">Toshkent vaqti · har 15 daqiqada tekshiriladi · GitHub token kerak</span></div>
       <div id="qinfo"></div>
       <div class="actions-bar">
         <button type="submit" class="btn send-direct big" id="qsend">🚀 Kanalga jo'natish</button>
@@ -340,11 +347,12 @@ function renderQuick(el) {
     <aside class="preview-col">
       <div class="card preview-card">
         <div class="tg-head"><span class="tg-avatar">中</span><div><b>Kanal</b><small>Telegram preview</small></div></div>
-        <div id="qimgs"></div><div class="tg-bubble" id="qprev"></div>
+        <div id="qimgs"></div><div class="tg-bubble" id="qprev"></div><div id="qbtnprev"></div>
         <div class="counter" id="qcount"></div>
       </div>
     </aside>
-  </div>`;
+  </div>
+  <div class="card mt" id="qqueue"></div>`;
 
   const form = $('#qform', el);
   const ta = form.text;
@@ -354,8 +362,14 @@ function renderQuick(el) {
     const foot = form.footer.checked ? footerLine() : '';
     return [body, foot].filter(Boolean).join('\n\n');
   };
+  let dest = 'channel';
+  const buttons = () => [1, 2].map((i) => ({ text: form['bt' + i].value.trim(), url: form['bu' + i].value.trim() })).filter((b) => b.text || b.url);
+  const label = () => (form.later.checked ? '⏰ Rejalashtirish' : dest === 'admin' ? "👤 Adminga jo'natish" : "🚀 Kanalga jo'natish");
   const refresh = () => {
     const text = build();
+    $('#qbtnprev', el).innerHTML = buttons().filter((b) => b.text).map((b) => `<div class="tg-btn">${U.esc(b.text)}${/^https:\/\//.test(b.url) ? '' : ' ⚠️'}</div>`).join('');
+    $('#qsend', el).textContent = label();
+    $('#qlater', el).hidden = !form.later.checked;
     const n = picker.files.length;
     $('#qprev', el).innerHTML = text ? renderTgPreview(text) : '<span class="muted">Matn yo\'q</span>';
     $('#qimgs', el).innerHTML = thumbUrls.length
@@ -369,6 +383,28 @@ function renderQuick(el) {
   const picker = imagePicker($('#qpick', el), (f, urls) => { thumbUrls = urls; refresh(); });
 
   ta.addEventListener('input', refresh);
+  form.addEventListener('input', (e) => { if (e.target !== ta) refresh(); });
+  form.later.addEventListener('change', () => {
+    if (form.later.checked && !form.at.value) { const d = new Date(Date.now() + 5 * 3600e3 + 3600e3); d.setUTCMinutes(Math.ceil(d.getUTCMinutes() / 5) * 5, 0, 0); form.at.value = d.toISOString().slice(0, 16); }
+    refresh();
+  });
+  $$('[data-dest]', el).forEach((b) => b.addEventListener('click', () => { dest = b.dataset.dest; $$('[data-dest]', el).forEach((x) => x.classList.toggle('on', x === b)); refresh(); }));
+  const adminId = async () => { try { const r = await fetch(`data/config.json?t=${Date.now()}`, { cache: 'no-store' }); const c = await r.json(); return String((c.admin_chat_ids || [])[0] || ''); } catch { return ''; } };
+  const drawQueue = async () => {
+    const box = $('#qqueue', el);
+    let q = { items: [] };
+    try { q = hasGh() ? (await ghRead('data/quick_queue.json', { items: [] })).data || q : await (await fetch(`data/quick_queue.json?t=${Date.now()}`, { cache: 'no-store' })).json(); } catch { /* fayl hali yo'q */ }
+    const items = (q.items || []).filter((x) => !x.sent_at || Date.now() - Date.parse(x.sent_at) < 7 * 864e5).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    box.innerHTML = `<h3>⏰ Rejalashtirilgan tezkor postlar</h3>${items.length ? `<ul class="list">${items.map((x) => `<li class="li">
+      <span class="li-time">${U.fmtDT(x.at)}</span><span class="li-hanzi">${U.esc(String(x.text || '').replace(/<[^>]+>/g, '').slice(0, 60) || '🖼')}</span>
+      <span class="li-meta">${x.to === 'admin' ? '👤 admin' : '📡 kanal'}${x.silent ? ' · 🔕' : ''}${(x.images || []).length ? ` · 🖼 ${x.images.length}` : ''}${(x.buttons || []).length ? ' · 🔗' : ''}</span>
+      ${x.sent_at ? `<span class="badge st-Published">✅ ${U.fmtDT(x.sent_at)}</span>` : x.error ? `<span class="badge st-Failed" title="${U.esc(x.error)}">❌ xato</span>` : x.cancelled ? '<span class="badge">🚫</span>' : `<span class="badge st-Scheduled">⏳</span>${hasGh() ? ` <button class="btn small ghost" data-qc="${U.esc(x.id)}">Bekor qilish</button>` : ''}`}</li>`).join('')}</ul>` : '<p class="muted small">Hozircha yo\'q.</p>'}`;
+    $$('[data-qc]', box).forEach((b) => b.addEventListener('click', async () => {
+      if (!(await confirmBox('Bu post bekor qilinsinmi?', 'Bekor qilish', true))) return;
+      try { await ghUpdate('data/quick_queue.json', (d) => { const it = (d.items || []).find((x) => x.id === b.dataset.qc && !x.sent_at); if (!it) return false; it.cancelled = true; return true; }, 'Tezkor post bekor qilindi', { items: [] }); toast('Bekor qilindi'); drawQueue(); } catch (e2) { toast(e2.message, 'bad'); }
+    }));
+  };
+  drawQueue();
   ta.addEventListener('paste', (e) => picker.addFromPaste(e));
   form.footer.addEventListener('change', refresh);
   $$('[data-wrap]', el).forEach((b) => b.addEventListener('click', () => {
@@ -391,22 +427,49 @@ function renderQuick(el) {
     e.preventDefault();
     const text = build();
     const files = picker.files;
+    const btns = buttons();
     if (!ta.value.trim() && !files.length) { toast('Matn yozing yoki rasm qo\'shing', 'warn'); ta.focus(); return; }
     if (tgLength(text) > TG_LIMIT) { toast('Matn juda uzun', 'bad'); return; }
-    if (!hasTg() && !(await tgCredsDialog())) return;
-    if (!(await confirmBox(`Post hozir ${getTg().chatId} kanaliga yuboriladi${files.length ? ` (${files.length} ta rasm bilan)` : ''}. Davom etilsinmi?`, "🚀 Jo'natish"))) return;
+    if (btns.some((b) => !b.text || !/^https:\/\//.test(b.url))) { toast('Tugma uchun matn va https:// bilan boshlanadigan havola kerak', 'warn'); return; }
+    const silent = form.silent.checked;
     const btn = $('#qsend', el);
+    const done = () => { if (!form.keep.checked) { ta.value = ''; picker.clear(); [1, 2].forEach((i) => { form['bt' + i].value = ''; form['bu' + i].value = ''; }); } refresh(); };
+    if (form.later.checked) {
+      if (!hasGh()) { toast('Keyinroq yuborish uchun Sozlamalarda GitHub token kiriting', 'warn'); return; }
+      const at = Date.parse(form.at.value + ':00+05:00');
+      if (!(at > Date.now())) { toast('Kelajakdagi vaqtni tanlang', 'warn'); return; }
+      if (!(await confirmBox(`Post ${U.fmtDT(new Date(at).toISOString())} da ${dest === 'admin' ? 'faqat adminga' : 'kanalga'} yuboriladi${silent ? ' (ovozsiz)' : ''}. Rejalashtirilsinmi?`, '⏰ Rejalashtirish'))) return;
+      btn.disabled = true; btn.textContent = 'Saqlanmoqda…';
+      try {
+        const id = `q${Date.now().toString(36)}`;
+        const images = [];
+        for (let i = 0; i < files.length; i++) {
+          const path = `assets/quick/${id}-${i + 1}.jpg`;
+          await ghWriteBin(path, await imageToB64(files[i], 1600), `Tezkor post ${id}: rasm ${i + 1}`);
+          images.push(path);
+        }
+        await ghUpdate('data/quick_queue.json', (d) => { d.items = d.items || []; d.items.push({ id, at: new Date(at).toISOString(), text, images, buttons: btns, silent, to: dest, created_at: new Date().toISOString() }); return true; },
+          `Tezkor post rejalashtirildi: ${id}`, { items: [] });
+        toast(`⏰ Rejalashtirildi: ${U.fmtDT(new Date(at).toISOString())}`);
+        done(); drawQueue();
+      } catch (err) { toast(`❌ Saqlanmadi: ${err.message}`, 'bad'); }
+      finally { btn.disabled = false; refresh(); }
+      return;
+    }
+    if (!hasTg() && !(await tgCredsDialog())) return;
+    let chatId = null;
+    if (dest === 'admin') { chatId = await adminId(); if (!chatId) { toast("data/config.json da admin_chat_ids yo'q", 'bad'); return; } }
+    if (!(await confirmBox(`Post hozir ${dest === 'admin' ? 'faqat adminga' : getTg().chatId + ' kanaliga'} yuboriladi${files.length ? ` (${files.length} ta rasm bilan)` : ''}${silent ? ', ovozsiz' : ''}. Davom etilsinmi?`, "🚀 Jo'natish"))) return;
     btn.disabled = true; btn.textContent = 'Yuborilmoqda…';
     try {
-      const msg = await sendDirect(text, null, state.settings, files);
-      const link = messageLink(msg);
-      toast(link ? `✅ Kanalga yuborildi: ${link}` : '✅ Kanalga yuborildi');
-      if (!form.keep.checked) { ta.value = ''; picker.clear(); }
-      refresh();
+      const msg = await sendDirect(text, null, state.settings, files, { chatId, silent, buttons: btns });
+      const link = dest === 'admin' ? '' : messageLink(msg);
+      toast(dest === 'admin' ? '✅ Adminga yuborildi' : link ? `✅ Kanalga yuborildi: ${link}` : '✅ Kanalga yuborildi');
+      done();
     } catch (err) {
       toast(`❌ Yuborilmadi: ${err.message}`, 'bad');
     } finally {
-      btn.disabled = false; btn.textContent = "🚀 Kanalga jo'natish";
+      btn.disabled = false; refresh();
     }
   });
   refresh();

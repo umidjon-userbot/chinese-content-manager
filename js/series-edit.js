@@ -54,7 +54,7 @@ async function deletePost(p) {
 }
 
 /** Rasmni brauzerda kichraytirib (eng ko'pi 2048 px) JPEG base64 qiladi */
-async function imageToB64(file, max = 2048) {
+export async function imageToB64(file, max = 2048) {
   const url = URL.createObjectURL(file);
   try {
     const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });

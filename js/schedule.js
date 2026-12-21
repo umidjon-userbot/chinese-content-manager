@@ -256,7 +256,10 @@ export function renderSchedule(el, h) {
     <div class="row wrap mt">
       <button class="btn primary" id="sApply">✅ Jadvalni qo'llash</button>
       ${h.hasGh() ? '<button class="btn" id="sApplySave">☁️ Qo\'llash va repo\'ga saqlash</button>' : '<span class="muted small">Qo\'llagandan keyin <a href="#export">Eksport</a> sahifasidan posts.json ni repo\'ga yuklang.</span>'}
-    </div></div>`;
+    </div></div>
+  <div class="card"><h3>Seriyalar <span class="zh">系列</span></h3>
+    <p class="muted small">Har bir seriya qaysi hafta kunlari va soatda chiqadi. Faqat hali chiqmagan postlar ko'chadi, tartib saqlanadi. ${h.hasGh() ? "Qo'llash bosilganda seriya fayli darhol repo'ga saqlanadi." : "GitHub kaliti kiritilmagan — o'zgargan fayl yuklab olinadi, uni GitHub'dagi data/series papkasiga joylaysiz."}</p>
+    <div id="sSeries"></div></div>`;
 
   const statsBox = $('#sStats', el);
   const draw = () => {
@@ -317,6 +320,7 @@ export function renderSchedule(el, h) {
   const save = () => savePlan(plan);
   el.addEventListener('input', (e) => {
     const t = e.target;
+    if (t.closest('#sSeries')) return;
     const per = plan.periods[Number(t.closest('[data-i]')?.dataset.i)];
     if (t.matches('.sch-times')) {
       per.levels[t.dataset.l] = t.value;
@@ -329,6 +333,7 @@ export function renderSchedule(el, h) {
   });
   el.addEventListener('change', (e) => {
     const t = e.target;
+    if (t.closest('#sSeries')) return;
     if (t.id === 'sFrom') {
       if (!t.value) return;
       plan.from = t.value < U.todayKey() ? U.todayKey() : t.value;
@@ -350,7 +355,7 @@ export function renderSchedule(el, h) {
   });
   el.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
-    if (!b) return;
+    if (!b || b.closest('#sSeries')) return;
     const box = b.closest('[data-i]');
     const per = box ? plan.periods[Number(box.dataset.i)] : null;
     if (b.dataset.m || b.dataset.p) {
@@ -390,4 +395,177 @@ export function renderSchedule(el, h) {
     }
   });
   draw();
+  renderSeriesSchedule($('#sSeries', el), h);
+}
+
+/* ---------- Seriyalar jadvali ---------- */
+// Har bir seriya fayli: qaysi hafta kunlari, qaysi soat(lar)da. Chiqmagan postlar tartib bilan qayta joylanadi.
+const WD = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];   // U.dowOf: 0 = Dushanba
+const K_SPLAN = 'ccm.splan.v1';
+
+function seriesGroups(seriesPosts, SERIES_TYPES) {
+  const g = new Map();
+  for (const p of seriesPosts) {
+    if (p.type === 'toc') continue;
+    const f = p._series;
+    if (!g.has(f)) {
+      const t = SERIES_TYPES[p.type] || {};
+      g.set(f, { file: f, type: p.type, name: `${t.emoji || '▫️'} ${t.uz || p.type}`, all: [], pending: [] });
+    }
+    const x = g.get(f);
+    x.all.push(p);
+    if (p.status !== 'Published' && p.status !== 'Skipped' && p.scheduled_at) x.pending.push(p);
+  }
+  for (const x of g.values()) {
+    x.pending.sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at) || String(a.id).localeCompare(String(b.id)));
+    // hozirgi naqsh: hafta kunlari va vaqtlar (kelgusi postlardan)
+    const days = new Set();
+    const times = new Map();
+    for (const p of x.pending) { days.add(U.dowOf(U.postKey(p))); times.set(U.postTime(p), (times.get(U.postTime(p)) || 0) + 1); }
+    const perDay = Math.max(1, ...[...x.pending.reduce((m, p) => m.set(U.postKey(p), (m.get(U.postKey(p)) || 0) + 1), new Map()).values()]);
+    x.days = [...days].sort();
+    x.times = [...times].sort((a, b) => b[1] - a[1]).slice(0, perDay).map(([t]) => t).sort();
+    // necha haftada bir marta: ketma-ket kunlar orasidagi farqdan (masalan, 14 kun → 2 hafta)
+    const uniq = [...new Set(x.pending.map((p) => U.postKey(p)))];
+    const gaps = uniq.slice(1).map((k, i) => (Date.parse(k) - Date.parse(uniq[i])) / 86400000);
+    const perWeekday = x.days.length === 1 && gaps.length && gaps.every((g) => g % 7 === 0);
+    x.every = perWeekday ? Math.max(1, Math.min(8, Math.round(gaps.sort((a, b) => a - b)[Math.floor(gaps.length / 2)] / 7))) : 1;
+    x.end = x.pending.length ? U.postKey(x.pending[x.pending.length - 1]) : null;
+    x.first = x.pending.length ? U.postKey(x.pending[0]) : null;
+  }
+  return [...g.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Seriya postlariga yangi vaqtlar: from kunidan boshlab, tanlangan hafta kunlari × vaqtlar */
+export function computeSeries(group, rule) {
+  const from = rule.from;
+  const times = normTimes(rule.times);
+  const days = new Set(rule.days);
+  const keep = group.pending.filter((p) => U.postKey(p) < from);
+  const queue = group.pending.filter((p) => U.postKey(p) >= from);
+  const assign = new Map();
+  if (!times.length || !days.size) return { assign, end: null, stuck: queue.length, keep: keep.length };
+  const now = Date.now() + 10 * 60000;
+  const every = Math.max(1, Number(rule.every) || 1);
+  // hafta hisobi: navbatdagi birinchi postning haftasidan (hozirgi ritm saqlanadi)
+  const monday = (k) => U.addDays(k, -U.dowOf(k));
+  const anchor = monday(queue.length ? U.postKey(queue[0]) : from);
+  let d = from;
+  let i = 0;
+  for (let n = 0; n < MAX_DAYS && i < queue.length; n++, d = U.addDays(d, 1)) {
+    if (!days.has(U.dowOf(d))) continue;
+    const wk = Math.round((Date.parse(monday(d)) - Date.parse(anchor)) / (7 * 86400000));
+    if (((wk % every) + every) % every !== 0) continue;
+    for (const t of times) {
+      if (i >= queue.length) break;
+      const iso = U.toISO(d, t);
+      if (U.parse(iso).getTime() <= now) continue;
+      assign.set(queue[i++].id, iso);
+    }
+  }
+  const last = [...assign.values()].pop();
+  return { assign, end: last ? last.slice(0, 10) : null, stuck: queue.length - i, keep: keep.length };
+}
+
+export function renderSeriesSchedule(box, h) {
+  const groups = seriesGroups(h.seriesPosts(), h.SERIES_TYPES);
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(K_SPLAN) || '{}') || {}; } catch { /* */ }
+  const from0 = U.addDays(U.todayKey(), 1);
+  const rules = {};
+  for (const g of groups) {
+    const s = saved[g.file];
+    rules[g.file] = s && s.from >= U.todayKey() ? s : { from: from0, days: g.days.length ? g.days : [0, 2, 4], times: g.times.join(', ') || '16:30', every: g.every || 1 };
+  }
+  const keepRules = () => { try { localStorage.setItem(K_SPLAN, JSON.stringify(rules)); } catch { /* */ } };
+  // HSK va boshqa seriyalar band qilgan daqiqalar (to'qnashuv ogohlantirishi uchun)
+  const busy = (exceptFile) => {
+    const m = new Map();
+    for (const p of state.posts) if (PENDING.has(p.status) && p.scheduled_at) m.set(`${dk(p)}|${tm(p)}`, p.type === 'hsk' ? `HSK${lvlOf(p)}` : p.type);
+    for (const g of groups) if (g.file !== exceptFile) for (const p of g.pending) m.set(`${U.postKey(p)}|${U.postTime(p)}`, g.name);
+    return m;
+  };
+
+  box.innerHTML = groups.length ? `<div class="table-wrap"><table class="table small sch-table sch-series"><thead><tr>
+      <th>Seriya</th><th>Navbatda</th><th>Kunlar</th><th>Har</th><th>Vaqt</th><th>Qaysi kundan</th><th>Tugashi</th><th></th></tr></thead><tbody>
+    ${groups.map((g) => {
+      const r = rules[g.file];
+      return `<tr data-f="${U.esc(g.file)}"><td><b>${U.esc(g.name)}</b><div class="muted small">${g.all.length} ta · hozir: ${g.days.map((x) => WD[x]).join(', ') || '—'} ${g.times.join(', ')}${g.every > 1 ? `, ${g.every} haftada` : ''}</div></td>
+        <td>${g.pending.length}</td>
+        <td><div class="sch-wd">${WD.map((w, i) => `<label><input type="checkbox" data-wd="${i}" ${r.days.includes(i) ? 'checked' : ''}>${w}</label>`).join('')}</div></td>
+        <td><select data-se2>${[1, 2, 3, 4].map((n) => `<option value="${n}" ${Number(r.every || 1) === n ? 'selected' : ''}>${n === 1 ? 'har hafta' : `${n} haftada`}</option>`).join('')}</select></td>
+        <td><input class="sch-stimes" data-st value="${U.esc(r.times)}" placeholder="16:30"></td>
+        <td><input type="date" data-sf value="${r.from}" min="${U.todayKey()}"></td>
+        <td data-se></td>
+        <td><button class="btn small" data-sapply ${g.pending.length ? '' : 'disabled'}>✅ Qo'llash</button></td></tr>`;
+    }).join('')}</tbody></table></div><div data-swarn></div>` : '<p class="muted">Seriya topilmadi.</p>';
+
+  const refresh = (tr) => {
+    const g = groups.find((x) => x.file === tr.dataset.f);
+    const r = rules[g.file];
+    const res = computeSeries(g, r);
+    const changed = [...res.assign].filter(([id, at]) => g.pending.find((p) => p.id === id)?.scheduled_at !== at).length;
+    const b = busy(g.file);
+    const clash = [...res.assign.values()].filter((at) => b.has(`${at.slice(0, 10)}|${at.slice(11, 16)}`)).length;
+    const bad = normTimes(r.times).filter((t) => t < CRON_FROM || t > CRON_TO);
+    if (!touched.has(g.file) && changed) {
+      // hozirgi jadval qo'lda (aralash) tuzilgan — foydalanuvchi o'zgartirmaguncha hech narsa ko'chmaydi
+      tr.querySelector('[data-se]').innerHTML = `${fmtD(g.end)}<div class="muted small">hozirgi jadval aralash (qo'lda tuzilgan) — kun/vaqtni o'zgartirsangiz, qayta taqsimlanadi</div>`;
+      tr.querySelector('[data-sapply]').disabled = true;
+      return { g, res, changed: 0 };
+    }
+    tr.querySelector('[data-se]').innerHTML = `${fmtD(res.end || g.end)}${res.end && g.end && res.end !== g.end ? ` <span class="muted small">(${res.end < g.end ? '⬆' : '⬇'})</span>` : ''}
+      <div class="muted small">${changed ? `${changed} ta ko'chadi` : "o'zgarish yo'q"}${clash ? ` · ⚠️ ${clash} ta to'qnashuv` : ''}${res.stuck ? ` · ⚠️ ${res.stuck} ta joylashmadi` : ''}${bad.length ? ` · ⚠️ ${bad.join(', ')} kanal vaqtidan tashqari` : ''}</div>`;
+    tr.querySelector('[data-sapply]').disabled = !changed || res.stuck > 0;
+    return { g, res, changed };
+  };
+  const touched = new Set();
+  $$('tr[data-f]', box).forEach(refresh);
+
+  box.addEventListener('input', (e) => {
+    const tr = e.target.closest('tr[data-f]');
+    if (!tr) return;
+    touched.add(tr.dataset.f);
+    const r = rules[tr.dataset.f];
+    if (e.target.matches('[data-wd]')) r.days = $$('[data-wd]', tr).filter((c) => c.checked).map((c) => Number(c.dataset.wd));
+    else if (e.target.matches('[data-st]')) r.times = e.target.value;
+    else if (e.target.matches('[data-se2]')) r.every = Number(e.target.value) || 1;
+    else if (e.target.matches('[data-sf]') && e.target.value) r.from = e.target.value < U.todayKey() ? U.todayKey() : e.target.value;
+    keepRules(); refresh(tr);
+  });
+  box.addEventListener('change', (e) => { if (e.target.matches('[data-se2]')) e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+  box.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-sapply]');
+    if (!b) return;
+    const tr = b.closest('tr[data-f]');
+    const { g, res, changed } = refresh(tr);
+    if (!changed) return;
+    const r = rules[g.file];
+    if (!await h.confirmBox(`${g.name}: ${changed} ta postning vaqti o'zgarsinmi? (${r.days.map((x) => WD[x]).join(', ')}${Number(r.every) > 1 ? `, ${r.every} haftada bir` : ''} · ${normTimes(r.times).join(', ')}, ${fmtD(r.from)} dan)`, "Qo'llash")) return;
+    const file = `data/series/${g.file}.json`;
+    if (!h.hasGh()) {
+      // tokensiz: o'zgargan faylni yuklab olish — GitHub'ga qo'lda joylanadi
+      const doc = await (await fetch(`${file}?t=${Date.now()}`, { cache: 'no-store' })).json();
+      for (const p of doc.posts || []) if (res.assign.has(p.id)) p.scheduled_at = res.assign.get(p.id);
+      U.download(`${g.file}.json`, JSON.stringify(doc, null, 1));
+      h.toast(`${g.file}.json yuklab olindi — GitHub'da data/series papkasiga joylang`);
+      return;
+    }
+    b.disabled = true; b.textContent = '⏳';
+    try {
+      await h.ghUpdate(file, (doc) => {
+        let n = 0;
+        for (const p of doc.posts || []) {
+          const at = res.assign.get(p.id);
+          if (at && p.scheduled_at !== at) { p.scheduled_at = at; n++; }
+        }
+        return n > 0;
+      }, `Jadval: ${g.name} — ${changed} ta post vaqti o'zgardi`, { posts: [] }, 1, false);
+      for (const p of state.server.series || []) if (p._series === g.file && res.assign.has(p.id)) p.scheduled_at = res.assign.get(p.id);
+      h.toast(`✅ ${g.name}: ${changed} ta post qayta joylandi va repo'ga saqlandi`);
+      h.rerender();
+    } catch (err) {
+      h.toast(err.message, 'bad'); b.disabled = false; b.textContent = "✅ Qo'llash";
+    }
+  });
 }

@@ -1751,7 +1751,7 @@ const VIEWS = {
   quick: renderQuick,
   series: renderSeries,
   jadval: (el) => renderSchedule(el, {
-    toast, confirmBox, updateChrome, hasGh, rerender: () => route(),
+    toast, confirmBox, updateChrome, hasGh, rerender: () => route(), seriesPosts, SERIES_TYPES, ghUpdate,
     saveToRepo: async (msg) => { const payload = exportPayload(); await ghWrite('data/posts.json', JSON.stringify(payload, null, 2) + '\n', msg); markSaved(payload); updateChrome(); },
   }),
   bot: renderBot,

@@ -81,13 +81,13 @@ export async function writeFile(path, text, message, sha) {
 }
 
 /** Kichik JSON holatni o'zgartirish: fn(data) → true bo'lsa saqlaydi; to'qnashuvda qayta urinadi */
-export async function updateJSON(path, fn, message, fallback = {}) {
+export async function updateJSON(path, fn, message, fallback = {}, indent = 2, newline = true) {
   for (let i = 0; i < 3; i++) {
     const { data, sha } = await readJSON(path, fallback);
     const d = data || fallback;
     if (!fn(d)) return d;
     try {
-      await writeFile(path, JSON.stringify(d, null, 2) + '\n', message, sha);
+      await writeFile(path, JSON.stringify(d, null, indent) + (newline ? '\n' : ''), message, sha);
       return d;
     } catch (e) {
       if (!e.conflict || i === 2) throw e;

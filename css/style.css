@@ -478,3 +478,8 @@ body.locked .app, body.locked .toasts { display: none; }
 .sch-day { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 0; border-bottom: 1px dashed var(--border); }
 .sch-chip { font-size: .8rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); }
 @media (max-width: 640px) { .sch-lrow { grid-template-columns: 52px auto; } .sch-times { grid-column: 1 / -1; } }
+.sch-wd { display: flex; gap: 2px; flex-wrap: wrap; }
+.sch-wd label { flex-direction: column; align-items: center; gap: 0; margin: 0; font-size: .72rem; min-width: 24px; }
+.sch-stimes { width: 110px; font-family: ui-monospace, monospace; }
+.sch-series td { vertical-align: top; }
+.sch-series tbody tr { cursor: default; }

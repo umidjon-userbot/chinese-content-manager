@@ -40,6 +40,24 @@
     "pinyin": "Xièxie nǐmen, wǒ de hǎo péngyou!",
     "uz": "Rahmat sizlarga, aziz do'stlarim!"
    }
+  ],
+  "title_pinyin": "Wǒ de shēngrì",
+  "vocab": [
+   {
+    "hanzi": "生日",
+    "pinyin": "shēngrì",
+    "uz": "tug'ilgan kun"
+   },
+   {
+    "hanzi": "记得",
+    "pinyin": "jìde",
+    "uz": "eslamoq"
+   },
+   {
+    "hanzi": "许愿",
+    "pinyin": "xǔyuàn",
+    "uz": "tilak tilamoq"
+   }
   ]
  },
  {
@@ -71,6 +89,24 @@
     "pinyin": "Wǒ dào le! Xièxie!",
     "uz": "Yetib keldim! Rahmat!"
    }
+  ],
+  "title_pinyin": "Zuò dìtiě",
+  "vocab": [
+   {
+    "hanzi": "地铁",
+    "pinyin": "dìtiě",
+    "uz": "metro"
+   },
+   {
+    "hanzi": "号线",
+    "pinyin": "hào xiàn",
+    "uz": "...-liniya"
+   },
+   {
+    "hanzi": "往",
+    "pinyin": "wǎng",
+    "uz": "...tomonga"
+   }
   ]
  },
  {
@@ -101,6 +137,24 @@
     "zh": "正好！我要这件。",
     "pinyin": "Zhènghǎo! Wǒ yào zhè jiàn.",
     "uz": "Ayni o'zi! Shuni olaman."
+   }
+  ],
+  "title_pinyin": "Mǎi yīfu",
+  "vocab": [
+   {
+    "hanzi": "毛衣",
+    "pinyin": "máoyī",
+    "uz": "sviter"
+   },
+   {
+    "hanzi": "试试",
+    "pinyin": "shìshi",
+    "uz": "kiyib ko'rmoq"
+   },
+   {
+    "hanzi": "正好",
+    "pinyin": "zhènghǎo",
+    "uz": "ayni mos"
    }
   ]
  },
@@ -145,6 +199,24 @@
     "pinyin": "Wǒ zài yě bù chī nàme duō le!",
     "uz": "Endi hech qachon buncha ko'p yemayman!"
    }
+  ],
+  "title_pinyin": "Kàn yīshēng",
+  "vocab": [
+   {
+    "hanzi": "发烧",
+    "pinyin": "fāshāo",
+    "uz": "isitmalamoq"
+   },
+   {
+    "hanzi": "肚子疼",
+    "pinyin": "dùzi téng",
+    "uz": "qorin og'rig'i"
+   },
+   {
+    "hanzi": "热水",
+    "pinyin": "rè shuǐ",
+    "uz": "issiq suv"
+   }
   ]
  },
  {
@@ -188,6 +260,24 @@
     "pinyin": "Zhù dàjiā xīnnián kuàilè!",
     "uz": "Hammaga yangi yil muborak!"
    }
+  ],
+  "title_pinyin": "Guò Chūnjié",
+  "vocab": [
+   {
+    "hanzi": "过年",
+    "pinyin": "guònián",
+    "uz": "yangi yilni nishonlamoq"
+   },
+   {
+    "hanzi": "包饺子",
+    "pinyin": "bāo jiǎozi",
+    "uz": "chuchvara tugmoq"
+   },
+   {
+    "hanzi": "烟花",
+    "pinyin": "yānhuā",
+    "uz": "mushakbozlik"
+   }
   ]
  },
  {
@@ -218,6 +308,24 @@
     "zh": "好冷啊，但是很开心！",
     "pinyin": "Hǎo lěng a, dànshì hěn kāixīn!",
     "uz": "Juda sovuq, lekin juda xursandman!"
+   }
+  ],
+  "title_pinyin": "Xià xuě le",
+  "vocab": [
+   {
+    "hanzi": "下雪",
+    "pinyin": "xià xuě",
+    "uz": "qor yog'moq"
+   },
+   {
+    "hanzi": "冷",
+    "pinyin": "lěng",
+    "uz": "sovuq"
+   },
+   {
+    "hanzi": "开心",
+    "pinyin": "kāixīn",
+    "uz": "xursand"
    }
   ]
  },
@@ -262,6 +370,24 @@
     "pinyin": "Zhōngguó rén zhēn rèqíng!",
     "uz": "Xitoyliklar juda mehribon!"
    }
+  ],
+  "title_pinyin": "Wǒ mílù le",
+  "vocab": [
+   {
+    "hanzi": "迷路",
+    "pinyin": "mílù",
+    "uz": "adashib qolmoq"
+   },
+   {
+    "hanzi": "一直走",
+    "pinyin": "yìzhí zǒu",
+    "uz": "to'g'ri yurmoq"
+   },
+   {
+    "hanzi": "往右拐",
+    "pinyin": "wǎng yòu guǎi",
+    "uz": "o'ngga burilmoq"
+   }
   ]
  },
  {
@@ -292,6 +418,24 @@
     "zh": "我考了一百分！",
     "pinyin": "Wǒ kǎole yìbǎi fēn!",
     "uz": "Yuz ball oldim!"
+   }
+  ],
+  "title_pinyin": "Kǎoshì",
+  "vocab": [
+   {
+    "hanzi": "考试",
+    "pinyin": "kǎoshì",
+    "uz": "imtihon"
+   },
+   {
+    "hanzi": "复习",
+    "pinyin": "fùxí",
+    "uz": "takrorlamoq"
+   },
+   {
+    "hanzi": "迟到",
+    "pinyin": "chídào",
+    "uz": "kechikmoq"
    }
   ]
  }

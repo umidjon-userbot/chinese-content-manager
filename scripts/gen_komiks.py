@@ -75,9 +75,10 @@ def centered(draw, y, text, f, fill, x0=0, width=W):
 
 
 def compose(post, panels, out_path):
-    """panels: 4 ta rasm fayli yo'li. Pinyin har doim xitoycha matnning ustida."""
+    """panels: 4 yoki 6 ta rasm fayli yo'li (2 ustunli to'r). Pinyin har doim xitoycha matnning ustida."""
     from PIL import Image, ImageDraw
-    H = HEAD_H + 2 * (CELL + CAP_H) + 3 * GAP
+    rows = (len(panels) + 1) // 2
+    H = HEAD_H + rows * (CELL + CAP_H) + (rows + 1) * GAP
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     # Sarlavha: pinyin (yuqorida), xitoycha (pastda)
@@ -198,7 +199,7 @@ def main():
                 fail += 1
                 quota += "daily free allocation" in str(e) or "429" in str(e)[:12]
                 print(f"::warning::{pid} kadr {n}: {str(e)[:300]}")
-        if all(os.path.exists(x) for x in paths) and len(paths) == 4:
+        if all(os.path.exists(x) for x in paths) and len(paths) in (4, 6):
             compose(p, paths, os.path.join(ROOT, p["image"]))
             done += 1
             print(f"🖼 {pid} → {p['image']}")

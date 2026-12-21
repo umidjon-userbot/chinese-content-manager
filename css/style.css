@@ -483,3 +483,16 @@ body.locked .app, body.locked .toasts { display: none; }
 .sch-stimes { width: 110px; font-family: ui-monospace, monospace; }
 .sch-series td { vertical-align: top; }
 .sch-series tbody tr { cursor: default; }
+
+/* ✏️ Seriya tahrirlash */
+.se-card label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted, #666); }
+.se-card input, .se-card select, .se-card textarea { width: 100%; }
+.se-when { gap: 12px; }
+.kp-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kp { border: 1px solid var(--line, #ddd); border-radius: 10px; padding: 10px; margin: 8px 0; display: grid; gap: 8px; }
+.kp-head { display: flex; align-items: center; gap: 10px; }
+.kp-head .kp-redo { flex-direction: row; align-items: center; margin-left: auto; }
+.kp-head .kp-redo input { width: auto; }
+.kv { display: grid; grid-template-columns: 1fr 1fr 2fr auto; gap: 6px; margin: 6px 0; }
+.se-card textarea.mono { font-family: ui-monospace, monospace; font-size: 12px; }
+@media (max-width: 640px) { .kp-3 { grid-template-columns: 1fr; } .kv { grid-template-columns: 1fr 1fr; } }

@@ -9,6 +9,7 @@ import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, 
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import { renderSchedule } from './schedule.js';
+import { renderSeriesEditor, newKomiks } from './series-edit.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
 import { typeByName, promptDialog, importDialog } from './series-tool.js';
@@ -1062,7 +1063,8 @@ function renderSeries(el, arg) {
   const count = (k, st) => all.filter((p) => p.type === k && (!st || p.status === st)).length;
   el.innerHTML = `
   <div class="page-head"><div><h1>Seriyalar <span class="zh">系列</span></h1>
-    <p class="sub">Avtomatik chiqadigan seriyalar · fayllar: <code>data/series/</code> · bu yerda faqat ko'rish mumkin</p></div></div>
+    <p class="sub">Avtomatik chiqadigan seriyalar · fayllar: <code>data/series/</code> · postni bosib tahrirlang</p></div>
+    <div class="row">${hasGh() ? '<button class="btn primary" id="newKomiks">＋ Yangi komiks</button>' : ''}</div></div>
   <div class="grid-stats">${kinds.map(([k, t]) => `
     <div class="card stat"><div class="muted small">${t.emoji} ${t.uz}</div>
       <b class="big">${count(k, 'Published')} / ${count(k)}</b>
@@ -1092,6 +1094,8 @@ function renderSeries(el, arg) {
   $$('[data-k]', el).forEach((b) => b.addEventListener('click', () => { f.kind = b.dataset.k; renderSeries(el); }));
   $$('[data-s]', el).forEach((b) => b.addEventListener('click', () => { f.show = b.dataset.s; renderSeries(el); }));
   $('#sq').addEventListener('input', (e) => { f.q = e.target.value; draw(); });
+  const nk = $('#newKomiks');
+  if (nk) nk.addEventListener('click', async () => { nk.disabled = true; try { await newKomiks({ toast, go }); } catch (e) { toast(e.message, 'bad'); nk.disabled = false; } });
   draw();
 }
 
@@ -1110,7 +1114,7 @@ function renderSeriesItem(el, p) {
     <p class="sub">${U.esc(seriesLabel(p))} · ${U.fmtDT(p.scheduled_at)} · ${statusBadge(p.status)}</p></div>
     <div class="row"><a class="btn ghost" href="#series">← Seriyalar</a></div></div>
   <div class="editor">
-    <div class="card">
+    <div class="se-col"><div class="card">
       <h3>Nima chiqadi</h3>
       <ul class="muted small">
         <li>${img ? (len <= CAPTION_LIMIT ? 'Rasm + matn bitta xabarda' : 'Rasm, keyin matn alohida xabarda (matn uzun)') : 'Matnli xabar'} · ${len} belgi</li>
@@ -1129,15 +1133,17 @@ function renderSeriesItem(el, p) {
       ${p.note_admin ? `<p class="muted small">📝 ${U.esc(p.note_admin)}</p>` : ''}
       <ol class="small">${(p.sources || []).map((u) => `<li><a href="${U.esc(u)}" target="_blank" rel="noopener">${U.esc(u.replace(/^https?:\/\//, '').slice(0, 70))}</a></li>`).join('')}</ol>
       <p class="muted small">Manbalar kanalga chiqmaydi.</p>`; })() : ''}
-      <p class="muted small mt">O'zgartirish kerak bo'lsa: <code>data/series/${U.esc(p._series)}.json</code> faylida, <code>${U.esc(p.id)}</code> postini tahrirlang.</p>
+      <p class="muted small mt">Fayl: <code>data/series/${U.esc(p._series)}.json</code> · <code>${U.esc(p.id)}</code></p>
     </div>
+    <div class="card se-card mt" id="seEdit"></div></div>
     <aside class="preview-col">
       <div class="card preview-card">
         <div class="tg-head"><span class="tg-avatar">中</span><div><b>Kanal</b><small>Telegram preview</small></div></div>
-        ${img ? `<img class="tg-image" alt="" src="${U.esc(img)}">` : ''}<div class="tg-bubble">${renderTgPreview(text)}</div>
+        ${img ? `<img class="tg-image" alt="" src="${U.esc(img)}?t=${Date.now()}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'muted small',textContent:'🖼 Rasm hali tayyor emas'}))">` : ''}<div class="tg-bubble">${renderTgPreview(text)}</div>
       </div>
     </aside>
   </div>`;
+  renderSeriesEditor($('#seEdit', el), p, { toast, confirmBox, go, hasGh });
 }
 
 /* ---------- 🤖 Bot va ob-havo ---------- */

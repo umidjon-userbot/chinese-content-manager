@@ -80,6 +80,16 @@ export async function writeFile(path, text, message, sha) {
   return r.json();
 }
 
+/** Rasm kabi ikkilik faylni yozish (content — tayyor base64) */
+export async function writeBinary(path, contentB64, message) {
+  const body = { message, content: contentB64, branch: branch() };
+  const cur = await shaOf(path);
+  if (cur) body.sha = cur;
+  const r = await gh(`${repoPath()}/contents/${path}`, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+  if (!r.ok) throw new Error(`Rasm yuklanmadi: HTTP ${r.status}`);
+  return r.json();
+}
+
 /** Kichik JSON holatni o'zgartirish: fn(data) → true bo'lsa saqlaydi; to'qnashuvda qayta urinadi */
 export async function updateJSON(path, fn, message, fallback = {}, indent = 2, newline = true) {
   for (let i = 0; i < 3; i++) {

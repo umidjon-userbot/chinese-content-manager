@@ -4,6 +4,12 @@ on:
   # Har kuni 05:02 (Toshkent) — AI kunlik limiti yangilangan zahoti, doggy.yml (05:10) dan OLDIN.
   schedule:
     - cron: '2 0 * * *'
+  # ✏️ Dashboard'da komiks tahrirlanganda yoki Gemini sahifasi yuklanganda — darhol
+  push:
+    branches: [main]
+    paths:
+      - 'data/series/komiks.json'
+      - 'assets/komiks_pages/**'
   workflow_dispatch:
     inputs:
       ids:
@@ -40,8 +46,10 @@ jobs:
           POLLINATIONS_API_KEY: ${{ secrets.POLLINATIONS_API_KEY }}
           IDS: ${{ inputs.ids }}
           FORCE: ${{ inputs.force }}
+          EVENT: ${{ github.event_name }}
         run: |
           ARGS=""
+          [ "$EVENT" = "push" ] && ARGS="--flagged-only"
           [ -n "$IDS" ] && ARGS="$ARGS --ids $IDS"
           [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
           python3 scripts/gen_komiks.py $ARGS
@@ -49,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for d in assets/images/komiks assets/images/tarix assets/images/kino; do if [ -d "$d" ]; then git add "$d"; fi; done
+          for d in assets/images/komiks assets/images/tarix assets/images/kino data/series/komiks.json; do if [ -e "$d" ]; then git add "$d"; fi; done
           if git diff --cached --quiet; then echo "Yangi rasm yo'q"; exit 0; fi
           git commit -m "Doggy rasmlari: komiks, tarix, kino [skip ci]"
           for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q && exit 0; sleep $((i * 5)); done

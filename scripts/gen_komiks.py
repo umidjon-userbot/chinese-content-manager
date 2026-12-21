@@ -144,12 +144,52 @@ def single_posts(want, pub, force, limit=6):
     return out if want else out[:limit]
 
 
+def flag_posts(doc, pub):
+    """Dashboard buyruqlarini bajaradi (sahifani bo'lish, kadrni o'chirish). Qayta yig'iladigan post ID'larini qaytaradi."""
+    out = set()
+    for p in doc.get("posts") or []:
+        if p.get("type") != "komiks" or p.get("id") in pub:
+            continue
+        pid, n = p["id"], len(p.get("panels") or [])
+        page = p.get("page")
+        if page and os.path.isfile(os.path.join(ROOT, page)) and (p.pop("split", False) or not all(
+                os.path.isfile(os.path.join(RAW, f"{pid}-{i}.jpg")) for i in range(1, n + 1))):
+            sys.path.insert(0, os.path.join(ROOT, "tools"))
+            import komiks_page   # noqa
+            os.makedirs(RAW, exist_ok=True)
+            for i, im in enumerate(komiks_page.split(os.path.join(ROOT, page), n), 1):
+                im.save(os.path.join(RAW, f"{pid}-{i}.jpg"), "JPEG", quality=90)
+            print(f"✂️ {pid}: sahifa {n} kadrga bo'lindi")
+            out.add(pid)
+        pm = p.pop("panel_map", None)
+        if pm:   # dashboard'da kadrlar o'chirildi/qo'shildi: [eski raqam yoki 0 (yangi)]
+            old = {i: open(os.path.join(RAW, f"{pid}-{i}.jpg"), "rb").read()
+                   for i in set(pm) if i and os.path.isfile(os.path.join(RAW, f"{pid}-{i}.jpg"))}
+            for f in os.listdir(RAW) if os.path.isdir(RAW) else []:
+                if f.startswith(f"{pid}-") and f.endswith(".jpg"):
+                    os.remove(os.path.join(RAW, f))
+            for n_new, i in enumerate(pm, 1):
+                if i in old:
+                    open(os.path.join(RAW, f"{pid}-{n_new}.jpg"), "wb").write(old[i])
+            out.add(pid)
+        for i in p.pop("redo_panels", []) or []:
+            f = os.path.join(RAW, f"{pid}-{int(i)}.jpg")
+            if os.path.isfile(f):
+                os.remove(f)
+            out.add(pid)
+        if p.pop("rebuild", False):
+            out.add(pid)
+        p.pop("split", None)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ids", default="")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--max", type=int, default=2, help="bir ishga tushishda ko'pi bilan nechta komiks")
     ap.add_argument("--compose-only", action="store_true")
+    ap.add_argument("--flagged-only", action="store_true", help="faqat dashboard buyruqlari (push'da)")
     a = ap.parse_args()
 
     doc = json.load(open(SERIES_F, encoding="utf-8"))
@@ -159,15 +199,21 @@ def main():
     except Exception:  # noqa
         pass
     want = [i.strip() for i in a.ids.split(",") if i.strip()]
+    # ✏️ Dashboard'dan kelgan buyruqlar (komiks.json ichida):
+    #   "page": "assets/komiks_pages/<id>.jpg" — Gemini chizgan butun sahifa → kadrlarga bo'linadi
+    #   "redo_panels": [2, 4] — shu kadrlar AI bilan qayta chiziladi
+    #   "rebuild": true — matn o'zgardi, rasm qayta yig'iladi (kadrlar o'sha)
+    flagged = flag_posts(doc, pub)
     posts = [p for p in doc.get("posts") or [] if p.get("type") == "komiks" and p.get("image")]
     if want:
-        posts = [p for p in posts if p["id"] in want]
+        posts = [p for p in posts if p["id"] in want or p["id"] in flagged]
     else:
         posts = [p for p in posts if p["id"] not in pub
-                 and (a.force or not os.path.isfile(os.path.join(ROOT, p["image"])))]
-    posts.sort(key=lambda p: p.get("scheduled_at") or "9999")
-    posts = posts[:a.max] if not want else posts
-    singles = single_posts(want, pub, a.force)
+                 and (a.force or p["id"] in flagged or not os.path.isfile(os.path.join(ROOT, p["image"])))]
+    posts.sort(key=lambda p: (p["id"] not in flagged, p.get("scheduled_at") or "9999"))
+    if not want:
+        posts = [p for p in posts if p["id"] in flagged] + ([] if a.flagged_only else [p for p in posts if p["id"] not in flagged][:a.max])
+    singles = [] if a.flagged_only else single_posts(want, pub, a.force)
     if not posts and not singles:
         print("Rasmi yo'q komiks va tarix posti yo'q.")
         return
@@ -199,12 +245,15 @@ def main():
                 fail += 1
                 quota += "daily free allocation" in str(e) or "429" in str(e)[:12]
                 print(f"::warning::{pid} kadr {n}: {str(e)[:300]}")
-        if all(os.path.exists(x) for x in paths) and len(paths) in (4, 6):
+        if all(os.path.exists(x) for x in paths) and len(paths) in (3, 4, 5, 6):
             compose(p, paths, os.path.join(ROOT, p["image"]))
             done += 1
             print(f"🖼 {pid} → {p['image']}")
         else:
             print(f"⏳ {pid}: kadrlar to'liq emas — keyingi safar davom etadi")
+    if flagged:
+        open(SERIES_F, "w", encoding="utf-8").write(json.dumps(doc, ensure_ascii=False, indent=1))
+        print(f"✏️ Dashboard buyruqlari bajarildi: {', '.join(sorted(flagged))}")
     # 📜 Bitta rasmli seriya postlari (tarix): "scene" → Doggy rasmi
     for p in singles:
         if a.compose_only:

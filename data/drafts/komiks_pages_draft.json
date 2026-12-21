@@ -282,8 +282,8 @@
  },
  {
   "id": "komiks-14",
-  "title_zh": "下雪了",
-  "title_uz": "Qor yog'di",
+  "title_zh": "堆雪人",
+  "title_uz": "Qordan odam yasaymiz",
   "panels": [
    {
     "scene": "The puppy looks out of a window, amazed by falling snowflakes.",
@@ -310,7 +310,7 @@
     "uz": "Juda sovuq, lekin juda xursandman!"
    }
   ],
-  "title_pinyin": "Xià xuě le",
+  "title_pinyin": "Duī xuěrén",
   "vocab": [
    {
     "hanzi": "下雪",

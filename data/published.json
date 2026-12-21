@@ -2211,6 +2211,13 @@
       "hanzi": "Kanal mundarijasi",
       "sent_at": "2026-12-21T09:08:11+05:00",
       "message_id": 719
+    },
+    {
+      "id": "hsk2-416",
+      "type": "hsk",
+      "hanzi": "票",
+      "sent_at": "2026-12-21T10:08:10+05:00",
+      "message_id": 721
     }
   ]
 }

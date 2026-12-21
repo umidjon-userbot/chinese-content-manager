@@ -31,6 +31,7 @@ export const SERIES_TYPES = {
   komiks:    { emoji: '🐶', zh: '狗狗漫画', uz: 'Doggy komiksi' },
   toc:       { emoji: '📚', zh: '目录', uz: 'Kanal mundarijasi' },
   tarix:     { emoji: '📜', zh: '历史', uz: 'Tarix' },
+  kino:      { emoji: '🎬', zh: '电影台词', uz: 'Kinodan bir ibora' },
 };
 
 /** 📜 Tarix ishonchlilik belgisi — publish.py TARIX_STATUS bilan bir xil */
@@ -144,6 +145,17 @@ const sTail = (p) => {
   return tags ? [...L, '', tags] : L;
 };
 const SERIES_FMT = {
+  kino(p) {
+    const e = tgEscape;
+    const kind = { serial: 'serial', multfilm: 'multfilm' }[p.kind] || 'film';
+    const L = [sHead(p), '', `🎞 <b>《${e(p.film_zh)}》</b> <i>${e(p.film_pinyin || '')}</i>`, `${e(p.film_uz || '')} (${kind}, ${e(p.year || '')})`, '',
+      `💬 <b>${e(p.line)}</b>`, `<i>${e(p.pinyin || '')}</i>`, `🇺🇿 ${e(p.uz || '')}`];
+    if (p.words) L.push('', "🔑 <b>So'zlar:</b>", ...p.words.map((w) => sWord(w)));
+    if (p.usage) L.push('', `📌 <b>Qachon ishlatiladi:</b> ${e(p.usage)}`);
+    for (const x of p.ex || []) L.push('', ...sSent(x));
+    if (p.link && p.link.url) L.push('', `▶️ <a href="${e(p.link.url)}">${e(p.link.text || 'Sahnani topish')}</a>`);
+    return [...L, ...sTail(p)].join('\n');
+  },
   tarix(p) {   // sources va note_admin kanalga chiqmaydi
     const e = tgEscape; const L = [sHead(p), '', `<b>${e(p.title)}</b>`];
     if (p.zh) L.push(`${e(p.zh)} <i>${e(p.zh_pinyin || '')}</i>`);

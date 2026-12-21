@@ -1,0 +1,1408 @@
+{
+ "series": "kino",
+ "title": "🎬 Kinodan bir ibora",
+ "about": "Xitoy film va seriallaridan mashhur iboralar. Rasm — Doggy (gen_komiks.py, scene).",
+ "posts": [
+  {
+   "id": "kino-01",
+   "type": "kino",
+   "film_zh": "哪吒之魔童降世",
+   "film_pinyin": "Nézhā zhī Mótóng Jiàngshì",
+   "film_uz": "Netszha: shayton bolaning tug'ilishi",
+   "year": 2019,
+   "kind": "multfilm",
+   "line": "我命由我不由天！",
+   "pinyin": "Wǒ mìng yóu wǒ bù yóu tiān!",
+   "uz": "Taqdirimni osmon emas, o'zim belgilayman!",
+   "words": [
+    {
+     "hanzi": "命",
+     "pinyin": "mìng",
+     "uz": "taqdir; hayot"
+    },
+    {
+     "hanzi": "由",
+     "pinyin": "yóu",
+     "uz": "...ga bog'liq, ...ning qo'lida"
+    },
+    {
+     "hanzi": "天",
+     "pinyin": "tiān",
+     "uz": "osmon; taqdir"
+    }
+   ],
+   "usage": "Qiyinchilikka qaramay o'z yo'lini tanlagan odam haqida. Yoshlar shior sifatida ishlatadi, sport va o'qishga oid postlarda ko'p uchraydi.",
+   "ex": [
+    {
+     "zh": "别人说我考不上，可是我命由我不由天！",
+     "pinyin": "Biérén shuō wǒ kǎo bu shàng, kěshì wǒ mìng yóu wǒ bù yóu tiān!",
+     "uz": "Boshqalar «kirolmaysan» deydi, lekin taqdirimni o'zim hal qilaman!"
+    }
+   ],
+   "quiz": {
+    "q": "«由» bu gapda qaysi ma'noda?",
+    "options": [
+     "...ga bog'liq / ...ning qo'lida",
+     "...dan uzoq",
+     "...ga qarshi"
+    ],
+    "answer": 0,
+    "why": "我命由我 — «taqdirim menga bog'liq»."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%93%AA%E5%90%92%E4%B9%8B%E9%AD%94%E7%AB%A5%E9%99%8D%E4%B8%96%20%E6%88%91%E5%91%BD%E7%94%B1%E6%88%91%E4%B8%8D%E7%94%B1%E5%A4%A9%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "standing heroically on a mountain top with a red scarf flying in the wind, fiery clouds behind",
+   "image": "assets/images/kino/kino-01.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2026-12-25T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-02",
+   "type": "kino",
+   "film_zh": "让子弹飞",
+   "film_pinyin": "Ràng Zǐdàn Fēi",
+   "film_uz": "O'qlar uchsin",
+   "year": 2010,
+   "kind": "film",
+   "line": "让子弹飞一会儿。",
+   "pinyin": "Ràng zǐdàn fēi yíhuìr.",
+   "uz": "O'q biroz uchib tursin (shoshilma, natijani kut).",
+   "words": [
+    {
+     "hanzi": "让",
+     "pinyin": "ràng",
+     "uz": "qo'ymoq, ...sin"
+    },
+    {
+     "hanzi": "子弹",
+     "pinyin": "zǐdàn",
+     "uz": "o'q"
+    },
+    {
+     "hanzi": "一会儿",
+     "pinyin": "yíhuìr",
+     "uz": "biroz, bir zum"
+    }
+   ],
+   "usage": "Shoshilib xulosa chiqarmaslik, voqea o'z-o'zidan oydinlashishini kutish kerak bo'lganda aytiladi. Yangiliklar va ijtimoiy tarmoqlarda juda mashhur.",
+   "ex": [
+    {
+     "zh": "这件事还不清楚，先让子弹飞一会儿吧。",
+     "pinyin": "Zhè jiàn shì hái bù qīngchu, xiān ràng zǐdàn fēi yíhuìr ba.",
+     "uz": "Bu ish hali noaniq, keling, biroz kutib turaylik."
+    }
+   ],
+   "quiz": {
+    "q": "«让子弹飞一会儿» qachon aytiladi?",
+    "options": [
+     "Shoshilmay, natijani kutish kerak bo'lganda",
+     "Tezroq harakat qilish kerak bo'lganda",
+     "Ovqat sovib qolganda"
+    ],
+    "answer": 0,
+    "why": "Ma'nosi: shoshma, voqea o'zi oydinlashadi."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E8%AE%A9%E5%AD%90%E5%BC%B9%E9%A3%9E%20%E8%AE%A9%E5%AD%90%E5%BC%B9%E9%A3%9E%E4%B8%80%E4%BC%9A%E5%84%BF%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "sitting calmly on a wooden chair in an old western-style chinese town, sipping tea and patiently watching",
+   "image": "assets/images/kino/kino-02.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2026-12-29T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-03",
+   "type": "kino",
+   "film_zh": "流浪地球",
+   "film_pinyin": "Liúlàng Dìqiú",
+   "film_uz": "Sargardon Yer",
+   "year": 2019,
+   "kind": "film",
+   "line": "道路千万条，安全第一条。",
+   "pinyin": "Dàolù qiānwàn tiáo, ānquán dì-yī tiáo.",
+   "uz": "Yo'llar minglab, lekin xavfsizlik birinchi o'rinda.",
+   "words": [
+    {
+     "hanzi": "道路",
+     "pinyin": "dàolù",
+     "uz": "yo'l"
+    },
+    {
+     "hanzi": "千万",
+     "pinyin": "qiānwàn",
+     "uz": "minglab, son-sanoqsiz"
+    },
+    {
+     "hanzi": "安全",
+     "pinyin": "ānquán",
+     "uz": "xavfsizlik"
+    }
+   ],
+   "usage": "Filmdagi xavfsizlik shiori shu qadar mashhur bo'ldiki, Xitoy yo'l politsiyasi uni haqiqiy targ'ibotda ishlata boshladi. Davomi: 行车不规范，亲人两行泪 — «qoidani buzib haydasang, yaqinlaring yig'laydi».",
+   "ex": [
+    {
+     "zh": "开车别看手机，道路千万条，安全第一条！",
+     "pinyin": "Kāichē bié kàn shǒujī, dàolù qiānwàn tiáo, ānquán dì-yī tiáo!",
+     "uz": "Haydayotganda telefonga qarama: xavfsizlik birinchi o'rinda!"
+    }
+   ],
+   "quiz": {
+    "q": "«安全» so'zining ma'nosi?",
+    "options": [
+     "xavfsizlik",
+     "tezlik",
+     "yo'l"
+    ],
+    "answer": 0,
+    "why": "安全 ānquán — xavfsizlik."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83%20%E9%81%93%E8%B7%AF%E5%8D%83%E4%B8%87%E6%9D%A1%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "wearing a big space helmet and spacesuit, holding a traffic sign, earth with glowing engines in the background",
+   "image": "assets/images/kino/kino-03.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-01T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-04",
+   "type": "kino",
+   "film_zh": "大话西游之大圣娶亲",
+   "film_pinyin": "Dàhuà Xīyóu zhī Dàshèng Qǔqīn",
+   "film_uz": "G'arbga sayohat afsonasi: Buyuk donishmandning uylanishi",
+   "year": 1995,
+   "kind": "film",
+   "line": "如果非要在这份爱上加一个期限，我希望是一万年。",
+   "pinyin": "Rúguǒ fēi yào zài zhè fèn ài shang jiā yí ge qīxiàn, wǒ xīwàng shì yíwàn nián.",
+   "uz": "Agar bu sevgiga albatta muddat qo'yish kerak bo'lsa, u o'n ming yil bo'lishini istardim.",
+   "words": [
+    {
+     "hanzi": "非要",
+     "pinyin": "fēi yào",
+     "uz": "albatta ...ish kerak bo'lsa"
+    },
+    {
+     "hanzi": "期限",
+     "pinyin": "qīxiàn",
+     "uz": "muddat"
+    },
+    {
+     "hanzi": "一万年",
+     "pinyin": "yíwàn nián",
+     "uz": "o'n ming yil — «abadiy»"
+    }
+   ],
+   "usage": "Xitoy kinosidagi eng mashhur sevgi izhorlaridan biri. «爱你一万年» (seni abadiy sevaman) iborasi shu yerdan tarqalgan.",
+   "ex": [
+    {
+     "zh": "我们的友谊，我希望是一万年！",
+     "pinyin": "Wǒmen de yǒuyì, wǒ xīwàng shì yíwàn nián!",
+     "uz": "Do'stligimiz abadiy bo'lishini istayman!"
+    }
+   ],
+   "quiz": {
+    "q": "«期限» nimani anglatadi?",
+    "options": [
+     "muddat",
+     "sevgi",
+     "sovg'a"
+    ],
+    "answer": 0,
+    "why": "期限 qīxiàn — muddat, belgilangan vaqt."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%A4%A7%E8%AF%9D%E8%A5%BF%E6%B8%B8%E4%B9%8B%E5%A4%A7%E5%9C%A3%E5%A8%B6%E4%BA%B2%20%E5%A6%82%E6%9E%9C%E9%9D%9E%E8%A6%81%E5%9C%A8%E8%BF%99%E4%BB%BD%E7%88%B1%E4%B8%8A%E5%8A%A0%E4%B8%80%E4%B8%AA%E6%9C%9F%E9%99%90%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "dressed as the monkey king with a golden headband, holding a red rose under a big moon",
+   "image": "assets/images/kino/kino-04.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-05T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-05",
+   "type": "kino",
+   "film_zh": "大话西游之大圣娶亲",
+   "film_pinyin": "Dàhuà Xīyóu zhī Dàshèng Qǔqīn",
+   "film_uz": "G'arbga sayohat afsonasi: Buyuk donishmandning uylanishi",
+   "year": 1995,
+   "kind": "film",
+   "line": "曾经有一份真诚的爱情放在我面前，我没有珍惜。",
+   "pinyin": "Céngjīng yǒu yí fèn zhēnchéng de àiqíng fàng zài wǒ miànqián, wǒ méiyǒu zhēnxī.",
+   "uz": "Bir vaqtlar oldimda chin sevgi turgan edi, men uni qadrlamadim.",
+   "words": [
+    {
+     "hanzi": "曾经",
+     "pinyin": "céngjīng",
+     "uz": "bir vaqtlar"
+    },
+    {
+     "hanzi": "真诚",
+     "pinyin": "zhēnchéng",
+     "uz": "samimiy, chin"
+    },
+    {
+     "hanzi": "珍惜",
+     "pinyin": "zhēnxī",
+     "uz": "qadrlamoq"
+    }
+   ],
+   "usage": "Qo'ldan boy berilgan imkoniyat haqida afsuslanganda hazil-chin aytiladi. Talabalar ko'pincha «曾经有一次考试机会放在我面前…» deb hazillashadi.",
+   "ex": [
+    {
+     "zh": "曾经有一个好机会放在我面前，我没有珍惜……",
+     "pinyin": "Céngjīng yǒu yí ge hǎo jīhuì fàng zài wǒ miànqián, wǒ méiyǒu zhēnxī……",
+     "uz": "Bir vaqtlar oldimda yaxshi imkoniyat bor edi, men uni qadrlamadim..."
+    }
+   ],
+   "quiz": {
+    "q": "«珍惜» so'zining ma'nosi?",
+    "options": [
+     "qadrlamoq",
+     "unutmoq",
+     "yashirmoq"
+    ],
+    "answer": 0,
+    "why": "珍惜 zhēnxī — qadrlamoq, ehtiyot qilmoq."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%A4%A7%E8%AF%9D%E8%A5%BF%E6%B8%B8%E4%B9%8B%E5%A4%A7%E5%9C%A3%E5%A8%B6%E4%BA%B2%20%E6%9B%BE%E7%BB%8F%E6%9C%89%E4%B8%80%E4%BB%BD%E7%9C%9F%E8%AF%9A%E7%9A%84%E7%88%B1%E6%83%85%E6%94%BE%E5%9C%A8%E6%88%91%E9%9D%A2%E5%89%8D%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "sitting sadly on a desert rock at sunset, looking at a small heart-shaped stone in its paws",
+   "image": "assets/images/kino/kino-05.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-08T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-06",
+   "type": "kino",
+   "film_zh": "甄嬛传",
+   "film_pinyin": "Zhēn Huán Zhuàn",
+   "film_uz": "Chjen Xuan qissasi",
+   "year": 2011,
+   "kind": "serial",
+   "line": "臣妾做不到啊！",
+   "pinyin": "Chénqiè zuò bu dào a!",
+   "uz": "Kamina buni uddalay olmayman!",
+   "words": [
+    {
+     "hanzi": "臣妾",
+     "pinyin": "chénqiè",
+     "uz": "kamina (saroy ayolining o'zini kamtarona atashi)"
+    },
+    {
+     "hanzi": "做不到",
+     "pinyin": "zuò bu dào",
+     "uz": "qila olmaslik, uddalay olmaslik"
+    }
+   ],
+   "usage": "Seriyadagi imperatorning ayoli shunday deb yig'laydi. Hozir internetda «buni eplay olmayman» ma'nosida hazil tarzida ishlatiladi: ko'p vazifa, qiyin topshiriq oldidan.",
+   "ex": [
+    {
+     "zh": "一天背一百个生词？臣妾做不到啊！",
+     "pinyin": "Yì tiān bèi yìbǎi ge shēngcí? Chénqiè zuò bu dào a!",
+     "uz": "Bir kunda yuzta yangi so'z yodlashmi? Buni eplay olmayman!"
+    }
+   ],
+   "quiz": {
+    "q": "«做不到» nimani bildiradi?",
+    "options": [
+     "uddalay olmaslik",
+     "bajarib bo'lmoq",
+     "boshlamoq"
+    ],
+    "answer": 0,
+    "why": "做不到 — qila olmayman; 做得到 — qila olaman."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E7%94%84%E5%AC%9B%E4%BC%A0%20%E8%87%A3%E5%A6%BE%E5%81%9A%E4%B8%8D%E5%88%B0%E5%95%8A%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "dressed in a qing dynasty palace costume with a flower headdress, dramatically raising a paw in despair in a palace hall",
+   "image": "assets/images/kino/kino-06.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-12T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-07",
+   "type": "kino",
+   "film_zh": "天下无贼",
+   "film_pinyin": "Tiānxià Wú Zéi",
+   "film_uz": "Dunyoda o'g'ri yo'q",
+   "year": 2004,
+   "kind": "film",
+   "line": "21世纪什么最贵？人才！",
+   "pinyin": "Èrshíyī shìjì shénme zuì guì? Réncái!",
+   "uz": "21-asrda eng qimmat narsa nima? Iste'dodli kadrlar!",
+   "words": [
+    {
+     "hanzi": "世纪",
+     "pinyin": "shìjì",
+     "uz": "asr"
+    },
+    {
+     "hanzi": "贵",
+     "pinyin": "guì",
+     "uz": "qimmat"
+    },
+    {
+     "hanzi": "人才",
+     "pinyin": "réncái",
+     "uz": "iste'dodli kadr"
+    }
+   ],
+   "usage": "Film qahramoni aytgan bu gap biznes va ta'lim haqidagi suhbatlarda hamon tez-tez tilga olinadi.",
+   "ex": [
+    {
+     "zh": "现在什么最贵？会说汉语的人才！",
+     "pinyin": "Xiànzài shénme zuì guì? Huì shuō Hànyǔ de réncái!",
+     "uz": "Hozir eng qimmat nima? Xitoycha gapira oladigan mutaxassislar!"
+    }
+   ],
+   "quiz": {
+    "q": "«人才» so'zining ma'nosi?",
+    "options": [
+     "iste'dodli kadr",
+     "ko'p odam",
+     "ishchi kuchi"
+    ],
+    "answer": 0,
+    "why": "人才 réncái — iste'dodli, malakali kadr."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%A4%A9%E4%B8%8B%E6%97%A0%E8%B4%BC%2021%E4%B8%96%E7%BA%AA%E4%BB%80%E4%B9%88%E6%9C%80%E8%B4%B5%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "wearing a smart suit on a moving train, pointing confidently with a paw like a boss",
+   "image": "assets/images/kino/kino-07.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-15T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-08",
+   "type": "kino",
+   "film_zh": "功夫",
+   "film_pinyin": "Gōngfu",
+   "film_uz": "Kung-fu",
+   "year": 2004,
+   "kind": "film",
+   "line": "天下武功，唯快不破。",
+   "pinyin": "Tiānxià wǔgōng, wéi kuài bù pò.",
+   "uz": "Dunyodagi har qanday jang san'atini faqat tezlik yengadi.",
+   "words": [
+    {
+     "hanzi": "天下",
+     "pinyin": "tiānxià",
+     "uz": "butun dunyo"
+    },
+    {
+     "hanzi": "武功",
+     "pinyin": "wǔgōng",
+     "uz": "jang san'ati"
+    },
+    {
+     "hanzi": "唯",
+     "pinyin": "wéi",
+     "uz": "faqat"
+    },
+    {
+     "hanzi": "破",
+     "pinyin": "pò",
+     "uz": "yengmoq, buzmoq"
+    }
+   ],
+   "usage": "Tezlik hamma narsani hal qiladi degan ma'noda biznes, sport va texnologiya haqida gapirganda aytiladi.",
+   "ex": [
+    {
+     "zh": "做生意也一样，天下武功，唯快不破。",
+     "pinyin": "Zuò shēngyi yě yíyàng, tiānxià wǔgōng, wéi kuài bù pò.",
+     "uz": "Savdoda ham shunday: tezlik hammasini hal qiladi."
+    }
+   ],
+   "quiz": {
+    "q": "«唯» bu gapda nimani anglatadi?",
+    "options": [
+     "faqat",
+     "hech qachon",
+     "doim"
+    ],
+    "answer": 0,
+    "why": "唯 wéi — faqat, yolg'iz."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%8A%9F%E5%A4%AB%20%E5%A4%A9%E4%B8%8B%E6%AD%A6%E5%8A%9F%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "doing a lightning-fast kung fu kick in a shabby old courtyard, motion blur lines",
+   "image": "assets/images/kino/kino-08.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-19T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-09",
+   "type": "kino",
+   "film_zh": "无间道",
+   "film_pinyin": "Wújiàndào",
+   "film_uz": "Cheksiz yo'l (Infernal Affairs)",
+   "year": 2002,
+   "kind": "film",
+   "line": "对不起，我是警察。",
+   "pinyin": "Duìbuqǐ, wǒ shì jǐngchá.",
+   "uz": "Kechirasiz, men politsiyachiman.",
+   "words": [
+    {
+     "hanzi": "对不起",
+     "pinyin": "duìbuqǐ",
+     "uz": "kechirasiz"
+    },
+    {
+     "hanzi": "警察",
+     "pinyin": "jǐngchá",
+     "uz": "politsiyachi"
+    }
+   ],
+   "usage": "Gangsterlar orasida yillab yashirin ishlagan qahramonning eng mashhur gapi. Internetda kutilmagan «haqiqiy yuz»ni ochishda hazil sifatida ishlatiladi.",
+   "ex": [
+    {
+     "zh": "你以为我是学生？对不起，我是老师。",
+     "pinyin": "Nǐ yǐwéi wǒ shì xuésheng? Duìbuqǐ, wǒ shì lǎoshī.",
+     "uz": "Talaba deb o'yladingmi? Kechirasan, men o'qituvchiman."
+    }
+   ],
+   "quiz": {
+    "q": "«警察» kim?",
+    "options": [
+     "politsiyachi",
+     "shifokor",
+     "o'qituvchi"
+    ],
+    "answer": 0,
+    "why": "警察 jǐngchá — politsiyachi."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E6%97%A0%E9%97%B4%E9%81%93%20%E5%AF%B9%E4%B8%8D%E8%B5%B7%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "standing on a rooftop of a tall hong kong building in a suit, showing a toy police badge",
+   "image": "assets/images/kino/kino-09.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-22T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-10",
+   "type": "kino",
+   "film_zh": "夏洛特烦恼",
+   "film_pinyin": "Xiàluòtè Fánnǎo",
+   "film_uz": "Sharlottaning tashvishlari",
+   "year": 2015,
+   "kind": "film",
+   "line": "马冬什么？",
+   "pinyin": "Mǎ Dōng shénme?",
+   "uz": "Ma Dun... nima dedingiz?",
+   "words": [
+    {
+     "hanzi": "什么",
+     "pinyin": "shénme",
+     "uz": "nima"
+    },
+    {
+     "hanzi": "大爷",
+     "pinyin": "dàye",
+     "uz": "amaki, bobo (keksaga murojaat)"
+    }
+   ],
+   "usage": "Kar keksa kishi «马冬梅» ismini sira eshitolmay qayta-qayta so'raydigan sahna — Xitoy internetidagi eng mashhur kulgili lavhalardan biri. Ismni eslay olmay qolganda hazillashib aytiladi.",
+   "ex": [
+    {
+     "zh": "那个同学叫什么？马冬什么？我想不起来了。",
+     "pinyin": "Nàge tóngxué jiào shénme? Mǎ Dōng shénme? Wǒ xiǎng bu qǐlai le.",
+     "uz": "U sinfdoshning ismi nima edi? Ma Dun nima? Eslay olmayapman."
+    }
+   ],
+   "quiz": {
+    "q": "Ism eslanmay qolganda xitoychada nima deyish mumkin?",
+    "options": [
+     "我想不起来了",
+     "我想起来了",
+     "我不想去"
+    ],
+    "answer": 0,
+    "why": "想不起来 — eslay olmayapman."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%A4%8F%E6%B4%9B%E7%89%B9%E7%83%A6%E6%81%BC%20%E9%A9%AC%E5%86%AC%E4%BB%80%E4%B9%88%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "an old grandpa dog sitting on a bench in a residential courtyard holding a paw behind his ear trying to hear",
+   "image": "assets/images/kino/kino-10.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-26T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-11",
+   "type": "kino",
+   "film_zh": "西游记",
+   "film_pinyin": "Xīyóujì",
+   "film_uz": "G'arbga sayohat",
+   "year": 1986,
+   "kind": "serial",
+   "line": "大师兄，师父被妖怪抓走了！",
+   "pinyin": "Dà shīxiōng, shīfu bèi yāoguài zhuāzǒu le!",
+   "uz": "Katta akajon, ustozni maxluq olib qochib ketdi!",
+   "words": [
+    {
+     "hanzi": "师兄",
+     "pinyin": "shīxiōng",
+     "uz": "shogirdlar ichida katta aka"
+    },
+    {
+     "hanzi": "师父",
+     "pinyin": "shīfu",
+     "uz": "ustoz"
+    },
+    {
+     "hanzi": "妖怪",
+     "pinyin": "yāoguài",
+     "uz": "maxluq, ajina"
+    },
+    {
+     "hanzi": "抓走",
+     "pinyin": "zhuāzǒu",
+     "uz": "ushlab olib ketmoq"
+    }
+   ],
+   "usage": "Serialda har safar takrorlanadigan gap; hozir hazil tarzida «yana muammo chiqdi!» ma'nosida aytiladi. 被 — majhul nisbat namunasi.",
+   "ex": [
+    {
+     "zh": "大师兄，我的作业被小狗吃了！",
+     "pinyin": "Dà shīxiōng, wǒ de zuòyè bèi xiǎogǒu chī le!",
+     "uz": "Akajon, uy vazifamni kuchukcha yeb qo'ydi!"
+    }
+   ],
+   "quiz": {
+    "q": "Bu gapdagi «被» nimani ko'rsatadi?",
+    "options": [
+     "majhul nisbat (biror kim tomonidan)",
+     "o'tgan zamon",
+     "so'roq"
+    ],
+    "answer": 0,
+    "why": "师父被妖怪抓走了 — ustoz maxluq tomonidan olib ketildi."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E8%A5%BF%E6%B8%B8%E8%AE%B0%20%E5%A4%A7%E5%B8%88%E5%85%84%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "dressed as a monk's disciple with a rake, running in panic on a mountain road",
+   "image": "assets/images/kino/kino-11.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-01-29T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-12",
+   "type": "kino",
+   "film_zh": "少林足球",
+   "film_pinyin": "Shàolín Zúqiú",
+   "film_uz": "Shaolin futboli",
+   "year": 2001,
+   "kind": "film",
+   "line": "做人如果没有梦想，跟咸鱼有什么分别？",
+   "pinyin": "Zuòrén rúguǒ méiyǒu mèngxiǎng, gēn xiányú yǒu shénme fēnbié?",
+   "uz": "Odamning orzusi bo'lmasa, uning sho'r baliqdan nima farqi bor?",
+   "words": [
+    {
+     "hanzi": "梦想",
+     "pinyin": "mèngxiǎng",
+     "uz": "orzu"
+    },
+    {
+     "hanzi": "咸鱼",
+     "pinyin": "xiányú",
+     "uz": "sho'r quritilgan baliq; dangasa odam"
+    },
+    {
+     "hanzi": "分别",
+     "pinyin": "fēnbié",
+     "uz": "farq"
+    }
+   ],
+   "usage": "Orzu qilishga undovchi mashhur gap. 咸鱼 (sho'r baliq) shundan beri «hech narsa qilmaydigan dangasa» ma'nosida ishlatiladi; 咸鱼翻身 — «dangasaning birdan ko'tarilishi».",
+   "ex": [
+    {
+     "zh": "周末别当咸鱼了，我们去爬山吧！",
+     "pinyin": "Zhōumò bié dāng xiányú le, wǒmen qù pá shān ba!",
+     "uz": "Dam olish kuni dangasa bo'lib yotma, tog'ga chiqaylik!"
+    }
+   ],
+   "quiz": {
+    "q": "Hozirgi tilda «咸鱼» odamga nisbatan nimani bildiradi?",
+    "options": [
+     "dangasa, harakatsiz odam",
+     "oshpaz",
+     "baliqchi"
+    ],
+    "answer": 0,
+    "why": "咸鱼 — so'zma-so'z sho'r baliq, ko'chma ma'noda dangasa."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%B0%91%E6%9E%97%E8%B6%B3%E7%90%83%20%E5%81%9A%E4%BA%BA%E5%A6%82%E6%9E%9C%E6%B2%A1%E6%9C%89%E6%A2%A6%E6%83%B3%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "kicking a soccer ball on a dusty field wearing a shaolin monk outfit, a dried fish lying nearby",
+   "image": "assets/images/kino/kino-12.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-02-02T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-13",
+   "type": "kino",
+   "film_zh": "喜剧之王",
+   "film_pinyin": "Xǐjù zhī Wáng",
+   "film_uz": "Komediya qiroli",
+   "year": 1999,
+   "kind": "film",
+   "line": "其实，我是一个演员。",
+   "pinyin": "Qíshí, wǒ shì yí ge yǎnyuán.",
+   "uz": "Aslida, men aktyorman.",
+   "words": [
+    {
+     "hanzi": "其实",
+     "pinyin": "qíshí",
+     "uz": "aslida"
+    },
+    {
+     "hanzi": "演员",
+     "pinyin": "yǎnyuán",
+     "uz": "aktyor"
+    }
+   ],
+   "usage": "Hech kim jiddiy qabul qilmagan, lekin orzusidan voz kechmagan oddiy statist yigitning gapi. O'z kasbiga sadoqat haqida gapirganda iqtibos qilinadi.",
+   "ex": [
+    {
+     "zh": "别看我现在在送外卖，其实，我是一个演员。",
+     "pinyin": "Bié kàn wǒ xiànzài zài sòng wàimài, qíshí, wǒ shì yí ge yǎnyuán.",
+     "uz": "Hozir ovqat yetkazayotganimga qarama, aslida men aktyorman."
+    }
+   ],
+   "quiz": {
+    "q": "«其实» so'zining ma'nosi?",
+    "options": [
+     "aslida",
+     "albatta",
+     "keyin"
+    ],
+    "answer": 0,
+    "why": "其实 qíshí — aslida, haqiqatda."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%96%9C%E5%89%A7%E4%B9%8B%E7%8E%8B%20%E5%85%B6%E5%AE%9E%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "holding an acting script on a small community stage with a single spotlight, determined look",
+   "image": "assets/images/kino/kino-13.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-02-05T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-14",
+   "type": "kino",
+   "film_zh": "战狼2",
+   "film_pinyin": "Zhànláng 2",
+   "film_uz": "Jangovar bo'ri 2",
+   "year": 2017,
+   "kind": "film",
+   "line": "犯我中华者，虽远必诛。",
+   "pinyin": "Fàn wǒ Zhōnghuá zhě, suī yuǎn bì zhū.",
+   "uz": "Xitoyga tajovuz qilgan, qanchalik uzoqda bo'lmasin, jazosiz qolmaydi.",
+   "words": [
+    {
+     "hanzi": "犯",
+     "pinyin": "fàn",
+     "uz": "tajovuz qilmoq"
+    },
+    {
+     "hanzi": "虽",
+     "pinyin": "suī",
+     "uz": "garchi"
+    },
+    {
+     "hanzi": "远",
+     "pinyin": "yuǎn",
+     "uz": "uzoq"
+    },
+    {
+     "hanzi": "必",
+     "pinyin": "bì",
+     "uz": "albatta"
+    }
+   ],
+   "usage": "Bu gap qadimgi Xan sulolasi davridagi sarkarda Chen Tang so'zlariga borib taqaladi; film uni yana mashhur qildi. Qadimgi yozma uslub (文言): 者 — «...gan kishi».",
+   "ex": [
+    {
+     "zh": "虽远必至——再远我也会来看你。",
+     "pinyin": "Suī yuǎn bì zhì —— zài yuǎn wǒ yě huì lái kàn nǐ.",
+     "uz": "Uzoq bo'lsa ham albatta kelaman — qancha uzoq bo'lmasin, seni ko'rgani kelaman."
+    }
+   ],
+   "quiz": {
+    "q": "«虽…必…» qolipi nimani bildiradi?",
+    "options": [
+     "garchi ... bo'lsa ham, albatta ...",
+     "agar ... bo'lsa, ...",
+     "... dan keyin ..."
+    ],
+    "answer": 0,
+    "why": "虽远必诛 — uzoq bo'lsa ham, albatta jazolanadi."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E6%88%98%E7%8B%BC2%20%E7%8A%AF%E6%88%91%E4%B8%AD%E5%8D%8E%E8%80%85%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "wearing a military-style vest standing on a ship deck at sunrise holding a small flag",
+   "image": "assets/images/kino/kino-14.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-02-09T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-15",
+   "type": "kino",
+   "film_zh": "霸王别姬",
+   "film_pinyin": "Bàwáng Bié Jī",
+   "film_uz": "Alvido, kanizagim",
+   "year": 1993,
+   "kind": "film",
+   "line": "差一年，一个月，一天，一个时辰，都不算一辈子！",
+   "pinyin": "Chà yì nián, yí ge yuè, yì tiān, yí ge shíchen, dōu bú suàn yíbèizi!",
+   "uz": "Bir yil, bir oy, bir kun, hatto bir soat kam bo'lsa ham — bu bir umr hisoblanmaydi!",
+   "words": [
+    {
+     "hanzi": "差",
+     "pinyin": "chà",
+     "uz": "kam bo'lmoq, yetmaslik"
+    },
+    {
+     "hanzi": "时辰",
+     "pinyin": "shíchen",
+     "uz": "qadimgi soat (2 soat)"
+    },
+    {
+     "hanzi": "一辈子",
+     "pinyin": "yíbèizi",
+     "uz": "bir umr"
+    }
+   ],
+   "usage": "Pekin operasi aktyorlarining umrbod do'stligi haqidagi filmdan. Va'daga to'liq sodiq qolish haqida gapirganda iqtibos qilinadi.",
+   "ex": [
+    {
+     "zh": "说好做一辈子朋友，差一天都不算！",
+     "pinyin": "Shuō hǎo zuò yíbèizi péngyou, chà yì tiān dōu bú suàn!",
+     "uz": "Bir umr do'st bo'lishga kelishganmiz — bir kun kam bo'lsa ham hisob emas!"
+    }
+   ],
+   "quiz": {
+    "q": "«一辈子» nimani anglatadi?",
+    "options": [
+     "bir umr",
+     "bir yil",
+     "bir avlod"
+    ],
+    "answer": 0,
+    "why": "一辈子 yíbèizi — butun umr."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E9%9C%B8%E7%8E%8B%E5%88%AB%E5%A7%AC%20%E5%B7%AE%E4%B8%80%E5%B9%B4%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "wearing beijing opera makeup and costume on a traditional stage, holding a fan",
+   "image": "assets/images/kino/kino-15.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-02-12T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-16",
+   "type": "kino",
+   "film_zh": "让子弹飞",
+   "film_pinyin": "Ràng Zǐdàn Fēi",
+   "film_uz": "O'qlar uchsin",
+   "year": 2010,
+   "kind": "film",
+   "line": "我就是想站着，还把钱挣了。",
+   "pinyin": "Wǒ jiù shì xiǎng zhànzhe, hái bǎ qián zhèng le.",
+   "uz": "Men tik turgan holda (izzat bilan), pulni ham topmoqchiman.",
+   "words": [
+    {
+     "hanzi": "站着",
+     "pinyin": "zhànzhe",
+     "uz": "tik turib (izzatini saqlab)"
+    },
+    {
+     "hanzi": "挣钱",
+     "pinyin": "zhèng qián",
+     "uz": "pul topmoq"
+    }
+   ],
+   "usage": "«Bosh egmay, halol yo'l bilan pul topish» degan ma'noda. Hozir 站着把钱挣了 iborasi o'z qadrini saqlab muvaffaqiyatga erishishni bildiradi.",
+   "ex": [
+    {
+     "zh": "不用求别人，我们站着把钱挣了！",
+     "pinyin": "Búyòng qiú biérén, wǒmen zhànzhe bǎ qián zhèng le!",
+     "uz": "Hech kimga yalinmay, izzat bilan pul topamiz!"
+    }
+   ],
+   "quiz": {
+    "q": "«挣钱» nimani bildiradi?",
+    "options": [
+     "pul topmoq",
+     "pul sarflamoq",
+     "pul so'ramoq"
+    ],
+    "answer": 0,
+    "why": "挣钱 zhèng qián — ishlab pul topmoq."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E8%AE%A9%E5%AD%90%E5%BC%B9%E9%A3%9E%20%E6%88%91%E5%B0%B1%E6%98%AF%E6%83%B3%E7%AB%99%E7%9D%80%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "standing proudly upright on a wooden table in an old chinese town hall, holding a small bag of coins",
+   "image": "assets/images/kino/kino-16.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-02-16T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-17",
+   "type": "kino",
+   "film_zh": "武林外传",
+   "film_pinyin": "Wǔlín Wàizhuàn",
+   "film_uz": "Jangchilar dunyosi chetidagi hikoyalar",
+   "year": 2006,
+   "kind": "serial",
+   "line": "额滴神啊！",
+   "pinyin": "É dī shén a!",
+   "uz": "Voy xudoyim! (Shensi shevasida)",
+   "words": [
+    {
+     "hanzi": "额",
+     "pinyin": "é",
+     "uz": "men (Shensi shevasida 我)"
+    },
+    {
+     "hanzi": "滴",
+     "pinyin": "dī",
+     "uz": "ning (sheva, 的 o'rniga)"
+    },
+    {
+     "hanzi": "神",
+     "pinyin": "shén",
+     "uz": "xudo, iloh"
+    }
+   ],
+   "usage": "Mehmonxona bekasi Tun Syanyuning so'zi. Standart tilda «我的神啊» bo'lardi — sheva bilan aytilgani kulgili. Hayratlanganda yoki boshi qotganda hazil bilan aytiladi.",
+   "ex": [
+    {
+     "zh": "额滴神啊，明天就考试了！",
+     "pinyin": "É dī shén a, míngtiān jiù kǎoshì le!",
+     "uz": "Voy xudoyim, imtihon ertaga ekan-ku!"
+    }
+   ],
+   "quiz": {
+    "q": "Shevadagi «额» standart tilda qaysi so'z?",
+    "options": [
+     "我",
+     "你",
+     "他"
+    ],
+    "answer": 0,
+    "why": "Shensi shevasida 额 = 我 (men)."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E6%AD%A6%E6%9E%97%E5%A4%96%E4%BC%A0%20%E9%A2%9D%E6%BB%B4%E7%A5%9E%E5%95%8A%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "wearing an old inn keeper outfit behind a wooden counter, clutching its head in shock",
+   "image": "assets/images/kino/kino-17.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-02-19T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-18",
+   "type": "kino",
+   "film_zh": "一代宗师",
+   "film_pinyin": "Yídài Zōngshī",
+   "film_uz": "Ustozlar ustozi (The Grandmaster)",
+   "year": 2013,
+   "kind": "film",
+   "line": "念念不忘，必有回响。",
+   "pinyin": "Niànniàn bú wàng, bì yǒu huíxiǎng.",
+   "uz": "Doim yodida tutsang, albatta aks-sadosi keladi.",
+   "words": [
+    {
+     "hanzi": "念念不忘",
+     "pinyin": "niànniàn bú wàng",
+     "uz": "doim yodida saqlamoq"
+    },
+    {
+     "hanzi": "必",
+     "pinyin": "bì",
+     "uz": "albatta"
+    },
+    {
+     "hanzi": "回响",
+     "pinyin": "huíxiǎng",
+     "uz": "aks-sado"
+    }
+   ],
+   "usage": "Biror orzuni chin dildan va to'xtovsiz o'ylasang, u albatta ro'yobga chiqadi degan ma'noda. Motivatsion postlarda ko'p uchraydi.",
+   "ex": [
+    {
+     "zh": "学汉语也是这样，念念不忘，必有回响。",
+     "pinyin": "Xué Hànyǔ yě shì zhèyàng, niànniàn bú wàng, bì yǒu huíxiǎng.",
+     "uz": "Xitoy tilini o'rganish ham shunday: doim intilsang, albatta natija bo'ladi."
+    }
+   ],
+   "quiz": {
+    "q": "«回响» nimani anglatadi?",
+    "options": [
+     "aks-sado",
+     "unutish",
+     "savol"
+    ],
+    "answer": 0,
+    "why": "回响 huíxiǎng — aks-sado."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E4%B8%80%E4%BB%A3%E5%AE%97%E5%B8%88%20%E5%BF%B5%E5%BF%B5%E4%B8%8D%E5%BF%98%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "standing in snow in a long black coat doing a calm wing chun stance, a lamp glowing behind",
+   "image": "assets/images/kino/kino-18.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-02-23T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-19",
+   "type": "kino",
+   "film_zh": "我不是药神",
+   "film_pinyin": "Wǒ Bú Shì Yàoshén",
+   "film_uz": "Men dori xudosi emasman",
+   "year": 2018,
+   "kind": "film",
+   "line": "这世上只有一种病，穷病。",
+   "pinyin": "Zhè shì shang zhǐ yǒu yì zhǒng bìng, qióng bìng.",
+   "uz": "Bu dunyoda faqat bitta kasallik bor — kambag'allik kasalligi.",
+   "words": [
+    {
+     "hanzi": "世上",
+     "pinyin": "shì shang",
+     "uz": "dunyoda"
+    },
+    {
+     "hanzi": "病",
+     "pinyin": "bìng",
+     "uz": "kasallik"
+    },
+    {
+     "hanzi": "穷",
+     "pinyin": "qióng",
+     "uz": "kambag'al"
+    }
+   ],
+   "usage": "Qimmat dori olishga qurbi yetmagan bemorlar haqidagi film Xitoyda dori narxlari bo'yicha katta muhokamaga sabab bo'lgan. Gap ijtimoiy tengsizlik haqida achchiq istehzo bilan aytiladi.",
+   "ex": [
+    {
+     "zh": "他说：「这世上只有一种病，穷病。」大家都沉默了。",
+     "pinyin": "Tā shuō: «Zhè shì shang zhǐ yǒu yì zhǒng bìng, qióng bìng.» Dàjiā dōu chénmò le.",
+     "uz": "U: «Dunyoda bitta kasallik bor — kambag'allik» dedi. Hamma jim qoldi."
+    }
+   ],
+   "quiz": {
+    "q": "«穷» so'zining ma'nosi?",
+    "options": [
+     "kambag'al",
+     "boy",
+     "kasal"
+    ],
+    "answer": 0,
+    "why": "穷 qióng — kambag'al."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E6%88%91%E4%B8%8D%E6%98%AF%E8%8D%AF%E7%A5%9E%20%E8%BF%99%E4%B8%96%E4%B8%8A%E5%8F%AA%E6%9C%89%E4%B8%80%E7%A7%8D%E7%97%85%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "wearing a pharmacist coat behind a small medicine shop counter, looking thoughtful",
+   "image": "assets/images/kino/kino-19.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-02-26T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-20",
+   "type": "kino",
+   "film_zh": "天下无贼",
+   "film_pinyin": "Tiānxià Wú Zéi",
+   "film_uz": "Dunyoda o'g'ri yo'q",
+   "year": 2004,
+   "kind": "film",
+   "line": "黎叔很生气，后果很严重。",
+   "pinyin": "Lí shū hěn shēngqì, hòuguǒ hěn yánzhòng.",
+   "uz": "Li amaki juda jahli chiqdi, oqibati og'ir bo'ladi.",
+   "words": [
+    {
+     "hanzi": "生气",
+     "pinyin": "shēngqì",
+     "uz": "jahli chiqmoq"
+    },
+    {
+     "hanzi": "后果",
+     "pinyin": "hòuguǒ",
+     "uz": "oqibat"
+    },
+    {
+     "hanzi": "严重",
+     "pinyin": "yánzhòng",
+     "uz": "jiddiy, og'ir"
+    }
+   ],
+   "usage": "O'g'rilar boshlig'ining tahdidi. Hozir hazil tarzida o'zing haqida: «X juda jahli chiqdi, oqibati og'ir!» — ismini almashtirib ishlatiladi.",
+   "ex": [
+    {
+     "zh": "你又迟到了？老师很生气，后果很严重！",
+     "pinyin": "Nǐ yòu chídào le? Lǎoshī hěn shēngqì, hòuguǒ hěn yánzhòng!",
+     "uz": "Yana kechikdingmi? Ustozning jahli chiqdi, oqibati og'ir bo'ladi!"
+    }
+   ],
+   "quiz": {
+    "q": "«后果» nimani bildiradi?",
+    "options": [
+     "oqibat",
+     "sabab",
+     "boshlanish"
+    ],
+    "answer": 0,
+    "why": "后果 hòuguǒ — oqibat (ko'pincha yomon)."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E5%A4%A9%E4%B8%8B%E6%97%A0%E8%B4%BC%20%E9%BB%8E%E5%8F%94%E5%BE%88%E7%94%9F%E6%B0%94%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "frowning dramatically with crossed arms on a train seat, wearing a dark coat",
+   "image": "assets/images/kino/kino-20.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-03-02T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-21",
+   "type": "kino",
+   "film_zh": "情深深雨濛濛",
+   "film_pinyin": "Qíng Shēnshēn Yǔ Méngméng",
+   "film_uz": "Chuqur muhabbat, tumanli yomg'ir",
+   "year": 2001,
+   "kind": "serial",
+   "line": "你无情、你残酷、你无理取闹！",
+   "pinyin": "Nǐ wúqíng, nǐ cánkù, nǐ wúlǐ qǔnào!",
+   "uz": "Sen beshafqatsan, sen shafqatsizsan, sen asossiz janjal qilyapsan!",
+   "words": [
+    {
+     "hanzi": "无情",
+     "pinyin": "wúqíng",
+     "uz": "bag'ri tosh"
+    },
+    {
+     "hanzi": "残酷",
+     "pinyin": "cánkù",
+     "uz": "shafqatsiz"
+    },
+    {
+     "hanzi": "无理取闹",
+     "pinyin": "wúlǐ qǔnào",
+     "uz": "asossiz janjal ko'tarmoq"
+    }
+   ],
+   "usage": "Seriyadagi dramatik bahs internetda mashhur memga aylandi: qarshi tomon «你才无情…» deb javob qaytaradi. Do'stlar orasida hazil janjalda ishlatiladi.",
+   "ex": [
+    {
+     "zh": "只是没给你买奶茶，你别无理取闹了！",
+     "pinyin": "Zhǐ shì méi gěi nǐ mǎi nǎichá, nǐ bié wúlǐ qǔnào le!",
+     "uz": "Faqat sut choy olib bermadim xolos, behuda janjal qilma!"
+    }
+   ],
+   "quiz": {
+    "q": "«无理取闹» qachon aytiladi?",
+    "options": [
+     "kimdir asossiz janjal ko'targanda",
+     "kimdir yordam berganda",
+     "kimdir kechikkanda"
+    ],
+    "answer": 0,
+    "why": "无理取闹 — sababsiz janjal chiqarmoq."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E6%83%85%E6%B7%B1%E6%B7%B1%E9%9B%A8%E6%BF%9B%E6%BF%9B%20%E4%BD%A0%E6%97%A0%E6%83%85%E3%80%81%E4%BD%A0%E6%AE%8B%E9%85%B7%E3%80%81%E4%BD%A0%E6%97%A0%E7%90%86%E5%8F%96%E9%97%B9%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "standing in heavy rain under an old shanghai street lamp, dramatically pointing a paw",
+   "image": "assets/images/kino/kino-21.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-03-05T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-22",
+   "type": "kino",
+   "film_zh": "三体",
+   "film_pinyin": "Sān Tǐ",
+   "film_uz": "Uch jism",
+   "year": 2023,
+   "kind": "serial",
+   "line": "不要回答！不要回答！不要回答！",
+   "pinyin": "Búyào huídá! Búyào huídá! Búyào huídá!",
+   "uz": "Javob berma! Javob berma! Javob berma!",
+   "words": [
+    {
+     "hanzi": "不要",
+     "pinyin": "búyào",
+     "uz": "...ma (taqiq)"
+    },
+    {
+     "hanzi": "回答",
+     "pinyin": "huídá",
+     "uz": "javob bermoq"
+    }
+   ],
+   "usage": "Lyu Sisinning «Uch jism» romani va serialidagi kosmosdan kelgan ogohlantirish. Internetda «bu xabarga javob yozma!» ma'nosida hazil tarzida ishlatiladi.",
+   "ex": [
+    {
+     "zh": "前任给你发消息？不要回答！不要回答！",
+     "pinyin": "Qiánrèn gěi nǐ fā xiāoxi? Búyào huídá! Búyào huídá!",
+     "uz": "Sobiq sevgiling xabar yozdimi? Javob berma! Javob berma!"
+    }
+   ],
+   "quiz": {
+    "q": "«不要» + fe'l nimani bildiradi?",
+    "options": [
+     "taqiq: ...ma",
+     "istak: ...moqchiman",
+     "o'tgan zamon"
+    ],
+    "answer": 0,
+    "why": "不要回答 — javob berma."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E4%B8%89%E4%BD%93%20%E4%B8%8D%E8%A6%81%E5%9B%9E%E7%AD%94%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "wearing headphones in front of a giant radio telescope at night, looking at a blinking signal on a screen",
+   "image": "assets/images/kino/kino-22.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-03-09T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-23",
+   "type": "kino",
+   "film_zh": "重庆森林",
+   "film_pinyin": "Chóngqìng Sēnlín",
+   "film_uz": "Chunking o'rmoni",
+   "year": 1994,
+   "kind": "film",
+   "line": "如果记忆也是一个罐头的话，我希望这罐罐头不会过期。",
+   "pinyin": "Rúguǒ jìyì yě shì yí ge guàntou de huà, wǒ xīwàng zhè guàn guàntou bú huì guòqī.",
+   "uz": "Agar xotira ham konserva bo'lganida edi, bu konservaning muddati o'tmasligini istardim.",
+   "words": [
+    {
+     "hanzi": "记忆",
+     "pinyin": "jìyì",
+     "uz": "xotira"
+    },
+    {
+     "hanzi": "罐头",
+     "pinyin": "guàntou",
+     "uz": "konserva"
+    },
+    {
+     "hanzi": "过期",
+     "pinyin": "guòqī",
+     "uz": "muddati o'tmoq"
+    }
+   ],
+   "usage": "Van Kar-vayning mashhur filmidan she'riy iqtibos. 如果…的话 — «agar ... bo'lsa» qolipining chiroyli namunasi.",
+   "ex": [
+    {
+     "zh": "如果时间可以保存的话，我想保存今天。",
+     "pinyin": "Rúguǒ shíjiān kěyǐ bǎocún de huà, wǒ xiǎng bǎocún jīntiān.",
+     "uz": "Agar vaqtni saqlab qo'yish mumkin bo'lsa, bugungi kunni saqlardim."
+    }
+   ],
+   "quiz": {
+    "q": "«过期» nimani anglatadi?",
+    "options": [
+     "muddati o'tmoq",
+     "sotib olmoq",
+     "ochmoq"
+    ],
+    "answer": 0,
+    "why": "过期 guòqī — muddati o'tmoq (oziq-ovqat, hujjat)."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E9%87%8D%E5%BA%86%E6%A3%AE%E6%9E%97%20%E5%A6%82%E6%9E%9C%E8%AE%B0%E5%BF%86%E4%B9%9F%E6%98%AF%E4%B8%80%E4%B8%AA%E7%BD%90%E5%A4%B4%E7%9A%84%E8%AF%9D%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "looking at a can of pineapples under neon lights in a small hong kong convenience store at night",
+   "image": "assets/images/kino/kino-23.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-03-12T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "kino-24",
+   "type": "kino",
+   "film_zh": "西游记",
+   "film_pinyin": "Xīyóujì",
+   "film_uz": "G'arbga sayohat",
+   "year": 1986,
+   "kind": "serial",
+   "line": "俺老孙来也！",
+   "pinyin": "Ǎn Lǎo Sūn lái yě!",
+   "uz": "Men, keksa Sun, keldim!",
+   "words": [
+    {
+     "hanzi": "俺",
+     "pinyin": "ǎn",
+     "uz": "men (shimoliy sheva)"
+    },
+    {
+     "hanzi": "老孙",
+     "pinyin": "Lǎo Sūn",
+     "uz": "Sun Vukun o'zini shunday ataydi"
+    },
+    {
+     "hanzi": "也",
+     "pinyin": "yě",
+     "uz": "(qadimiy uslubda gap oxiri)"
+    }
+   ],
+   "usage": "Maymunlar shohi Sun Vukun yordamga yetib kelganda aytadigan gapi. Biror ishni bajarishga tayyor bo'lganda hazil bilan aytiladi: «俺来也!»",
+   "ex": [
+    {
+     "zh": "要帮忙吗？俺来也！",
+     "pinyin": "Yào bāngmáng ma? Ǎn lái yě!",
+     "uz": "Yordam kerakmi? Mana men keldim!"
+    }
+   ],
+   "quiz": {
+    "q": "«俺» qaysi so'zning shevadagi shakli?",
+    "options": [
+     "我",
+     "你",
+     "他"
+    ],
+    "answer": 0,
+    "why": "俺 ǎn — shimoliy shevalarda 我 (men)."
+   },
+   "link": {
+    "url": "https://www.youtube.com/results?search_query=%E8%A5%BF%E6%B8%B8%E8%AE%B0%20%E4%BF%BA%E8%80%81%E5%AD%99%E6%9D%A5%E4%B9%9F%20%E7%89%87%E6%AE%B5",
+    "text": "Sahnani YouTube'da topish"
+   },
+   "scene": "dressed as the monkey king flying on a small cloud with a golden staff, cheerful",
+   "image": "assets/images/kino/kino-24.jpg",
+   "tags": [
+    "Kino",
+    "电影台词"
+   ],
+   "scheduled_at": "2027-03-16T20:00:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

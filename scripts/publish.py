@@ -63,9 +63,10 @@ TYPES = {
     "komiks":       {"emoji": "🐶", "zh": "狗狗漫画", "uz": "Doggy komiksi"},
     "toc":          {"emoji": "📚", "zh": "目录",     "uz": "Kanal mundarijasi"},
     "tarix":        {"emoji": "📜", "zh": "历史",     "uz": "Tarix"},
+    "kino":         {"emoji": "🎬", "zh": "电影台词", "uz": "Kinodan bir ibora"},
 }
 # Seriya turlari (data/series/*.json) — o'z formatlash funksiyasi bor
-SERIES_TYPES = {"dialog", "farq", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi", "komiks", "toc", "tarix"}
+SERIES_TYPES = {"dialog", "farq", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi", "komiks", "toc", "tarix", "kino"}
 # 📜 Tarix: ishonchlilik belgisi (manbalar — "sources", "note_admin" — kanalga chiqmaydi, faqat admin uchun)
 TARIX_STATUS = {
     "tasdiqlangan": ("✅", "Tasdiqlangan", "tarixiy manbalar va olimlar bir xil gapiradi"),
@@ -388,14 +389,33 @@ def format_tarix(p):
     return "\n".join(lines + _tail(p))
 
 
-SERIES_FORMAT = {"tarix": format_tarix, "xato": format_xato, "bushou": format_bushou, "mnemonika": format_mnemonika, "yizi": format_yizi,
+def format_kino(p):
+    """🎬 Kinodan bir ibora: film, ibora, pinyin, tarjima, so'zlar, qachon ishlatiladi, misol."""
+    kind = {"serial": "serial", "multfilm": "multfilm"}.get(p.get("kind"), "film")
+    lines = [_head(p), "",
+             f"🎞 <b>《{esc(p.get('film_zh'))}》</b> <i>{esc(p.get('film_pinyin') or '')}</i>",
+             f"{esc(p.get('film_uz') or '')} ({kind}, {esc(p.get('year') or '')})", "",
+             f"💬 <b>{esc(p.get('line'))}</b>", f"<i>{esc(p.get('pinyin') or '')}</i>", f"🇺🇿 {esc(p.get('uz') or '')}"]
+    if p.get("words"):
+        lines += ["", "🔑 <b>So'zlar:</b>"] + [_word(w) for w in p["words"]]
+    if p.get("usage"):
+        lines += ["", f"📌 <b>Qachon ishlatiladi:</b> {esc(p['usage'])}"]
+    for x in p.get("ex") or []:
+        lines += [""] + _sentence(x)
+    lk = p.get("link") or {}
+    if lk.get("url"):
+        lines += ["", f"▶️ <a href=\"{esc(lk['url'])}\">{esc(lk.get('text') or 'Sahnani topish')}</a>"]
+    return "\n".join(lines + _tail(p))
+
+
+SERIES_FORMAT = {"kino": format_kino, "tarix": format_tarix, "xato": format_xato, "bushou": format_bushou, "mnemonika": format_mnemonika, "yizi": format_yizi,
                  "ohang": format_ohang, "liangci": format_liangci, "fanyi": format_fanyi, "komiks": format_komiks,
                  "toc": format_toc}
 
 
 def post_title(p):
     """Natija/log uchun qisqa nom."""
-    return (p.get("hanzi") or p.get("lesson_title") or p.get("char") or p.get("radical") or p.get("mw")
+    return (p.get("hanzi") or (p.get("film_zh") and f"《{p['film_zh']}》") or p.get("lesson_title") or p.get("char") or p.get("radical") or p.get("mw")
             or p.get("title_zh") or p.get("title")
             or " · ".join(w.get("hanzi", "") for w in (p.get("words") or []))
             or TYPES.get(p.get("type"), {}).get("uz", ""))
@@ -555,7 +575,7 @@ def post_buttons(p):
         btns = [{"text": "🎮 Bugungi HSK chellenj — bepul o'yin",
                  "url": "https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#dc"}]
     types = cfg.get("button_types") or ["hsk", "vocabulary", "dialog", "farq", "xato", "bushou", "ohang",
-                                        "liangci", "yizi", "mnemonika", "fanyi", "tarix"]
+                                        "liangci", "yizi", "mnemonika", "fanyi", "tarix", "kino"]
     btns = [b for b in btns if b.get("text") and re.match(r"^https://", str(b.get("url") or ""))]
     if not btns or p.get("type") not in types:
         return None
@@ -575,7 +595,7 @@ def send_post(token, chat_id, text, image=None, markup=None):
     return send_with_retry(token, "sendMessage", payload)
 
 
-AUDIO_TYPES = {"hsk", "vocabulary", "dialog", "farq", "tarix", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi"}
+AUDIO_TYPES = {"hsk", "vocabulary", "dialog", "farq", "tarix", "kino", "xato", "bushou", "ohang", "liangci", "yizi", "mnemonika", "fanyi"}
 # Dialog rollari uchun ovozlar (Edge TTS, bepul): F — ayol, M — erkak, G — qizcha, B — o'g'il bola, R — robot
 VOICES = {"F": ["zh-CN-XiaoxiaoNeural", "zh-CN-XiaoyiNeural"], "M": ["zh-CN-YunxiNeural", "zh-CN-YunjianNeural"],
           "G": ["zh-CN-XiaoyiNeural"], "B": ["zh-CN-YunxiaNeural"], "R": ["zh-CN-YunyangNeural"]}
@@ -611,6 +631,8 @@ def series_audio_parts(p):
         return [(p.get("right") or {}).get("zh")] + exs("more")
     if t in ("bushou", "tarix"):
         return ws("words")
+    if t == "kino":
+        return [p.get("line"), p.get("line")] + exs("ex")
     if t == "mnemonika":
         return [p.get("char"), p.get("char")] + ws("words")
     if t == "yizi":

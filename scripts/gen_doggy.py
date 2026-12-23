@@ -123,7 +123,8 @@ def run_pollinations(prompt, seed):
 
 def is_limit(e):
     s = str(e).lower()
-    return "10000" in s or "10,000" in s or "neuron" in s or "4006" in s
+    return ("10000" in s or "10,000" in s or "neuron" in s or "4006" in s
+            or "daily free allocation" in s or "kunlik limit" in s)
 
 
 def is_poll_quota(e):

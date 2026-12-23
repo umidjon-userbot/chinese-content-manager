@@ -1,10 +1,13 @@
 name: Doggy rasmlari (Cloudflare AI)
 
 on:
-  # Har kuni 05:10 (Toshkent) — Cloudflare limiti 05:00 da yangilanadi.
+  # Har kuni 05:10 (Toshkent) — Cloudflare limiti 05:00 da yangilanadi. GitHub cron'ni soatlab kechiktirishi
+  # mumkin, shuning uchun zaxira vaqtlar ham bor: limit tugagan bo'lsa ish xatosiz tez tugaydi.
   # Rasmi yo'q HSK postlariga rasm, keyin karta yasaydi. Kompyuter yoqiq turishi shart emas.
   schedule:
     - cron: '10 0 * * *'
+    - cron: '47 2 * * *'
+    - cron: '23 9 * * *'
   workflow_dispatch:
     inputs:
       missing:

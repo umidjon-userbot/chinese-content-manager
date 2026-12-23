@@ -1,49 +1,6 @@
 {
-  "generated_at": "2026-12-23T14:47:42+05:00",
+  "generated_at": "2026-12-24T01:50:35+05:00",
   "days": {
-    "2026-12-23": [
-      {
-        "id": "hsk3-561",
-        "time": "15:00",
-        "at": "2026-12-23T15:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 迟到",
-        "image": "assets/images/hsk3-561.jpg"
-      },
-      {
-        "id": "dlg-h1-03-3",
-        "time": "16:00",
-        "at": "2026-12-23T16:00:00+05:00",
-        "label": "💬 Kunlik dialog — 我是中国人"
-      },
-      {
-        "id": "farq-03",
-        "time": "16:30",
-        "at": "2026-12-23T16:30:00+05:00",
-        "label": "🤔 Farqi nima? — 再 · 又",
-        "image": "assets/images/farq/farq-03.jpg"
-      },
-      {
-        "id": "hsk1-131",
-        "time": "17:00",
-        "at": "2026-12-23T17:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 哪",
-        "image": "assets/images/hsk1-131.jpg"
-      },
-      {
-        "id": "hsk2-424",
-        "time": "18:00",
-        "at": "2026-12-23T18:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 商场",
-        "image": "assets/images/hsk2-424.jpg"
-      },
-      {
-        "id": "hsk3-562",
-        "time": "19:00",
-        "at": "2026-12-23T19:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 出发",
-        "image": "assets/images/hsk3-562.jpg"
-      }
-    ],
     "2026-12-24": [
       {
         "id": "hsk1-132",
@@ -218,6 +175,91 @@
         "label": "🎬 Kinodan bir ibora — 《哪吒之魔童降世》",
         "image": "assets/images/kino/kino-01.jpg"
       }
+    ],
+    "2026-12-26": [
+      {
+        "id": "hsk1-138",
+        "time": "09:00",
+        "at": "2026-12-26T09:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 那个",
+        "image": "assets/images/hsk1-138.jpg"
+      },
+      {
+        "id": "hsk2-431",
+        "time": "10:00",
+        "at": "2026-12-26T10:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 时",
+        "image": "assets/images/hsk2-431.jpg"
+      },
+      {
+        "id": "hsk3-569",
+        "time": "11:00",
+        "at": "2026-12-26T11:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 词典",
+        "image": "assets/images/hsk3-569.jpg"
+      },
+      {
+        "id": "hsk4-1017",
+        "time": "12:00",
+        "at": "2026-12-26T12:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 报考",
+        "image": "assets/images/hsk4-1017.jpg"
+      },
+      {
+        "id": "hsk1-139",
+        "time": "13:00",
+        "at": "2026-12-26T13:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 那里",
+        "image": "assets/images/hsk1-139.jpg"
+      },
+      {
+        "id": "hsk2-432",
+        "time": "14:00",
+        "at": "2026-12-26T14:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 事情",
+        "image": "assets/images/hsk2-432.jpg"
+      },
+      {
+        "id": "hsk3-570",
+        "time": "15:00",
+        "at": "2026-12-26T15:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 聪明",
+        "image": "assets/images/hsk3-570.jpg"
+      },
+      {
+        "id": "dlg-h1-04-3",
+        "time": "16:00",
+        "at": "2026-12-26T16:00:00+05:00",
+        "label": "💬 Kunlik dialog — 我有两个孩子"
+      },
+      {
+        "id": "komiks-01",
+        "time": "16:30",
+        "at": "2026-12-26T16:30:00+05:00",
+        "label": "🐶 Doggy komiksi — 你好！",
+        "image": "assets/images/komiks/komiks-01.jpg"
+      },
+      {
+        "id": "hsk1-140",
+        "time": "17:00",
+        "at": "2026-12-26T17:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 那儿",
+        "image": "assets/images/hsk1-140.jpg"
+      },
+      {
+        "id": "hsk2-433",
+        "time": "18:00",
+        "at": "2026-12-26T18:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 手",
+        "image": "assets/images/hsk2-433.jpg"
+      },
+      {
+        "id": "hsk3-571",
+        "time": "19:00",
+        "at": "2026-12-26T19:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 打扫",
+        "image": "assets/images/hsk3-571.jpg"
+      }
     ]
   },
   "reserve": [
@@ -226,89 +268,89 @@
       "type": "bushou",
       "left": 7,
       "last": "30.03.2027",
-      "days": 97
+      "days": 96
     },
     {
       "name": "💬 Kunlik dialog",
       "type": "dialog",
-      "left": 135,
+      "left": 134,
       "last": "06.05.2027",
-      "days": 134
+      "days": 133
     },
     {
       "name": "↔️ Antonim va sinonim",
       "type": "fanyi",
       "left": 8,
       "last": "05.04.2027",
-      "days": 103
+      "days": 102
     },
     {
       "name": "🤔 Farqi nima?",
       "type": "farq",
-      "left": 28,
+      "left": 27,
       "last": "28.03.2027",
-      "days": 95
+      "days": 94
     },
     {
       "name": "🎬 Kinodan bir ibora",
       "type": "kino",
       "left": 24,
       "last": "16.03.2027",
-      "days": 83
+      "days": 82
     },
     {
       "name": "🐶 Doggy komiksi",
       "type": "komiks",
       "left": 16,
       "last": "03.04.2027",
-      "days": 101
+      "days": 100
     },
     {
       "name": "📏 O'lchov so'zlari",
       "type": "liangci",
       "left": 8,
       "last": "02.04.2027",
-      "days": 100
+      "days": 99
     },
     {
       "name": "🧠 Ieroglif hikoyasi",
       "type": "mnemonika",
       "left": 8,
       "last": "08.04.2027",
-      "days": 106
+      "days": 105
     },
     {
       "name": "🎧 Ohang mashqi",
       "type": "ohang",
       "left": 8,
       "last": "01.04.2027",
-      "days": 99
+      "days": 98
     },
     {
       "name": "📜 Tarix",
       "type": "tarix",
       "left": 10,
       "last": "24.04.2027",
-      "days": 122
+      "days": 121
     },
     {
       "name": "❌ O'zbeklar ko'p qiladigan xato",
       "type": "xato",
       "left": 9,
       "last": "26.02.2027",
-      "days": 65
+      "days": 64
     },
     {
       "name": "🀄 Bir ieroglif, ko'p so'z",
       "type": "yizi",
       "left": 8,
       "last": "06.04.2027",
-      "days": 104
+      "days": 103
     }
   ],
   "summary": {
-    "date": "2026-12-23",
-    "sent": 6,
+    "date": "2026-12-24",
+    "sent": 0,
     "failed": [],
     "expired": [
       "2026-11-21-pm-grammar"

@@ -60,6 +60,40 @@ def accounts():
     return _ACCOUNTS
 
 
+# 🤝 Halol foydalanish: har akkaunt oxirgi 24 soatda ko'pi bilan CF_BUDGET ta rasm (~85 neyron/rasm → ≈8.5k < 10k bepul limit).
+# Hisob data/cf_usage.json da saqlanadi (komiks va doggy ishlari birga ishlatadi), shuning uchun limitdan oshib ketmaydi.
+CF_BUDGET = int(os.environ.get("CF_BUDGET", "100"))
+USAGE_F = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "cf_usage.json")
+_USAGE = None
+
+
+def _usage():
+    global _USAGE
+    if _USAGE is None:
+        try:
+            _USAGE = json.load(open(USAGE_F, encoding="utf-8"))
+        except Exception:  # noqa
+            _USAGE = {}
+        cut = time.time() - 86400
+        _USAGE = {k: [t for t in v if t > cut] for k, v in _USAGE.items() if isinstance(v, list)}
+    return _USAGE
+
+
+def _note_use(name):
+    u = _usage()
+    u.setdefault(name, []).append(int(time.time()))
+    try:
+        open(USAGE_F, "w", encoding="utf-8").write(json.dumps(u) + "\n")
+    except Exception:  # noqa
+        pass
+
+
+def left_today():
+    """Har akkauntda 24 soat ichida yana nechta rasm yasash mumkin."""
+    u = _usage()
+    return {name: max(0, CF_BUDGET - len(u.get(name, []))) for _, _, name in accounts()}
+
+
 def _daily_limit(msg):
     return "daily free allocation" in msg or "4006" in msg
 
@@ -72,18 +106,25 @@ def run(prompt, seed):
         if _CUR >= len(accs):
             raise RuntimeError("HTTP 429: daily free allocation — barcha Cloudflare akkauntlarida kunlik limit tugadi")
         acc, tok, name = accs[_CUR]
+        if len(_usage().get(name, [])) >= CF_BUDGET:
+            print(f"ℹ️ Cloudflare {name}-akkaunt: 24 soatlik halol ulush ({CF_BUDGET} ta rasm) tugadi — keyingisiga o'tilmoqda")
+            _CUR += 1
+            continue
         url = f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/{MODEL}"
         req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
         for attempt in range(4):
             try:
                 with urllib.request.urlopen(req, timeout=120) as r:
                     res = json.load(r)
+                _note_use(name)   # muvaffaqiyatli so'rov neyron sarflaydi
                 img = (res.get("result") or {}).get("image")
                 if not img:
                     raise RuntimeError(f"rasm yo'q: {str(res)[:200]}")
                 return base64.b64decode(img)
             except urllib.error.HTTPError as e:
                 msg = e.read().decode(errors="ignore")[:300]
+                if "nsfw" in msg.lower():
+                    _note_use(name)   # filtr rad etgan so'rov ham hisoblanadi
                 if e.code == 429 and _daily_limit(msg):
                     print(f"ℹ️ Cloudflare {name}-akkaunt: kunlik limit tugadi — keyingisiga o'tilmoqda")
                     _CUR += 1

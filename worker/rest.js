@@ -460,11 +460,13 @@ async function taklifCmd(env, m) {
   const mk = refMonth(); const n = ref.n || 0;
   const next = REF_GIFTS.find((k) => n < k);
   const names = { 3: "🥉 Bronza Doggy do'sti", 10: "🥈 Kumush Doggy do'sti", 25: "🥇 Oltin Doggy do'sti" };
-  const L = ["🎁 <b>Do'stingizni Daily Chinese with Doggy kanaliga taklif qiling!</b>", '', '👇 Sizning shaxsiy havolangiz:', ref.link, '',
+  const L = ["🎁 <b>Do'stingizni Daily Chinese with Doggy kanaliga taklif qiling!</b>", '', '👇 Sizning shaxsiy havolangiz (bosib nusxalang):', `<code>${esc(String(ref.link).replace(/^https:\/\/t\.me\/\+/, 'https://t.me/joinchat/'))}</code>`, '',
     `📊 Siz taklif qilganlar: <b>${n}</b> ta (shu oy: ${(ref.months || {})[mk] || 0})`];
   if (next) L.push(`🐶 Yana <b>${next - n}</b> ta do'st — va sizga «${names[next]}» sovg'asi!`);
   L.push('', "🏆 Har oy eng ko'p do'st taklif qilgan 3 kishining ismi kanalda e'lon qilinadi.", "ℹ️ Do'stingiz kanalda qolsa hisoblanadi (30 kun ichida chiqib ketsa — ayriladi).");
-  const share = `https://t.me/share/url?url=${encodeURIComponent(ref.link)}&text=${encodeURIComponent("Xitoy tilini har kuni o'rganamiz — Daily Chinese with Doggy 🐶")}`;
+  // «+» ulashish havolasida bo'sh joyga aylanib qoladi — teng kuchli joinchat ko'rinishi ishlatiladi
+  const joinLink = String(ref.link).replace(/^https:\/\/t\.me\/\+/, 'https://t.me/joinchat/');
+  const share = `https://t.me/share/url?url=${encodeURIComponent(joinLink)}&text=${encodeURIComponent("🐶 Xitoy tilini har kuni birga o'rganamiz — Daily Chinese with Doggy kanaliga qo'shiling!")}`;
   return say(L.join('\n'), { inline_keyboard: [[{ text: "📤 Do'stlarga yuborish", url: share }]] });
 }
 

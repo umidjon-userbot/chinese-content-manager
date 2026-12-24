@@ -92,6 +92,7 @@ function trZh(pairs, t) {
 }
 async function localize(env, method, p) {
   if (!p || typeof p !== 'object') return p;
+  if (p.__raw) { const q = { ...p }; delete q.__raw; return q; }   // matn allaqachon kerakli tilda
   const chat = p.chat_id || (p.scope && p.scope.chat_id) || CBQ.get(p.callback_query_id);
   if (!chat || (await langOf(env, chat)) !== 'zh') return p;
   const D = await zhDict(env);
@@ -527,16 +528,67 @@ async function secPeople(env, uid) {   // kimga so'raladi: o'zi (Telegram ulanga
   const l = t ? ((await sbq(env, `tg_links?teacher_id=eq.${t.id}&chat_id=not.is.null&select=chat_id&limit=1`) || [])[0]) : null;
   return { own: l ? Number(l.chat_id) : null, tid: t ? t.id : null };
 }
-async function secKill(env, uid, why, label) {
-  await fb(env, '', 'PATCH', { [`staffCutoff/${uid}`]: { '.sv': 'timestamp' }, [`staffOnline/${uid}`]: null });
-  try { const p = await secPeople(env, uid); if (p.tid) await sbq(env, `teacher_sessions?teacher_id=eq.${p.tid}`, { method: 'DELETE' }); } catch (e) { console.log(`sec sessions: ${e.message}`); }
-  const prof = await fb(env, `teachers/${uid}`).catch(() => null) || {};
-  try { await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'staff.signout', byUid: uid, note: `🔐 ${why}` }); } catch { /* */ }
-  const msg = `🚨 <b>Xavfsizlik:</b> ${esc(prof.name || uid)} hisobidagi barcha sessiyalar yopildi.\nSabab: ${esc(why)}${label ? `\nQurilma: ${esc(label)}` : ''}\n\nAgar bu siz bo'lmasangiz — parolni darhol almashtiring.`;
-  const p = await secPeople(env, uid).catch(() => ({}));
-  const to = new Set([...(await adminChats(env)), ...(p.own ? [p.own] : [])].map(Number));
-  for (const c of to) await tg(env, 'sendMessage', { chat_id: c, text: msg, parse_mode: 'HTML' });
+// Til: laoshi tanish qurilmadan yuborgan Kabinet tili (secLang/<uid>) yoki botdagi aniq tanlovi; noma'lum — o'zbekcha + xitoycha
+const SEC_T = {
+  title: { uz: "Laoshi Zhuli'ga yangi qurilmadan kirish", ru: 'Вход в Laoshi Zhuli с нового устройства', en: 'New device sign-in to Laoshi Zhuli', zh: 'Laoshi Zhuli 新设备登录', bi: 'Yangi qurilmadan kirish · 新设备登录' },
+  ask: { uz: 'Bu sizmisiz?', ru: 'Это вы?', en: 'Is this you?', zh: '是您本人吗？' },
+  askAdm: { uz: '{n} yangi qurilmadan kirmoqda (uning Telegrami ulanmagan). Ruxsat berasizmi?', ru: '{n} входит с нового устройства (Telegram не подключён). Разрешить?', en: '{n} is signing in from a new device (their Telegram is not linked). Allow?', zh: '{n} 正在从新设备登录（未绑定 Telegram）。是否允许？' },
+  yes: { uz: '✅ Ha, menman', ru: '✅ Да, это я', en: "✅ Yes, it's me", zh: '✅ 是我' },
+  no: { uz: '❌ Men emas', ru: '❌ Это не я', en: '❌ Not me', zh: '❌ 不是我' },
+  yesA: { uz: '✅ Ruxsat', ru: '✅ Разрешить', en: '✅ Allow', zh: '✅ 允许' },
+  noA: { uz: '❌ Rad etish', ru: '❌ Отклонить', en: '❌ Reject', zh: '❌ 拒绝' },
+  ok: { uz: '✅ Tasdiqlangan', ru: '✅ Подтверждено', en: '✅ Approved', zh: '✅ 已确认' },
+  okT: { uz: '✅ Tasdiqlandi — saytda davom eting', ru: '✅ Подтверждено — можно продолжать', en: '✅ Approved — you can continue', zh: '✅ 已确认——可以继续使用' },
+  undo: { uz: '↩️ Bekor qilish — men emas edim', ru: '↩️ Отменить — это был не я', en: "↩️ Undo — it wasn't me", zh: '↩️ 撤销——不是我' },
+  sure: { uz: "Ishonchingiz komilmi? Shu qurilmadagi kirish yopiladi", ru: 'Вы уверены? Вход на этом устройстве будет закрыт', en: 'Are you sure? This device will be signed out', zh: '确定吗？该设备将被退出' },
+  sureY: { uz: 'Ha, yopish', ru: 'Да, закрыть', en: 'Yes, sign out', zh: '确定' },
+  sureN: { uz: "Yo'q", ru: 'Нет', en: 'No', zh: '取消' },
+  undone: { uz: '↩️ Bekor qilindi, qurilmadan chiqarildi', ru: '↩️ Отменено, устройство отключено', en: '↩️ Undone, device signed out', zh: '↩️ 已撤销' },
+  rej: { uz: '❌ Rad etildi, sessiyalar yopildi', ru: '❌ Отклонено, все сеансы закрыты', en: '❌ Rejected, all sessions closed', zh: '❌ 已拒绝，已退出所有会话' },
+  tout: { uz: '⌛ Javob bo\'lmadi, kirish bekor qilindi', ru: '⌛ Нет ответа, вход отменён', en: '⌛ No answer, sign-in cancelled', zh: '⌛ 未回复，登录已取消' },
+  exp: { uz: "Muddati o'tgan", ru: 'Срок истёк', en: 'Expired', zh: '已过期' },
+  stale: { uz: "Bu so'rov eskirgan yoki sizga tegishli emas", ru: 'Запрос устарел или не ваш', en: 'This request is outdated or not yours', zh: '该请求已过期或不属于您' },
+  done: { uz: 'Allaqachon hal qilingan', ru: 'Уже решено', en: 'Already handled', zh: '已处理' },
+  kill: { uz: "🚨 <b>Xavfsizlik:</b> {n} hisobidagi barcha sessiyalar yopildi.\nSabab: {w}{d}\n\nAgar bu siz bo'lmasangiz — parolni darhol almashtiring.", ru: '🚨 <b>Безопасность:</b> все сеансы аккаунта {n} закрыты.\nПричина: {w}{d}\n\nЕсли это были не вы — сразу смените пароль.', en: '🚨 <b>Security:</b> all sessions of {n} were closed.\nReason: {w}{d}\n\nIf this was not you, change the password now.', zh: '🚨 <b>安全提醒：</b>{n} 账户的所有会话已退出。\n原因：{w}{d}\n\n如果不是您本人操作，请立即修改密码。' },
+  dev: { uz: 'Qurilma', ru: 'Устройство', en: 'Device', zh: '设备' },
+  wRej: { uz: 'yangi qurilmadan kirish rad etildi', ru: 'вход с нового устройства отклонён', en: 'new device sign-in rejected', zh: '新设备登录被拒绝' },
+  wTout: { uz: '15 daqiqa ichida tasdiqlanmadi', ru: 'не подтверждено за 15 минут', en: 'not approved within 15 minutes', zh: '15分钟内未确认' },
+  wUndo: { uz: 'tasdiq bekor qilindi (men emas edim)', ru: 'подтверждение отменено («это был не я»)', en: "approval undone (it wasn't me)", zh: '已撤销确认（不是本人）' },
+};
+const SEC_LANGS = ['uz', 'ru', 'en', 'zh'];
+// lang: uz|ru|en|zh yoki null → «o'zbekcha · xitoycha»; sep — ikki til orasidagi ajratgich
+const st = (k, lang, v = {}, sep = ' · ') => {
+  const e = SEC_T[k], f = (x) => String(x).replace(/\{(\w)\}/g, (_, q) => v[q] ?? '');
+  if (SEC_LANGS.includes(lang)) return f(e[lang] || e.uz);
+  if (e.bi) return f(e.bi);
+  const u = f(e.uz), z = f(e.zh), m = /^(\p{Extended_Pictographic}\uFE0F?|⌛)\s*/u.exec(u);
+  return u + sep + (m && z.startsWith(m[1]) ? z.slice(m[0].length).trim() || z : z);   // «✅ Ha, menman · 是我»
+};
+const SEC_UNDO_MS = 24 * 3600e3;
+async function secLangOf(env, uid, chat) {
+  const l = await fb(env, `secLang/${uid}`).catch(() => null);
+  if (SEC_LANGS.includes(l)) return l;
+  if (chat && env.HSKX_SERVICE_KEY) {   // botda aniq tanlangan til (dict_events kind=lang)
+    const r = (await sbq(env, `dict_events?kind=eq.lang&chat_id=eq.${chat}&select=info&order=id.desc&limit=1`).catch(() => []) || [])[0];
+    if (r && SEC_LANGS.includes(r.info)) return r.info;
+  }
+  return null;
 }
+async function secKill(env, uid, whyKey, label) {
+  await fb(env, '', 'PATCH', { [`staffCutoff/${uid}`]: { '.sv': 'timestamp' }, [`staffOnline/${uid}`]: null });
+  const p = await secPeople(env, uid).catch(() => ({}));
+  try { if (p.tid) await sbq(env, `teacher_sessions?teacher_id=eq.${p.tid}`, { method: 'DELETE' }); } catch (e) { console.log(`sec sessions: ${e.message}`); }
+  const prof = await fb(env, `teachers/${uid}`).catch(() => null) || {};
+  try { await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'staff.signout', byUid: uid, note: `🔐 ${SEC_T[whyKey].uz}` }); } catch { /* */ }
+  const name = esc(prof.name || uid);
+  const msg = (l) => st('kill', l, { n: name, w: SEC_LANGS.includes(l) ? SEC_T[whyKey][l] : `${SEC_T[whyKey].uz} · ${SEC_T[whyKey].zh}`, d: label ? `\n${st('dev', l)}: ${esc(label)}` : '' }, '\n\n');
+  const ownLang = p.own ? await secLangOf(env, uid, p.own) : null;
+  const sent = new Set();
+  if (p.own) { sent.add(Number(p.own)); await tg(env, 'sendMessage', { chat_id: p.own, text: msg(ownLang), parse_mode: 'HTML', __raw: 1 }); }
+  for (const c of (await adminChats(env)).map(Number)) if (!sent.has(c)) { sent.add(c); await tg(env, 'sendMessage', { chat_id: c, text: msg(null), parse_mode: 'HTML', __raw: 1 }); }
+}
+const secKb = (pid, own, lang) => ({ inline_keyboard: [[
+  { text: st(own ? 'yes' : 'yesA', lang), callback_data: `rs:zd:${pid}y` }, { text: st(own ? 'no' : 'noA', lang), callback_data: `rs:zd:${pid}n` }]] });
 async function secDevice(env, req, url) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
   if (!env.FB_SA) return secJson(req, { ok: true, off: true });
@@ -558,9 +610,15 @@ async function secDevice(env, req, url) {
   const dev = String(body.dev || ''); const label = String(body.label || 'Noma\'lum qurilma').replace(/[<>]/g, '').slice(0, 60);
   if (!/^[a-f0-9]{32}$/.test(dev)) return secJson(req, { ok: false }, 400);
   const dh = (await sha(`dev|${uid}|${dev}`)).slice(0, 24);
+  const ip = String(req.headers.get('cf-connecting-ip') || '').slice(0, 45);
   await fb(env, `secLogins/${uid}`, 'PATCH', { rep: who.authTime, repAt: { '.sv': 'timestamp' } });
   const known = await fb(env, `secDevices/${uid}/${dh}`).catch(() => null);
-  if (known) { await fb(env, `secDevices/${uid}/${dh}/last`, 'PUT', { '.sv': 'timestamp' }); return secJson(req, { ok: true }); }
+  if (known) {
+    const up = { [`secDevices/${uid}/${dh}/last`]: { '.sv': 'timestamp' }, [`secDevices/${uid}/${dh}/ip`]: ip || null };
+    if (SEC_LANGS.includes(body.lang)) up[`secLang/${uid}`] = body.lang;   // faqat tanish qurilmadan kelgan til saqlanadi
+    await fb(env, '', 'PATCH', up);
+    return secJson(req, { ok: true });
+  }
   // shu kirish uchun allaqachon so'ralganmi
   const pend = await fb(env, `secPending/${uid}`).catch(() => null) || {};
   const same = Object.entries(pend).find(([, x]) => x && x.dh === dh && x.st === 'wait' && Date.now() - x.at < 15 * 60e3);
@@ -569,35 +627,63 @@ async function secDevice(env, req, url) {
   const ppl = await secPeople(env, uid);
   const to = ppl.own ? [ppl.own] : (await adminChats(env)).map(Number);
   const cf = req.cf || {};
-  const where = [cf.city, cf.country].filter(Boolean).join(', ');
-  await fb(env, `secPending/${uid}/${pid}`, 'PUT', { dh, label, at: Date.now(), st: 'wait', to, where: where.slice(0, 60), auth: who.authTime });
+  const where = [cf.city, cf.country].filter(Boolean).join(', ').slice(0, 60);
+  await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}`]: { dh, label, at: Date.now(), st: 'wait', to, where, ip: ip || null, auth: who.authTime, own: !!ppl.own }, [`secPid/${pid}`]: uid });
   if (!to.length) {   // so'raydigan odam yo'q — qulflab qo'ymaymiz
-    await fb(env, `secPending/${uid}/${pid}/st`, 'PUT', 'ok'); await fb(env, `secDevices/${uid}/${dh}`, 'PUT', { label, first: { '.sv': 'timestamp' }, by: 'auto' });
+    await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'ok', [`secDevices/${uid}/${dh}`]: { label, ip: ip || null, first: { '.sv': 'timestamp' }, by: 'auto' } });
     return secJson(req, { ok: true, note: 'no-telegram' });
   }
-  const own = !!ppl.own;
-  const text = own ? `🔐 <b>Laoshi Zhuli'ga yangi qurilmadan kirish</b>\n\n📱 ${esc(label)}${where ? `\n📍 ${esc(where)}` : ''}\n🕐 ${new Date(Date.now() + 5 * 3600e3).toISOString().slice(11, 16)}\n\n<b>Bu sizmisiz?</b>`
-    : `🔐 <b>${esc(prof.name || uid)}</b> yangi qurilmadan kirmoqda (uning Telegrami ulanmagan, shuning uchun sizdan so'ralyapti).\n\n📱 ${esc(label)}${where ? `\n📍 ${esc(where)}` : ''}\n\n<b>Ruxsat berasizmi?</b>`;
-  for (const c of to) await tg(env, 'sendMessage', { chat_id: c, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[
-    { text: own ? '✅ Ha, menman' : '✅ Ruxsat', callback_data: `rs:dv:${uid}:${pid}y` }, { text: own ? '❌ Men emas!' : '❌ Rad etish', callback_data: `rs:dv:${uid}:${pid}n` }]] } });
+  const own = !!ppl.own, lang = own ? await secLangOf(env, uid, ppl.own) : null;
+  const info = `📱 ${esc(label)}${where ? `\n📍 ${esc(where)}` : ''}${ip ? `\n🌐 ${esc(ip)}` : ''}\n🕐 ${new Date(Date.now() + 5 * 3600e3).toISOString().slice(11, 16)}`;
+  const text = own ? `🔐 <b>${st('title', lang)}</b>\n\n${info}\n\n<b>${st('ask', lang)}</b>`
+    : `🔐 <b>${st('title', null)}</b>\n\n${st('askAdm', null, { n: `<b>${esc(prof.name || uid)}</b>` }, '\n')}\n\n${info}`;
+  const msgs = {};
+  for (const c of to) {
+    const r = await tg(env, 'sendMessage', { chat_id: c, text, parse_mode: 'HTML', reply_markup: secKb(pid, own, lang), __raw: 1 });
+    if (r && r.ok && r.result) msgs[c] = r.result.message_id;
+  }
+  await fb(env, `secPending/${uid}/${pid}`, 'PATCH', { msgs, lang: lang || '' });
   return secJson(req, { ok: mode === 'notify', pending: pid, mode });
 }
-async function onSecCb(env, cq, uid, tail) {
-  const pid = String(tail || '').slice(0, -1), yes = String(tail || '').endsWith('y');
-  const pd = /^[\w-]{1,128}$/.test(uid) && /^[a-z0-9]{8,20}$/.test(pid) ? await fb(env, `secPending/${uid}/${pid}`).catch(() => null) : null;
-  const answer = (t2) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: t2, show_alert: true });
-  if (!pd || !Object.values(pd.to || {}).map(Number).includes(Number(cq.from.id))) return answer('Bu so\'rov eskirgan yoki sizga tegishli emas');
-  if (pd.st !== 'wait') return answer(pd.st === 'ok' ? 'Allaqachon tasdiqlangan' : 'Allaqachon rad etilgan');
-  const by = Number(cq.from.id);
-  if (yes) {
-    await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'ok', [`secDevices/${uid}/${pd.dh}`]: { label: pd.label, first: { '.sv': 'timestamp' }, by } });
-    await answer('✅ Tasdiqlandi — saytda davom etishingiz mumkin');
-  } else {
-    await fb(env, `secPending/${uid}/${pid}/st`, 'PUT', 'no');
-    await answer('❌ Rad etildi — barcha sessiyalar yopilmoqda');
-    await secKill(env, uid, 'yangi qurilmadan kirish rad etildi', pd.label);
+// callback: rs:dv:<pid><amal>  (y — ha, n — yo'q, u — bekor qilishni so'rash, k — bekor qilishni tasdiqlash, c — bekor qilishdan qaytish)
+async function onSecCb(env, cq, a, b) {
+  let pid, op, uid;
+  if (b !== undefined) { uid = a; pid = String(b).slice(0, -1); op = String(b).slice(-1); }   // eski xabarlar: rs:dv:<uid>:<pid><amal>
+  else { pid = String(a || '').slice(0, -1); op = String(a || '').slice(-1); }
+  if (!/^[a-z0-9]{8,20}$/.test(pid) || !'ynukc'.includes(op)) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+  if (!uid) uid = await fb(env, `secPid/${pid}`).catch(() => null);
+  const pd = uid && /^[\w-]{1,128}$/.test(uid) ? await fb(env, `secPending/${uid}/${pid}`).catch(() => null) : null;
+  const lang = pd && SEC_LANGS.includes(pd.lang) ? pd.lang : null;
+  const answer = (k, alert = true) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: st(k, lang), show_alert: alert, __raw: 1 });
+  const by = Number(cq.from.id), chat = cq.message ? Number(cq.message.chat.id) : 0, mid = cq.message ? cq.message.message_id : 0;
+  // faqat xabar yuborilgan Telegram hisobi va aynan o'sha xabar
+  const msgs = (pd && pd.msgs) || {};
+  if (!pd || !Object.values(pd.to || {}).map(Number).includes(by) || chat !== by || (Object.keys(msgs).length && Number(msgs[by]) !== Number(mid))) return answer('stale');
+  const own = pd.own !== false;
+  const L0 = String(cq.message.text || '').split('\n').filter((x) => x.trim());   // sarlavha + qurilma ma'lumoti, oxirgi savol qatorisiz
+  const body = L0.length > 2 ? `<b>${esc(L0[0])}</b>\n\n${L0.slice(1, own ? -1 : undefined).map(esc).join('\n')}` : L0.map(esc).join('\n');
+  const edit = (head, kb) => tg(env, 'editMessageText', { chat_id: chat, message_id: mid, parse_mode: 'HTML', text: `${body}\n\n<b>${head}</b>`, reply_markup: kb || { inline_keyboard: [] }, __raw: 1 });
+  if (op === 'y' || op === 'n') {
+    if (pd.st !== 'wait') return answer('done');
+    if (op === 'y') {
+      await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'ok', [`secPending/${uid}/${pid}/okAt`]: Date.now(), [`secDevices/${uid}/${pd.dh}`]: { label: pd.label, ip: pd.ip || null, first: { '.sv': 'timestamp' }, by } });
+      await answer('okT', false);
+      return edit(st('ok', lang), { inline_keyboard: [[{ text: st('undo', lang), callback_data: `rs:zd:${pid}u` }]] });
+    }
+    await fb(env, `secPending/${uid}/${pid}/st`, 'PUT', 'no');   // ❌ ni bekor qilib bo'lmaydi
+    await answer('rej', false);
+    await edit(st('rej', lang));
+    return secKill(env, uid, 'wRej', pd.label);
   }
-  if (cq.message) await tg(env, 'editMessageReplyMarkup', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [[{ text: yes ? '✅ Tasdiqlangan' : '❌ Rad etilgan', callback_data: 'rs:noop' }]] } });
+  // ↩️ bekor qilish (faqat ✅ dan keyin, 24 soat)
+  if (pd.st !== 'ok' || !pd.okAt) return answer('done');
+  if (Date.now() - pd.okAt > SEC_UNDO_MS) { await answer('exp'); return edit(st('ok', lang)); }
+  if (op === 'u') return edit(`${st('ok', lang)}\n\n${st('sure', lang, {}, '\n')}`, { inline_keyboard: [[{ text: st('sureY', lang), callback_data: `rs:zd:${pid}k` }, { text: st('sureN', lang), callback_data: `rs:zd:${pid}c` }]] });
+  if (op === 'c') return edit(st('ok', lang), { inline_keyboard: [[{ text: st('undo', lang), callback_data: `rs:zd:${pid}u` }]] });
+  await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'undone', [`secDevices/${uid}/${pd.dh}`]: null });
+  await answer('undone', false);
+  await edit(st('undone', lang));
+  return secKill(env, uid, 'wUndo', pd.label);
 }
 
 // ---------- 🚨 Shubhali ommaviy o'zgarishlar: adminga darhol xabar ----------
@@ -659,10 +745,17 @@ async function secTick(env) {
   const all = await fb(env, 'secPending').catch(() => null) || {};
   for (const [uid, ps] of Object.entries(all)) for (const [pid, pd] of Object.entries(ps || {})) {
     if (!pd) continue;
-    if (now - (pd.at || 0) > 3 * 86400e3) { await fb(env, `secPending/${uid}/${pid}`, 'DELETE').catch(() => {}); continue; }
+    if (now - (pd.at || 0) > 3 * 86400e3) { await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}`]: null, [`secPid/${pid}`]: null }).catch(() => {}); continue; }
+    const lg = SEC_LANGS.includes(pd.lang) ? pd.lang : null;
+    const strip = async (head) => { for (const [c, m] of Object.entries(pd.msgs || {})) await tg(env, 'editMessageReplyMarkup', { chat_id: Number(c), message_id: m, reply_markup: { inline_keyboard: head ? [[{ text: head, callback_data: 'rs:noop' }]] : [] }, __raw: 1 }); };
     if (pd.st === 'wait' && now - pd.at > 15 * 60e3) {
       await fb(env, `secPending/${uid}/${pid}/st`, 'PUT', 'timeout');
-      if (mode === 'enforce') await secKill(env, uid, '15 daqiqa ichida tasdiqlanmadi', pd.label);
+      await strip(st('tout', lg));
+      if (mode === 'enforce') await secKill(env, uid, 'wTout', pd.label);
+    }
+    if (pd.st === 'ok' && pd.okAt && !pd.undoGone && now - pd.okAt > SEC_UNDO_MS) {   // 24 soatdan keyin «↩️ Bekor qilish» olib tashlanadi
+      await fb(env, `secPending/${uid}/${pid}/undoGone`, 'PUT', true);
+      await strip('');
     }
   }
   // 2) Saytdan o'tmagan kirish (har 2 daqiqada): Firebase Auth lastLoginAt ↔ sayt xabari
@@ -804,7 +897,9 @@ const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts',
 async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (act === 'lg') return setLang(env, cq, sid === 'zh' ? 'zh' : 'uz');
-  if (act === 'dv') return onSecCb(env, cq, sid, extra);
+  if (act === 'zd') return onSecCb(env, cq, sid);
+  // 16:47 dagi eski xavfsizlik xabarlari (rs:dv:<uid>:<pid>y|n). Davomatning «dv» tugmasi bu shaklga mos kelmaydi.
+  if (act === 'dv' && String(cq.data).split(':').length === 4 && /^[a-z0-9]{8,20}[yn]$/.test(extra || '')) return onSecCb(env, cq, sid, extra);
   if (act === 'noop') return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
   if (TEST_ACTS.has(act)) return onTestCb(env, cq, act, sid, extra);
   if (act === 'mt' || act === 'mq') return onTopicCb(env, cq, act, sid, extra);

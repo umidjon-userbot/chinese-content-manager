@@ -26,7 +26,7 @@ NAMES = {
     "dialog": "💬 Kunlik dialog", "farq": "🤔 Farqi nima?", "xato": "❌ O'zbeklar ko'p qiladigan xato",
     "bushou": "🔤 Ieroglif kaliti", "ohang": "🎧 Ohang mashqi", "liangci": "📏 O'lchov so'zlari",
     "yizi": "🀄 Bir ieroglif, ko'p so'z", "mnemonika": "🧠 Ieroglif hikoyasi", "fanyi": "↔️ Antonim va sinonim",
-    "komiks": "🐶 Doggy komiksi", "tarix": "📜 Tarix", "kino": "🎬 Kinodan bir ibora",
+    "komiks": "🐶 Doggy komiksi", "tarix": "📜 Tarix", "kino": "🎬 Kinodan bir ibora", "vaziyat": "🗣 Vaziyatli iboralar",
 }
 SKIP_TYPES = {"toc"}   # bir martalik postlar — zaxira hisoblanmaydi
 

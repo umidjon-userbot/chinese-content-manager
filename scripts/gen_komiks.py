@@ -122,7 +122,7 @@ def gen_panel(gd, scene, seed, use_poll, use_cf):
     raise RuntimeError(err or "provayder yo'q")
 
 
-SINGLE_FILES = ["tarix.json", "kino.json"]   # bitta rasmli seriyalar
+SINGLE_FILES = ["tarix.json", "kino.json", "vaziyat.json"]   # bitta rasmli seriyalar
 
 
 def single_posts(want, pub, force, limit=6):

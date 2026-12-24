@@ -32,6 +32,7 @@ export const SERIES_TYPES = {
   toc:       { emoji: '📚', zh: '目录', uz: 'Kanal mundarijasi' },
   tarix:     { emoji: '📜', zh: '历史', uz: 'Tarix' },
   kino:      { emoji: '🎬', zh: '电影台词', uz: 'Kinodan bir ibora' },
+  vaziyat:   { emoji: '🗣', zh: '情景汉语', uz: 'Vaziyatli iboralar' },
 };
 
 /** 📜 Tarix ishonchlilik belgisi — publish.py TARIX_STATUS bilan bir xil */
@@ -145,6 +146,13 @@ const sTail = (p) => {
   return tags ? [...L, '', tags] : L;
 };
 const SERIES_FMT = {
+  vaziyat(p) {
+    const e = tgEscape;
+    const L = [sHead(p), '', `${e(p.emoji || '📍')} <b>${e(p.title_uz)}</b> · ${e(p.place_zh || '')} <i>${e(p.place_pinyin || '')}</i>`, '', '🔑 <b>Tayyor iboralar:</b>'];
+    for (const x of p.phrases || []) L.push(`▫️ <b>${e(x.zh)}</b>`, `<i>${e(x.pinyin || '')}</i> — ${e(x.uz || '')}`);
+    if (p.dialog) { L.push('', '💬 <b>Qisqa dialog:</b>'); for (const x of p.dialog) L.push(`<b>${e(x.who || '')}:</b> ${e(x.zh)}`, `<i>${e(x.pinyin || '')}</i>`, `🇺🇿 ${e(x.uz || '')}`); }
+    return [...L, ...sTail(p)].join('\n');
+  },
   kino(p) {
     const e = tgEscape;
     const kind = { serial: 'serial', multfilm: 'multfilm' }[p.kind] || 'film';
@@ -253,6 +261,7 @@ const SERIES_FMT = {
 
 /** Seriya postining qisqa nomi (ro'yxatlar uchun) — publish.py post_title bilan bir xil */
 export function seriesTitle(p) {
+  if (p.type === 'vaziyat') return `${p.emoji || ''} ${p.title_uz || ''} · ${p.place_zh || ''}`.trim();
   return p.hanzi || p.lesson_title || p.char || p.radical || p.mw || p.title_zh || p.title
     || (p.words || []).map((w) => w.hanzi || '').join(' · ') || (SERIES_TYPES[p.type] || {}).uz || '';
 }

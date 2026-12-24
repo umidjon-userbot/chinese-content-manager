@@ -1,0 +1,1927 @@
+{
+ "series": "vaziyat",
+ "title": "🗣 Vaziyatli iboralar",
+ "about": "Hayotiy vaziyatlar (restoran, taksi, do'kon...) uchun 5 ta tayyor ibora va qisqa dialog. Rasm — Doggy (gen_komiks.py, scene).",
+ "posts": [
+  {
+   "id": "vaziyat-01",
+   "type": "vaziyat",
+   "emoji": "🍜",
+   "place_zh": "在饭馆",
+   "place_pinyin": "zài fànguǎn",
+   "title_uz": "Restoranda",
+   "phrases": [
+    {
+     "zh": "服务员，点菜！",
+     "pinyin": "Fúwùyuán, diǎn cài!",
+     "uz": "Ofitsiant, buyurtma beraman!"
+    },
+    {
+     "zh": "有菜单吗？",
+     "pinyin": "Yǒu càidān ma?",
+     "uz": "Menyu bormi?"
+    },
+    {
+     "zh": "这个菜辣不辣？",
+     "pinyin": "Zhège cài là bu là?",
+     "uz": "Bu taom achchiqmi?"
+    },
+    {
+     "zh": "少放点儿辣椒。",
+     "pinyin": "Shǎo fàng diǎnr làjiāo.",
+     "uz": "Qalampirni kamroq soling."
+    },
+    {
+     "zh": "买单！",
+     "pinyin": "Mǎidān!",
+     "uz": "Hisobni keltiring!"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Ofitsiant",
+     "zh": "您好，几位？",
+     "pinyin": "Nín hǎo, jǐ wèi?",
+     "uz": "Assalomu alaykum, necha kishisiz?"
+    },
+    {
+     "who": "Siz",
+     "zh": "两位。有菜单吗？",
+     "pinyin": "Liǎng wèi. Yǒu càidān ma?",
+     "uz": "Ikki kishimiz. Menyu bormi?"
+    },
+    {
+     "who": "Ofitsiant",
+     "zh": "有，请看。",
+     "pinyin": "Yǒu, qǐng kàn.",
+     "uz": "Bor, marhamat."
+    },
+    {
+     "who": "Siz",
+     "zh": "要一个宫保鸡丁，少放点儿辣椒。",
+     "pinyin": "Yào yí ge gōngbǎo jīdīng, shǎo fàng diǎnr làjiāo.",
+     "uz": "Bitta gunbao tovuq, qalampirini kamroq soling."
+    }
+   ],
+   "tip": "Xitoyda restoranda «买单» (mǎidān) deyish odatiy. Choy-chaqa (tip) berish shart emas.",
+   "quiz": {
+    "q": "Restoranda hisobni so'rash uchun nima deysiz?",
+    "options": [
+     "买单！",
+     "点菜！",
+     "几位？"
+    ],
+    "answer": 0,
+    "why": "买单 — hisobni to'lash; 点菜 — taom buyurtma qilish."
+   },
+   "scene": "sitting at a small restaurant table with chopsticks and a steaming bowl of noodles, raising a paw to call the waiter",
+   "image": "assets/images/vaziyat/vaziyat-01.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2026-12-28T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-02",
+   "type": "vaziyat",
+   "emoji": "🚕",
+   "place_zh": "打车",
+   "place_pinyin": "dǎchē",
+   "title_uz": "Taksida",
+   "phrases": [
+    {
+     "zh": "师傅，去火车站。",
+     "pinyin": "Shīfu, qù huǒchēzhàn.",
+     "uz": "Usta, vokzalga."
+    },
+    {
+     "zh": "大概要多长时间？",
+     "pinyin": "Dàgài yào duō cháng shíjiān?",
+     "uz": "Taxminan qancha vaqt ketadi?"
+    },
+    {
+     "zh": "请开快一点儿。",
+     "pinyin": "Qǐng kāi kuài yìdiǎnr.",
+     "uz": "Iltimos, sal tezroq yuring."
+    },
+    {
+     "zh": "就在这儿停吧。",
+     "pinyin": "Jiù zài zhèr tíng ba.",
+     "uz": "Shu yerda to'xtang."
+    },
+    {
+     "zh": "可以用微信付吗？",
+     "pinyin": "Kěyǐ yòng Wēixìn fù ma?",
+     "uz": "WeChat orqali to'lasam bo'ladimi?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "师傅，去火车站。",
+     "pinyin": "Shīfu, qù huǒchēzhàn.",
+     "uz": "Usta, vokzalga."
+    },
+    {
+     "who": "Haydovchi",
+     "zh": "好的。您赶时间吗？",
+     "pinyin": "Hǎo de. Nín gǎn shíjiān ma?",
+     "uz": "Xo'p. Shoshyapsizmi?"
+    },
+    {
+     "who": "Siz",
+     "zh": "有点儿急，大概要多长时间？",
+     "pinyin": "Yǒudiǎnr jí, dàgài yào duō cháng shíjiān?",
+     "uz": "Sal shoshyapman, taxminan qancha vaqt ketadi?"
+    },
+    {
+     "who": "Haydovchi",
+     "zh": "不堵车的话，二十分钟。",
+     "pinyin": "Bù dǔchē de huà, èrshí fēnzhōng.",
+     "uz": "Tirbandlik bo'lmasa, yigirma daqiqa."
+    }
+   ],
+   "tip": "Xitoyda taksi haydovchisiga «师傅» (shīfu, usta) deb murojaat qilinadi. Hozir ko'pchilik 滴滴 (Dīdī) ilovasidan chaqiradi.",
+   "quiz": {
+    "q": "Taksi haydovchisiga qanday murojaat qilinadi?",
+    "options": [
+     "师傅",
+     "老师",
+     "服务员"
+    ],
+    "answer": 0,
+    "why": "师傅 — hunarmand, haydovchi kabi kasb egalariga hurmat bilan murojaat."
+   },
+   "scene": "sitting in the back seat of a yellow taxi, pointing forward and talking to the driver",
+   "image": "assets/images/vaziyat/vaziyat-02.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2026-12-30T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-03",
+   "type": "vaziyat",
+   "emoji": "🛍",
+   "place_zh": "在商店",
+   "place_pinyin": "zài shāngdiàn",
+   "title_uz": "Do'konda",
+   "phrases": [
+    {
+     "zh": "这个多少钱？",
+     "pinyin": "Zhège duōshao qián?",
+     "uz": "Bu qancha turadi?"
+    },
+    {
+     "zh": "太贵了，便宜一点儿吧。",
+     "pinyin": "Tài guì le, piányi yìdiǎnr ba.",
+     "uz": "Juda qimmat, sal arzonroq qiling."
+    },
+    {
+     "zh": "有大一点儿的吗？",
+     "pinyin": "Yǒu dà yìdiǎnr de ma?",
+     "uz": "Kattaroq kattaligi bormi?"
+    },
+    {
+     "zh": "我可以试试吗？",
+     "pinyin": "Wǒ kěyǐ shìshi ma?",
+     "uz": "Kiyib ko'rsam bo'ladimi?"
+    },
+    {
+     "zh": "我再看看。",
+     "pinyin": "Wǒ zài kànkan.",
+     "uz": "Yana bir ko'rib chiqay (hozircha olmayman)."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "这件衣服多少钱？",
+     "pinyin": "Zhè jiàn yīfu duōshao qián?",
+     "uz": "Bu kiyim qancha?"
+    },
+    {
+     "who": "Sotuvchi",
+     "zh": "三百块。",
+     "pinyin": "Sānbǎi kuài.",
+     "uz": "Uch yuz yuan."
+    },
+    {
+     "who": "Siz",
+     "zh": "太贵了，便宜一点儿吧。",
+     "pinyin": "Tài guì le, piányi yìdiǎnr ba.",
+     "uz": "Juda qimmat, sal arzonroq qiling."
+    },
+    {
+     "who": "Sotuvchi",
+     "zh": "两百五，不能再便宜了。",
+     "pinyin": "Liǎngbǎi wǔ, bù néng zài piányi le.",
+     "uz": "Ikki yuz ellik, bundan arzon bo'lmaydi."
+    }
+   ],
+   "tip": "Bozor va kichik do'konlarda savdolashish odatiy, lekin katta supermarketlarda narx qat'iy.",
+   "quiz": {
+    "q": "«我再看看» qachon aytiladi?",
+    "options": [
+     "Hozircha olmaslik uchun xushmuomala javob",
+     "Narxni so'rash uchun",
+     "Pul to'lash uchun"
+    ],
+    "answer": 0,
+    "why": "我再看看 — «yana ko'rib chiqay», muloyim rad etish."
+   },
+   "scene": "holding up a striped shirt in a small clothing shop, looking surprised at a price tag with no writing",
+   "image": "assets/images/vaziyat/vaziyat-03.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-01-04T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-04",
+   "type": "vaziyat",
+   "emoji": "🏥",
+   "place_zh": "在医院",
+   "place_pinyin": "zài yīyuàn",
+   "title_uz": "Shifoxonada",
+   "phrases": [
+    {
+     "zh": "我不舒服。",
+     "pinyin": "Wǒ bù shūfu.",
+     "uz": "Mazam yo'q."
+    },
+    {
+     "zh": "我头疼，还发烧。",
+     "pinyin": "Wǒ tóu téng, hái fāshāo.",
+     "uz": "Boshim og'riyapti, isitmam ham bor."
+    },
+    {
+     "zh": "挂号在哪儿？",
+     "pinyin": "Guàhào zài nǎr?",
+     "uz": "Ro'yxatdan o'tish qayerda?"
+    },
+    {
+     "zh": "这个药怎么吃？",
+     "pinyin": "Zhège yào zěnme chī?",
+     "uz": "Bu dorini qanday ichaman?"
+    },
+    {
+     "zh": "一天三次，一次两片。",
+     "pinyin": "Yì tiān sān cì, yí cì liǎng piàn.",
+     "uz": "Kuniga uch marta, ikki tabletkadan."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Shifokor",
+     "zh": "你哪儿不舒服？",
+     "pinyin": "Nǐ nǎr bù shūfu?",
+     "uz": "Qayeringiz bezovta qilyapti?"
+    },
+    {
+     "who": "Siz",
+     "zh": "我头疼，还发烧。",
+     "pinyin": "Wǒ tóu téng, hái fāshāo.",
+     "uz": "Boshim og'riyapti, isitmam ham bor."
+    },
+    {
+     "who": "Shifokor",
+     "zh": "可能是感冒了。多喝水，多休息。",
+     "pinyin": "Kěnéng shì gǎnmào le. Duō hē shuǐ, duō xiūxi.",
+     "uz": "Shamollagan bo'lsangiz kerak. Ko'p suv iching, ko'p dam oling."
+    },
+    {
+     "who": "Siz",
+     "zh": "谢谢大夫。",
+     "pinyin": "Xièxie dàifu.",
+     "uz": "Rahmat, doktor."
+    }
+   ],
+   "tip": "Xitoy shifoxonasida avval 挂号 (guàhào) — navbatga yozilish kerak. Ko'pincha buni WeChat orqali ham qilsa bo'ladi.",
+   "quiz": {
+    "q": "«发烧» nima degani?",
+    "options": [
+     "isitma chiqmoq",
+     "bosh og'rimoq",
+     "yo'tal"
+    ],
+    "answer": 0,
+    "why": "发烧 fāshāo — isitma; 头疼 tóu téng — bosh og'rig'i."
+   },
+   "scene": "sitting on a clinic chair with a thermometer in its mouth, a friendly cat doctor with a stethoscope beside it",
+   "image": "assets/images/vaziyat/vaziyat-04.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-01-06T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-05",
+   "type": "vaziyat",
+   "emoji": "🗺",
+   "place_zh": "问路",
+   "place_pinyin": "wèn lù",
+   "title_uz": "Yo'l so'rash",
+   "phrases": [
+    {
+     "zh": "请问，地铁站怎么走？",
+     "pinyin": "Qǐngwèn, dìtiězhàn zěnme zǒu?",
+     "uz": "Kechirasiz, metro bekatiga qanday boriladi?"
+    },
+    {
+     "zh": "一直往前走。",
+     "pinyin": "Yìzhí wǎng qián zǒu.",
+     "uz": "To'g'ri oldinga yuring."
+    },
+    {
+     "zh": "到路口往左拐。",
+     "pinyin": "Dào lùkǒu wǎng zuǒ guǎi.",
+     "uz": "Chorrahada chapga buriling."
+    },
+    {
+     "zh": "离这儿远吗？",
+     "pinyin": "Lí zhèr yuǎn ma?",
+     "uz": "Bu yerdan uzoqmi?"
+    },
+    {
+     "zh": "走路五分钟就到。",
+     "pinyin": "Zǒulù wǔ fēnzhōng jiù dào.",
+     "uz": "Piyoda besh daqiqada yetasiz."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "请问，地铁站怎么走？",
+     "pinyin": "Qǐngwèn, dìtiězhàn zěnme zǒu?",
+     "uz": "Kechirasiz, metro bekatiga qanday boriladi?"
+    },
+    {
+     "who": "O'tkinchi",
+     "zh": "一直往前走，到路口往左拐。",
+     "pinyin": "Yìzhí wǎng qián zǒu, dào lùkǒu wǎng zuǒ guǎi.",
+     "uz": "To'g'ri yuring, chorrahada chapga buriling."
+    },
+    {
+     "who": "Siz",
+     "zh": "离这儿远吗？",
+     "pinyin": "Lí zhèr yuǎn ma?",
+     "uz": "Bu yerdan uzoqmi?"
+    },
+    {
+     "who": "O'tkinchi",
+     "zh": "不远，走路五分钟就到。",
+     "pinyin": "Bù yuǎn, zǒulù wǔ fēnzhōng jiù dào.",
+     "uz": "Uzoq emas, piyoda besh daqiqa."
+    }
+   ],
+   "tip": "Notanish odamga murojaatni «请问» (qǐngwèn, kechirasiz/so'rasam) bilan boshlang — bu juda muloyim.",
+   "quiz": {
+    "q": "«往左拐» nima degani?",
+    "options": [
+     "chapga buriling",
+     "o'ngga buriling",
+     "to'g'ri yuring"
+    ],
+    "answer": 0,
+    "why": "左 zuǒ — chap, 右 yòu — o'ng, 拐 guǎi — burilmoq."
+   },
+   "scene": "standing at a street crossing holding a paper map, a bird pointing the way with its wing",
+   "image": "assets/images/vaziyat/vaziyat-05.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-01-11T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-06",
+   "type": "vaziyat",
+   "emoji": "🏨",
+   "place_zh": "在酒店",
+   "place_pinyin": "zài jiǔdiàn",
+   "title_uz": "Mehmonxonada",
+   "phrases": [
+    {
+     "zh": "我预订了房间。",
+     "pinyin": "Wǒ yùdìng le fángjiān.",
+     "uz": "Men xona band qilganman."
+    },
+    {
+     "zh": "请给我看一下护照。",
+     "pinyin": "Qǐng gěi wǒ kàn yíxià hùzhào.",
+     "uz": "Pasportingizni ko'rsating, iltimos."
+    },
+    {
+     "zh": "早饭几点开始？",
+     "pinyin": "Zǎofàn jǐ diǎn kāishǐ?",
+     "uz": "Nonushta soat nechada boshlanadi?"
+    },
+    {
+     "zh": "Wi-Fi密码是多少？",
+     "pinyin": "Wi-Fi mìmǎ shì duōshao?",
+     "uz": "Wi-Fi paroli qanday?"
+    },
+    {
+     "zh": "我想退房。",
+     "pinyin": "Wǒ xiǎng tuì fáng.",
+     "uz": "Xonani topshirmoqchiman (ketyapman)."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "你好，我预订了房间，我叫阿里。",
+     "pinyin": "Nǐ hǎo, wǒ yùdìng le fángjiān, wǒ jiào Ālǐ.",
+     "uz": "Salom, xona band qilganman, ismim Ali."
+    },
+    {
+     "who": "Qabulxona",
+     "zh": "请给我看一下护照。",
+     "pinyin": "Qǐng gěi wǒ kàn yíxià hùzhào.",
+     "uz": "Pasportingizni ko'rsating, iltimos."
+    },
+    {
+     "who": "Siz",
+     "zh": "给您。早饭几点开始？",
+     "pinyin": "Gěi nín. Zǎofàn jǐ diǎn kāishǐ?",
+     "uz": "Marhamat. Nonushta soat nechada?"
+    },
+    {
+     "who": "Qabulxona",
+     "zh": "早上七点。这是您的房卡。",
+     "pinyin": "Zǎoshang qī diǎn. Zhè shì nín de fángkǎ.",
+     "uz": "Ertalab yettida. Mana xona kartangiz."
+    }
+   ],
+   "tip": "入住 — joylashish, 退房 — ketish. Chet elliklardan pasport albatta so'raladi.",
+   "quiz": {
+    "q": "Mehmonxonadan ketayotganda nima deysiz?",
+    "options": [
+     "我想退房。",
+     "我预订了房间。",
+     "早饭几点开始？"
+    ],
+    "answer": 0,
+    "why": "退房 tuì fáng — xonani topshirib ketish."
+   },
+   "scene": "standing at a hotel reception desk with a small suitcase, receiving a blank key card from a smiling rabbit receptionist",
+   "image": "assets/images/vaziyat/vaziyat-06.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-01-13T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-07",
+   "type": "vaziyat",
+   "emoji": "✈️",
+   "place_zh": "在机场",
+   "place_pinyin": "zài jīchǎng",
+   "title_uz": "Aeroportda",
+   "phrases": [
+    {
+     "zh": "在哪儿办登机手续？",
+     "pinyin": "Zài nǎr bàn dēngjī shǒuxù?",
+     "uz": "Ro'yxatdan o'tish qayerda?"
+    },
+    {
+     "zh": "我要一个靠窗的座位。",
+     "pinyin": "Wǒ yào yí ge kào chuāng de zuòwèi.",
+     "uz": "Deraza yonidagi joy bering."
+    },
+    {
+     "zh": "这个箱子要托运。",
+     "pinyin": "Zhège xiāngzi yào tuōyùn.",
+     "uz": "Bu chamadonni bagajga topshiraman."
+    },
+    {
+     "zh": "几号登机口？",
+     "pinyin": "Jǐ hào dēngjīkǒu?",
+     "uz": "Nechanchi chiqish eshigi?"
+    },
+    {
+     "zh": "飞机晚点了吗？",
+     "pinyin": "Fēijī wǎndiǎn le ma?",
+     "uz": "Samolyot kechikdimi?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Xodim",
+     "zh": "请出示护照和机票。",
+     "pinyin": "Qǐng chūshì hùzhào hé jīpiào.",
+     "uz": "Pasport va chiptani ko'rsating."
+    },
+    {
+     "who": "Siz",
+     "zh": "给您。我要一个靠窗的座位。",
+     "pinyin": "Gěi nín. Wǒ yào yí ge kào chuāng de zuòwèi.",
+     "uz": "Marhamat. Deraza yonidagi joy bering."
+    },
+    {
+     "who": "Xodim",
+     "zh": "好的。箱子要托运吗？",
+     "pinyin": "Hǎo de. Xiāngzi yào tuōyùn ma?",
+     "uz": "Xo'p. Chamadon bagajga topshiriladimi?"
+    },
+    {
+     "who": "Siz",
+     "zh": "要托运。几号登机口？",
+     "pinyin": "Yào tuōyùn. Jǐ hào dēngjīkǒu?",
+     "uz": "Ha. Nechanchi chiqish eshigi?"
+    }
+   ],
+   "tip": "靠窗 (kào chuāng) — deraza yonida, 靠过道 (kào guòdào) — yo'lak yonida. Joy tanlashda shu ikki so'z kerak bo'ladi.",
+   "quiz": {
+    "q": "«晚点» samolyot haqida nima degani?",
+    "options": [
+     "kechikmoq",
+     "erta uchmoq",
+     "bekor qilinmoq"
+    ],
+    "answer": 0,
+    "why": "晚点 wǎndiǎn — reys kechikishi; bekor qilish — 取消 qǔxiāo."
+   },
+   "scene": "pulling a small rolling suitcase in an airport hall, an airplane visible through a big window",
+   "image": "assets/images/vaziyat/vaziyat-07.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-01-18T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-08",
+   "type": "vaziyat",
+   "emoji": "🚄",
+   "place_zh": "在火车站",
+   "place_pinyin": "zài huǒchēzhàn",
+   "title_uz": "Vokzalda",
+   "phrases": [
+    {
+     "zh": "我要买一张去北京的票。",
+     "pinyin": "Wǒ yào mǎi yì zhāng qù Běijīng de piào.",
+     "uz": "Pekinga bitta chipta olmoqchiman."
+    },
+    {
+     "zh": "几点的火车？",
+     "pinyin": "Jǐ diǎn de huǒchē?",
+     "uz": "Poyezd soat nechada?"
+    },
+    {
+     "zh": "要一等座还是二等座？",
+     "pinyin": "Yào yīděngzuò háishi èrděngzuò?",
+     "uz": "Birinchi klassmi yoki ikkinchi klass?"
+    },
+    {
+     "zh": "在几号站台上车？",
+     "pinyin": "Zài jǐ hào zhàntái shàng chē?",
+     "uz": "Nechanchi platformadan chiqiladi?"
+    },
+    {
+     "zh": "还有票吗？",
+     "pinyin": "Hái yǒu piào ma?",
+     "uz": "Chipta qoldimi?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "我要买一张明天去北京的票。",
+     "pinyin": "Wǒ yào mǎi yì zhāng míngtiān qù Běijīng de piào.",
+     "uz": "Ertaga Pekinga bitta chipta olmoqchiman."
+    },
+    {
+     "who": "Kassir",
+     "zh": "上午九点的高铁，可以吗？",
+     "pinyin": "Shàngwǔ jiǔ diǎn de gāotiě, kěyǐ ma?",
+     "uz": "Ertalab soat 9 dagi tezyurar poyezd, bo'ladimi?"
+    },
+    {
+     "who": "Siz",
+     "zh": "可以。要二等座。",
+     "pinyin": "Kěyǐ. Yào èrděngzuò.",
+     "uz": "Bo'ladi. Ikkinchi klass."
+    },
+    {
+     "who": "Kassir",
+     "zh": "好的，请出示护照。",
+     "pinyin": "Hǎo de, qǐng chūshì hùzhào.",
+     "uz": "Xo'p, pasportingizni bering."
+    }
+   ],
+   "tip": "高铁 (gāotiě) — tezyurar poyezd, soatiga 300 km dan tez. Chiptani 12306 ilovasidan olsa bo'ladi.",
+   "quiz": {
+    "q": "«站台» nima?",
+    "options": [
+     "platforma",
+     "kassa",
+     "vagon"
+    ],
+    "answer": 0,
+    "why": "站台 zhàntái — platforma; 售票处 shòupiàochù — kassa."
+   },
+   "scene": "standing on a train platform next to a sleek white high-speed train, holding a blank ticket",
+   "image": "assets/images/vaziyat/vaziyat-08.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-01-20T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-09",
+   "type": "vaziyat",
+   "emoji": "🏦",
+   "place_zh": "在银行",
+   "place_pinyin": "zài yínháng",
+   "title_uz": "Bankda",
+   "phrases": [
+    {
+     "zh": "我想换钱。",
+     "pinyin": "Wǒ xiǎng huàn qián.",
+     "uz": "Pul almashtirmoqchiman."
+    },
+    {
+     "zh": "今天的汇率是多少？",
+     "pinyin": "Jīntiān de huìlǜ shì duōshao?",
+     "uz": "Bugungi kurs qancha?"
+    },
+    {
+     "zh": "我想开一个账户。",
+     "pinyin": "Wǒ xiǎng kāi yí ge zhànghù.",
+     "uz": "Hisob raqam ochmoqchiman."
+    },
+    {
+     "zh": "取款机在哪儿？",
+     "pinyin": "Qǔkuǎnjī zài nǎr?",
+     "uz": "Bankomat qayerda?"
+    },
+    {
+     "zh": "请在这儿签字。",
+     "pinyin": "Qǐng zài zhèr qiānzì.",
+     "uz": "Shu yerga imzo qo'ying."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "你好，我想把美元换成人民币。",
+     "pinyin": "Nǐ hǎo, wǒ xiǎng bǎ měiyuán huànchéng rénmínbì.",
+     "uz": "Salom, dollarni yuanga almashtirmoqchiman."
+    },
+    {
+     "who": "Xodim",
+     "zh": "换多少？",
+     "pinyin": "Huàn duōshao?",
+     "uz": "Qancha almashtirasiz?"
+    },
+    {
+     "who": "Siz",
+     "zh": "五百美元。今天的汇率是多少？",
+     "pinyin": "Wǔbǎi měiyuán. Jīntiān de huìlǜ shì duōshao?",
+     "uz": "Besh yuz dollar. Bugungi kurs qancha?"
+    },
+    {
+     "who": "Xodim",
+     "zh": "请看屏幕。请在这儿签字。",
+     "pinyin": "Qǐng kàn píngmù. Qǐng zài zhèr qiānzì.",
+     "uz": "Ekranga qarang. Shu yerga imzo qo'ying."
+    }
+   ],
+   "tip": "Xitoy puli — 人民币 (rénmínbì), so'zlashuvda 块 (kuài) deyiladi: 十块 = 10 yuan.",
+   "quiz": {
+    "q": "«汇率» nima?",
+    "options": [
+     "valyuta kursi",
+     "hisob raqam",
+     "bankomat"
+    ],
+    "answer": 0,
+    "why": "汇率 huìlǜ — kurs; 账户 zhànghù — hisob; 取款机 qǔkuǎnjī — bankomat."
+   },
+   "scene": "standing at a bank counter window passing blank paper bills, a coin jar on the counter",
+   "image": "assets/images/vaziyat/vaziyat-09.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-01-25T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-10",
+   "type": "vaziyat",
+   "emoji": "💊",
+   "place_zh": "在药店",
+   "place_pinyin": "zài yàodiàn",
+   "title_uz": "Dorixonada",
+   "phrases": [
+    {
+     "zh": "我感冒了，有什么药？",
+     "pinyin": "Wǒ gǎnmào le, yǒu shénme yào?",
+     "uz": "Shamolladim, qanday dori bor?"
+    },
+    {
+     "zh": "这个药有副作用吗？",
+     "pinyin": "Zhège yào yǒu fùzuòyòng ma?",
+     "uz": "Bu dorining nojo'ya ta'siri bormi?"
+    },
+    {
+     "zh": "饭前吃还是饭后吃？",
+     "pinyin": "Fàn qián chī háishi fàn hòu chī?",
+     "uz": "Ovqatdan oldin ichiladimi yoki keyin?"
+    },
+    {
+     "zh": "需要处方吗？",
+     "pinyin": "Xūyào chǔfāng ma?",
+     "uz": "Retsept kerakmi?"
+    },
+    {
+     "zh": "有创可贴吗？",
+     "pinyin": "Yǒu chuàngkětiē ma?",
+     "uz": "Leykoplastir bormi?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "你好，我感冒了，嗓子疼。",
+     "pinyin": "Nǐ hǎo, wǒ gǎnmào le, sǎngzi téng.",
+     "uz": "Salom, shamolladim, tomog'im og'riyapti."
+    },
+    {
+     "who": "Farmatsevt",
+     "zh": "这个药不错，一天三次。",
+     "pinyin": "Zhège yào búcuò, yì tiān sān cì.",
+     "uz": "Bu dori yaxshi, kuniga uch marta."
+    },
+    {
+     "who": "Siz",
+     "zh": "饭前吃还是饭后吃？",
+     "pinyin": "Fàn qián chī háishi fàn hòu chī?",
+     "uz": "Ovqatdan oldinmi yoki keyin?"
+    },
+    {
+     "who": "Farmatsevt",
+     "zh": "饭后吃。多喝热水。",
+     "pinyin": "Fàn hòu chī. Duō hē rè shuǐ.",
+     "uz": "Ovqatdan keyin. Ko'p issiq suv iching."
+    }
+   ],
+   "tip": "«多喝热水» (ko'p issiq suv iching) — xitoyliklarning har qanday kasallikka beradigan mashhur maslahati, hatto hazilga aylangan.",
+   "quiz": {
+    "q": "«饭后吃» nima degani?",
+    "options": [
+     "ovqatdan keyin ichish",
+     "ovqatdan oldin ichish",
+     "och qoringa ichish"
+    ],
+    "answer": 0,
+    "why": "饭后 — ovqatdan keyin, 饭前 — ovqatdan oldin."
+   },
+   "scene": "standing at a pharmacy counter with shelves of plain unlabeled medicine boxes, holding a small paper bag",
+   "image": "assets/images/vaziyat/vaziyat-10.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-01-27T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-11",
+   "type": "vaziyat",
+   "emoji": "📞",
+   "place_zh": "打电话",
+   "place_pinyin": "dǎ diànhuà",
+   "title_uz": "Telefonda",
+   "phrases": [
+    {
+     "zh": "喂，你好！",
+     "pinyin": "Wéi, nǐ hǎo!",
+     "uz": "Allo, salom!"
+    },
+    {
+     "zh": "请问，王老师在吗？",
+     "pinyin": "Qǐngwèn, Wáng lǎoshī zài ma?",
+     "uz": "Kechirasiz, Van ustoz bormilar?"
+    },
+    {
+     "zh": "他不在，你要留言吗？",
+     "pinyin": "Tā bú zài, nǐ yào liúyán ma?",
+     "uz": "U yo'q, biror gap qoldirasizmi?"
+    },
+    {
+     "zh": "请他给我回电话。",
+     "pinyin": "Qǐng tā gěi wǒ huí diànhuà.",
+     "uz": "Menga qayta qo'ng'iroq qilsinlar."
+    },
+    {
+     "zh": "信号不好，听不清楚。",
+     "pinyin": "Xìnhào bù hǎo, tīng bu qīngchu.",
+     "uz": "Aloqa yomon, aniq eshitilmayapti."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "喂，你好！请问，王老师在吗？",
+     "pinyin": "Wéi, nǐ hǎo! Qǐngwèn, Wáng lǎoshī zài ma?",
+     "uz": "Allo, salom! Van ustoz bormilar?"
+    },
+    {
+     "who": "Kotiba",
+     "zh": "他不在，你要留言吗？",
+     "pinyin": "Tā bú zài, nǐ yào liúyán ma?",
+     "uz": "Yo'qlar, gap qoldirasizmi?"
+    },
+    {
+     "who": "Siz",
+     "zh": "请他给我回电话，我叫阿里。",
+     "pinyin": "Qǐng tā gěi wǒ huí diànhuà, wǒ jiào Ālǐ.",
+     "uz": "Menga qayta qo'ng'iroq qilsinlar, ismim Ali."
+    },
+    {
+     "who": "Kotiba",
+     "zh": "好的，我会告诉他。",
+     "pinyin": "Hǎo de, wǒ huì gàosu tā.",
+     "uz": "Xo'p, aytib qo'yaman."
+    }
+   ],
+   "tip": "Telefonda «喂» odatda 2-ohangda (wéi) aytiladi — bu «allo» degani. Boshqa holatlarda 4-ohangda (wèi) chaqiriq bo'lishi mumkin.",
+   "quiz": {
+    "q": "«回电话» nima degani?",
+    "options": [
+     "qayta qo'ng'iroq qilmoq",
+     "telefonni o'chirmoq",
+     "xabar yozmoq"
+    ],
+    "answer": 0,
+    "why": "回 — qaytmoq: 回电话 — javoban qo'ng'iroq qilmoq."
+   },
+   "scene": "holding an old-fashioned red telephone receiver to its ear, sitting at a small desk",
+   "image": "assets/images/vaziyat/vaziyat-11.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-02-01T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-12",
+   "type": "vaziyat",
+   "emoji": "🍎",
+   "place_zh": "在菜市场",
+   "place_pinyin": "zài càishìchǎng",
+   "title_uz": "Bozorda",
+   "phrases": [
+    {
+     "zh": "苹果怎么卖？",
+     "pinyin": "Píngguǒ zěnme mài?",
+     "uz": "Olma qanchadan?"
+    },
+    {
+     "zh": "一斤多少钱？",
+     "pinyin": "Yì jīn duōshao qián?",
+     "uz": "Bir jin (yarim kilo) qancha?"
+    },
+    {
+     "zh": "给我来两斤。",
+     "pinyin": "Gěi wǒ lái liǎng jīn.",
+     "uz": "Menga ikki jin bering."
+    },
+    {
+     "zh": "新鲜吗？",
+     "pinyin": "Xīnxiān ma?",
+     "uz": "Yangimi?"
+    },
+    {
+     "zh": "能不能便宜点儿？",
+     "pinyin": "Néng bu néng piányi diǎnr?",
+     "uz": "Sal arzonroq bo'lmaydimi?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "老板，苹果怎么卖？",
+     "pinyin": "Lǎobǎn, píngguǒ zěnme mài?",
+     "uz": "Xo'jayin, olma qanchadan?"
+    },
+    {
+     "who": "Sotuvchi",
+     "zh": "五块一斤，很甜。",
+     "pinyin": "Wǔ kuài yì jīn, hěn tián.",
+     "uz": "Bir jini besh yuan, juda shirin."
+    },
+    {
+     "who": "Siz",
+     "zh": "给我来两斤。",
+     "pinyin": "Gěi wǒ lái liǎng jīn.",
+     "uz": "Menga ikki jin bering."
+    },
+    {
+     "who": "Sotuvchi",
+     "zh": "好嘞！一共十块。",
+     "pinyin": "Hǎo lei! Yígòng shí kuài.",
+     "uz": "Bo'pti! Jami o'n yuan."
+    }
+   ],
+   "tip": "Xitoy bozorida og'irlik 斤 (jīn) bilan o'lchanadi: 1 jin = 500 gramm. Sotuvchiga «老板» (xo'jayin) deb murojaat qilinadi.",
+   "quiz": {
+    "q": "1 斤 (jīn) necha gramm?",
+    "options": [
+     "500 gramm",
+     "1000 gramm",
+     "250 gramm"
+    ],
+    "answer": 0,
+    "why": "1 斤 = 0,5 kg; 公斤 gōngjīn = 1 kg."
+   },
+   "scene": "at an outdoor market stall full of apples and vegetables, holding a basket",
+   "image": "assets/images/vaziyat/vaziyat-12.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-02-03T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-13",
+   "type": "vaziyat",
+   "emoji": "☕",
+   "place_zh": "在咖啡店",
+   "place_pinyin": "zài kāfēidiàn",
+   "title_uz": "Kafeda",
+   "phrases": [
+    {
+     "zh": "我要一杯拿铁。",
+     "pinyin": "Wǒ yào yì bēi nátiě.",
+     "uz": "Bitta latte bering."
+    },
+    {
+     "zh": "要大杯还是中杯？",
+     "pinyin": "Yào dà bēi háishi zhōng bēi?",
+     "uz": "Katta stakanmi yoki o'rtacha?"
+    },
+    {
+     "zh": "少糖，去冰。",
+     "pinyin": "Shǎo táng, qù bīng.",
+     "uz": "Shakar kam, muzsiz."
+    },
+    {
+     "zh": "在这儿喝还是带走？",
+     "pinyin": "Zài zhèr hē háishi dàizǒu?",
+     "uz": "Shu yerda ichasizmi yoki olib ketasizmi?"
+    },
+    {
+     "zh": "带走，谢谢。",
+     "pinyin": "Dàizǒu, xièxie.",
+     "uz": "Olib ketaman, rahmat."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Sotuvchi",
+     "zh": "您好，要点什么？",
+     "pinyin": "Nín hǎo, yào diǎn shénme?",
+     "uz": "Assalomu alaykum, nima olasiz?"
+    },
+    {
+     "who": "Siz",
+     "zh": "我要一杯冰拿铁，少糖。",
+     "pinyin": "Wǒ yào yì bēi bīng nátiě, shǎo táng.",
+     "uz": "Bitta muzli latte, shakari kam."
+    },
+    {
+     "who": "Sotuvchi",
+     "zh": "在这儿喝还是带走？",
+     "pinyin": "Zài zhèr hē háishi dàizǒu?",
+     "uz": "Shu yerdami yoki olib ketasizmi?"
+    },
+    {
+     "who": "Siz",
+     "zh": "带走，谢谢。",
+     "pinyin": "Dàizǒu, xièxie.",
+     "uz": "Olib ketaman, rahmat."
+    }
+   ],
+   "tip": "Xitoyda choy va qahva do'konlarida shakar va muz darajasini aytish odatiy: 少糖 (kam shakar), 去冰 (muzsiz), 常温 (xona haroratida).",
+   "quiz": {
+    "q": "«带走» nima degani?",
+    "options": [
+     "olib ketish",
+     "shu yerda ichish",
+     "to'lash"
+    ],
+    "answer": 0,
+    "why": "带走 dàizǒu — olib ketish (take away)."
+   },
+   "scene": "sitting at a cozy cafe table with a cup of latte with a heart in the foam",
+   "image": "assets/images/vaziyat/vaziyat-13.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-02-08T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-14",
+   "type": "vaziyat",
+   "emoji": "💇",
+   "place_zh": "在理发店",
+   "place_pinyin": "zài lǐfàdiàn",
+   "title_uz": "Sartaroshxonada",
+   "phrases": [
+    {
+     "zh": "我想理发。",
+     "pinyin": "Wǒ xiǎng lǐfà.",
+     "uz": "Soch oldirmoqchiman."
+    },
+    {
+     "zh": "剪短一点儿。",
+     "pinyin": "Jiǎn duǎn yìdiǎnr.",
+     "uz": "Sal kaltaroq qirqing."
+    },
+    {
+     "zh": "别剪太短了。",
+     "pinyin": "Bié jiǎn tài duǎn le.",
+     "uz": "Juda kalta qilmang."
+    },
+    {
+     "zh": "要洗头吗？",
+     "pinyin": "Yào xǐ tóu ma?",
+     "uz": "Boshni yuvamizmi?"
+    },
+    {
+     "zh": "这样可以吗？",
+     "pinyin": "Zhèyàng kěyǐ ma?",
+     "uz": "Shunday bo'ladimi?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Sartarosh",
+     "zh": "您好，理发还是洗头？",
+     "pinyin": "Nín hǎo, lǐfà háishi xǐ tóu?",
+     "uz": "Salom, soch olasizmi yoki bosh yuvish?"
+    },
+    {
+     "who": "Siz",
+     "zh": "理发。剪短一点儿，别剪太短了。",
+     "pinyin": "Lǐfà. Jiǎn duǎn yìdiǎnr, bié jiǎn tài duǎn le.",
+     "uz": "Soch olish. Sal kaltaroq, juda kalta emas."
+    },
+    {
+     "who": "Sartarosh",
+     "zh": "好的。这样可以吗？",
+     "pinyin": "Hǎo de. Zhèyàng kěyǐ ma?",
+     "uz": "Xo'p. Shunday bo'ladimi?"
+    },
+    {
+     "who": "Siz",
+     "zh": "很好，谢谢！",
+     "pinyin": "Hěn hǎo, xièxie!",
+     "uz": "Juda yaxshi, rahmat!"
+    }
+   ],
+   "tip": "«别…了» — «...mang» degan taqiq: 别剪太短了 — juda kalta qilmang.",
+   "quiz": {
+    "q": "«别剪太短了» nima degani?",
+    "options": [
+     "Juda kalta qilmang",
+     "Kaltaroq qiling",
+     "Soch olmang"
+    ],
+    "answer": 0,
+    "why": "别 — «...mang», 太短 — juda kalta."
+   },
+   "scene": "sitting in a barber chair wrapped in a cape, a cat barber holding scissors and a comb",
+   "image": "assets/images/vaziyat/vaziyat-14.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-02-10T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-15",
+   "type": "vaziyat",
+   "emoji": "📮",
+   "place_zh": "在邮局",
+   "place_pinyin": "zài yóujú",
+   "title_uz": "Pochtada",
+   "phrases": [
+    {
+     "zh": "我想寄一个包裹。",
+     "pinyin": "Wǒ xiǎng jì yí ge bāoguǒ.",
+     "uz": "Posilka jo'natmoqchiman."
+    },
+    {
+     "zh": "寄到乌兹别克斯坦。",
+     "pinyin": "Jì dào Wūzībiékèsītǎn.",
+     "uz": "O'zbekistonga jo'nataman."
+    },
+    {
+     "zh": "要几天能到？",
+     "pinyin": "Yào jǐ tiān néng dào?",
+     "uz": "Necha kunda yetib boradi?"
+    },
+    {
+     "zh": "寄快递多少钱？",
+     "pinyin": "Jì kuàidì duōshao qián?",
+     "uz": "Tezkor pochta qancha?"
+    },
+    {
+     "zh": "请填一下这张单子。",
+     "pinyin": "Qǐng tián yíxià zhè zhāng dānzi.",
+     "uz": "Shu blankani to'ldiring."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "我想寄一个包裹到乌兹别克斯坦。",
+     "pinyin": "Wǒ xiǎng jì yí ge bāoguǒ dào Wūzībiékèsītǎn.",
+     "uz": "O'zbekistonga posilka jo'natmoqchiman."
+    },
+    {
+     "who": "Xodim",
+     "zh": "里面是什么？",
+     "pinyin": "Lǐmiàn shì shénme?",
+     "uz": "Ichida nima bor?"
+    },
+    {
+     "who": "Siz",
+     "zh": "是书和茶叶。要几天能到？",
+     "pinyin": "Shì shū hé cháyè. Yào jǐ tiān néng dào?",
+     "uz": "Kitob va choy. Necha kunda yetadi?"
+    },
+    {
+     "who": "Xodim",
+     "zh": "大概十天。请填一下这张单子。",
+     "pinyin": "Dàgài shí tiān. Qǐng tián yíxià zhè zhāng dānzi.",
+     "uz": "Taxminan o'n kun. Shu blankani to'ldiring."
+    }
+   ],
+   "tip": "Xitoyda kundalik jo'natmalar uchun ko'proq 快递 (kuàidì) — xususiy tezkor pochta ishlatiladi, odamlar uni ilovadan chaqiradi.",
+   "quiz": {
+    "q": "«寄» fe'li nima degani?",
+    "options": [
+     "jo'natmoq (pochta orqali)",
+     "olmoq",
+     "sotmoq"
+    ],
+    "answer": 0,
+    "why": "寄 jì — pochta orqali jo'natmoq; 包裹 bāoguǒ — posilka."
+   },
+   "scene": "standing at a post office counter handing over a brown paper parcel tied with string",
+   "image": "assets/images/vaziyat/vaziyat-15.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-02-15T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-16",
+   "type": "vaziyat",
+   "emoji": "🎬",
+   "place_zh": "在电影院",
+   "place_pinyin": "zài diànyǐngyuàn",
+   "title_uz": "Kinoteatrda",
+   "phrases": [
+    {
+     "zh": "今天晚上有什么电影？",
+     "pinyin": "Jīntiān wǎnshang yǒu shénme diànyǐng?",
+     "uz": "Bugun kechqurun qanday film bor?"
+    },
+    {
+     "zh": "我要两张七点的票。",
+     "pinyin": "Wǒ yào liǎng zhāng qī diǎn de piào.",
+     "uz": "Soat yettidagi seansga ikkita chipta."
+    },
+    {
+     "zh": "中间的座位还有吗？",
+     "pinyin": "Zhōngjiān de zuòwèi hái yǒu ma?",
+     "uz": "O'rtadagi joylar qoldimi?"
+    },
+    {
+     "zh": "有中文字幕吗？",
+     "pinyin": "Yǒu Zhōngwén zìmù ma?",
+     "uz": "Xitoycha subtitr bormi?"
+    },
+    {
+     "zh": "电影几点结束？",
+     "pinyin": "Diànyǐng jǐ diǎn jiéshù?",
+     "uz": "Film soat nechada tugaydi?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "我要两张七点的票。",
+     "pinyin": "Wǒ yào liǎng zhāng qī diǎn de piào.",
+     "uz": "Soat yettiga ikkita chipta."
+    },
+    {
+     "who": "Kassir",
+     "zh": "要哪儿的座位？",
+     "pinyin": "Yào nǎr de zuòwèi?",
+     "uz": "Qayerdan joy olasiz?"
+    },
+    {
+     "who": "Siz",
+     "zh": "中间的座位还有吗？",
+     "pinyin": "Zhōngjiān de zuòwèi hái yǒu ma?",
+     "uz": "O'rtadagi joylar qoldimi?"
+    },
+    {
+     "who": "Kassir",
+     "zh": "有，第八排。",
+     "pinyin": "Yǒu, dì bā pái.",
+     "uz": "Bor, sakkizinchi qator."
+    }
+   ],
+   "tip": "Xitoy kinoteatrlarida chet el filmlari ko'pincha xitoycha subtitr (字幕 zìmù) bilan ko'rsatiladi — tinglash va o'qishni mashq qilishga juda qulay.",
+   "quiz": {
+    "q": "«字幕» nima?",
+    "options": [
+     "subtitr",
+     "chipta",
+     "qator"
+    ],
+    "answer": 0,
+    "why": "字幕 zìmù — subtitr; 排 pái — qator."
+   },
+   "scene": "sitting in a cinema seat holding a big bucket of popcorn, the big screen glowing blank in front",
+   "image": "assets/images/vaziyat/vaziyat-16.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-02-17T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-17",
+   "type": "vaziyat",
+   "emoji": "🏠",
+   "place_zh": "租房",
+   "place_pinyin": "zū fáng",
+   "title_uz": "Uy ijaraga olish",
+   "phrases": [
+    {
+     "zh": "我想租一套房子。",
+     "pinyin": "Wǒ xiǎng zū yí tào fángzi.",
+     "uz": "Kvartira ijaraga olmoqchiman."
+    },
+    {
+     "zh": "房租一个月多少钱？",
+     "pinyin": "Fángzū yí ge yuè duōshao qián?",
+     "uz": "Oylik ijara haqi qancha?"
+    },
+    {
+     "zh": "离地铁站近吗？",
+     "pinyin": "Lí dìtiězhàn jìn ma?",
+     "uz": "Metro bekatiga yaqinmi?"
+    },
+    {
+     "zh": "押金要交多少？",
+     "pinyin": "Yājīn yào jiāo duōshao?",
+     "uz": "Garov puli qancha to'lanadi?"
+    },
+    {
+     "zh": "可以先看看房子吗？",
+     "pinyin": "Kěyǐ xiān kànkan fángzi ma?",
+     "uz": "Avval uyni ko'rsam bo'ladimi?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "我想租一套一室一厅的房子。",
+     "pinyin": "Wǒ xiǎng zū yí tào yí shì yì tīng de fángzi.",
+     "uz": "Bir xonali kvartira ijaraga olmoqchiman."
+    },
+    {
+     "who": "Agent",
+     "zh": "这套不错，三千块一个月。",
+     "pinyin": "Zhè tào búcuò, sānqiān kuài yí ge yuè.",
+     "uz": "Bu yaxshi, oyiga uch ming yuan."
+    },
+    {
+     "who": "Siz",
+     "zh": "离地铁站近吗？押金要交多少？",
+     "pinyin": "Lí dìtiězhàn jìn ma? Yājīn yào jiāo duōshao?",
+     "uz": "Metroga yaqinmi? Garov qancha?"
+    },
+    {
+     "who": "Agent",
+     "zh": "走路五分钟。押一付三。",
+     "pinyin": "Zǒulù wǔ fēnzhōng. Yā yī fù sān.",
+     "uz": "Piyoda besh daqiqa. Bir oylik garov, uch oylik oldindan to'lov."
+    }
+   ],
+   "tip": "«押一付三»: bir oylik garov + uch oylik ijara oldindan to'lanadi.",
+   "quiz": {
+    "q": "«押金» nima?",
+    "options": [
+     "garov puli",
+     "oylik ijara",
+     "kommunal to'lov"
+    ],
+    "answer": 0,
+    "why": "押金 yājīn — garov puli; 房租 fángzū — ijara haqi."
+   },
+   "scene": "standing in front of a small apartment building holding a blank key tag, looking up at the windows",
+   "image": "assets/images/vaziyat/vaziyat-17.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-02-22T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-18",
+   "type": "vaziyat",
+   "emoji": "🤝",
+   "place_zh": "自我介绍",
+   "place_pinyin": "zìwǒ jièshào",
+   "title_uz": "O'zini tanishtirish",
+   "phrases": [
+    {
+     "zh": "认识你很高兴。",
+     "pinyin": "Rènshi nǐ hěn gāoxìng.",
+     "uz": "Tanishganimdan xursandman."
+    },
+    {
+     "zh": "我来自乌兹别克斯坦。",
+     "pinyin": "Wǒ láizì Wūzībiékèsītǎn.",
+     "uz": "Men O'zbekistondanman."
+    },
+    {
+     "zh": "我在这儿学习汉语。",
+     "pinyin": "Wǒ zài zhèr xuéxí Hànyǔ.",
+     "uz": "Bu yerda xitoy tilini o'qiyapman."
+    },
+    {
+     "zh": "你可以叫我阿里。",
+     "pinyin": "Nǐ kěyǐ jiào wǒ Ālǐ.",
+     "uz": "Meni Ali deb chaqiravering."
+    },
+    {
+     "zh": "我们加个微信吧。",
+     "pinyin": "Wǒmen jiā ge Wēixìn ba.",
+     "uz": "WeChat'da bir-birimizni qo'shaylik."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Yangi tanish",
+     "zh": "你好，我叫李明。",
+     "pinyin": "Nǐ hǎo, wǒ jiào Lǐ Míng.",
+     "uz": "Salom, ismim Li Min."
+    },
+    {
+     "who": "Siz",
+     "zh": "你好！我叫阿里，我来自乌兹别克斯坦。",
+     "pinyin": "Nǐ hǎo! Wǒ jiào Ālǐ, wǒ láizì Wūzībiékèsītǎn.",
+     "uz": "Salom! Ismim Ali, O'zbekistondanman."
+    },
+    {
+     "who": "Yangi tanish",
+     "zh": "认识你很高兴！你的汉语真好。",
+     "pinyin": "Rènshi nǐ hěn gāoxìng! Nǐ de Hànyǔ zhēn hǎo.",
+     "uz": "Tanishganimdan xursandman! Xitoy tilingiz juda yaxshi."
+    },
+    {
+     "who": "Siz",
+     "zh": "哪里哪里。我们加个微信吧。",
+     "pinyin": "Nǎli nǎli. Wǒmen jiā ge Wēixìn ba.",
+     "uz": "Qayoqda. WeChat'da qo'shaylik."
+    }
+   ],
+   "tip": "Maqtovga «哪里哪里» (qayoqda) deyish — an'anaviy kamtarlik.",
+   "quiz": {
+    "q": "«加微信» nima degani?",
+    "options": [
+     "WeChat'da do'st qo'shmoq",
+     "WeChat'ni o'chirmoq",
+     "xabar yubormoq"
+    ],
+    "answer": 0,
+    "why": "加 jiā — qo'shmoq: 加微信 — WeChat kontaktiga qo'shish."
+   },
+   "scene": "shaking paws with a friendly panda, both smiling, in a sunny park",
+   "image": "assets/images/vaziyat/vaziyat-18.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-02-24T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-19",
+   "type": "vaziyat",
+   "emoji": "🎂",
+   "place_zh": "去朋友家做客",
+   "place_pinyin": "qù péngyou jiā zuòkè",
+   "title_uz": "Mehmonga borish",
+   "phrases": [
+    {
+     "zh": "打扰了！",
+     "pinyin": "Dǎrǎo le!",
+     "uz": "Bezovta qildim (kirib keldim)!"
+    },
+    {
+     "zh": "这是一点儿小礼物。",
+     "pinyin": "Zhè shì yìdiǎnr xiǎo lǐwù.",
+     "uz": "Bu kichik sovg'a."
+    },
+    {
+     "zh": "别客气，随便坐。",
+     "pinyin": "Bié kèqi, suíbiàn zuò.",
+     "uz": "Tortinmang, xohlagan joyga o'tiring."
+    },
+    {
+     "zh": "菜做得真好吃！",
+     "pinyin": "Cài zuò de zhēn hǎochī!",
+     "uz": "Taom juda mazali bo'libdi!"
+    },
+    {
+     "zh": "时间不早了，我该走了。",
+     "pinyin": "Shíjiān bù zǎo le, wǒ gāi zǒu le.",
+     "uz": "Vaqt kech bo'ldi, men ketishim kerak."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "打扰了！这是一点儿小礼物。",
+     "pinyin": "Dǎrǎo le! Zhè shì yìdiǎnr xiǎo lǐwù.",
+     "uz": "Kirib keldim! Bu kichik sovg'a."
+    },
+    {
+     "who": "Mezbon",
+     "zh": "你太客气了！快请进，随便坐。",
+     "pinyin": "Nǐ tài kèqi le! Kuài qǐng jìn, suíbiàn zuò.",
+     "uz": "Ovora bo'libsiz! Kiring, o'tiring."
+    },
+    {
+     "who": "Siz",
+     "zh": "菜做得真好吃！",
+     "pinyin": "Cài zuò de zhēn hǎochī!",
+     "uz": "Taom juda mazali!"
+    },
+    {
+     "who": "Mezbon",
+     "zh": "喜欢就多吃点儿！",
+     "pinyin": "Xǐhuan jiù duō chī diǎnr!",
+     "uz": "Yoqsa, ko'proq yeng!"
+    }
+   ],
+   "tip": "Xitoyda mehmonga quruq qo'l bilan borilmaydi: meva, choy yoki shirinlik olib boriladi. Soat (钟) sovg'a qilinmaydi — 送钟 «o'limga kuzatish» ga ohangdosh.",
+   "quiz": {
+    "q": "Nega Xitoyda soat sovg'a qilinmaydi?",
+    "options": [
+     "送钟 (soat berish) 送终 (o'limga kuzatish) ga ohangdosh",
+     "Soat qimmat",
+     "Soat — faqat erkaklar sovg'asi"
+    ],
+    "answer": 0,
+    "why": "送钟 sòng zhōng va 送终 sòngzhōng bir xil eshitiladi."
+   },
+   "scene": "standing at an open front door holding a fruit basket, a smiling bear host welcoming it inside",
+   "image": "assets/images/vaziyat/vaziyat-19.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-03-01T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-20",
+   "type": "vaziyat",
+   "emoji": "🏫",
+   "place_zh": "在学校",
+   "place_pinyin": "zài xuéxiào",
+   "title_uz": "Darsda",
+   "phrases": [
+    {
+     "zh": "老师，我有一个问题。",
+     "pinyin": "Lǎoshī, wǒ yǒu yí ge wèntí.",
+     "uz": "Ustoz, bitta savolim bor."
+    },
+    {
+     "zh": "请再说一遍。",
+     "pinyin": "Qǐng zài shuō yí biàn.",
+     "uz": "Iltimos, yana bir marta ayting."
+    },
+    {
+     "zh": "这个字怎么读？",
+     "pinyin": "Zhège zì zěnme dú?",
+     "uz": "Bu ieroglif qanday o'qiladi?"
+    },
+    {
+     "zh": "我听不懂。",
+     "pinyin": "Wǒ tīng bu dǒng.",
+     "uz": "Tushunmayapman (eshitib)."
+    },
+    {
+     "zh": "作业什么时候交？",
+     "pinyin": "Zuòyè shénme shíhou jiāo?",
+     "uz": "Uy vazifasini qachon topshiramiz?"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "老师，「慢」这个字怎么读？",
+     "pinyin": "Lǎoshī, «màn» zhège zì zěnme dú?",
+     "uz": "Ustoz, «慢» ieroglifi qanday o'qiladi?"
+    },
+    {
+     "who": "O'qituvchi",
+     "zh": "读「màn」，意思是「不快」。",
+     "pinyin": "Dú «màn», yìsi shì «bú kuài».",
+     "uz": "«màn» deb o'qiladi, ma'nosi «tez emas»."
+    },
+    {
+     "who": "Siz",
+     "zh": "对不起，我听不懂。请再说一遍。",
+     "pinyin": "Duìbuqǐ, wǒ tīng bu dǒng. Qǐng zài shuō yí biàn.",
+     "uz": "Kechirasiz, tushunmadim. Yana bir marta ayting."
+    },
+    {
+     "who": "O'qituvchi",
+     "zh": "没关系。慢——màn，就是「sekin」。",
+     "pinyin": "Méi guānxi. Màn — màn, jiù shì «sekin».",
+     "uz": "Hechqisi yo'q. Màn — ya'ni «sekin»."
+    }
+   ],
+   "tip": "«听不懂» — eshitib tushunmadim; «看不懂» — o'qib tushunmadim.",
+   "quiz": {
+    "q": "«请再说一遍» nima degani?",
+    "options": [
+     "Yana bir marta ayting",
+     "Sekinroq yozing",
+     "Savol bering"
+    ],
+    "answer": 0,
+    "why": "再 — yana, 一遍 — bir marta (boshidan oxirigacha)."
+   },
+   "scene": "sitting at a school desk raising a paw, a chalkboard with simple drawings behind it",
+   "image": "assets/images/vaziyat/vaziyat-20.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-03-03T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-21",
+   "type": "vaziyat",
+   "emoji": "💪",
+   "place_zh": "在健身房",
+   "place_pinyin": "zài jiànshēnfáng",
+   "title_uz": "Sport zalida",
+   "phrases": [
+    {
+     "zh": "我想办一张健身卡。",
+     "pinyin": "Wǒ xiǎng bàn yì zhāng jiànshēnkǎ.",
+     "uz": "Sport zaliga abonement olmoqchiman."
+    },
+    {
+     "zh": "一个月多少钱？",
+     "pinyin": "Yí ge yuè duōshao qián?",
+     "uz": "Bir oyga qancha?"
+    },
+    {
+     "zh": "这个机器怎么用？",
+     "pinyin": "Zhège jīqì zěnme yòng?",
+     "uz": "Bu trenajyordan qanday foydalaniladi?"
+    },
+    {
+     "zh": "你每天锻炼吗？",
+     "pinyin": "Nǐ měitiān duànliàn ma?",
+     "uz": "Har kuni shug'ullanasizmi?"
+    },
+    {
+     "zh": "我累死了！",
+     "pinyin": "Wǒ lèi sǐ le!",
+     "uz": "Juda charchadim!"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "你好，我想办一张健身卡。",
+     "pinyin": "Nǐ hǎo, wǒ xiǎng bàn yì zhāng jiànshēnkǎ.",
+     "uz": "Salom, abonement olmoqchiman."
+    },
+    {
+     "who": "Xodim",
+     "zh": "月卡三百，年卡两千。",
+     "pinyin": "Yuèkǎ sānbǎi, niánkǎ liǎngqiān.",
+     "uz": "Oylik uch yuz, yillik ikki ming."
+    },
+    {
+     "who": "Siz",
+     "zh": "我先办月卡吧。这个机器怎么用？",
+     "pinyin": "Wǒ xiān bàn yuèkǎ ba. Zhège jīqì zěnme yòng?",
+     "uz": "Avval oylik olay. Bu trenajyor qanday ishlaydi?"
+    },
+    {
+     "who": "Xodim",
+     "zh": "我教你，很简单。",
+     "pinyin": "Wǒ jiāo nǐ, hěn jiǎndān.",
+     "uz": "O'rgataman, juda oson."
+    }
+   ],
+   "tip": "«…死了» kuchaytiruvchi ibora: 累死了 — o'ldim charchab, 热死了 — o'ldim issiqdan. Faqat so'zlashuvda ishlatiladi.",
+   "quiz": {
+    "q": "«累死了» nima degani?",
+    "options": [
+     "juda charchadim",
+     "kasal bo'ldim",
+     "uxlab qoldim"
+    ],
+    "answer": 0,
+    "why": "…死了 — «juda ham» degan kuchaytirish, so'zma-so'z ma'nosida emas."
+   },
+   "scene": "lifting tiny dumbbells in a gym, sweating and smiling, a treadmill in the background",
+   "image": "assets/images/vaziyat/vaziyat-21.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-03-08T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-22",
+   "type": "vaziyat",
+   "emoji": "🛒",
+   "place_zh": "网上购物",
+   "place_pinyin": "wǎngshàng gòuwù",
+   "title_uz": "Onlayn xarid",
+   "phrases": [
+    {
+     "zh": "这个能包邮吗？",
+     "pinyin": "Zhège néng bāoyóu ma?",
+     "uz": "Yetkazib berish bepulmi?"
+    },
+    {
+     "zh": "什么时候发货？",
+     "pinyin": "Shénme shíhou fāhuò?",
+     "uz": "Qachon jo'natasiz?"
+    },
+    {
+     "zh": "快递到了吗？",
+     "pinyin": "Kuàidì dào le ma?",
+     "uz": "Posilka keldimi?"
+    },
+    {
+     "zh": "我想退货。",
+     "pinyin": "Wǒ xiǎng tuìhuò.",
+     "uz": "Tovarni qaytarmoqchiman."
+    },
+    {
+     "zh": "给个好评吧！",
+     "pinyin": "Gěi ge hǎopíng ba!",
+     "uz": "Yaxshi baho qoldiring!"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "你好，这件衣服能包邮吗？",
+     "pinyin": "Nǐ hǎo, zhè jiàn yīfu néng bāoyóu ma?",
+     "uz": "Salom, bu kiyimni bepul yetkazasizmi?"
+    },
+    {
+     "who": "Sotuvchi",
+     "zh": "亲，包邮的！",
+     "pinyin": "Qīn, bāoyóu de!",
+     "uz": "Azizim, yetkazish bepul!"
+    },
+    {
+     "who": "Siz",
+     "zh": "什么时候发货？",
+     "pinyin": "Shénme shíhou fāhuò?",
+     "uz": "Qachon jo'natasiz?"
+    },
+    {
+     "who": "Sotuvchi",
+     "zh": "今天就发，三天能到。",
+     "pinyin": "Jīntiān jiù fā, sān tiān néng dào.",
+     "uz": "Bugunoq jo'natamiz, uch kunda yetadi."
+    }
+   ],
+   "tip": "Taobao sotuvchilari xaridorga «亲» (qīn, azizim) deb murojaat qiladi — bu onlayn savdoning o'ziga xos uslubi.",
+   "quiz": {
+    "q": "«包邮» nima degani?",
+    "options": [
+     "yetkazish bepul",
+     "tovar qaytarish",
+     "chegirma"
+    ],
+    "answer": 0,
+    "why": "包邮 bāoyóu — pochta (yetkazish) narxga kiritilgan."
+   },
+   "scene": "sitting on a sofa happily opening a cardboard delivery box, a phone with a blank screen beside it",
+   "image": "assets/images/vaziyat/vaziyat-22.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-03-10T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-23",
+   "type": "vaziyat",
+   "emoji": "🌦",
+   "place_zh": "聊天气",
+   "place_pinyin": "liáo tiānqì",
+   "title_uz": "Ob-havo haqida suhbat",
+   "phrases": [
+    {
+     "zh": "今天天气怎么样？",
+     "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+     "uz": "Bugun ob-havo qanday?"
+    },
+    {
+     "zh": "外边下雨了。",
+     "pinyin": "Wàibian xià yǔ le.",
+     "uz": "Tashqarida yomg'ir yog'yapti."
+    },
+    {
+     "zh": "明天会冷吗？",
+     "pinyin": "Míngtiān huì lěng ma?",
+     "uz": "Ertaga sovuq bo'ladimi?"
+    },
+    {
+     "zh": "别忘了带伞。",
+     "pinyin": "Bié wàng le dài sǎn.",
+     "uz": "Soyabon olishni unutmang."
+    },
+    {
+     "zh": "今天零下五度。",
+     "pinyin": "Jīntiān língxià wǔ dù.",
+     "uz": "Bugun minus besh daraja."
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "今天天气怎么样？",
+     "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+     "uz": "Bugun ob-havo qanday?"
+    },
+    {
+     "who": "Do'st",
+     "zh": "很冷，零下五度，还下雪了。",
+     "pinyin": "Hěn lěng, língxià wǔ dù, hái xià xuě le.",
+     "uz": "Juda sovuq, minus besh, qor ham yog'di."
+    },
+    {
+     "who": "Siz",
+     "zh": "明天呢？",
+     "pinyin": "Míngtiān ne?",
+     "uz": "Ertagachi?"
+    },
+    {
+     "who": "Do'st",
+     "zh": "明天是晴天，不过还是很冷。",
+     "pinyin": "Míngtiān shì qíngtiān, búguò háishi hěn lěng.",
+     "uz": "Ertaga ochiq, lekin baribir sovuq."
+    }
+   ],
+   "tip": "Daraja — 度 (dù), noldan past — 零下 (língxià). 零下五度 = −5°C.",
+   "quiz": {
+    "q": "«零下五度» nima?",
+    "options": [
+     "minus besh daraja",
+     "besh daraja issiq",
+     "besh kun"
+    ],
+    "answer": 0,
+    "why": "零下 — noldan past; 度 — daraja."
+   },
+   "scene": "standing in falling snow wearing a red scarf and holding a small umbrella",
+   "image": "assets/images/vaziyat/vaziyat-23.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-03-15T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "vaziyat-24",
+   "type": "vaziyat",
+   "emoji": "🆘",
+   "place_zh": "遇到麻烦",
+   "place_pinyin": "yùdào máfan",
+   "title_uz": "Muammo bo'lganda",
+   "phrases": [
+    {
+     "zh": "救命！",
+     "pinyin": "Jiùmìng!",
+     "uz": "Yordam bering! (xavf paytida)"
+    },
+    {
+     "zh": "我的钱包丢了。",
+     "pinyin": "Wǒ de qiánbāo diū le.",
+     "uz": "Hamyonimni yo'qotdim."
+    },
+    {
+     "zh": "我迷路了。",
+     "pinyin": "Wǒ mílù le.",
+     "uz": "Adashib qoldim."
+    },
+    {
+     "zh": "能帮我一下吗？",
+     "pinyin": "Néng bāng wǒ yíxià ma?",
+     "uz": "Bir yordam berib yuborasizmi?"
+    },
+    {
+     "zh": "请帮我叫救护车！",
+     "pinyin": "Qǐng bāng wǒ jiào jiùhùchē!",
+     "uz": "Tez yordam chaqirib yuboring!"
+    }
+   ],
+   "dialog": [
+    {
+     "who": "Siz",
+     "zh": "不好意思，能帮我一下吗？我迷路了。",
+     "pinyin": "Bù hǎoyìsi, néng bāng wǒ yíxià ma? Wǒ mílù le.",
+     "uz": "Kechirasiz, yordam berasizmi? Adashib qoldim."
+    },
+    {
+     "who": "O'tkinchi",
+     "zh": "你要去哪儿？",
+     "pinyin": "Nǐ yào qù nǎr?",
+     "uz": "Qayerga borasiz?"
+    },
+    {
+     "who": "Siz",
+     "zh": "我要去人民广场。",
+     "pinyin": "Wǒ yào qù Rénmín Guǎngchǎng.",
+     "uz": "Xalq maydoniga."
+    },
+    {
+     "who": "O'tkinchi",
+     "zh": "我带你去吧，不远。",
+     "pinyin": "Wǒ dài nǐ qù ba, bù yuǎn.",
+     "uz": "Olib boraman, uzoq emas."
+    }
+   ],
+   "tip": "Xitoyda favqulodda raqamlar: 110 — politsiya, 120 — tez yordam, 119 — o't o'chiruvchilar. Eslab qoling!",
+   "quiz": {
+    "q": "Xitoyda tez yordam raqami qaysi?",
+    "options": [
+     "120",
+     "110",
+     "119"
+    ],
+    "answer": 0,
+    "why": "120 — 救护车 (tez yordam); 110 — politsiya; 119 — yong'in."
+   },
+   "scene": "looking around confused at a busy crossroads, a kind dog with a backpack walking over to help",
+   "image": "assets/images/vaziyat/vaziyat-24.jpg",
+   "tags": [
+    "VaziyatliIboralar",
+    "情景汉语"
+   ],
+   "scheduled_at": "2027-03-17T20:00:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

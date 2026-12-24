@@ -9,7 +9,7 @@ import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, 
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import { renderSchedule } from './schedule.js';
-import { renderSeriesEditor, newKomiks, imageToB64 } from './series-edit.js';
+import { renderSeriesEditor, newKomiks, imageToB64, newSeriesPost, bulkSeries } from './series-edit.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
 import { typeByName, promptDialog, importDialog } from './series-tool.js';
@@ -1127,7 +1127,7 @@ function renderSeries(el, arg) {
   el.innerHTML = `
   <div class="page-head"><div><h1>Seriyalar <span class="zh">系列</span></h1>
     <p class="sub">Avtomatik chiqadigan seriyalar · fayllar: <code>data/series/</code> · postni bosib tahrirlang</p></div>
-    <div class="row">${hasGh() ? '<button class="btn primary" id="newKomiks">＋ Yangi komiks</button>' : ''}</div></div>
+    <div class="row">${hasGh() ? `<button class="btn primary" id="newSPost">＋ Yangi post: ${U.esc((SERIES_TYPES[f.kind] || {}).uz || '')}</button>` : '<span class="muted small">Tahrirlash uchun Sozlamalarda GitHub token kiriting</span>'}</div></div>
   <div class="grid-stats">${kinds.map(([k, t]) => `
     <div class="card stat"><div class="muted small">${t.emoji} ${t.uz}</div>
       <b class="big">${count(k, 'Published')} / ${count(k)}</b>
@@ -1138,8 +1138,20 @@ function renderSeries(el, arg) {
       <div class="seg" id="sshow">${[['upcoming', 'Navbatdagilar'], ['done', 'Chiqqanlar'], ['all', 'Hammasi']].map(([k, t]) => `<button type="button" data-s="${k}" class="${f.show === k ? 'on' : ''}">${t}</button>`).join('')}</div>
       <input type="search" id="sq" placeholder="Qidirish: hanzi, mavzu, tarjima..." value="${U.esc(f.q)}">
     </div>
+    ${hasGh() ? `<div class="row wrap bulk-bar" id="sbulk">
+      <label class="check"><input type="checkbox" id="sall"> Hammasini belgilash</label>
+      <span class="muted small" id="scnt">0 ta tanlandi</span>
+      <button class="btn small" data-sb="skip">⏸ Chiqmasin</button>
+      <button class="btn small" data-sb="resume">▶ Rejaga qaytarish</button>
+      <button class="btn small danger" data-sb="delete">🗑 O'chirish</button>
+      <span class="spacer"></span>
+      <button class="btn small ghost" id="spause">⏸ Seriyani to'xtatish</button>
+      <button class="btn small ghost" id="sresume">▶ Seriyani davom ettirish</button>
+    </div>` : ''}
     <ul class="list" id="slist"></ul>
   </div>`;
+  const sel = new Set();
+  const cnt = () => { const c = $('#scnt'); if (c) c.textContent = `${sel.size} ta tanlandi`; };
   const draw = () => {
     const q = f.q.trim().toLowerCase();
     let rows = all.filter((p) => p.type === f.kind);
@@ -1148,17 +1160,32 @@ function renderSeries(el, arg) {
     if (q) rows = rows.filter((p) => JSON.stringify(p).toLowerCase().includes(q));
     $('#slist').innerHTML = rows.length ? rows.slice(0, 200).map((p) => `
       <li class="li" data-sid="${U.esc(p.id)}">
+        ${hasGh() && p.status !== 'Published' ? `<input type="checkbox" class="scb" data-cb="${U.esc(p.id)}" ${sel.has(p.id) ? 'checked' : ''}>` : hasGh() ? '<span class="scb"></span>' : ''}
         <span class="li-time">${U.fmtDT(p.scheduled_at)}</span>
         <span class="li-hanzi">${U.esc(p.type === 'dialog' ? `《${p.lesson_title}》` : seriesLabel(p))}${p.type === 'dialog' ? ` <span class="lvl lvl${p.hsk_level}">HSK ${p.hsk_level}</span>` : ''}</span>
         <span class="li-meta">${U.esc(p.type === 'dialog' ? `${p.lesson}-dars · ${p.text_number}/${p.text_count}-matn · ${(p.lines || []).length} gap` : (p.intro || ''))}</span>
         ${statusBadge(p.status)}</li>`).join('') : '<div class="empty">Bu yerda post yo\'q.</div>';
-    $$('[data-sid]', el).forEach((li) => li.addEventListener('click', () => go(`#series/${encodeURIComponent(li.dataset.sid)}`)));
+    $$('[data-sid]', el).forEach((li) => li.addEventListener('click', (e) => { if (e.target.closest('[data-cb]')) return; go(`#series/${encodeURIComponent(li.dataset.sid)}`); }));
+    $$('[data-cb]', el).forEach((cb) => cb.addEventListener('change', () => { cb.checked ? sel.add(cb.dataset.cb) : sel.delete(cb.dataset.cb); cnt(); }));
+    draw.rows = rows;
   };
+  const runBulk = async (action, ids, label) => {
+    if (!ids.length) return toast('Avval postlarni belgilang', 'warn');
+    if (!(await confirmBox(`${ids.length} ta post: ${label}? (Chiqqanlarga tegilmaydi)`, label, action === 'delete'))) return;
+    try { const n = await bulkSeries(ids, action); toast(`✅ ${n} ta post o'zgardi`); renderSeries(el); }
+    catch (e) { toast(e.message, 'bad'); }
+  };
+  $$('[data-sb]', el).forEach((b) => b.addEventListener('click', () => runBulk(b.dataset.sb, [...sel], b.textContent.trim())));
+  const sall = $('#sall');
+  if (sall) sall.addEventListener('change', () => { sel.clear(); if (sall.checked) (draw.rows || []).filter((p) => p.status !== 'Published').slice(0, 200).forEach((p) => sel.add(p.id)); draw(); cnt(); });
+  const kindIds = (st) => all.filter((p) => p.type === f.kind && p.status === st && Date.parse(p.scheduled_at) > Date.now()).map((p) => p.id);
+  const sp = $('#spause'); if (sp) sp.addEventListener('click', () => runBulk('skip', kindIds('Scheduled'), "⏸ Seriya to'xtatilsin"));
+  const sr = $('#sresume'); if (sr) sr.addEventListener('click', () => runBulk('resume', kindIds('Skipped'), '▶ Seriya davom ettirilsin'));
   $$('[data-k]', el).forEach((b) => b.addEventListener('click', () => { f.kind = b.dataset.k; renderSeries(el); }));
   $$('[data-s]', el).forEach((b) => b.addEventListener('click', () => { f.show = b.dataset.s; renderSeries(el); }));
   $('#sq').addEventListener('input', (e) => { f.q = e.target.value; draw(); });
-  const nk = $('#newKomiks');
-  if (nk) nk.addEventListener('click', async () => { nk.disabled = true; try { await newKomiks({ toast, go }); } catch (e) { toast(e.message, 'bad'); nk.disabled = false; } });
+  const nk = $('#newSPost');
+  if (nk) nk.addEventListener('click', async () => { nk.disabled = true; try { await newSeriesPost(f.kind, { toast, go }); } catch (e) { toast(e.message, 'bad'); nk.disabled = false; } });
   draw();
 }
 

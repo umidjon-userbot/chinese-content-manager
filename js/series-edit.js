@@ -2,7 +2,7 @@
 // Komiks uchun alohida forma: sarlavha, kadrlar (rasm sahnasi + xitoycha/pinyin/o'zbekcha), lug'at,
 // Gemini sahifasini yuklash (assets/komiks_pages/<id>.jpg), kadrni qayta chizish, Gemini prompti.
 // Rasmni qayta yig'ish GitHub Actions'da (komiks.yml — komiks.json o'zgarganda o'zi ishga tushadi).
-import { state } from './storage.js';
+import { state, seriesPosts } from './storage.js';
 import { updateJSON, writeBinary } from './github.js';
 import * as U from './utils.js';
 
@@ -233,4 +233,69 @@ export async function newKomiks(h) {
   (state.server.series ||= []).push({ ...post, _series: 'komiks' });
   h.toast(`➕ ${id} yaratildi — matn va sahifani kiriting, keyin holatni "Rejalashtirilgan" qiling`);
   h.go(`#series/${encodeURIComponent(id)}`);
+}
+
+/* ---------- Qo'lda boshqarish: istalgan seriyaga yangi post, ommaviy amallar, seriyani to'xtatish ---------- */
+const IMG_DIRS = { komiks: 'komiks', tarix: 'tarix', kino: 'kino', vaziyat: 'vaziyat' };   // rasmi avtomatik chiziladiganlar
+const busySet = () => new Set([...(state.server.series || []), ...state.posts].filter((x) => x.scheduled_at).map((x) => `${U.postKey(x)}|${U.postTime(x)}`));
+
+/** ➕ Istalgan seriyaga yangi post: oxirgi postni namuna qilib nusxalaydi (holati «Chiqmasin»), keyin JSON/forma bilan tahrirlanadi */
+export async function newSeriesPost(kind, h) {
+  if (kind === 'komiks') return newKomiks(h);
+  const list = (state.server.series || []).filter((x) => x.type === kind).sort((a, b) => String(a.scheduled_at).localeCompare(String(b.scheduled_at)));
+  const last = list[list.length - 1];
+  if (!last) throw new Error("Bu seriyada namuna post yo'q");
+  const file = last._series;
+  const pre = String(last.id).replace(/-?\d+$/, '') || kind;
+  const max = Math.max(0, ...list.map((x) => Number(String(x.id).match(/(\d+)$/)?.[1]) || 0));
+  const id = `${pre}-${String(max + 1).padStart(2, '0')}`;
+  // vaqt: seriyaning odatiy hafta kunlari va soati bo'yicha keyingi bo'sh joy
+  const recent = list.slice(-6);
+  const dows = new Set(recent.map((x) => U.dowOf(U.postKey(x))));
+  const time = U.postTime(last) || '20:00';
+  const busy = busySet();
+  let d = U.postKey(last) < U.todayKey() ? U.todayKey() : U.postKey(last);
+  for (let i = 0; i < 400; i++) { d = U.addDays(d, 1); if (dows.has(U.dowOf(d)) && !busy.has(`${d}|${time}`)) break; }
+  const post = JSON.parse(JSON.stringify(last));
+  for (const k of ['_series', 'published_at', 'hanzi', 'message_id', 'link']) delete post[k];
+  if (kind === 'kino' && last.link) post.link = { url: '', text: last.link.text || '' };
+  Object.assign(post, { id, scheduled_at: U.toISO(d, time), status: 'Skipped' });
+  if (IMG_DIRS[kind]) post.image = `assets/images/${IMG_DIRS[kind]}/${id}.jpg`; else delete post.image;
+  await updateJSON(`data/series/${file}.json`, (doc) => { doc.posts = doc.posts || []; if (doc.posts.some((x) => x.id === id)) return false; doc.posts.push(post); return true; },
+    `Seriya: yangi ${id} (dashboard)`, { posts: [] }, 1, false);
+  (state.server.series ||= []).push({ ...post, _series: file });
+  h.toast(`➕ ${id} yaratildi (oxirgi post nusxasi). Matnni o'zgartiring va holatni «Rejalashtirilgan» qiling`);
+  h.go(`#series/${encodeURIComponent(id)}`);
+}
+
+/** Ommaviy amal: 'skip' | 'resume' | 'delete'. Faqat chiqmagan postlarga. Fayllar bo'yicha guruhlab saqlaydi. */
+export async function bulkSeries(ids, action) {
+  const pub = new Set(seriesPosts().filter((x) => x.status === 'Published').map((x) => x.id));   // published.json bo'yicha
+  const want = new Set(ids.filter((id) => !pub.has(id)));
+  const files = [...new Set((state.server.series || []).filter((x) => want.has(x.id)).map((x) => x._series))];
+  let n = 0;
+  const now = Date.now();
+  for (const file of files) {
+    await updateJSON(`data/series/${file}.json`, (doc) => {
+      const before = n;
+      doc.posts = (doc.posts || []).filter((x) => {
+        if (!want.has(x.id) || x.status === 'Published' || x.published_at) return true;
+        if (action === 'delete') { n++; return false; }
+        if (action === 'skip' && x.status !== 'Skipped') { x.status = 'Skipped'; n++; }
+        if (action === 'resume' && x.status === 'Skipped' && Date.parse(x.scheduled_at) > now) { x.status = 'Scheduled'; n++; }
+        return true;
+      });
+      return n > before;
+    }, `Seriya: ${ids.length} ta post — ${action} (dashboard)`, { posts: [] }, 1, false);
+  }
+  // xotirani yangilash
+  const list = state.server.series || [];
+  for (let i = list.length - 1; i >= 0; i--) {
+    const x = list[i];
+    if (!want.has(x.id) || x.status === 'Published') continue;
+    if (action === 'delete') list.splice(i, 1);
+    else if (action === 'skip') x.status = 'Skipped';
+    else if (action === 'resume' && Date.parse(x.scheduled_at) > now) x.status = 'Scheduled';
+  }
+  return n;
 }

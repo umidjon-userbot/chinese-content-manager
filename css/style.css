@@ -511,3 +511,8 @@ body.locked .app, body.locked .toasts { display: none; }
 [data-theme="dark"] .tg-btn { background: rgba(255,255,255,.08); color: #7fb6ff; }
 #qlater { margin: 4px 0 8px; }
 @media (max-width: 640px) { .q-btn { grid-template-columns: 1fr; } }
+
+/* Seriyalar: ommaviy amallar */
+.bulk-bar { gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+.bulk-bar .spacer { flex: 1; }
+.li .scb { width: 18px; flex: 0 0 18px; }

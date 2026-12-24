@@ -200,10 +200,11 @@ async function tryCode(env, chat, raw, from = {}) {
     await logEv(env, { chat_id: chat, username: from.username || null, kind: 'bad_code', info: `${code.slice(0, 2)}… (${code.length} belgi)` });
     return { ok: false, msg };
   };
-  const c = await (await fetch(`${FB_DB}/codes/${await sha('code:' + code)}.json`)).json().catch(() => null);
+  const fbRead = (path) => env.FB_SA ? fb(env, path).catch(() => null) : fetch(`${FB_DB}/${path}.json`).then((r) => r.json()).catch(() => null);
+  const c = await fbRead(`codes/${await sha('code:' + code)}`);
   const gid = c && typeof c.g === 'string' ? c.g : '';
   if (!gid || !/^[A-Za-z0-9_-]{3,40}$/.test(gid)) return fail("❌ Kod noto'g'ri. Laoshi Zhuli'dagi shaxsiy kodingizni tekshirib, qayta yuboring.");
-  const ro = await (await fetch(`${FB_DB}/roster/${gid}/${await sha(gid + ':' + code)}.json`)).json().catch(() => null);
+  const ro = await fbRead(`roster/${gid}/${await sha(gid + ':' + code)}`);
   if (!ro || typeof ro.s !== 'string') return fail("❌ Kod noto'g'ri. Laoshi Zhuli'dagi shaxsiy kodingizni tekshirib, qayta yuboring.");
   // O'quvchi HSK Xotira bazasida bo'lishi shart
   let list = await sbq(env, `students?zhuli_sid=eq.${encodeURIComponent(ro.s)}&select=id,name,group_code,frozen_at`) || [];
@@ -755,6 +756,36 @@ async function secWatch(env) {
   const text = `🚨 <b>Shubhali o'zgarish (so'nggi 10 daqiqa)</b>\n\n` + lines.map((l) => l.n != null ? `• ${l.n} ${l.txt}${l.gids.length ? `\n   ↳ ${l.gids.slice(0, 5).map(gname).join(', ')}` : ''}` : `• ${l.txt}`).join('\n')
     + `\n\nKim qilgani: Hisobotlar → Admin → «📜 Amallar tarixi». Siz qilmagan bo'lsangiz — Kabinet → Xodimlar → «Barcha qurilmalardan chiqarish» va zaxiradan tiklang.`;
   for (const c of await adminChats(env)) await tg(env, 'sendMessage', { chat_id: c, text, parse_mode: 'HTML' });
+}
+
+// ---------- 🔐 O'quvchi kodini server tekshiradi: bir IP dan 15 daqiqada 10 xato → 15 daqiqa blok ----------
+// Hisob Supabase'da (code_tries, _code_gate/_code_fail) — HSK Xotira (student-auth) bilan umumiy. Blok paytida to'g'ri kod ham
+// tekshirilmaydi (aks holda taxmin qilish davom etardi). Javob: {ok, g, s, n, h} yoki {ok:false, left} / 429 {blocked, wait}.
+async function codeCheck(env, req) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
+  if (req.method !== 'POST') return secJson(req, { ok: false }, 405);
+  const body = await req.json().catch(() => ({}));
+  const code = String(body.code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const gid0 = body.gid ? String(body.gid) : '';
+  if (gid0 && !/^[A-Za-z0-9_-]{3,40}$/.test(gid0)) return secJson(req, { ok: false }, 400);
+  const ip = String(req.headers.get('cf-connecting-ip') || '').slice(0, 45);
+  const rpc = (fn, args) => sbq(env, `rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+  let gate;
+  try { gate = await rpc('_code_gate', { p_ip: ip }); } catch (e) { console.log(`code gate: ${e.message}`); gate = { blocked: false, left: 10 }; }
+  if (gate && gate.blocked) return secJson(req, { ok: false, blocked: true, wait: gate.wait }, 429);
+  const bad = async () => {
+    let r = { left: null };
+    try { r = await rpc('_code_fail', { p_ip: ip, p_src: 'zhuli' }); } catch (e) { console.log(`code fail: ${e.message}`); }
+    return r && r.blocked ? secJson(req, { ok: false, blocked: true, wait: r.wait }, 429) : secJson(req, { ok: false, left: r ? r.left : null });
+  };
+  if (code.length < 4 || code.length > 12) return bad();
+  let g = gid0;
+  if (!g) { const c = await fb(env, `codes/${await sha('code:' + code)}`).catch(() => null); g = c && typeof c.g === 'string' ? c.g : ''; }
+  if (!g || !/^[A-Za-z0-9_-]{3,40}$/.test(g)) return bad();
+  const h = await sha(g + ':' + code);
+  const r = await fb(env, `roster/${g}/${h}`).catch(() => null);
+  if (!r || typeof r.s !== 'string') return bad();
+  return secJson(req, { ok: true, g, s: r.s, n: r.n || '', h });
 }
 async function secTick(env) {
   if (!env.FB_SA) return;
@@ -2843,6 +2874,7 @@ export default {
     if (url.pathname === '/internal/ref-send' && request.method === 'POST') return refInternal(env, request);
     if (url.pathname === '/auth/device') return secDevice(env, request, url);
     if (url.pathname === '/auth/ips') return secIps(env, request);
+    if (url.pathname === '/code/check') return codeCheck(env, request);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();

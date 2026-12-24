@@ -1,49 +1,7 @@
 {
-  "generated_at": "2026-12-24T01:50:35+05:00",
+  "generated_at": "2026-12-24T15:05:40+05:00",
   "days": {
     "2026-12-24": [
-      {
-        "id": "hsk1-132",
-        "time": "09:00",
-        "at": "2026-12-24T09:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 哪个",
-        "image": "assets/images/hsk1-132.jpg"
-      },
-      {
-        "id": "hsk2-425",
-        "time": "10:00",
-        "at": "2026-12-24T10:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 上来",
-        "image": "assets/images/hsk2-425.jpg"
-      },
-      {
-        "id": "hsk3-563",
-        "time": "11:00",
-        "at": "2026-12-24T11:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 出生",
-        "image": "assets/images/hsk3-563.jpg"
-      },
-      {
-        "id": "hsk4-1015",
-        "time": "12:00",
-        "at": "2026-12-24T12:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 保证",
-        "image": "assets/images/hsk4-1015.jpg"
-      },
-      {
-        "id": "hsk1-133",
-        "time": "13:00",
-        "at": "2026-12-24T13:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 哪里",
-        "image": "assets/images/hsk1-133.jpg"
-      },
-      {
-        "id": "hsk2-426",
-        "time": "14:00",
-        "at": "2026-12-24T14:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 上面",
-        "image": "assets/images/hsk2-426.jpg"
-      },
       {
         "id": "hsk3-564",
         "time": "15:00",
@@ -350,7 +308,7 @@
   ],
   "summary": {
     "date": "2026-12-24",
-    "sent": 0,
+    "sent": 6,
     "failed": [],
     "expired": [
       "2026-11-21-pm-grammar"

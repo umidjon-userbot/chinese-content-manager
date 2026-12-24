@@ -492,6 +492,205 @@ async function refInternal(env, req) {
   return new Response(JSON.stringify({ ok: !!j.ok }), { headers: { 'Content-Type': 'application/json' } });
 }
 
+
+// ---------- 🔐 Laoshi Zhuli: yangi qurilmadan kirishni tasdiqlash ----------
+// Sayt (shared/app.js) kirgandan keyin POST /auth/device qiladi. Qurilma tanish bo'lsa — darhol ruxsat.
+// Notanish bo'lsa — egasiga (Telegram ulanmagan bo'lsa — adminlarga) «Siz kiryapsizmi? ✅/❌», sayt kutib turadi.
+// ❌ yoki 15 daqiqa javob bo'lmasa — hamma sessiyalar yopiladi (staffCutoff) va admin ogohlantiriladi.
+// Kuzatuvchi (har daqiqa): Firebase Auth'dagi kirish vaqtini tekshiradi — saytdan o'tmagan (to'g'ridan-to'g'ri API) kirish ham ushlanadi.
+// Rejim: Firebase secCfg/deviceCheck = 'enforce' (standart) | 'notify' (faqat xabar) | 'off'.
+const SEC_ORIGINS = ['https://darsliklar.github.io', 'https://umidjon-userbot.github.io'];
+const secCors = (req) => { const o = req.headers.get('Origin') || ''; return { 'Access-Control-Allow-Origin': SEC_ORIGINS.includes(o) ? o : SEC_ORIGINS[0], 'Access-Control-Allow-Headers': 'authorization, content-type', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Vary': 'Origin' }; };
+const secJson = (req, o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { 'Content-Type': 'application/json', ...secCors(req) } });
+let SEC_JWK = null;
+async function fbVerify(idToken) {
+  const [h, b, sg] = String(idToken || '').split('.');
+  if (!h || !b || !sg) throw new Error('token');
+  const dec = (x) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((x.length + 3) % 4)), (c) => c.charCodeAt(0))));
+  const head = dec(h), pl = dec(b);
+  if (!SEC_JWK || SEC_JWK.exp < Date.now()) {
+    const r = await fetch('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');
+    SEC_JWK = { keys: (await r.json()).keys || [], exp: Date.now() + 3600e3 };
+  }
+  const jwk = SEC_JWK.keys.find((k) => k.kid === head.kid);
+  if (!jwk || head.alg !== 'RS256') throw new Error('kid');
+  const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+  const sig = Uint8Array.from(atob(sg.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((sg.length + 3) % 4)), (c) => c.charCodeAt(0));
+  if (!(await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, sig, new TextEncoder().encode(`${h}.${b}`)))) throw new Error('sig');
+  const now = Date.now() / 1000;
+  if (pl.aud !== 'laoshi-zhuli' || pl.iss !== 'https://securetoken.google.com/laoshi-zhuli' || !(pl.exp > now) || !pl.sub) throw new Error('claims');
+  return { uid: pl.sub, authTime: Number(pl.auth_time) || 0 };
+}
+const secMode = async (env) => { try { const v = await fb(env, 'secCfg/deviceCheck'); return ['off', 'notify', 'enforce'].includes(v) ? v : 'enforce'; } catch { return 'enforce'; } };
+async function secPeople(env, uid) {   // kimga so'raladi: o'zi (Telegram ulangan bo'lsa), aks holda adminlar
+  const t = (await sbq(env, `teachers?fb_uid=eq.${encodeURIComponent(uid)}&select=id&limit=1`) || [])[0];
+  const l = t ? ((await sbq(env, `tg_links?teacher_id=eq.${t.id}&chat_id=not.is.null&select=chat_id&limit=1`) || [])[0]) : null;
+  return { own: l ? Number(l.chat_id) : null, tid: t ? t.id : null };
+}
+async function secKill(env, uid, why, label) {
+  await fb(env, '', 'PATCH', { [`staffCutoff/${uid}`]: { '.sv': 'timestamp' }, [`staffOnline/${uid}`]: null });
+  try { const p = await secPeople(env, uid); if (p.tid) await sbq(env, `teacher_sessions?teacher_id=eq.${p.tid}`, { method: 'DELETE' }); } catch (e) { console.log(`sec sessions: ${e.message}`); }
+  const prof = await fb(env, `teachers/${uid}`).catch(() => null) || {};
+  try { await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'staff.signout', byUid: uid, note: `🔐 ${why}` }); } catch { /* */ }
+  const msg = `🚨 <b>Xavfsizlik:</b> ${esc(prof.name || uid)} hisobidagi barcha sessiyalar yopildi.\nSabab: ${esc(why)}${label ? `\nQurilma: ${esc(label)}` : ''}\n\nAgar bu siz bo'lmasangiz — parolni darhol almashtiring.`;
+  const p = await secPeople(env, uid).catch(() => ({}));
+  const to = new Set([...(await adminChats(env)), ...(p.own ? [p.own] : [])].map(Number));
+  for (const c of to) await tg(env, 'sendMessage', { chat_id: c, text: msg, parse_mode: 'HTML' });
+}
+async function secDevice(env, req, url) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
+  if (!env.FB_SA) return secJson(req, { ok: true, off: true });
+  let who;
+  try { who = await fbVerify(req.method === 'GET' ? (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '') : (await req.clone().json().catch(() => ({}))).idToken); }
+  catch { return secJson(req, { ok: false, error: 'auth' }, 401); }
+  const uid = who.uid;
+  if (!/^[\w-]{1,128}$/.test(uid)) return secJson(req, { ok: false }, 400);
+  if (req.method === 'GET') {   // kutish holati
+    const pid = url.searchParams.get('pid') || '';
+    if (!/^[a-z0-9]{8,20}$/.test(pid)) return secJson(req, { ok: false }, 400);
+    const pd = await fb(env, `secPending/${uid}/${pid}`).catch(() => null);
+    return secJson(req, { ok: !!pd && pd.st === 'ok', st: pd ? pd.st : 'gone' });
+  }
+  const mode = await secMode(env);
+  const prof = await fb(env, `teachers/${uid}`).catch(() => null);
+  if (!prof || mode === 'off') return secJson(req, { ok: true, mode });   // o'quvchi va boshqalar — tekshirilmaydi
+  const body = await req.json().catch(() => ({}));
+  const dev = String(body.dev || ''); const label = String(body.label || 'Noma\'lum qurilma').replace(/[<>]/g, '').slice(0, 60);
+  if (!/^[a-f0-9]{32}$/.test(dev)) return secJson(req, { ok: false }, 400);
+  const dh = (await sha(`dev|${uid}|${dev}`)).slice(0, 24);
+  await fb(env, `secLogins/${uid}`, 'PATCH', { rep: who.authTime, repAt: { '.sv': 'timestamp' } });
+  const known = await fb(env, `secDevices/${uid}/${dh}`).catch(() => null);
+  if (known) { await fb(env, `secDevices/${uid}/${dh}/last`, 'PUT', { '.sv': 'timestamp' }); return secJson(req, { ok: true }); }
+  // shu kirish uchun allaqachon so'ralganmi
+  const pend = await fb(env, `secPending/${uid}`).catch(() => null) || {};
+  const same = Object.entries(pend).find(([, x]) => x && x.dh === dh && x.st === 'wait' && Date.now() - x.at < 15 * 60e3);
+  if (same) return secJson(req, { ok: false, pending: same[0], mode });
+  const pid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const ppl = await secPeople(env, uid);
+  const to = ppl.own ? [ppl.own] : (await adminChats(env)).map(Number);
+  const cf = req.cf || {};
+  const where = [cf.city, cf.country].filter(Boolean).join(', ');
+  await fb(env, `secPending/${uid}/${pid}`, 'PUT', { dh, label, at: Date.now(), st: 'wait', to, where: where.slice(0, 60), auth: who.authTime });
+  if (!to.length) {   // so'raydigan odam yo'q — qulflab qo'ymaymiz
+    await fb(env, `secPending/${uid}/${pid}/st`, 'PUT', 'ok'); await fb(env, `secDevices/${uid}/${dh}`, 'PUT', { label, first: { '.sv': 'timestamp' }, by: 'auto' });
+    return secJson(req, { ok: true, note: 'no-telegram' });
+  }
+  const own = !!ppl.own;
+  const text = own ? `🔐 <b>Laoshi Zhuli'ga yangi qurilmadan kirish</b>\n\n📱 ${esc(label)}${where ? `\n📍 ${esc(where)}` : ''}\n🕐 ${new Date(Date.now() + 5 * 3600e3).toISOString().slice(11, 16)}\n\n<b>Bu sizmisiz?</b>`
+    : `🔐 <b>${esc(prof.name || uid)}</b> yangi qurilmadan kirmoqda (uning Telegrami ulanmagan, shuning uchun sizdan so'ralyapti).\n\n📱 ${esc(label)}${where ? `\n📍 ${esc(where)}` : ''}\n\n<b>Ruxsat berasizmi?</b>`;
+  for (const c of to) await tg(env, 'sendMessage', { chat_id: c, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[
+    { text: own ? '✅ Ha, menman' : '✅ Ruxsat', callback_data: `rs:dv:${uid}:${pid}y` }, { text: own ? '❌ Men emas!' : '❌ Rad etish', callback_data: `rs:dv:${uid}:${pid}n` }]] } });
+  return secJson(req, { ok: mode === 'notify', pending: pid, mode });
+}
+async function onSecCb(env, cq, uid, tail) {
+  const pid = String(tail || '').slice(0, -1), yes = String(tail || '').endsWith('y');
+  const pd = /^[\w-]{1,128}$/.test(uid) && /^[a-z0-9]{8,20}$/.test(pid) ? await fb(env, `secPending/${uid}/${pid}`).catch(() => null) : null;
+  const answer = (t2) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: t2, show_alert: true });
+  if (!pd || !Object.values(pd.to || {}).map(Number).includes(Number(cq.from.id))) return answer('Bu so\'rov eskirgan yoki sizga tegishli emas');
+  if (pd.st !== 'wait') return answer(pd.st === 'ok' ? 'Allaqachon tasdiqlangan' : 'Allaqachon rad etilgan');
+  const by = Number(cq.from.id);
+  if (yes) {
+    await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'ok', [`secDevices/${uid}/${pd.dh}`]: { label: pd.label, first: { '.sv': 'timestamp' }, by } });
+    await answer('✅ Tasdiqlandi — saytda davom etishingiz mumkin');
+  } else {
+    await fb(env, `secPending/${uid}/${pid}/st`, 'PUT', 'no');
+    await answer('❌ Rad etildi — barcha sessiyalar yopilmoqda');
+    await secKill(env, uid, 'yangi qurilmadan kirish rad etildi', pd.label);
+  }
+  if (cq.message) await tg(env, 'editMessageReplyMarkup', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [[{ text: yes ? '✅ Tasdiqlangan' : '❌ Rad etilgan', callback_data: 'rs:noop' }]] } });
+}
+
+// ---------- 🚨 Shubhali ommaviy o'zgarishlar: adminga darhol xabar ----------
+// Har 2 daqiqada Firebase holati oldingisi bilan solishtiriladi (faqat qisqa xesh saqlanadi, secSnap/ — mijozlarga yopiq).
+// 10 daqiqalik oynada: ≥5 o'quvchi o'chsa, ≥10 kod yangilansa, ≥5 to'lov o'zgarsa/o'chsa — xabar (har tur uchun 30 daqiqada bir marta).
+// Supabase audit_log (o'zgartirib bo'lmaydigan jurnal): guruh/xodim o'chirilishi va rol o'zgarishi — har biri darhol.
+const SEC_LIM = { sd: [5, "ta o'quvchi o'chirildi"], cc: [10, "ta o'quvchi kodi yangilandi"], pc: [5, "ta to'lov yozuvi o'zgartirildi yoki o'chirildi"] };
+const h8 = async (v) => (await sha(JSON.stringify(v ?? null))).slice(0, 8);
+async function secWatch(env) {
+  const now = Date.now(), d = new Date(now + 5 * 3600e3);
+  const m0 = d.toISOString().slice(0, 7), m1 = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+  const [gs, p0, p1, snap] = await Promise.all([fb(env, 'groupStudents'), fb(env, `payments/${m0}`), fb(env, `payments/${m1}`), fb(env, 'secSnap')].map((x) => x.catch(() => undefined)));
+  if (gs === undefined || p0 === undefined || p1 === undefined || snap === undefined) return;
+  const S = snap || {};
+  const cur = { gs: {}, pay: {} }, cnt = { sd: 0, cc: 0, pc: 0 }, where = { sd: new Set(), cc: new Set(), pc: new Set() };
+  for (const [gid, st] of Object.entries(gs || {})) for (const [sid, x] of Object.entries(st || {})) if (x && typeof x === 'object') cur.gs[`${gid}|${sid}`] = await h8(x.code || '');
+  for (const [m, P] of [[m0, p0], [m1, p1]]) for (const [gid, rows] of Object.entries(P || {})) for (const [sid, v] of Object.entries(rows || {})) cur.pay[`${m}|${gid}|${sid}`] = await h8(v);
+  if (S.gs && S.pay) {
+    for (const [k, v] of Object.entries(S.gs)) { const g = k.split('|')[0];
+      if (!(k in cur.gs)) { cnt.sd++; where.sd.add(g); } else if (cur.gs[k] !== v) { cnt.cc++; where.cc.add(g); } }
+    for (const [k, v] of Object.entries(S.pay)) { const [m, g] = k.split('|');
+      if (m !== m0 && m !== m1) continue;
+      if (!(k in cur.pay) || cur.pay[k] !== v) { cnt.pc++; where.pc.add(g); } }
+  }
+  const win = Object.values(S.win || {}).filter((w) => w && now - w.at < 10 * 60e3);
+  if (cnt.sd || cnt.cc || cnt.pc) win.push({ at: now, ...cnt, g: Object.fromEntries(Object.entries(where).map(([k, v]) => [k, [...v].slice(0, 8)])) });
+  const up = { 'secSnap/gs': cur.gs, 'secSnap/pay': cur.pay, 'secSnap/win': win.length ? win : null };
+  const lines = [];
+  for (const [k, [lim, txt]] of Object.entries(SEC_LIM)) {
+    const n = win.reduce((a, w) => a + (w[k] || 0), 0);
+    if (n < lim || now - ((S.al || {})[k] || 0) < 30 * 60e3) continue;
+    const gids = [...new Set(win.flatMap((w) => Object.values((w.g || {})[k] || {})))];
+    lines.push({ k, n, txt, gids }); up[`secSnap/al/${k}`] = now;
+  }
+  // Supabase audit_log
+  const AUD = ['db.group.delete', 'db.teacher.delete', 'db.teacher.role'];
+  try {
+    const last = Number(S.aid || 0);
+    const rows = await sbq(env, `audit_log?select=id,at,teacher_name,action,target&id=gt.${last}&order=id.asc&limit=300`) || [];
+    if (rows.length) up['secSnap/aid'] = rows[rows.length - 1].id;
+    if (last) for (const r of rows.filter((x) => AUD.includes(x.action)))
+      lines.push({ txt: `${r.action === 'db.group.delete' ? "🗑 Guruh o'chirildi" : r.action === 'db.teacher.delete' ? "🗑 Xodim o'chirildi" : '🛡 Xodim roli o\'zgardi'}: <b>${esc(r.target || '')}</b>${r.teacher_name ? ` — ${esc(r.teacher_name)}` : ''}` });
+  } catch (e) { console.log(`secWatch audit: ${e.message}`); }
+  await fb(env, '', 'PATCH', up);
+  if (!lines.length) return;
+  const groups = lines.some((l) => l.gids) ? (await fb(env, 'groups').catch(() => null) || {}) : {};
+  const gname = (g) => esc((groups[g] || {}).name || g);
+  const text = `🚨 <b>Shubhali o'zgarish (so'nggi 10 daqiqa)</b>\n\n` + lines.map((l) => l.n != null ? `• ${l.n} ${l.txt}${l.gids.length ? `\n   ↳ ${l.gids.slice(0, 5).map(gname).join(', ')}` : ''}` : `• ${l.txt}`).join('\n')
+    + `\n\nKim qilgani: Hisobotlar → Admin → «📜 Amallar tarixi». Siz qilmagan bo'lsangiz — Kabinet → Xodimlar → «Barcha qurilmalardan chiqarish» va zaxiradan tiklang.`;
+  for (const c of await adminChats(env)) await tg(env, 'sendMessage', { chat_id: c, text, parse_mode: 'HTML' });
+}
+async function secTick(env) {
+  if (!env.FB_SA) return;
+  if (new Date().getUTCMinutes() % 2 === 1) await secWatch(env).catch((e) => console.log(`secWatch: ${e.message}`));
+  const mode = await secMode(env);
+  if (mode === 'off') return;
+  const now = Date.now();
+  // 1) Javobsiz qolgan so'rovlar (15 daqiqa)
+  const all = await fb(env, 'secPending').catch(() => null) || {};
+  for (const [uid, ps] of Object.entries(all)) for (const [pid, pd] of Object.entries(ps || {})) {
+    if (!pd) continue;
+    if (now - (pd.at || 0) > 3 * 86400e3) { await fb(env, `secPending/${uid}/${pid}`, 'DELETE').catch(() => {}); continue; }
+    if (pd.st === 'wait' && now - pd.at > 15 * 60e3) {
+      await fb(env, `secPending/${uid}/${pid}/st`, 'PUT', 'timeout');
+      if (mode === 'enforce') await secKill(env, uid, '15 daqiqa ichida tasdiqlanmadi', pd.label);
+    }
+  }
+  // 2) Saytdan o'tmagan kirish (har 2 daqiqada): Firebase Auth lastLoginAt ↔ sayt xabari
+  if (new Date().getUTCMinutes() % 2) return;
+  const staff = await fb(env, 'teachers', 'GET').catch(() => null) || {};
+  const uids = Object.entries(staff).filter(([, t]) => t && t.active !== false).map(([u]) => u).slice(0, 90);
+  if (!uids.length) return;
+  const r = await fetch('https://identitytoolkit.googleapis.com/v1/projects/laoshi-zhuli/accounts:lookup', { method: 'POST',
+    headers: { Authorization: `Bearer ${await fbToken(env)}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ localId: uids }) });
+  if (!r.ok) { console.log(`sec lookup: ${r.status}`); return; }
+  const users = (await r.json()).users || [];
+  const seen = await fb(env, 'secLogins').catch(() => null) || {};
+  const up = {};
+  for (const u of users) {
+    const last = Math.floor(Number(u.lastLoginAt || 0) / 1000), s0 = seen[u.localId] || {};
+    if (!last) continue;
+    if (!s0.seen) { up[`secLogins/${u.localId}/seen`] = last; continue; }   // birinchi marta — boshlang'ich nuqta
+    if (last <= s0.seen) continue;
+    // yangi kirish: sayt 3 daqiqa ichida xabar bermasa — shubhali
+    if ((s0.rep || 0) >= last - 5) { up[`secLogins/${u.localId}/seen`] = last; continue; }
+    if (now / 1000 - last < 180) continue;
+    up[`secLogins/${u.localId}/seen`] = last;
+    // Faqat ogohlantirish: Mini App va boshqa kirish yo'llari adashib yopilmasin
+    for (const c of await adminChats(env)) await tg(env, 'sendMessage', { chat_id: c, parse_mode: 'HTML', text: `⚠️ <b>${esc((staff[u.localId] || {}).name || u.localId)}</b>: sayt sahifasi tekshiruvidan o'tmagan kirish (${new Date((last + 5 * 3600) * 1000).toISOString().slice(11, 16)}). Siz yoki u bo'lmasa — Kabinet → Xodimlar → «Barcha qurilmalardan chiqarish».` });
+  }
+  if (Object.keys(up).length) await fb(env, '', 'PATCH', up);
+}
+
 // ---------- Eski xizmat bilan birga ishlash ----------
 // Bot ilgari boshqa joyga (FORWARD_URL) ulangan bo'lsa: lug'atga oid narsalarni o'zimiz,
 // qolgan hammasini (buyruqlar, tugmalar, oddiy matn) o'sha joyga o'zgarishsiz uzatamiz.
@@ -605,6 +804,8 @@ const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts',
 async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (act === 'lg') return setLang(env, cq, sid === 'zh' ? 'zh' : 'uz');
+  if (act === 'dv') return onSecCb(env, cq, sid, extra);
+  if (act === 'noop') return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
   if (TEST_ACTS.has(act)) return onTestCb(env, cq, act, sid, extra);
   if (act === 'mt' || act === 'mq') return onTopicCb(env, cq, act, sid, extra);
   if (/^d[MOgvaAFR]$/.test(act)) { const p = String(cq.data).split(':'); return onAttCb(env, cq, act, p[2], p[3], p.slice(4).join(':')); }
@@ -734,7 +935,7 @@ async function fbToken(env) {
   const now = Math.floor(Date.now() / 1000);
   const head = b64uStr(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
   const body = b64uStr(JSON.stringify({ iss: sa.client_email, aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600,
-    scope: 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email' }));
+    scope: 'https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/identitytoolkit' }));
   const pem = sa.private_key.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
   const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
   const key = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
@@ -2342,6 +2543,7 @@ async function botName(env) {
 
 export default {
   async scheduled(event, env, ctx) {
+    ctx.waitUntil(secTick(env).catch((e) => console.log(`secTick: ${e.message}`)));   // 🔐 pauzaga bog'liq emas
     // Apply the same pause and quiet hours as the Zhuli queue. Leave incoming commands online.
     if (await sbq(env, 'rpc/zl_auto_open', { method: 'POST', body: '{}' }) !== true) return;
     const now = new Date(Date.now() + 5 * 3600e3);   // Toshkent
@@ -2367,6 +2569,7 @@ export default {
     if (url.pathname === '/health') return new Response('ok');
     if (url.pathname.startsWith('/admin/')) return adminApi(env, request, url);
     if (url.pathname === '/internal/ref-send' && request.method === 'POST') return refInternal(env, request);
+    if (url.pathname === '/auth/device') return secDevice(env, request, url);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();

@@ -156,6 +156,7 @@ async function updateRefs(env, fn, message) {
   }
   throw new Error('referrals yozilmadi');
 }
+const chan = (env) => (/^[@-]/.test(String(env.CHANNEL)) ? env.CHANNEL : `@${env.CHANNEL}`);
 const monthKey = (d = local()) => d.toISOString().slice(0, 7);
 const prevMonth = () => { const d = local(); d.setUTCDate(1); d.setUTCDate(0); return monthKey(d); };
 const userName = (u) => [u.first_name, u.last_name].filter(Boolean).join(' ').trim() || (u.username ? `@${u.username}` : "Do'st");
@@ -169,7 +170,7 @@ async function onTaklif(env, m) {
   const refs = await updateRefs(env, (d) => { ref = d.refs[h]; if (ref && ref.link) { if (ref.name === userName(u)) return false; ref.name = userName(u); return true; } return false; }, 'Bot: taklif');
   ref = refs.refs[h];
   if (!ref || !ref.link) {
-    const r = await tg(env, 'createChatInviteLink', { chat_id: env.CHANNEL, name: `ref:${h}`, creates_join_request: false });
+    const r = await tg(env, 'createChatInviteLink', { chat_id: chan(env), name: `ref:${h}`, creates_join_request: false });
     if (!r.ok) {
       for (const a of await admins(env)) await send(env, a, `⚠️ Taklif havolasi yaratilmadi: ${esc(r.description || '')}\nBot kanalda admin bo'lishi va «Foydalanuvchilarni taklif qilish» huquqi yoqilgan bo'lishi kerak.`);
       return send(env, m.chat.id, "😔 Hozir havola yaratib bo'lmadi. Birozdan keyin qayta urinib ko'ring.");
@@ -246,7 +247,7 @@ async function refMonthly(env) {
     L.push('', "Rahmat! 🐶❤️ Siz ham do'stlaringizni taklif qiling: botga /taklif deb yozing.");
     const me = await tg(env, 'getMe', {});
     const bot = (me.result || {}).username;
-    await tg(env, 'sendMessage', { chat_id: env.CHANNEL, text: L.join('\n'), parse_mode: 'HTML',
+    await tg(env, 'sendMessage', { chat_id: chan(env), text: L.join('\n'), parse_mode: 'HTML',
       ...(bot ? { reply_markup: { inline_keyboard: [[{ text: "🎁 Do'stni taklif qilish", url: `https://t.me/${bot}?start=taklif` }]] } } : {}) });
   }
   for (const a of await admins(env)) {
@@ -269,7 +270,7 @@ async function weeklyPoll(env) {
   const open = state.poll;
   if (open && open.week === wk) return;   // bu hafta yuborilgan
   if (open && open.message_id && !open.closed) {
-    const r = await tg(env, 'stopPoll', { chat_id: env.CHANNEL, message_id: open.message_id });
+    const r = await tg(env, 'stopPoll', { chat_id: chan(env), message_id: open.message_id });
     if (r.ok) {
       const res = (r.result.options || []).map((o) => ({ t: o.text, v: o.voter_count || 0 }));
       report = { week: open.week, q: open.q, total: r.result.total_voter_count || 0, results: res };
@@ -281,7 +282,7 @@ async function weeklyPoll(env) {
   const q = String(pc.question || "📊 Qaysi seriya sizga ko'proq yoqadi? (bir nechtasini tanlash mumkin)").slice(0, 300);
   let sent = null;
   if (opts.length >= 2) {
-    sent = await tg(env, 'sendPoll', { chat_id: env.CHANNEL, question: q, options: opts.map((t) => ({ text: t })), is_anonymous: true,
+    sent = await tg(env, 'sendPoll', { chat_id: chan(env), question: q, options: opts.map((t) => ({ text: t })), is_anonymous: true,
       allows_multiple_answers: pc.multiple !== false });
   }
   await updateState(env, (s) => {

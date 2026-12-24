@@ -274,7 +274,7 @@ def main():
     tg(bot, "setMyCommands", {"commands": PUBLIC_COMMANDS})   # hamma uchun
     me = tg(bot, "getMe", {}) or {}
     print(f"🤖 Bot: @{me.get('username')} · taklif havolasi: https://t.me/{me.get('username')}?start=taklif")
-    chk = tg(bot, "getChatMember", {"chat_id": CHANNEL, "user_id": me.get("id")}) or {}
+    chk = tg(bot, "getChatMember", {"chat_id": "@" + CHANNEL.lstrip("@"), "user_id": me.get("id")}) or {}
     print("🎁 Taklif havolasi huquqi: " + ("✅ bor" if chk.get("can_invite_users") or chk.get("status") == "creator"
           else "❌ yo'q — kanal sozlamalarida botga «Foydalanuvchilarni taklif qilish» huquqini bering"))
     for cid in cfg.get("admin_chat_ids") or []:

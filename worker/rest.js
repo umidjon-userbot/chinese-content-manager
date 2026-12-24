@@ -645,6 +645,19 @@ async function secDevice(env, req, url) {
   await fb(env, `secPending/${uid}/${pid}`, 'PATCH', { msgs, lang: lang || '' });
   return secJson(req, { ok: mode === 'notify', pending: pid, mode });
 }
+// Admin: xodimlar qurilmalari va oxirgi IP (Kabinet → Xodimlar → Sessiyalar). Faqat admin ID tokeni bilan.
+async function secIps(env, req) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
+  let who;
+  try { who = await fbVerify((req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '')); } catch { return secJson(req, { ok: false, error: 'auth' }, 401); }
+  const me = await fb(env, `teachers/${who.uid}`).catch(() => null);
+  if (!me || me.role !== 'admin' || me.active === false) return secJson(req, { ok: false, error: 'admin' }, 403);
+  const all = await fb(env, 'secDevices').catch(() => null) || {};
+  const out = {};
+  for (const [uid, ds] of Object.entries(all)) out[uid] = Object.values(ds || {}).filter(Boolean)
+    .map((d) => ({ label: d.label || '', ip: d.ip || '', last: d.last || d.first || 0, first: d.first || 0 })).sort((a, b) => b.last - a.last).slice(0, 10);
+  return secJson(req, { ok: true, devices: out });
+}
 // callback: rs:dv:<pid><amal>  (y — ha, n — yo'q, u — bekor qilishni so'rash, k — bekor qilishni tasdiqlash, c — bekor qilishdan qaytish)
 async function onSecCb(env, cq, a, b) {
   let pid, op, uid;
@@ -2665,6 +2678,7 @@ export default {
     if (url.pathname.startsWith('/admin/')) return adminApi(env, request, url);
     if (url.pathname === '/internal/ref-send' && request.method === 'POST') return refInternal(env, request);
     if (url.pathname === '/auth/device') return secDevice(env, request, url);
+    if (url.pathname === '/auth/ips') return secIps(env, request);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();

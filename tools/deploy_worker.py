@@ -27,6 +27,7 @@ BOTS = {
 SITE = "https://umidjon-userbot.github.io/chinese-content-manager"
 CHANNEL = "xiaogou_hsk"
 REST_COMMANDS = [{"command": "about", "description": "Bot nimalar qila oladi"},
+                 {"command": "taklif", "description": "🎁 Do'stni kanalga taklif qilish — shaxsiy havola va sovg'alar"},
                  {"command": "lugat", "description": "Xitoycha lug'at haqida"},
                  {"command": "mavzu", "description": "Kanal postlari — mavzu bo'yicha"},
                  {"command": "xatolar", "description": "Xatolar daftari (testdagi xatolarim)"},
@@ -45,9 +46,7 @@ COMMANDS = [
     {"command": "holat", "description": "Kanal holati"},
     {"command": "taklif_top", "description": "🎁 Taklif tanlovi: shu oy reytingi"},
     {"command": "sorovnoma", "description": "📊 Haftalik so'rovnomani hozir tekshirish"},
-    {"command": "taklif", "description": "🎁 Shaxsiy taklif havolam"},
 ]
-PUBLIC_COMMANDS = [{"command": "taklif", "description": "🎁 Do'stni taklif qilish — shaxsiy havola va sovg'alar"}]
 
 
 def env(k):
@@ -271,9 +270,9 @@ def main():
 
     # 5) Admin menyusi va xabar
     cfg = json.load(open(os.path.join(ROOT, "data", "config.json"), encoding="utf-8"))
-    tg(bot, "setMyCommands", {"commands": PUBLIC_COMMANDS})   # hamma uchun
+    tg(bot, "deleteMyCommands", {})   # hamma uchun menyu yo'q (taklif — @rest_osbot'da)
     me = tg(bot, "getMe", {}) or {}
-    print(f"🤖 Bot: @{me.get('username')} · taklif havolasi: https://t.me/{me.get('username')}?start=taklif")
+    print(f"🤖 Bot: @{me.get('username')} (taklif foydalanuvchilari @rest_osbot'da)")
     chk = tg(bot, "getChatMember", {"chat_id": "@" + CHANNEL.lstrip("@"), "user_id": me.get("id")}) or {}
     print("🎁 Taklif havolasi huquqi: " + ("✅ bor" if chk.get("can_invite_users") or chk.get("status") == "creator"
           else "❌ yo'q — kanal sozlamalarida botga «Foydalanuvchilarni taklif qilish» huquqini bering"))
@@ -282,7 +281,7 @@ def main():
         tg(bot, "sendMessage", {"chat_id": cid, "parse_mode": "HTML", "text":
             "✅ <b>Bot yangilandi</b> — endi buyruqlarga bir necha soniyada javob beradi.\n\n"
             "/ertaga · /bugun · /obhavo_pauza · /obhavo_davom · /holat\n"
-            "🎁 Yangi: /taklif (hamma uchun) · /taklif_top · 📊 /sorovnoma"})
+            "🎁 /taklif_top · 📊 /sorovnoma (taklif havolasi: @rest_osbot → /taklif)"})
     print("✅ Tayyor")
 
 

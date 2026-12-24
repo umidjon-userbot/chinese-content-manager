@@ -338,6 +338,8 @@ async function onMessage(env, m) {
   const text = (m.text || '').trim();
   if (/^\/davomat(@\w+)?\b/.test(text)) return attCmd(env, m);   // guruh chatida ham
   if ((m.chat || {}).type !== 'private') return;
+  if (/^\/taklif_top\b/.test(text)) return taklifTopCmd(env, m);
+  if (/^\/taklif(@\w+)?\b/.test(text) || /^\/start(@\w+)?\s+taklif\b/.test(text)) return taklifCmd(env, m);
   if (/^\/xatolar\b/.test(text)) return mistakesCmd(env, m);
   const hm = text.match(/^\/hisobot(?:@\w+)?\s*(\d*)/);
   if (hm) return reportCmd(env, m, hm[1]);
@@ -387,6 +389,107 @@ async function onMessage(env, m) {
   return reply(`<b>${esc(hz)}</b>\n<i>${esc(py)}</i>\n\n${found.map((e) => `▫️ <b>${esc(e.h)}</b> <i>${esc(e.p)}</i> — ${esc(e.u)}`).join('\n')}\n\nAlohida so'z uchun uni yuboring.`, buttons(env, hz));
 }
 
+
+// ---------- 🎁 Do'stni taklif qil (kanal @xiaogou_hsk) ----------
+// Foydalanuvchi shu botda /taklif yozadi → kanal boti (BotPapa, DOGGY_BOT_TOKEN) nomidan shaxsiy taklif havolasi.
+// Qo'shilishlarni BotPapa (doggy-bot) kuzatadi va sovg'ani /internal/ref-send orqali shu bot nomidan yuboradi.
+// Ma'lumot: data/referrals.enc — AES-GCM, kalit kanal boti tokenidan (repo ochiq, ismlar ko'rinmaydi).
+const REF_PATH = 'data/referrals.enc';
+const REF_CHANNEL = '@xiaogou_hsk';
+const REF_GIFTS = [3, 10, 25];
+const refTok = (env) => env.DOGGY_BOT_TOKEN || '';
+async function refKey(env) {
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${refTok(env)}|referrals-v1`));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+async function refUid(env, id) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${refTok(env)}|uid|${id}`));
+  return [...new Uint8Array(d)].slice(0, 6).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+const refB64e = (str) => { const by = new TextEncoder().encode(str); let b = ''; for (let i = 0; i < by.length; i += 0x8000) b += String.fromCharCode(...by.subarray(i, i + 0x8000)); return btoa(b); };
+const refB64d = (b) => new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\n/g, '')), (c) => c.charCodeAt(0)));
+const refGh = (env, path, init = {}) => fetch(`https://api.github.com/repos/${GH_REPO}/contents/${path}`, { ...init,
+  headers: { Authorization: `Bearer ${env.GH_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'rest-osbot', ...(init.headers || {}) } });
+async function refRead(env) {
+  const r = await refGh(env, `${REF_PATH}?ref=main`);
+  if (r.status === 404) return { data: { refs: {}, joins: {}, announced: {} }, sha: null };
+  if (!r.ok) throw new Error(`GitHub ${REF_PATH}: ${r.status}`);
+  const j = await r.json();
+  const buf = Uint8Array.from(atob(refB64d(j.content).trim()), (c) => c.charCodeAt(0));
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, await refKey(env), buf.slice(12));
+  return { data: JSON.parse(new TextDecoder().decode(plain)), sha: j.sha };
+}
+async function refUpdate(env, fn, message) {
+  for (let i = 0; i < 4; i++) {
+    const { data, sha } = await refRead(env);
+    data.refs = data.refs || {}; data.joins = data.joins || {}; data.announced = data.announced || {};
+    if (fn(data) === false) return data;
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const enc = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await refKey(env), new TextEncoder().encode(JSON.stringify(data))));
+    const all = new Uint8Array(12 + enc.length); all.set(iv); all.set(enc, 12);
+    let bin = ''; for (let k = 0; k < all.length; k += 0x8000) bin += String.fromCharCode(...all.subarray(k, k + 0x8000));
+    const r = await refGh(env, REF_PATH, { method: 'PUT', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `${message} [skip ci]`, content: refB64e(btoa(bin) + '\n'), branch: 'main', ...(sha ? { sha } : {}) }) });
+    if (r.ok) return data;
+    if (r.status !== 409 && r.status !== 422) throw new Error(`GitHub yozish: ${r.status}`);
+    await new Promise((ok) => setTimeout(ok, 400 * (i + 1)));
+  }
+  throw new Error('referrals yozilmadi');
+}
+const refMonth = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 7);
+const refName = (u) => [u.first_name, u.last_name].filter(Boolean).join(' ').trim() || (u.username ? `@${u.username}` : "Do'st");
+async function refConfig(env) {
+  try { const r = await fetch(`https://raw.githubusercontent.com/${GH_REPO}/main/data/config.json`, { cf: { cacheTtl: 120 } }); return r.ok ? await r.json() : {}; } catch { return {}; }
+}
+
+async function taklifCmd(env, m) {
+  const u = m.from || {};
+  const say = (t, kb) => tg(env, 'sendMessage', { chat_id: m.chat.id, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: kb } : {}) });
+  if (!refTok(env) || !env.GH_TOKEN) return say("🎁 Taklif tanlovi hozircha sozlanmagan.");
+  if (((await refConfig(env)).referral || {}).enabled === false) return say("🎁 Taklif tanlovi hozircha to'xtatilgan.");
+  const h = await refUid(env, u.id);
+  let d = await refUpdate(env, (x) => { const r = x.refs[h]; if (!r || !r.link || r.name === refName(u)) return false; r.name = refName(u); return true; }, 'Bot: taklif');
+  let ref = d.refs[h];
+  if (!ref || !ref.link) {
+    const r = await fetch(`https://api.telegram.org/bot${refTok(env)}/createChatInviteLink`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: REF_CHANNEL, name: `ref:${h}` }) }).then((x) => x.json()).catch(() => ({}));
+    if (!r.ok) { console.log(`ref link: ${r.description}`); return say("😔 Hozir havola yaratib bo'lmadi. Birozdan keyin qayta urinib ko'ring."); }
+    d = await refUpdate(env, (x) => { x.refs[h] = { ...(x.refs[h] || {}), id: u.id, name: refName(u), link: r.result.invite_link, n: (x.refs[h] || {}).n || 0, months: (x.refs[h] || {}).months || {}, gifts: (x.refs[h] || {}).gifts || [] }; }, 'Bot: yangi taklif havolasi');
+    ref = d.refs[h];
+  }
+  const mk = refMonth(); const n = ref.n || 0;
+  const next = REF_GIFTS.find((k) => n < k);
+  const names = { 3: "🥉 Bronza Doggy do'sti", 10: "🥈 Kumush Doggy do'sti", 25: "🥇 Oltin Doggy do'sti" };
+  const L = ["🎁 <b>Do'stingizni Daily Chinese with Doggy kanaliga taklif qiling!</b>", '', '👇 Sizning shaxsiy havolangiz:', ref.link, '',
+    `📊 Siz taklif qilganlar: <b>${n}</b> ta (shu oy: ${(ref.months || {})[mk] || 0})`];
+  if (next) L.push(`🐶 Yana <b>${next - n}</b> ta do'st — va sizga «${names[next]}» sovg'asi!`);
+  L.push('', "🏆 Har oy eng ko'p do'st taklif qilgan 3 kishining ismi kanalda e'lon qilinadi.", "ℹ️ Do'stingiz kanalda qolsa hisoblanadi (30 kun ichida chiqib ketsa — ayriladi).");
+  const share = `https://t.me/share/url?url=${encodeURIComponent(ref.link)}&text=${encodeURIComponent("Xitoy tilini har kuni o'rganamiz — Daily Chinese with Doggy 🐶")}`;
+  return say(L.join('\n'), { inline_keyboard: [[{ text: "📤 Do'stlarga yuborish", url: share }]] });
+}
+
+async function taklifTopCmd(env, m) {
+  if (!(await isAdminChat(env, m.from.id))) return;
+  const { data } = await refRead(env);
+  const mk = refMonth();
+  const top = Object.values(data.refs || {}).map((r) => ({ name: r.name, c: (r.months || {})[mk] || 0, t: r.n || 0 })).filter((r) => r.c > 0).sort((a, b) => b.c - a.c || b.t - a.t).slice(0, 30);
+  const all = Object.values(data.refs || {});
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: [`🎁 <b>Taklif tanlovi — shu oy (${mk})</b>`, `Havola olganlar: ${all.length} · jami taklif: ${all.reduce((a, r) => a + (r.n || 0), 0)}`, '',
+    ...(top.length ? top.map((r, i) => `${i + 1}. ${esc(r.name)} — ${r.c} ta (jami ${r.t})`) : ["Shu oy hali taklif yo'q."])].join('\n') });
+}
+
+/** doggy-bot (service binding) → shu bot nomidan foydalanuvchiga sovg'a/xabar yuborish */
+async function refInternal(env, req) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`ref-internal|${refTok(env)}`));
+  const key = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
+  if (!refTok(env) || req.headers.get('X-Ref-Key') !== key) return new Response('forbidden', { status: 403 });
+  const b = await req.json().catch(() => ({}));
+  if (!b.chat_id) return new Response('bad', { status: 400 });
+  const j = b.photo ? await tg(env, 'sendPhoto', { chat_id: b.chat_id, photo: b.photo, caption: b.text, parse_mode: 'HTML' })
+    : await tg(env, 'sendMessage', { chat_id: b.chat_id, text: b.text, parse_mode: 'HTML' });
+  return new Response(JSON.stringify({ ok: !!j.ok }), { headers: { 'Content-Type': 'application/json' } });
+}
+
 // ---------- Eski xizmat bilan birga ishlash ----------
 // Bot ilgari boshqa joyga (FORWARD_URL) ulangan bo'lsa: lug'atga oid narsalarni o'zimiz,
 // qolgan hammasini (buyruqlar, tugmalar, oddiy matn) o'sha joyga o'zgarishsiz uzatamiz.
@@ -399,6 +502,7 @@ async function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
+    if ((m.chat || {}).type === 'private' && /^\/(taklif|taklif_top)(@\w+)?\b|^\/start(@\w+)?\s+taklif\b/.test(t)) return true;   // 🎁
     if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar|til|lang)\b/.test(t))) return true;
     if ((m.chat || {}).type === 'private' && !t.startsWith('/') && ((await elonGet(env, m.chat.id)) || (await cget(trKey(m.chat.id))))) return true;   // e'lon / sinov matni
     if ((m.chat || {}).type !== 'private') return false;
@@ -2260,6 +2364,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/health') return new Response('ok');
     if (url.pathname.startsWith('/admin/')) return adminApi(env, request, url);
+    if (url.pathname === '/internal/ref-send' && request.method === 'POST') return refInternal(env, request);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();

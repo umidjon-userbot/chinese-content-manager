@@ -10,7 +10,8 @@
 // Har kuni 21:00 (Toshkent) — ertangi ro'yxat o'zi keladi (cron).
 // Tugmalar: ❌ bekor qilish · ⏩ ertaga (bir kunga surish) · ↩️ qaytarish.
 // Kanalga kim qo'shilgani / chiqqani — adminga darhol.
-// 🎁 Do'stni taklif qil: har kim botga /taklif (yoki t.me/<bot>?start=taklif) yozsa — shaxsiy taklif havolasi.
+// 🎁 Do'stni taklif qil: foydalanuvchi @rest_osbot'ga /taklif yozadi (havola shu bot nomidan yaratiladi, rest.js).
+//    Bu yerda: qo'shilishlarni hisoblash, sovg'a (@rest_osbot orqali), oylik g'oliblar.
 //    Shu havola orqali qo'shilganlar hisoblanadi (30 kun ichida chiqib ketsa — ayriladi). 3/10/25 taklifda — Doggy sovg'asi.
 //    Har oyning 1-kuni 10:28 da o'tgan oy g'oliblari kanalda e'lon qilinadi. Shaxsiy ma'lumot repoda shifrlangan
 //    (data/referrals.enc — kalit faqat Worker'da). Admin: /taklif_top
@@ -116,6 +117,7 @@ async function admins(env) {
 
 // ---------- 🎁 Taklif (referral): shifrlangan saqlash ----------
 const REF_PATH = 'data/referrals.enc';
+const REF_BOT_LINK = 'https://t.me/rest_osbot?start=taklif';   // foydalanuvchi bilan @rest_osbot gaplashadi
 const GIFTS = [   // [taklif soni, rasm, sarlavha]
   [3, 'assets/gifts/doggy-bronze.jpg', "🥉 Bronza Doggy do'sti"],
   [10, 'assets/gifts/doggy-silver.jpg', "🥈 Kumush Doggy do'sti"],
@@ -161,35 +163,6 @@ const monthKey = (d = local()) => d.toISOString().slice(0, 7);
 const prevMonth = () => { const d = local(); d.setUTCDate(1); d.setUTCDate(0); return monthKey(d); };
 const userName = (u) => [u.first_name, u.last_name].filter(Boolean).join(' ').trim() || (u.username ? `@${u.username}` : "Do'st");
 
-async function onTaklif(env, m) {
-  const u = m.from || {};
-  const h = await uidHash(env, u.id);
-  const cfg = (await readJSON(env, 'data/config.json', {})).data || {};
-  if ((cfg.referral || {}).enabled === false) return send(env, m.chat.id, "🎁 Taklif tanlovi hozircha to'xtatilgan.");
-  let ref = null;
-  const refs = await updateRefs(env, (d) => { ref = d.refs[h]; if (ref && ref.link) { if (ref.name === userName(u)) return false; ref.name = userName(u); return true; } return false; }, 'Bot: taklif');
-  ref = refs.refs[h];
-  if (!ref || !ref.link) {
-    const r = await tg(env, 'createChatInviteLink', { chat_id: chan(env), name: `ref:${h}`, creates_join_request: false });
-    if (!r.ok) {
-      for (const a of await admins(env)) await send(env, a, `⚠️ Taklif havolasi yaratilmadi: ${esc(r.description || '')}\nBot kanalda admin bo'lishi va «Foydalanuvchilarni taklif qilish» huquqi yoqilgan bo'lishi kerak.`);
-      return send(env, m.chat.id, "😔 Hozir havola yaratib bo'lmadi. Birozdan keyin qayta urinib ko'ring.");
-    }
-    await updateRefs(env, (d) => { d.refs[h] = { ...(d.refs[h] || {}), id: u.id, name: userName(u), link: r.result.invite_link, n: 0, months: {}, gifts: [] }; }, 'Bot: yangi taklif havolasi');
-    ref = { link: r.result.invite_link, n: 0, months: {} };
-  }
-  const mk = monthKey();
-  const next = GIFTS.find(([k]) => (ref.n || 0) < k);
-  const L = ["🎁 <b>Do'stingizni Daily Chinese with Doggy kanaliga taklif qiling!</b>", '',
-    '👇 Sizning shaxsiy havolangiz:', ref.link, '',
-    `📊 Siz taklif qilganlar: <b>${ref.n || 0}</b> ta (shu oy: ${(ref.months || {})[mk] || 0})`];
-  if (next) L.push(`🐶 Yana <b>${next[0] - (ref.n || 0)}</b> ta do'st — va sizga «${next[2]}» sovg'asi!`);
-  L.push('', "🏆 Har oy eng ko'p do'st taklif qilgan 3 kishining ismi kanalda e'lon qilinadi.",
-    "ℹ️ Do'stingiz kanalda qolsa hisoblanadi (30 kun ichida chiqib ketsa — ayriladi).");
-  const share = `https://t.me/share/url?url=${encodeURIComponent(ref.link)}&text=${encodeURIComponent("Xitoy tilini har kuni o'rganamiz — Daily Chinese with Doggy 🐶")}`;
-  return send(env, m.chat.id, L.join('\n'), { inline_keyboard: [[{ text: "📤 Do'stlarga yuborish", url: share }]] });
-}
-
 async function refJoin(env, cm, joined, left) {
   const u = (cm.new_chat_member || {}).user || {};
   const jh = await uidHash(env, u.id);
@@ -220,8 +193,15 @@ async function refJoin(env, cm, joined, left) {
     const url = `https://raw.githubusercontent.com/${env.REPO}/main/${gift[1]}`;
     const cap = `🎉 <b>Tabriklaymiz!</b> Siz ${gift[0]} ta do'stingizni kanalga taklif qildingiz.\n\nSizga <b>${gift[2]}</b> sovg'asi! 🐶❤️\nRahmat, birga o'rganamiz!`;
     const head = await fetch(url, { method: 'HEAD' }).catch(() => null);
-    if (head && head.ok) await tg(env, 'sendPhoto', { chat_id: refId, photo: url, caption: cap, parse_mode: 'HTML' });
-    else await send(env, refId, cap);
+    const body = { chat_id: refId, text: cap, ...(head && head.ok ? { photo: url } : {}) };
+    let ok = false;
+    if (env.REST) {   // foydalanuvchi @rest_osbot bilan gaplashgan — sovg'ani o'sha yuboradi
+      const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`ref-internal|${env.TELEGRAM_BOT_TOKEN}`));
+      const key = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
+      const r = await env.REST.fetch('https://rest/internal/ref-send', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ref-Key': key }, body: JSON.stringify(body) }).catch(() => null);
+      ok = Boolean(r && r.ok && (await r.json().catch(() => ({}))).ok);
+    }
+    if (!ok) for (const a of await admins(env)) await send(env, a, `🎁 Sovg'a yuborilmadi (${esc(gift[2])}) — foydalanuvchi: <a href="tg://user?id=${refId}">yozish</a>`);
   }
   return Boolean(gift);
 }
@@ -244,11 +224,9 @@ async function refMonthly(env) {
   if (top.length) {
     const L = [`🏆 <b>${UZ_MONTH[mm - 1]} oyining eng faol do'stlari!</b>`, '', "Kanalga eng ko'p do'st taklif qilganlar:", ''];
     top.slice(0, 3).forEach((r, i) => L.push(`${medals[i]} <b>${esc(r.name.split(' ')[0])}</b> — ${r.c} ta do'st`));
-    L.push('', "Rahmat! 🐶❤️ Siz ham do'stlaringizni taklif qiling: botga /taklif deb yozing.");
-    const me = await tg(env, 'getMe', {});
-    const bot = (me.result || {}).username;
+    L.push('', "Rahmat! 🐶❤️ Siz ham do'stlaringizni taklif qiling: @rest_osbot ga /taklif deb yozing.");
     await tg(env, 'sendMessage', { chat_id: chan(env), text: L.join('\n'), parse_mode: 'HTML',
-      ...(bot ? { reply_markup: { inline_keyboard: [[{ text: "🎁 Do'stni taklif qilish", url: `https://t.me/${bot}?start=taklif` }]] } } : {}) });
+      reply_markup: { inline_keyboard: [[{ text: "🎁 Do'stni taklif qilish", url: REF_BOT_LINK }]] } });
   }
   for (const a of await admins(env)) {
     await send(env, a, [`🎁 <b>Taklif tanlovi — ${UZ_MONTH[mm - 1]} ${y}</b>`, '', ...(top.length ? top.map((r, i) => `${i + 1}. ${esc(r.name)} — ${r.c} ta (jami ${r.total}) · <a href="tg://user?id=${r.id}">yozish</a>`) : ["Bu oy taklif bo'lmadi."]),
@@ -411,12 +389,11 @@ async function onMessage(env, m, adm) {
   const text = (m.text || '').trim();
   const cmd0 = text.startsWith('/') ? text.split(/\s+/)[0].slice(1).split('@')[0].toLowerCase() : '';
   const arg0 = text.split(/\s+/)[1] || '';
-  // 🎁 Hamma uchun: /taklif yoki /start taklif
-  if (cmd0 === 'taklif' || (cmd0 === 'start' && arg0 === 'taklif')) return onTaklif(env, m);
-  if (!adm.has(String((m.from || {}).id))) {
-    if (cmd0 === 'start') return send(env, m.chat.id, "🐶 Salom! Men Daily Chinese with Doggy kanalining yordamchisiman.\n\n🎁 Do'stlaringizni kanalga taklif qilib, Doggy sovg'alarini oling: /taklif");
-    return;
+  // 🎁 Taklif tanlovi @rest_osbot'da ishlaydi — bu yerga yozganlarni o'sha yoqqa yo'naltiramiz
+  if (cmd0 === 'taklif' || (cmd0 === 'start' && arg0 === 'taklif')) {
+    return send(env, m.chat.id, "🎁 Shaxsiy taklif havolangizni @rest_osbot beradi:", { inline_keyboard: [[{ text: '🎁 Havolamni olish', url: REF_BOT_LINK }]] });
   }
+  if (!adm.has(String((m.from || {}).id))) return;
   if (!text.startsWith('/')) return;
   const cmd = cmd0;
   const chat = m.chat.id;

@@ -1019,7 +1019,7 @@ async function secretCmd(env, m) {
   const c = await stuCode(env, who);
   if (!c) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Kodingiz topilmadi. Laoshingizga murojaat qiling." });
   return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', protect_content: true,
-    text: `🔑 <b>Sizning maxfiy kodingiz</b>\n\n<tg-spoiler><code>${esc(c.code)}</code></tg-spoiler>\n\n👤 ${esc(c.name)} · 👥 ${esc(c.gname || '')}\n\nKodni hech kimga bermang. Agar begona bilib qolgan bo'lsa — yangilang: eski kod ishlamay qoladi va barcha qurilmalardan chiqasiz.`,
+    text: `🔑 <b>Sizning maxfiy kodingiz</b>\n\n<tg-spoiler><code>${esc(c.code)}</code></tg-spoiler>\n\n👤 ${esc(c.name)} · 👥 ${esc(c.gname || '')}\n\nKodni hech kimga bermang. Agar begona bilib qolgan bo'lsa — «🔄 Yangi kod olish» ni bosing: tizim boshqa kodlarga o'xshamagan yangi kod beradi, eski kod ishlamay qoladi va barcha qurilmalardan chiqasiz.`,
     reply_markup: { inline_keyboard: [[{ text: '🔄 Yangi kod olish', callback_data: 'rs:sk:ask' }]] } });
 }
 async function onSecretCb(env, cq, op) {
@@ -1036,10 +1036,20 @@ async function onSecretCb(env, cq, op) {
   if (n >= 3) return ans("Bugun kod 3 marta yangilandi. Ertaga urinib ko'ring yoki laoshingizga yozing.", true);
   const c = await stuCode(env, who);
   if (!c) return ans('Kod topilmadi', true);
+  // Kodni o'quvchi tanlamaydi — tizim beradi. Yangi kod tizimdagi har bir koddan kamida 3 belgida, eskisidan kamida 4 belgida farq qiladi
+  // (bir xil o'rindagi belgilar solishtiriladi), 3 xil belgidan kam yoki ketma-ket 3 ta bir xil belgi bo'lmaydi.
+  const gsAll = await fb(env, 'groupStudents').catch(() => null);
+  if (!gsAll) return ans("Xatolik, keyinroq urinib ko'ring", true);
+  const others = [];
+  for (const st of Object.values(gsAll)) for (const x of Object.values(st || {})) if (x && x.code) others.push(String(x.code).toUpperCase());
+  const diff = (a, b) => { let d = Math.abs(a.length - b.length); for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) d++; return d; };
+  const oldU = String(c.code).toUpperCase();
   let code = '';
-  for (let i = 0; i < 20 && !code; i++) {
+  for (let i = 0; i < 200 && !code; i++) {
     const x = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => CODE_ALPHA[b % CODE_ALPHA.length]).join('');
-    if (x !== c.code && !(await fb(env, `codes/${await sha('code:' + x)}`).catch(() => 1))) code = x;
+    if (new Set(x).size < 3 || /(.)\1\1/.test(x)) continue;
+    if (diff(x, oldU) < 4 || others.some((o) => o !== oldU && diff(x, o) < 3)) continue;
+    if (!(await fb(env, `codes/${await sha('code:' + x)}`).catch(() => 1))) code = x;
   }
   if (!code) return ans('Xatolik, keyinroq urinib ko\'ring', true);
   const old = c.code.trim().toUpperCase();
@@ -1055,7 +1065,7 @@ async function onSecretCb(env, cq, op) {
   try { await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'group.newCode', byUid: 'telegram-bot', groupId: c.gid, targetName: c.name, note: "o'quvchi o'zi (/secret_code)" }); } catch { /* */ }
   await ans('✅ Yangi kod tayyor');
   return tg(env, 'editMessageText', { chat_id: chat, message_id: msg.message_id, parse_mode: 'HTML',
-    text: `🔑 <b>Yangi maxfiy kodingiz</b>\n\n<tg-spoiler><code>${esc(code)}</code></tg-spoiler>\n\n✅ Eski kod endi ishlamaydi, barcha qurilmalardan chiqdingiz. HSK Xotira va Laoshi Zhuli'ga yangi kod bilan qayta kiring.`,
+    text: `🔑 <b>Tizim sizga yangi maxfiy kod berdi</b>\n\n<tg-spoiler><code>${esc(code)}</code></tg-spoiler>\n\n✅ Eski kod endi ishlamaydi, barcha qurilmalardan chiqdingiz. HSK Xotira va Laoshi Zhuli'ga yangi kod bilan qayta kiring.`,
     reply_markup: { inline_keyboard: [] } });
 }
 

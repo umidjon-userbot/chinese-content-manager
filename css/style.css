@@ -516,3 +516,5 @@ body.locked .app, body.locked .toasts { display: none; }
 .bulk-bar { gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
 .bulk-bar .spacer { flex: 1; }
 .li .scb { width: 18px; flex: 0 0 18px; }
+
+.li.undone .li-hanzi { text-decoration: line-through; opacity: .6; }

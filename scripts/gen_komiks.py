@@ -128,8 +128,17 @@ SINGLE_FILES = ["tarix.json", "kino.json", "vaziyat.json"]   # bitta rasmli seri
 def single_posts(want, pub, force, limit=6):
     """Rasmi yo'q (yoki --ids bilan tanlangan) bitta rasmli postlar, eng yaqin sanadan."""
     out = []
-    for name in SINGLE_FILES:
-        path = os.path.join(ROOT, "data", "series", name)
+    sd = os.path.join(ROOT, "data", "series")
+    custom = []
+    for f in sorted(os.listdir(sd)):
+        try:
+            d = json.load(open(os.path.join(sd, f), encoding="utf-8")) if f.endswith(".json") else {}
+        except Exception:  # noqa
+            d = {}
+        if isinstance(d, dict) and d.get("custom") and d.get("images") and not d.get("disabled"):
+            custom.append(f)
+    for name in SINGLE_FILES + custom:
+        path = os.path.join(sd, name)
         if not os.path.isfile(path):
             continue
         for p in json.load(open(path, encoding="utf-8")).get("posts") or []:

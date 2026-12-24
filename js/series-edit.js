@@ -3,7 +3,8 @@
 // Gemini sahifasini yuklash (assets/komiks_pages/<id>.jpg), kadrni qayta chizish, Gemini prompti.
 // Rasmni qayta yig'ish GitHub Actions'da (komiks.yml — komiks.json o'zgarganda o'zi ishga tushadi).
 import { state, seriesPosts } from './storage.js';
-import { updateJSON, writeBinary } from './github.js';
+import { updateJSON, writeBinary, readJSON } from './github.js';
+import { registerCustom, SERIES_TYPES } from './formatter.js';
 import * as U from './utils.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -236,14 +237,19 @@ export async function newKomiks(h) {
 }
 
 /* ---------- Qo'lda boshqarish: istalgan seriyaga yangi post, ommaviy amallar, seriyani to'xtatish ---------- */
-const IMG_DIRS = { komiks: 'komiks', tarix: 'tarix', kino: 'kino', vaziyat: 'vaziyat' };   // rasmi avtomatik chiziladiganlar
+const IMG_DIRS = { komiks: 'komiks', tarix: 'tarix', kino: 'kino', vaziyat: 'vaziyat' };
+const imgDir = (kind) => IMG_DIRS[kind] || (SERIES_TYPES[kind] && SERIES_TYPES[kind].custom && SERIES_TYPES[kind].images ? 'custom' : '');   // rasmi avtomatik chiziladiganlar
 const busySet = () => new Set([...(state.server.series || []), ...state.posts].filter((x) => x.scheduled_at).map((x) => `${U.postKey(x)}|${U.postTime(x)}`));
 
 /** ➕ Istalgan seriyaga yangi post: oxirgi postni namuna qilib nusxalaydi (holati «Chiqmasin»), keyin JSON/forma bilan tahrirlanadi */
 export async function newSeriesPost(kind, h) {
   if (kind === 'komiks') return newKomiks(h);
   const list = (state.server.series || []).filter((x) => x.type === kind).sort((a, b) => String(a.scheduled_at).localeCompare(String(b.scheduled_at)));
-  const last = list[list.length - 1];
+  let last = list[list.length - 1];
+  if (!last && SERIES_TYPES[kind] && SERIES_TYPES[kind].custom) {   // yangi (bo'sh) seriya — umumiy shablon
+    last = { id: `${kind}-00`, type: kind, _series: kind, title: '', zh: '', pinyin: '', uz: '', text: '', words: [{ hanzi: '', pinyin: '', uz: '' }],
+      ex: [{ zh: '', pinyin: '', uz: '' }], tip: '', tags: [SERIES_TYPES[kind].uz.replace(/[^\p{L}\p{N}]+/gu, '')], scene: '', scheduled_at: U.toISO(U.todayKey(), '20:00') };
+  }
   if (!last) throw new Error("Bu seriyada namuna post yo'q");
   const file = last._series;
   const pre = String(last.id).replace(/-?\d+$/, '') || kind;
@@ -260,7 +266,7 @@ export async function newSeriesPost(kind, h) {
   for (const k of ['_series', 'published_at', 'hanzi', 'message_id', 'link']) delete post[k];
   if (kind === 'kino' && last.link) post.link = { url: '', text: last.link.text || '' };
   Object.assign(post, { id, scheduled_at: U.toISO(d, time), status: 'Skipped' });
-  if (IMG_DIRS[kind]) post.image = `assets/images/${IMG_DIRS[kind]}/${id}.jpg`; else delete post.image;
+  if (imgDir(kind)) post.image = `assets/images/${imgDir(kind)}/${id}.jpg`; else delete post.image;
   await updateJSON(`data/series/${file}.json`, (doc) => { doc.posts = doc.posts || []; if (doc.posts.some((x) => x.id === id)) return false; doc.posts.push(post); return true; },
     `Seriya: yangi ${id} (dashboard)`, { posts: [] }, 1, false);
   (state.server.series ||= []).push({ ...post, _series: file });
@@ -298,4 +304,33 @@ export async function bulkSeries(ids, action) {
     else if (action === 'resume' && Date.parse(x.scheduled_at) > now) x.status = 'Scheduled';
   }
   return n;
+}
+
+
+/** ✨ Yangi seriya turi (custom): data/series/<kalit>.json + index.json. Kanalda umumiy shablon bilan chiqadi */
+export async function newSeries({ key, uz, zh, emoji, images }, h) {
+  key = String(key || '').trim().toLowerCase();
+  if (!/^[a-z][a-z0-9_]{1,30}$/.test(key)) throw new Error("Kalit: lotin kichik harflar/raqamlar, 2–31 belgi (masalan: maqol)");
+  if (SERIES_TYPES[key]) throw new Error('Bunday seriya allaqachon bor');
+  if (!String(uz || '').trim()) throw new Error('Seriya nomini yozing');
+  const file = `data/series/${key}.json`;
+  const { data } = await readJSON(file, null);
+  if (data) throw new Error(`${key}.json fayli allaqachon bor`);
+  const doc = { series: key, custom: true, title: `${emoji || '📌'} ${uz.trim()}`, meta: { emoji: emoji || '📌', zh: String(zh || '').trim(), uz: uz.trim() },
+    images: !!images, about: "Dashboard'da yaratilgan seriya (umumiy shablon: title, zh, pinyin, uz, text, words, ex, tip, quiz, link, scene).", posts: [] };
+  await updateJSON(file, () => true, `Yangi seriya: ${key} (dashboard)`, doc, 1, false);
+  await updateJSON('data/series/index.json', (d) => { d.files = d.files || []; if (d.files.includes(`${key}.json`)) return false; d.files.push(`${key}.json`); return true; },
+    `Seriyalar ro'yxati: +${key}`, { files: [] }, 1, true);
+  registerCustom(doc); SERIES_TYPES[key].images = !!images;
+  h.toast(`✨ «${uz}» seriyasi yaratildi. Endi «＋ Yangi post» bilan postlar qo'shing`);
+}
+
+/** 🗑 Dashboard'da yaratilgan seriyani o'chirish: fayl «disabled» bo'ladi va ro'yxatdan chiqadi (chiqqan postlar tarixi saqlanadi) */
+export async function deleteSeries(key) {
+  if (!(SERIES_TYPES[key] && SERIES_TYPES[key].custom)) throw new Error("Faqat dashboard'da yaratilgan seriyani o'chirish mumkin. Boshqalarini «⏸ Seriyani to'xtatish» bilan to'xtating.");
+  await updateJSON(`data/series/${key}.json`, (d) => { d.disabled = true; return true; }, `Seriya o'chirildi: ${key} (dashboard)`, { posts: [] }, 1, false);
+  await updateJSON('data/series/index.json', (d) => { const n = (d.files || []).length; d.files = (d.files || []).filter((f) => f !== `${key}.json`); return d.files.length !== n; },
+    `Seriyalar ro'yxati: −${key}`, { files: [] }, 1, true);
+  delete SERIES_TYPES[key];
+  state.server.series = (state.server.series || []).filter((x) => x.type !== key);
 }

@@ -1,15 +1,15 @@
 // Asosiy ilova: routing, sahifalar, amallar.
 import {
   state, loadSettings, saveSettings, loadServer, initPosts, persist, isDirty, diffSummary,
-  resetToServer, clearLocal, getPost, upsertPost, deletePost, exportPayload, backupPayload,
+  resetToServer, clearLocal, dropLocalPosts, getPost, upsertPost, deletePost, exportPayload, backupPayload,
   restoreBackup, applyPublished, seriesPosts, markSaved,
 } from './storage.js';
-import { getGh, setGh, clearGh, hasGh, testGh, readJSON as ghRead, writeFile as ghWrite, writeBinary as ghWriteBin, updateJSON as ghUpdate, dispatch as ghDispatch, actionsUrl } from './github.js';
+import { getHistory, undoRedo, clearHistory, getGh, setGh, clearGh, hasGh, testGh, readJSON as ghRead, writeFile as ghWrite, writeBinary as ghWriteBin, updateJSON as ghUpdate, dispatch as ghDispatch, actionsUrl } from './github.js';
 import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength, seriesTitle, TARIX_STATUS } from './formatter.js';
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import { renderSchedule } from './schedule.js';
-import { renderSeriesEditor, newKomiks, imageToB64, newSeriesPost, bulkSeries } from './series-edit.js';
+import { renderSeriesEditor, newKomiks, imageToB64, newSeriesPost, bulkSeries, newSeries, deleteSeries } from './series-edit.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
 import { typeByName, promptDialog, importDialog } from './series-tool.js';
@@ -1127,7 +1127,23 @@ function renderSeries(el, arg) {
   el.innerHTML = `
   <div class="page-head"><div><h1>Seriyalar <span class="zh">系列</span></h1>
     <p class="sub">Avtomatik chiqadigan seriyalar · fayllar: <code>data/series/</code> · postni bosib tahrirlang</p></div>
-    <div class="row">${hasGh() ? `<button class="btn primary" id="newSPost">＋ Yangi post: ${U.esc((SERIES_TYPES[f.kind] || {}).uz || '')}</button>` : '<span class="muted small">Tahrirlash uchun Sozlamalarda GitHub token kiriting</span>'}</div></div>
+    <div class="row wrap">${hasGh() ? `<button class="btn ghost" id="newSeries">✨ Yangi seriya</button>
+      ${(SERIES_TYPES[f.kind] || {}).custom ? '<button class="btn ghost danger" id="delSeries">🗑 Seriyani o\'chirish</button>' : ''}
+      <button class="btn primary" id="newSPost">＋ Yangi post: ${U.esc((SERIES_TYPES[f.kind] || {}).uz || '')}</button>` : '<span class="muted small">Tahrirlash uchun Sozlamalarda GitHub token kiriting</span>'}</div></div>
+  <div class="card" id="nsForm" hidden>
+    <h3>✨ Yangi seriya</h3>
+    <p class="muted small">Kanalda umumiy shablonda chiqadi: sarlavha · asosiy ibora (xitoycha, pinyin, tarjima) · matn · so'zlar · misollar · maslahat · viktorina · havola. Postlarni keyin «＋ Yangi post» bilan qo'shasiz.</p>
+    <div class="kp-3">
+      <label>Nomi (o'zbekcha)<input id="nsUz" placeholder="Maqollar"></label>
+      <label>Xitoycha nomi<input id="nsZh" placeholder="谚语"></label>
+      <label>Emoji<input id="nsEm" placeholder="📜" maxlength="4"></label>
+    </div>
+    <div class="row wrap mt">
+      <label>Kalit (fayl nomi)<input id="nsKey" placeholder="maqol" pattern="[a-z][a-z0-9_]{1,30}"></label>
+      <label class="check"><input type="checkbox" id="nsImg" checked> 🐶 Doggy rasmi avtomatik chizilsin (postdagi «scene» bo'yicha)</label>
+    </div>
+    <div class="row mt"><button class="btn primary" id="nsSave">Yaratish</button><button class="btn ghost" id="nsCancel">Bekor qilish</button></div>
+  </div>
   <div class="grid-stats">${kinds.map(([k, t]) => `
     <div class="card stat"><div class="muted small">${t.emoji} ${t.uz}</div>
       <b class="big">${count(k, 'Published')} / ${count(k)}</b>
@@ -1184,6 +1200,27 @@ function renderSeries(el, arg) {
   $$('[data-k]', el).forEach((b) => b.addEventListener('click', () => { f.kind = b.dataset.k; renderSeries(el); }));
   $$('[data-s]', el).forEach((b) => b.addEventListener('click', () => { f.show = b.dataset.s; renderSeries(el); }));
   $('#sq').addEventListener('input', (e) => { f.q = e.target.value; draw(); });
+  const nsf = $('#nsForm');
+  const ns = $('#newSeries'); if (ns) ns.addEventListener('click', () => { nsf.hidden = !nsf.hidden; });
+  if (nsf) {
+    $('#nsUz').addEventListener('input', (e) => { const k = $('#nsKey'); if (!k.dataset.touched) k.value = U.slug ? U.slug(e.target.value) : e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30); });
+    $('#nsKey').addEventListener('input', (e) => { e.target.dataset.touched = '1'; });
+    $('#nsCancel').addEventListener('click', () => { nsf.hidden = true; });
+    $('#nsSave').addEventListener('click', async (e) => {
+      e.target.disabled = true;
+      try {
+        const key = $('#nsKey').value.trim();
+        await newSeries({ key, uz: $('#nsUz').value, zh: $('#nsZh').value, emoji: $('#nsEm').value.trim(), images: $('#nsImg').checked }, { toast, go });
+        f.kind = key; renderSeries(el);
+      } catch (err) { toast(err.message, 'bad'); e.target.disabled = false; }
+    });
+  }
+  const ds = $('#delSeries');
+  if (ds) ds.addEventListener('click', async () => {
+    const t = SERIES_TYPES[f.kind];
+    if (!(await confirmBox(`«${t.uz}» seriyasi o'chirilsinmi? Navbatdagi postlari chiqmaydi (chiqqanlari kanalda qoladi). Amallar tarixidan qaytarish mumkin.`, "O'chirish", true))) return;
+    try { await deleteSeries(f.kind); toast('🗑 Seriya o\'chirildi'); f.kind = 'dialog'; renderSeries(el); } catch (err) { toast(err.message, 'bad'); }
+  });
   const nk = $('#newSPost');
   if (nk) nk.addEventListener('click', async () => { nk.disabled = true; try { await newSeriesPost(f.kind, { toast, go }); } catch (e) { toast(e.message, 'bad'); nk.disabled = false; } });
   draw();
@@ -1852,7 +1889,40 @@ const VIEWS = {
   }),
   bot: renderBot,
   lugat: renderDict,
+  history: renderHistory,
 };
+
+/* 🕘 Amallar tarixi: dashboard'dan qilingan har bir saqlash — bekor qilish va qaytarish */
+function renderHistory(el) {
+  const h = getHistory();
+  el.innerHTML = `
+  <div class="page-head"><div><h1>🕘 Amallar tarixi <span class="zh">操作记录</span></h1>
+    <p class="sub">Shu brauzerdan qilingan saqlashlar (oxirgi 150 ta). ↩️ — bekor qilish, ↪️ — qayta bajarish. Har biri GitHub'da alohida commit.</p></div>
+    <div class="row">${h.length ? '<button class="btn ghost" id="hClear">Ro\'yxatni tozalash</button>' : ''}</div></div>
+  <div class="card">${h.length ? `<ul class="list">${h.map((x) => `<li class="li${x.undone ? ' undone' : ''}">
+      <span class="li-time">${U.fmtDT(new Date(x.t).toISOString())}</span>
+      <span class="li-hanzi">${U.esc(x.msg)}</span>
+      <span class="li-meta"><code>${U.esc(x.path)}</code>${x.undone ? ` · ↩️ bekor qilingan ${x.tu ? U.fmtDT(new Date(x.tu).toISOString()) : ''}` : ''}</span>
+      ${hasGh() ? (x.undone ? `<button class="btn small" data-redo="${U.esc(x.id)}">↪️ Qaytarish</button>` : `<button class="btn small" data-undo="${U.esc(x.id)}">↩️ Bekor qilish</button>`) : ''}
+    </li>`).join('')}</ul>` : '<div class="empty">Hali amal yo\'q. Dashboard\'dan nimanidir saqlasangiz (post, seriya, jadval, tezkor post), shu yerda chiqadi.</div>'}</div>`;
+  const run = async (id, redo, b) => {
+    const e = h.find((x) => x.id === id);
+    if (!(await confirmBox(`${redo ? '↪️ Qayta bajarilsinmi' : '↩️ Bekor qilinsinmi'}?\n«${e.msg}»\n(${e.path})`, redo ? 'Qaytarish' : 'Bekor qilish'))) return;
+    b.disabled = true;
+    const after = () => { if (e.path === 'data/posts.json') dropLocalPosts(); toast(`${redo ? '↪️ Qaytarildi' : '↩️ Bekor qilindi'}. Sayt 1–2 daqiqada yangilanadi`); setTimeout(() => location.reload(), 1500); };
+    try { await undoRedo(id, redo); after(); }
+    catch (err) {
+      if (err.changed && await confirmBox(`${err.message}\n\nBaribir bajarilsinmi? (Keyingi o'zgarishlar shu faylda yo'qoladi)`, 'Baribir', true)) {
+        try { await undoRedo(id, redo, true); after(); return; } catch (e2) { toast(e2.message, 'bad'); }
+      } else if (!err.changed) toast(err.message, 'bad');
+      b.disabled = false;
+    }
+  };
+  $$('[data-undo]', el).forEach((b) => b.addEventListener('click', () => run(b.dataset.undo, false, b)));
+  $$('[data-redo]', el).forEach((b) => b.addEventListener('click', () => run(b.dataset.redo, true, b)));
+  const hc = $('#hClear', el);
+  if (hc) hc.addEventListener('click', async () => { if (await confirmBox("Tarix ro'yxati tozalansinmi? (Fayllarga tegilmaydi)", 'Tozalash', true)) { clearHistory(); renderHistory(el); } });
+}
 
 function route() {
   timers.forEach(clearInterval);

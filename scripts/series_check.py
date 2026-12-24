@@ -60,6 +60,8 @@ def check(now):
         if not isinstance(doc, dict):
             out.append({"file": name, "name": name, "error": "JSON o'qilmadi"})
             continue
+        if doc.get("disabled"):
+            continue
         posts = [p for p in doc.get("posts") or [] if p.get("type") not in SKIP_TYPES]
         if not posts:
             continue
@@ -72,7 +74,7 @@ def check(now):
         no_img = [p.get("id") for dt, p in left
                   if p.get("image") and dt - now < timedelta(days=3)
                   and not os.path.isfile(os.path.join(ROOT, str(p["image"]).lstrip("/")))]
-        out.append({"file": name, "type": typ, "name": NAMES.get(typ, name), "left": len(left), "days": days,
+        out.append({"file": name, "type": typ, "name": NAMES.get(typ) or ((doc.get("meta") or {}).get("emoji", "") + " " + str(doc.get("title") or name)).strip(), "left": len(left), "days": days,
                     "last": last.astimezone(TZ).strftime("%d.%m.%Y") if last else "—", "no_image": no_img})
     return out
 

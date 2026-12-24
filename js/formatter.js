@@ -266,6 +266,24 @@ export function seriesTitle(p) {
     || (p.words || []).map((w) => w.hanzi || '').join(' · ') || (SERIES_TYPES[p.type] || {}).uz || '';
 }
 
+/** Dashboard'da yaratilgan (custom) seriya turini ro'yxatga qo'shadi — publish.py dagi register_custom bilan bir xil */
+export function registerCustom(doc) {
+  const key = String(doc.series || '').trim();
+  if (!/^[a-z][a-z0-9_]{1,30}$/.test(key) || (SERIES_TYPES[key] && !SERIES_TYPES[key].custom)) return;
+  const m = doc.meta || {};
+  SERIES_TYPES[key] = { emoji: m.emoji || '📌', zh: m.zh || '', uz: m.uz || doc.title || key, custom: true, images: !!doc.images };
+  SERIES_FMT[key] = (p) => {
+    const e = tgEscape; const L = [sHead(p), ''];
+    if (p.title) L.push(`<b>${e(p.title)}</b>`);
+    if (p.zh) { L.push(`💬 <b>${e(p.zh)}</b>`); if (p.pinyin) L.push(`<i>${e(p.pinyin)}</i>`); if (p.uz) L.push(`🇺🇿 ${e(p.uz)}`); }
+    if (p.text) L.push('', e(p.text));
+    if (p.words) L.push('', "🔑 <b>So'zlar:</b>", ...p.words.map((w) => sWord(w)));
+    for (const x of p.ex || []) L.push('', ...sSent(x));
+    if (p.link && p.link.url) L.push('', `🔗 <a href="${e(p.link.url)}">${e(p.link.text || p.link.url)}</a>`);
+    return [...L, ...sTail(p)].join('\n');
+  };
+}
+
 function formatBody(p) {
   if (p.type === 'dialog' && p.lines) return formatDialog(p);
   if (p.type === 'farq' && p.words) return formatFarq(p);

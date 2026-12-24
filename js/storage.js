@@ -1,6 +1,6 @@
 // Ma'lumotlar: serverdagi JSON fayllar + brauzerdagi (localStorage) ishchi nusxa.
 import { clone, stableStringify, nowISO, parse, byTime } from './utils.js';
-import { setConfig } from './formatter.js';
+import { setConfig, registerCustom } from './formatter.js';
 
 const K_POSTS = 'ccm.posts.v1';
 const K_PRISTINE = 'ccm.pristine.v1';
@@ -109,7 +109,8 @@ async function loadSeries() {
   const docs = await Promise.allSettled(files.map((f) => fetchJSON(`data/series/${f}`)));
   const out = [];
   docs.forEach((d, i) => {
-    if (d.status !== 'fulfilled' || !d.value || !Array.isArray(d.value.posts)) return;
+    if (d.status !== 'fulfilled' || !d.value || !Array.isArray(d.value.posts) || d.value.disabled) return;
+    if (d.value.custom) registerCustom(d.value);
     for (const p of d.value.posts) out.push({ ...p, _series: files[i].replace(/\.json$/, '') });
   });
   return out;
@@ -280,6 +281,9 @@ export function resetToServer() {
   adoptServer();
   persist();
 }
+
+/** Mahalliy post nusxasini tashlash (repo'dagi posts.json qayta yuklanadi) — sozlamalarga tegmaydi */
+export function dropLocalPosts() { lsDel(K_POSTS); lsDel(K_PRISTINE); lsDel(K_DELETED); }
 
 export function clearLocal() {
   lsDel(K_POSTS);

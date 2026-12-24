@@ -649,6 +649,8 @@ def series_audio_parts(p):
         return [p.get("line"), p.get("line")] + exs("ex")
     if t == "vaziyat":
         return exs("phrases") + exs("dialog")
+    if t in CUSTOM_TYPES:
+        return [p.get("zh")] + ws("words") + exs("ex")
     if t == "mnemonika":
         return [p.get("char"), p.get("char")] + ws("words")
     if t == "yizi":
@@ -819,10 +821,47 @@ def load_series():
             doc = load_json(os.path.join(SERIES_DIR, name), {"posts": []})
         except Exception:  # noqa — bitta buzuq fayl boshqalarga xalaqit bermasin
             continue
+        if doc.get("disabled"):
+            continue   # dashboard'da o'chirilgan seriya
+        if doc.get("custom"):
+            register_custom(doc)
         for p in doc.get("posts") or []:
             p["_series"] = True
             out.append(p)
     return out
+
+
+def register_custom(doc):
+    """Dashboard'da yaratilgan (custom) seriya: turini ro'yxatga qo'shadi, umumiy shablon bilan formatlanadi."""
+    key = str(doc.get("series") or "").strip()
+    if not re.match(r"^[a-z][a-z0-9_]{1,30}$", key) or (key in TYPES and key not in CUSTOM_TYPES):
+        return
+    m = doc.get("meta") or {}
+    TYPES[key] = {"emoji": m.get("emoji") or "📌", "zh": m.get("zh") or "", "uz": m.get("uz") or doc.get("title") or key}
+    SERIES_TYPES.add(key); AUDIO_TYPES.add(key); CUSTOM_TYPES.add(key)
+    SERIES_FORMAT[key] = format_custom
+
+
+CUSTOM_TYPES = set()
+
+
+def format_custom(p):
+    """✨ Umumiy shablon: sarlavha, asosiy ibora (zh/pinyin/uz), matn, so'zlar, misollar, havola."""
+    lines = [_head(p), ""]
+    if p.get("title"):
+        lines += [f"<b>{esc(p['title'])}</b>"]
+    if p.get("zh"):
+        lines += [f"💬 <b>{esc(p['zh'])}</b>"] + ([f"<i>{esc(p['pinyin'])}</i>"] if p.get("pinyin") else []) + ([f"🇺🇿 {esc(p['uz'])}"] if p.get("uz") else [])
+    if p.get("text"):
+        lines += ["", esc(p["text"])]
+    if p.get("words"):
+        lines += ["", "🔑 <b>So'zlar:</b>"] + [_word(w) for w in p["words"]]
+    for x in p.get("ex") or []:
+        lines += [""] + _sentence(x)
+    lk = p.get("link") or {}
+    if lk.get("url"):
+        lines += ["", f"🔗 <a href=\"{esc(lk['url'])}\">{esc(lk.get('text') or lk['url'])}</a>"]
+    return "\n".join(lines + _tail(p))
 
 
 def send_with_retry(token, method, payload, attempts=3, files=None):

@@ -77,7 +77,9 @@ export async function writeFile(path, text, message, sha) {
   const r = await gh(`${repoPath()}/contents/${path}`, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
   if (r.status === 409 || r.status === 422) throw Object.assign(new Error("Fayl shu orada o'zgardi — qayta urinib ko'ring"), { conflict: true });
   if (!r.ok) throw new Error(`Saqlanmadi: HTTP ${r.status}`);
-  return r.json();
+  const j = await r.json();
+  record(path, message, j, Boolean(cur), false);
+  return j;
 }
 
 /** Rasm kabi ikkilik faylni yozish (content — tayyor base64) */
@@ -87,7 +89,71 @@ export async function writeBinary(path, contentB64, message) {
   if (cur) body.sha = cur;
   const r = await gh(`${repoPath()}/contents/${path}`, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
   if (!r.ok) throw new Error(`Rasm yuklanmadi: HTTP ${r.status}`);
-  return r.json();
+  const j = await r.json();
+  record(path, message, j, Boolean(cur), true);
+  return j;
+}
+
+/* ---------- 🕘 Amallar tarixi: har bir saqlash — commit. Bekor qilish / qaytarish (shu brauzerda, oxirgi 150 ta) ---------- */
+const K_HIST = 'ccm.history.v1';
+let SILENT = false;   // bekor qilish/qaytarishning o'zi tarixga yozilmaydi
+export function getHistory() { try { return JSON.parse(localStorage.getItem(K_HIST) || '[]'); } catch { return []; } }
+function saveHistory(h) { try { localStorage.setItem(K_HIST, JSON.stringify(h.slice(0, 150))); } catch { /* */ } }
+function record(path, message, res, existed, bin) {
+  if (SILENT || !res || !res.commit) return;
+  const h = getHistory();
+  h.unshift({ id: res.commit.sha.slice(0, 12) + Date.now().toString(36), t: Date.now(), msg: message, path, bin,
+    before: (res.commit.parents && res.commit.parents[0] && res.commit.parents[0].sha) || null, after: res.commit.sha,
+    blob: res.content ? res.content.sha : null, existed, undone: false });
+  saveHistory(h);
+}
+export function clearHistory() { saveHistory([]); }
+
+/** Fayl mazmuni berilgan commit holatida: matn yoki base64. Fayl bo'lmasa — null */
+async function contentAt(path, ref, bin) {
+  const r = await gh(`${repoPath()}/contents/${path}?ref=${encodeURIComponent(ref)}`, { headers: { Accept: 'application/vnd.github.raw' } });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  if (!bin) return { text: await r.text() };
+  const buf = new Uint8Array(await r.arrayBuffer());
+  let s2 = ''; for (let i = 0; i < buf.length; i += 0x8000) s2 += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return { b64: btoa(s2) };
+}
+async function putRaw(path, content, sha, message) {   // content: {text} | {b64} | null (o'chirish)
+  if (!content) {
+    if (!sha) return null;
+    const r = await gh(`${repoPath()}/contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message, sha, branch: branch() }), headers: { 'Content-Type': 'application/json' } });
+    if (!r.ok) throw new Error(`O'chirilmadi: HTTP ${r.status}`);
+    return null;
+  }
+  const body = { message, content: content.b64 || b64(content.text), branch: branch() };
+  if (sha) body.sha = sha;
+  const r = await gh(`${repoPath()}/contents/${path}`, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+  if (!r.ok) throw new Error(`Saqlanmadi: HTTP ${r.status}`);
+  const j = await r.json();
+  return j.content ? j.content.sha : null;
+}
+
+/** ↩️ Bekor qilish (redo=false) yoki ↪️ qaytarish (redo=true). force — fayl keyin o'zgargan bo'lsa ham */
+export async function undoRedo(id, redo = false, force = false) {
+  const h = getHistory();
+  const e = h.find((x) => x.id === id);
+  if (!e) throw new Error('Amal topilmadi');
+  if (e.undone === !redo) throw new Error(redo ? 'Bu amal bekor qilinmagan' : 'Bu amal allaqachon bekor qilingan');
+  const cur = await shaOf(e.path);
+  const expect = redo ? (e.undoBlob ?? null) : e.blob;
+  if (!force && (cur || null) !== (expect || null)) {
+    throw Object.assign(new Error("Fayl bu amaldan keyin yana o'zgargan (boshqa amal, bot yoki avtomatika). Avval keyingi amallarni bekor qiling yoki baribir bajaring."), { changed: true });
+  }
+  const content = redo ? await contentAt(e.path, e.after, e.bin) : (e.existed && e.before ? await contentAt(e.path, e.before, e.bin) : null);
+  SILENT = true;
+  try {
+    const sha = await putRaw(e.path, content, cur, `${redo ? '↪️ Qaytarildi' : '↩️ Bekor qilindi'}: ${e.msg}`);
+    if (redo) { e.undone = false; e.blob = sha; } else { e.undone = true; e.undoBlob = sha; }
+    e.tu = Date.now();
+    saveHistory(h);
+  } finally { SILENT = false; }
+  return e;
 }
 
 /** Kichik JSON holatni o'zgartirish: fn(data) → true bo'lsa saqlaydi; to'qnashuvda qayta urinadi */

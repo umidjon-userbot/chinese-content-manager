@@ -183,7 +183,7 @@ async function teacherMenu(env, chat) {
   const extra = [{ command: 'davomat', description: 'Davomat: bugungi dars' }, { command: 'reja', description: 'HSK dars rejasi' },
     { command: 'til', description: 'Til: oʻzbekcha / 中文' }, { command: 'sinov', description: 'Sinov kirishi berish' }, { command: 'sinovlar', description: 'Sinovlar: uzaytirish/yopish' },
     { command: 'hisobot', description: "Yangi kelgan / ketgan o'quvchilar" },
-    { command: 'sessiyalar', description: "O'quvchilar ulanishi (uzish)" }];
+    { command: 'sessiyalar', description: "Sessiyalarim va o'quvchilar ulanishi" }];
   if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' }, { command: 'arizalar', description: 'Ochiq arizalar' },
     { command: 'elon', description: "E'lon yuborish" }, { command: 'soatlar', description: 'Oylik dars soni (ustozlar)' });
   const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar', 'elon', 'soatlar', 'sinov', 'sinovlar', 'til'].includes(c.command)).concat(extra);
@@ -291,7 +291,8 @@ function aboutText(r, isAdmin, bot, CH) {
 /lugat — lug'atdan foydalanish
 /mavzu — postlarni mavzu bo'yicha qidirish
 /xatolar — xatolar daftari (o'quvchi)
-/sessiyalar — o'quvchilar ulanishi (o'qituvchi)
+/sessiyalar — mening sessiyalarim (qurilma, IP), keraksizini chiqarish; o'qituvchi uchun o'quvchilar ulanishi ham
+/secret_code — maxfiy kodim: ko'rish va yangilash (o'quvchi)
 /davomat — davomat (o'qituvchi)
 /reja — dars rejasi (o'qituvchi)
 /hisobot — yangi/ketgan o'quvchilar (o'qituvchi, admin — hammasi)
@@ -361,7 +362,8 @@ async function onMessage(env, m) {
   { const es = await elonGet(env, m.chat.id); if (es && es.stage === 'text' && !text.startsWith('/')) return elonText(env, m, es); }
   const sm = text.match(/^\/soatlar(?:@\w+)?\s*(\S*)/);
   if (sm) return hoursCmd(env, m, sm[1]);
-  if (/^\/sessiyalar\b/.test(text)) return sessions(env, m);
+  if (/^\/sessiyalar\b/.test(text)) return sessionsCmd(env, m);
+  if (/^\/secret_code\b/.test(text)) return secretCmd(env, m);
   const tm = text.match(/^\/testlar(?:@\w+)?\s*(.*)$/);
   if (tm) return testsCmd(env, m, tm[1].trim());
   if (/^\/(about|start about)\b/.test(text)) {
@@ -612,6 +614,11 @@ async function secDevice(env, req, url) {
   const dh = (await sha(`dev|${uid}|${dev}`)).slice(0, 24);
   const ip = String(req.headers.get('cf-connecting-ip') || '').slice(0, 45);
   await fb(env, `secLogins/${uid}`, 'PATCH', { rep: who.authTime, repAt: { '.sv': 'timestamp' } });
+  const kick = await fb(env, `secKick/${uid}/${dh}`).catch(() => null);
+  if (kick) {   // /sessiyalar orqali chiqarilgan qurilma: eski kirish — chiqariladi, yangi kirish — yangi qurilma sifatida so'raladi
+    if (who.authTime * 1000 <= Number(kick)) return secJson(req, { ok: false, kicked: true });
+    await fb(env, `secKick/${uid}/${dh}`, 'DELETE').catch(() => {});
+  }
   const known = await fb(env, `secDevices/${uid}/${dh}`).catch(() => null);
   if (known) {
     const up = { [`secDevices/${uid}/${dh}/last`]: { '.sv': 'timestamp' }, [`secDevices/${uid}/${dh}/ip`]: ip || null };
@@ -619,6 +626,7 @@ async function secDevice(env, req, url) {
     await fb(env, '', 'PATCH', up);
     return secJson(req, { ok: true });
   }
+  if (body.check) return secJson(req, { ok: false, unknown: true });   // davriy tekshiruv yangi so'rov yubormaydi
   // shu kirish uchun allaqachon so'ralganmi
   const pend = await fb(env, `secPending/${uid}`).catch(() => null) || {};
   const same = Object.entries(pend).find(([, x]) => x && x.dh === dh && x.st === 'wait' && Date.now() - x.at < 15 * 60e3);
@@ -813,7 +821,7 @@ async function isOurs(env, u) {
     if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar|til|lang)\b/.test(t))) return true;
     if ((m.chat || {}).type === 'private' && !t.startsWith('/') && ((await elonGet(env, m.chat.id)) || (await cget(trKey(m.chat.id))))) return true;   // e'lon / sinov matni
     if ((m.chat || {}).type !== 'private') return false;
-    if (/^\/(lugat|sessiyalar|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
+    if (/^\/(lugat|sessiyalar|secret_code|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
     if (CODE_RE.test(t)) return true;   // ulanmagan o'quvchining kodi (tg-notify oddiy matnga javob bermaydi)
     return !t.startsWith('/') && CJK.test(t);
   }
@@ -906,6 +914,151 @@ async function sendOtherGroups(env, t, chat) {
   await tg(env, 'sendMessage', { chat_id: chat, text: `🛡 <b>Boshqa laoshilarning guruhlari</b> (${gs.length})\n\nKo'rish uchun guruhni tanlang.`, parse_mode: 'HTML', reply_markup: { inline_keyboard: kb } });
 }
 
+// ---------- 📱 /sessiyalar (o'z sessiyalari) va 🔑 /secret_code ----------
+// O'quvchi: HSK Xotira kirishlari (student_sessions) — IP/qurilma login_ips dan. Laoshi/admin: Laoshi Zhuli qurilmalari (secDevices)
+// va HSK Xotira kirishlari (teacher_sessions). Har tugma serverda shu chat egasiga tegishliligini qayta tekshiradi.
+// Laoshi qurilmasi o'chirilsa — secKick/<uid>/<dh>: sayt 3 daqiqada tekshiradi va shu qurilmani chiqaradi.
+async function whoAmI(env, chat) {
+  const l = (await sbq(env, `tg_links?chat_id=eq.${chat}&select=teacher_id&limit=1`) || [])[0];
+  if (l) { const t = (await sbq(env, `teachers?id=eq.${l.teacher_id}&select=id,name,role,fb_uid&limit=1`) || [])[0]; if (t) return { kind: 'teacher', t }; }
+  const st = (await sbq(env, `student_tg?chat_id=eq.${chat}&select=student_id&limit=1`) || [])[0];
+  if (st) { const x = (await sbq(env, `students?id=eq.${encodeURIComponent(st.student_id)}&select=id,name,group_code,zhuli_sid,frozen_at&limit=1`) || [])[0]; if (x && !x.frozen_at) return { kind: 'student', s: x }; }
+  return null;
+}
+const tshk = (d) => { const x = new Date(new Date(d).getTime() + 5 * 3600e3).toISOString(); return `${x.slice(8, 10)}.${x.slice(5, 7)} ${x.slice(11, 16)}`; };
+const uaShort = (ua) => { ua = String(ua || ''); const os = /iPhone|iPad|Android|Windows|Macintosh|Linux/.exec(ua)?.[0] || ''; const b = /Edg/.test(ua) ? 'Edge' : /YaBrowser/.test(ua) ? 'Yandex' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Firefox/.test(ua) ? 'Firefox' : /Safari/.test(ua) ? 'Safari' : ''; return [os, b].filter(Boolean).join(' · ') || 'Noma\'lum qurilma'; };
+async function mySessions(env, who) {
+  const out = [];   // {k, id, title, sub, at}
+  const ipFor = async (kind, idv, rows) => {
+    const L = await sbq(env, `login_ips?kind=eq.${kind}&who=eq.${encodeURIComponent(idv)}&select=at,ip,ua,src&order=at.desc&limit=60`).catch(() => []) || [];
+    return rows.map((r) => { const t0 = Date.parse(r.created_at); const m = L.find((x) => Math.abs(Date.parse(x.at) - t0) < 20e3); return { ...r, ip: m && m.ip, ua: m && m.ua, src: m && m.src }; });
+  };
+  if (who.kind === 'student') {
+    const rows = await ipFor('student', who.s.id, await sbq(env, `student_sessions?student_id=eq.${encodeURIComponent(who.s.id)}&expires_at=gt.${new Date().toISOString()}&select=token_hash,created_at&order=created_at.desc&limit=12`) || []);
+    for (const r of rows) out.push({ k: 's', id: r.token_hash.slice(0, 16), title: `🧠 HSK Xotira · ${r.src === 'server' || !r.ua ? 'qurilma' : uaShort(r.ua)}`, sub: `${r.ip ? `🌐 ${r.ip} · ` : ''}🕐 ${tshk(r.created_at)}`, at: Date.parse(r.created_at) });
+  } else {
+    const uid = who.t.fb_uid;
+    if (uid && env.FB_SA) {
+      const ds = await fb(env, `secDevices/${uid}`).catch(() => null) || {};
+      for (const [dh, d] of Object.entries(ds)) if (d) out.push({ k: 'd', id: dh.slice(0, 16), title: `💻 Laoshi Zhuli · ${d.label || 'qurilma'}`, sub: `${d.ip ? `🌐 ${d.ip} · ` : ''}🕐 ${tshk(d.last || d.first || Date.now())}`, at: d.last || d.first || 0 });
+    }
+    const rows = await ipFor('staff', who.t.id, await sbq(env, `teacher_sessions?teacher_id=eq.${who.t.id}&expires_at=gt.${new Date().toISOString()}&select=token_hash,created_at&order=created_at.desc&limit=12`) || []);
+    for (const r of rows) out.push({ k: 't', id: r.token_hash.slice(0, 16), title: `🧠 HSK Xotira · ${r.ua && r.src !== 'server' ? uaShort(r.ua) : 'qurilma'}`, sub: `${r.ip ? `🌐 ${r.ip} · ` : ''}🕐 ${tshk(r.created_at)}`, at: Date.parse(r.created_at) });
+  }
+  return out.sort((a, b) => b.at - a.at).slice(0, 20);
+}
+async function sessView(env, who) {
+  const list = await mySessions(env, who);
+  const name = who.kind === 'student' ? who.s.name : who.t.name;
+  const text = `📱 <b>Mening sessiyalarim</b> · ${esc(name)}\n\n` + (list.length ? list.map((x, i) => `${i + 1}. ${esc(x.title)}\n    ${esc(x.sub)}`).join('\n')
+    : "Hozir ochiq sessiya yo'q.") + `\n\n<i>Tanimagan qurilmangizni chiqaring. Chiqarilgan qurilmada qayta kirish kerak bo'ladi${who.kind === 'teacher' ? ' (yangi qurilma sifatida tasdiqlanadi)' : ''}.</i>`;
+  const kb = list.map((x, i) => [{ text: `🗑 ${i + 1}. ${x.title.replace(/^\S+\s/, '').slice(0, 34)}`, callback_data: `rs:sx:${x.k}:${x.id}` }]);
+  if (list.length > 1) kb.push([{ text: '🚪 Hammasidan chiqish', callback_data: 'rs:sx:A:ask' }]);
+  kb.push([{ text: '🔄 Yangilash', callback_data: 'rs:sx:R:0' }]);
+  return { text, kb };
+}
+async function kickOne(env, who, k, id) {
+  if (!/^[a-f0-9]{16}$/.test(id)) return false;
+  if (k === 's' && who.kind === 'student') {
+    const r = (await sbq(env, `student_sessions?student_id=eq.${encodeURIComponent(who.s.id)}&token_hash=like.${id}*&select=token_hash`) || [])[0];
+    if (!r) return false; await sbq(env, `student_sessions?token_hash=eq.${r.token_hash}&student_id=eq.${encodeURIComponent(who.s.id)}`, { method: 'DELETE' }); return true;
+  }
+  if (k === 't' && who.kind === 'teacher') {
+    const r = (await sbq(env, `teacher_sessions?teacher_id=eq.${who.t.id}&token_hash=like.${id}*&select=token_hash`) || [])[0];
+    if (!r) return false; await sbq(env, `teacher_sessions?token_hash=eq.${r.token_hash}&teacher_id=eq.${who.t.id}`, { method: 'DELETE' }); return true;
+  }
+  if (k === 'd' && who.kind === 'teacher' && who.t.fb_uid && env.FB_SA) {
+    const uid = who.t.fb_uid, ds = await fb(env, `secDevices/${uid}`).catch(() => null) || {};
+    const dh = Object.keys(ds).find((x) => x.startsWith(id)); if (!dh) return false;
+    await fb(env, '', 'PATCH', { [`secDevices/${uid}/${dh}`]: null, [`secKick/${uid}/${dh}`]: { '.sv': 'timestamp' } });
+    return true;
+  }
+  return false;
+}
+async function sessionsCmd(env, m) {
+  const who = await whoAmI(env, m.chat.id);
+  if (!who) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Avval Laoshi Zhuli kodingizni yuboring — shundan keyin sessiyalaringizni ko'ra olasiz." });
+  const v = await sessView(env, who);
+  await tg(env, 'sendMessage', { chat_id: m.chat.id, text: v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } });
+  if (who.kind === 'teacher') return sessions(env, m);   // o'quvchilar ulanishi (avvalgi bo'lim)
+}
+async function onSessCb(env, cq, k, id) {
+  const chat = cq.from.id, msg = cq.message;
+  const ans = (t, alert) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(t ? { text: t, show_alert: !!alert } : {}) });
+  if (!msg || Number(msg.chat.id) !== Number(chat)) return ans('Faqat shaxsiy chatda', true);
+  const who = await whoAmI(env, chat);
+  if (!who) return ans('Hisob topilmadi', true);
+  const show = async (head) => { const v = await sessView(env, who); return tg(env, 'editMessageText', { chat_id: chat, message_id: msg.message_id, text: (head ? `<b>${head}</b>\n\n` : '') + v.text, parse_mode: 'HTML', reply_markup: { inline_keyboard: v.kb } }); };
+  if (k === 'R') { await ans(); return show(); }
+  if (k === 'A' && id === 'ask') { await ans(); return tg(env, 'editMessageReplyMarkup', { chat_id: chat, message_id: msg.message_id, reply_markup: { inline_keyboard: [[{ text: '✅ Ha, hammasidan chiqish', callback_data: 'rs:sx:A:yes' }, { text: "❌ Yo'q", callback_data: 'rs:sx:R:0' }]] } }); }
+  if (k === 'A' && id === 'yes') {
+    const list = await mySessions(env, who); let n = 0;
+    for (const x of list) if (await kickOne(env, who, x.k, x.id)) n++;
+    if (who.kind === 'teacher' && who.t.fb_uid && env.FB_SA) await fb(env, '', 'PATCH', { [`staffCutoff/${who.t.fb_uid}`]: { '.sv': 'timestamp' } });   // Laoshi Zhuli'dagi hamma sessiya
+    await ans(`✅ ${n} ta sessiya yopildi`);
+    return show(`🚪 ${n} ta sessiya yopildi`);
+  }
+  if (!/^[sdt]$/.test(k)) return ans();
+  const ok = await kickOne(env, who, k, id);
+  await ans(ok ? '✅ Chiqarildi' : 'Bu sessiya allaqachon yopilgan', !ok);
+  return show(ok ? '🗑 Sessiya yopildi' : '');
+}
+
+// 🔑 /secret_code — o'quvchi kodini ko'rish va yangilash (kuniga 3 marta). Yangilansa eski kod va barcha HSK Xotira sessiyalari bekor bo'ladi.
+const CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function stuCode(env, who) {
+  const g = (await sbq(env, `groups?code=eq.${encodeURIComponent(who.s.group_code)}&select=zhuli_gid,name&limit=1`) || [])[0];
+  if (!g || !g.zhuli_gid || !who.s.zhuli_sid || !env.FB_SA) return null;
+  const st = await fb(env, `groupStudents/${g.zhuli_gid}/${who.s.zhuli_sid}`).catch(() => null);
+  return st && st.code ? { gid: g.zhuli_gid, gname: g.name, sid: who.s.zhuli_sid, code: st.code, name: st.name || who.s.name } : null;
+}
+async function secretCmd(env, m) {
+  const who = await whoAmI(env, m.chat.id);
+  if (!who) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Avval Laoshi Zhuli kodingizni yuboring — shundan keyin bu buyruq ishlaydi." });
+  if (who.kind === 'teacher') return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: "🔑 Laoshi va admin uchun kirish — email/parol yoki <b>Laoshi ID + PIN</b>.\nLaoshi ID ni admin Kabinet → Xodimlar bo'limida beradi, parolni esa «⚙ Mening sozlamalarim → Parolni o'zgartirish» dan almashtirasiz." });
+  const c = await stuCode(env, who);
+  if (!c) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: "Kodingiz topilmadi. Laoshingizga murojaat qiling." });
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', protect_content: true,
+    text: `🔑 <b>Sizning maxfiy kodingiz</b>\n\n<tg-spoiler><code>${esc(c.code)}</code></tg-spoiler>\n\n👤 ${esc(c.name)} · 👥 ${esc(c.gname || '')}\n\nKodni hech kimga bermang. Agar begona bilib qolgan bo'lsa — yangilang: eski kod ishlamay qoladi va barcha qurilmalardan chiqasiz.`,
+    reply_markup: { inline_keyboard: [[{ text: '🔄 Yangi kod olish', callback_data: 'rs:sk:ask' }]] } });
+}
+async function onSecretCb(env, cq, op) {
+  const chat = cq.from.id, msg = cq.message;
+  const ans = (t, alert) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, ...(t ? { text: t, show_alert: !!alert } : {}) });
+  if (!msg || Number(msg.chat.id) !== Number(chat)) return ans('Faqat shaxsiy chatda', true);
+  const who = await whoAmI(env, chat);
+  if (!who || who.kind !== 'student') return ans('Faqat o\'quvchi uchun', true);
+  if (op === 'ask') { await ans(); return tg(env, 'editMessageReplyMarkup', { chat_id: chat, message_id: msg.message_id, reply_markup: { inline_keyboard: [[{ text: '✅ Ha, yangi kod', callback_data: 'rs:sk:yes' }, { text: "❌ Yo'q", callback_data: 'rs:sk:no' }]] } }); }
+  if (op === 'no') { await ans(); return tg(env, 'editMessageReplyMarkup', { chat_id: chat, message_id: msg.message_id, reply_markup: { inline_keyboard: [[{ text: '🔄 Yangi kod olish', callback_data: 'rs:sk:ask' }]] } }); }
+  if (op !== 'yes') return ans();
+  const day = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10), rk = `secCodeRate/${who.s.id.replace(/[^\w-]/g, '_')}`;
+  const rate = await fb(env, rk).catch(() => null) || {}, n = rate.d === day ? Number(rate.n || 0) : 0;
+  if (n >= 3) return ans("Bugun kod 3 marta yangilandi. Ertaga urinib ko'ring yoki laoshingizga yozing.", true);
+  const c = await stuCode(env, who);
+  if (!c) return ans('Kod topilmadi', true);
+  let code = '';
+  for (let i = 0; i < 20 && !code; i++) {
+    const x = Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => CODE_ALPHA[b % CODE_ALPHA.length]).join('');
+    if (x !== c.code && !(await fb(env, `codes/${await sha('code:' + x)}`).catch(() => 1))) code = x;
+  }
+  if (!code) return ans('Xatolik, keyinroq urinib ko\'ring', true);
+  const old = c.code.trim().toUpperCase();
+  await fb(env, '', 'PATCH', {
+    [`groupStudents/${c.gid}/${c.sid}/code`]: code,
+    [`roster/${c.gid}/${await sha(c.gid + ':' + old)}`]: null,
+    [`roster/${c.gid}/${await sha(c.gid + ':' + code)}`]: { s: c.sid, n: c.name },
+    [`codes/${await sha('code:' + old)}`]: null,
+    [`codes/${await sha('code:' + code)}`]: { g: c.gid },
+  });
+  await fb(env, rk, 'PUT', { d: day, n: n + 1 });
+  await sbq(env, `student_sessions?student_id=eq.${encodeURIComponent(who.s.id)}`, { method: 'DELETE' }).catch(() => {});
+  try { await fb(env, 'logs', 'POST', { at: { '.sv': 'timestamp' }, action: 'group.newCode', byUid: 'telegram-bot', groupId: c.gid, targetName: c.name, note: "o'quvchi o'zi (/secret_code)" }); } catch { /* */ }
+  await ans('✅ Yangi kod tayyor');
+  return tg(env, 'editMessageText', { chat_id: chat, message_id: msg.message_id, parse_mode: 'HTML',
+    text: `🔑 <b>Yangi maxfiy kodingiz</b>\n\n<tg-spoiler><code>${esc(code)}</code></tg-spoiler>\n\n✅ Eski kod endi ishlamaydi, barcha qurilmalardan chiqdingiz. HSK Xotira va Laoshi Zhuli'ga yangi kod bilan qayta kiring.`,
+    reply_markup: { inline_keyboard: [] } });
+}
+
 const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts', 'ua', 'u1', 'a5', 'aX', 'ta', 'ff', 'rq', 'rr', 'st', 'so', 'sw', 'su', 'sc', 'sO']);
 async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
@@ -914,6 +1067,8 @@ async function onCallback(env, cq) {
   // 16:47 dagi eski xavfsizlik xabarlari (rs:dv:<uid>:<pid>y|n). Davomatning «dv» tugmasi bu shaklga mos kelmaydi.
   if (act === 'dv' && String(cq.data).split(':').length === 4 && /^[a-z0-9]{8,20}[yn]$/.test(extra || '')) return onSecCb(env, cq, sid, extra);
   if (act === 'noop') return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+  if (act === 'sx') return onSessCb(env, cq, sid, extra);
+  if (act === 'sk') return onSecretCb(env, cq, sid);
   if (TEST_ACTS.has(act)) return onTestCb(env, cq, act, sid, extra);
   if (act === 'mt' || act === 'mq') return onTopicCb(env, cq, act, sid, extra);
   if (/^d[MOgvaAFR]$/.test(act)) { const p = String(cq.data).split(':'); return onAttCb(env, cq, act, p[2], p[3], p.slice(4).join(':')); }
@@ -1994,7 +2149,6 @@ async function onMkCb(env, cq, id, yes) {
 // Holatlar Laoshi Zhuli bilan bir xil: new · called · waiting · enrolled · declined.
 const LZ = 'https://darsliklar.github.io/laoshi-zhuli/';
 const INST = { uz: 'Samarqand Konfutsiy instituti', ru: 'Институт Конфуция в Самарканде' };
-const CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const ph9 = (s) => String(s || '').replace(/\D/g, '').slice(-9);
 const WD = ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'];
 const fmtD = (d) => `${String(d.getUTCDate()).padStart(2, '0')}.${String(d.getUTCMonth() + 1).padStart(2, '0')}.${d.getUTCFullYear()}`;

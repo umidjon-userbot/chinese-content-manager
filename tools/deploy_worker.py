@@ -31,11 +31,15 @@ REST_COMMANDS = [{"command": "about", "description": "Bot nimalar qila oladi"},
                  {"command": "lugat", "description": "Xitoycha lug'at haqida"},
                  {"command": "mavzu", "description": "Kanal postlari — mavzu bo'yicha"},
                  {"command": "xatolar", "description": "Xatolar daftari (testdagi xatolarim)"},
+                 {"command": "sessiyalar", "description": "📱 Sessiyalarim: qurilmalar, IP, chiqarish"},
+                 {"command": "secret_code", "description": "🔑 Maxfiy kodim: ko'rish va yangilash"},
                  {"command": "til", "description": "Til / 语言: o'zbekcha · 中文"}]
 REST_COMMANDS_ZH = [{"command": "about", "description": "机器人功能说明"},
                     {"command": "lugat", "description": "汉语词典说明"},
                     {"command": "mavzu", "description": "按主题查找频道帖子"},
                     {"command": "xatolar", "description": "错题本"},
+                    {"command": "sessiyalar", "description": "📱 我的会话：设备、IP、退出"},
+                    {"command": "secret_code", "description": "🔑 我的密码：查看和更换"},
                     {"command": "til", "description": "界面语言：乌兹别克语 / 中文"}]
 CF = "https://api.cloudflare.com/client/v4"
 COMMANDS = [

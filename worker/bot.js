@@ -167,7 +167,7 @@ async function refJoin(env, cm, joined, left) {
   const u = (cm.new_chat_member || {}).user || {};
   const jh = await uidHash(env, u.id);
   const link = (cm.invite_link || {}).name || '';
-  let gift = null; let refId = null;
+  let gift = null; let refId = null; let credited = null;
   await updateRefs(env, (d) => {
     const now = Date.now();
     if (joined && link.startsWith('ref:')) {
@@ -178,7 +178,8 @@ async function refJoin(env, cm, joined, left) {
       d.joins[jh] = { ref: rh, at: now, m: mk };
       r.n = (r.n || 0) + 1; r.months = r.months || {}; r.months[mk] = (r.months[mk] || 0) + 1;
       const g = GIFTS.find(([k]) => r.n >= k && !(r.gifts || []).includes(k));
-      if (g) { (r.gifts = r.gifts || []).push(g[0]); gift = g; refId = r.id; }
+      if (g) { (r.gifts = r.gifts || []).push(g[0]); gift = g; }
+      refId = r.id; credited = { n: r.n, next: (GIFTS.find(([k]) => r.n < k) || [])[0], inviter: r.name };
       return true;
     }
     if (left && d.joins[jh] && !d.joins[jh].gone && now - d.joins[jh].at < 30 * 86400000) {
@@ -189,18 +190,26 @@ async function refJoin(env, cm, joined, left) {
     }
     return false;
   }, 'Bot: taklif hisobi');
+  const restSend = async (body) => {   // foydalanuvchilar @rest_osbot bilan gaplashgan — xabarni o'sha yuboradi
+    if (!env.REST) return false;
+    const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`ref-internal|${env.TELEGRAM_BOT_TOKEN}`));
+    const key = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
+    const r = await env.REST.fetch('https://rest/internal/ref-send', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ref-Key': key }, body: JSON.stringify(body) }).catch(() => null);
+    return Boolean(r && r.ok && (await r.json().catch(() => ({}))).ok);
+  };
+  if (credited && refId) {
+    // 1) Taklif qilgan odamga: do'stingiz qo'shildi
+    const who = esc(userName(u).split(' ')[0]);
+    const nextTxt = credited.next ? `\n🐶 Yana <b>${credited.next - credited.n}</b> ta do'st — keyingi Doggy sovg'asi!` : '';
+    await restSend({ chat_id: refId, text: `🎉 Do'stingiz <b>${who}</b> sizning havolangiz orqali kanalga qo'shildi!\n📊 Jami taklif qilganlaringiz: <b>${credited.n}</b> ta${nextTxt}` });
+    // 2) Yangi obunachiga xush kelibsiz (agar u @rest_osbot'ni ilgari ochgan bo'lsa — aks holda Telegram bot yozishiga ruxsat bermaydi)
+    await restSend({ chat_id: u.id, text: `🐶 Xush kelibsiz, <b>${who}</b>! Siz Daily Chinese with Doggy kanaliga ${esc(String(credited.inviter || '').split(' ')[0])} taklifi bilan qo'shildingiz.\n\nHar kuni yangi HSK so'zlari, dialoglar va komikslar 📚\n🎁 Siz ham do'stlaringizni taklif qiling: /taklif` });
+  }
   if (gift && refId) {
     const url = `https://raw.githubusercontent.com/${env.REPO}/main/${gift[1]}`;
-    const cap = `🎉 <b>Tabriklaymiz!</b> Siz ${gift[0]} ta do'stingizni kanalga taklif qildingiz.\n\nSizga <b>${gift[2]}</b> sovg'asi! 🐶❤️\nRahmat, birga o'rganamiz!`;
+    const cap = `🎁 <b>Tabriklaymiz!</b> Siz ${gift[0]} ta do'stingizni kanalga taklif qildingiz.\n\nSizga <b>${gift[2]}</b> sovg'asi! 🐶❤️\nRahmat, birga o'rganamiz!`;
     const head = await fetch(url, { method: 'HEAD' }).catch(() => null);
-    const body = { chat_id: refId, text: cap, ...(head && head.ok ? { photo: url } : {}) };
-    let ok = false;
-    if (env.REST) {   // foydalanuvchi @rest_osbot bilan gaplashgan — sovg'ani o'sha yuboradi
-      const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`ref-internal|${env.TELEGRAM_BOT_TOKEN}`));
-      const key = [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 40);
-      const r = await env.REST.fetch('https://rest/internal/ref-send', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Ref-Key': key }, body: JSON.stringify(body) }).catch(() => null);
-      ok = Boolean(r && r.ok && (await r.json().catch(() => ({}))).ok);
-    }
+    const ok = await restSend({ chat_id: refId, text: cap, ...(head && head.ok ? { photo: url } : {}) });
     if (!ok) for (const a of await admins(env)) await send(env, a, `🎁 Sovg'a yuborilmadi (${esc(gift[2])}) — foydalanuvchi: <a href="tg://user?id=${refId}">yozish</a>`);
   }
   return Boolean(gift);

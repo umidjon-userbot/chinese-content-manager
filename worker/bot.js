@@ -10,6 +10,12 @@
 // Har kuni 21:00 (Toshkent) — ertangi ro'yxat o'zi keladi (cron).
 // Tugmalar: ❌ bekor qilish · ⏩ ertaga (bir kunga surish) · ↩️ qaytarish.
 // Kanalga kim qo'shilgani / chiqqani — adminga darhol.
+// 🎁 Do'stni taklif qil: har kim botga /taklif (yoki t.me/<bot>?start=taklif) yozsa — shaxsiy taklif havolasi.
+//    Shu havola orqali qo'shilganlar hisoblanadi (30 kun ichida chiqib ketsa — ayriladi). 3/10/25 taklifda — Doggy sovg'asi.
+//    Har oyning 1-kuni 10:28 da o'tgan oy g'oliblari kanalda e'lon qilinadi. Shaxsiy ma'lumot repoda shifrlangan
+//    (data/referrals.enc — kalit faqat Worker'da). Admin: /taklif_top
+// 📊 Har yakshanba 18:28 — kanalda «Qaysi seriya ko'proq yoqadi?» so'rovnomasi; o'tgan haftaniki yopilib, natija
+//    bot_state.json → polls ga yoziladi va adminga keladi.
 //
 // Ma'lumot GitHub repodan o'qiladi va yoziladi:
 //   data/config.json    — admin_chat_ids (o'qish)
@@ -105,6 +111,190 @@ const send = (env, chat, text, kb) => tg(env, 'sendMessage', {
 async function admins(env) {
   const { data } = await readJSON(env, 'data/config.json', {});
   return new Set(((data && data.admin_chat_ids) || []).map(String));
+}
+
+
+// ---------- 🎁 Taklif (referral): shifrlangan saqlash ----------
+const REF_PATH = 'data/referrals.enc';
+const GIFTS = [   // [taklif soni, rasm, sarlavha]
+  [3, 'assets/gifts/doggy-bronze.jpg', "🥉 Bronza Doggy do'sti"],
+  [10, 'assets/gifts/doggy-silver.jpg', "🥈 Kumush Doggy do'sti"],
+  [25, 'assets/gifts/doggy-gold.jpg', "🥇 Oltin Doggy do'sti"],
+];
+async function refKey(env) {
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${env.TELEGRAM_BOT_TOKEN}|referrals-v1`));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+async function uidHash(env, id) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${env.TELEGRAM_BOT_TOKEN}|uid|${id}`));
+  return [...new Uint8Array(d)].slice(0, 6).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function readRefs(env) {
+  const r = await gh(env, `${REF_PATH}?ref=main`);
+  if (r.status === 404) return { data: { refs: {}, joins: {}, announced: {} }, sha: null };
+  if (!r.ok) throw new Error(`GitHub ${REF_PATH}: ${r.status}`);
+  const j = await r.json();
+  const buf = Uint8Array.from(atob(b64decode(j.content).trim()), (c) => c.charCodeAt(0));
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, await refKey(env), buf.slice(12));
+  return { data: JSON.parse(new TextDecoder().decode(plain)), sha: j.sha };
+}
+async function updateRefs(env, fn, message) {
+  for (let i = 0; i < 4; i++) {
+    const { data, sha } = await readRefs(env);
+    data.refs = data.refs || {}; data.joins = data.joins || {}; data.announced = data.announced || {};
+    const res = fn(data);
+    if (res === false) return data;
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const enc = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await refKey(env), new TextEncoder().encode(JSON.stringify(data))));
+    const all = new Uint8Array(12 + enc.length); all.set(iv); all.set(enc, 12);
+    let bin = ''; for (let k = 0; k < all.length; k += 0x8000) bin += String.fromCharCode(...all.subarray(k, k + 0x8000));
+    const body = { message: `${message} [skip ci]`, content: b64encode(btoa(bin) + '\n'), branch: 'main', ...(sha ? { sha } : {}) };
+    const r = await gh(env, REF_PATH, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+    if (r.ok) return data;
+    if (r.status !== 409 && r.status !== 422) throw new Error(`GitHub yozish: ${r.status}`);
+    await new Promise((res2) => setTimeout(res2, 400 * (i + 1)));
+  }
+  throw new Error('referrals yozilmadi');
+}
+const monthKey = (d = local()) => d.toISOString().slice(0, 7);
+const prevMonth = () => { const d = local(); d.setUTCDate(1); d.setUTCDate(0); return monthKey(d); };
+const userName = (u) => [u.first_name, u.last_name].filter(Boolean).join(' ').trim() || (u.username ? `@${u.username}` : "Do'st");
+
+async function onTaklif(env, m) {
+  const u = m.from || {};
+  const h = await uidHash(env, u.id);
+  const cfg = (await readJSON(env, 'data/config.json', {})).data || {};
+  if ((cfg.referral || {}).enabled === false) return send(env, m.chat.id, "🎁 Taklif tanlovi hozircha to'xtatilgan.");
+  let ref = null;
+  const refs = await updateRefs(env, (d) => { ref = d.refs[h]; if (ref && ref.link) { if (ref.name === userName(u)) return false; ref.name = userName(u); return true; } return false; }, 'Bot: taklif');
+  ref = refs.refs[h];
+  if (!ref || !ref.link) {
+    const r = await tg(env, 'createChatInviteLink', { chat_id: env.CHANNEL, name: `ref:${h}`, creates_join_request: false });
+    if (!r.ok) {
+      for (const a of await admins(env)) await send(env, a, `⚠️ Taklif havolasi yaratilmadi: ${esc(r.description || '')}\nBot kanalda admin bo'lishi va «Foydalanuvchilarni taklif qilish» huquqi yoqilgan bo'lishi kerak.`);
+      return send(env, m.chat.id, "😔 Hozir havola yaratib bo'lmadi. Birozdan keyin qayta urinib ko'ring.");
+    }
+    await updateRefs(env, (d) => { d.refs[h] = { ...(d.refs[h] || {}), id: u.id, name: userName(u), link: r.result.invite_link, n: 0, months: {}, gifts: [] }; }, 'Bot: yangi taklif havolasi');
+    ref = { link: r.result.invite_link, n: 0, months: {} };
+  }
+  const mk = monthKey();
+  const next = GIFTS.find(([k]) => (ref.n || 0) < k);
+  const L = ["🎁 <b>Do'stingizni Daily Chinese with Doggy kanaliga taklif qiling!</b>", '',
+    '👇 Sizning shaxsiy havolangiz:', ref.link, '',
+    `📊 Siz taklif qilganlar: <b>${ref.n || 0}</b> ta (shu oy: ${(ref.months || {})[mk] || 0})`];
+  if (next) L.push(`🐶 Yana <b>${next[0] - (ref.n || 0)}</b> ta do'st — va sizga «${next[2]}» sovg'asi!`);
+  L.push('', "🏆 Har oy eng ko'p do'st taklif qilgan 3 kishining ismi kanalda e'lon qilinadi.",
+    "ℹ️ Do'stingiz kanalda qolsa hisoblanadi (30 kun ichida chiqib ketsa — ayriladi).");
+  const share = `https://t.me/share/url?url=${encodeURIComponent(ref.link)}&text=${encodeURIComponent("Xitoy tilini har kuni o'rganamiz — Daily Chinese with Doggy 🐶")}`;
+  return send(env, m.chat.id, L.join('\n'), { inline_keyboard: [[{ text: "📤 Do'stlarga yuborish", url: share }]] });
+}
+
+async function refJoin(env, cm, joined, left) {
+  const u = (cm.new_chat_member || {}).user || {};
+  const jh = await uidHash(env, u.id);
+  const link = (cm.invite_link || {}).name || '';
+  let gift = null; let refId = null;
+  await updateRefs(env, (d) => {
+    const now = Date.now();
+    if (joined && link.startsWith('ref:')) {
+      const rh = link.slice(4);
+      const r = d.refs[rh];
+      if (!r || rh === jh || d.joins[jh]) return false;   // o'zini taklif qilmaydi, bir odam faqat bir marta
+      const mk = monthKey();
+      d.joins[jh] = { ref: rh, at: now, m: mk };
+      r.n = (r.n || 0) + 1; r.months = r.months || {}; r.months[mk] = (r.months[mk] || 0) + 1;
+      const g = GIFTS.find(([k]) => r.n >= k && !(r.gifts || []).includes(k));
+      if (g) { (r.gifts = r.gifts || []).push(g[0]); gift = g; refId = r.id; }
+      return true;
+    }
+    if (left && d.joins[jh] && !d.joins[jh].gone && now - d.joins[jh].at < 30 * 86400000) {
+      const j = d.joins[jh]; const r = d.refs[j.ref];
+      j.gone = true;
+      if (r) { r.n = Math.max(0, (r.n || 0) - 1); if (r.months && r.months[j.m]) r.months[j.m] -= 1; }
+      return true;
+    }
+    return false;
+  }, 'Bot: taklif hisobi');
+  if (gift && refId) {
+    const url = `https://raw.githubusercontent.com/${env.REPO}/main/${gift[1]}`;
+    const cap = `🎉 <b>Tabriklaymiz!</b> Siz ${gift[0]} ta do'stingizni kanalga taklif qildingiz.\n\nSizga <b>${gift[2]}</b> sovg'asi! 🐶❤️\nRahmat, birga o'rganamiz!`;
+    const head = await fetch(url, { method: 'HEAD' }).catch(() => null);
+    if (head && head.ok) await tg(env, 'sendPhoto', { chat_id: refId, photo: url, caption: cap, parse_mode: 'HTML' });
+    else await send(env, refId, cap);
+  }
+  return Boolean(gift);
+}
+
+function refTop(d, mk, n = 50) {
+  return Object.values(d.refs || {}).map((r) => ({ name: r.name, id: r.id, c: (r.months || {})[mk] || 0, total: r.n || 0 }))
+    .filter((r) => r.c > 0).sort((a, b) => b.c - a.c || b.total - a.total).slice(0, n);
+}
+
+/** Har oyning 1-kuni: o'tgan oy g'oliblari kanalda, to'liq ro'yxat adminga */
+async function refMonthly(env) {
+  const mk = prevMonth();
+  const cfg = (await readJSON(env, 'data/config.json', {})).data || {};
+  if ((cfg.referral || {}).enabled === false || (cfg.referral || {}).announce === false) return;
+  const { data } = await readRefs(env);
+  if ((data.announced || {})[mk]) return;
+  const top = refTop(data, mk);
+  const [y, mm] = mk.split('-').map(Number);
+  const medals = ['🥇', '🥈', '🥉'];
+  if (top.length) {
+    const L = [`🏆 <b>${UZ_MONTH[mm - 1]} oyining eng faol do'stlari!</b>`, '', "Kanalga eng ko'p do'st taklif qilganlar:", ''];
+    top.slice(0, 3).forEach((r, i) => L.push(`${medals[i]} <b>${esc(r.name.split(' ')[0])}</b> — ${r.c} ta do'st`));
+    L.push('', "Rahmat! 🐶❤️ Siz ham do'stlaringizni taklif qiling: botga /taklif deb yozing.");
+    const me = await tg(env, 'getMe', {});
+    const bot = (me.result || {}).username;
+    await tg(env, 'sendMessage', { chat_id: env.CHANNEL, text: L.join('\n'), parse_mode: 'HTML',
+      ...(bot ? { reply_markup: { inline_keyboard: [[{ text: "🎁 Do'stni taklif qilish", url: `https://t.me/${bot}?start=taklif` }]] } } : {}) });
+  }
+  for (const a of await admins(env)) {
+    await send(env, a, [`🎁 <b>Taklif tanlovi — ${UZ_MONTH[mm - 1]} ${y}</b>`, '', ...(top.length ? top.map((r, i) => `${i + 1}. ${esc(r.name)} — ${r.c} ta (jami ${r.total}) · <a href="tg://user?id=${r.id}">yozish</a>`) : ["Bu oy taklif bo'lmadi."]),
+      '', top.length ? "G'oliblar kanalda e'lon qilindi. Sovg'a berish uchun «yozish» havolasidan foydalaning." : ''].join('\n'));
+  }
+  await updateRefs(env, (d) => { d.announced[mk] = new Date().toISOString(); }, `Bot: ${mk} taklif natijasi e'lon qilindi`);
+  await updateState(env, (s) => { s.ref_stats = s.ref_stats || {}; s.ref_stats[mk] = { people: top.length, invited: top.reduce((a, r) => a + r.c, 0) }; return true; }, 'Bot: taklif statistikasi');
+}
+
+// ---------- 📊 Haftalik so'rovnoma ----------
+async function weeklyPoll(env) {
+  const cfg = (await readJSON(env, 'data/config.json', {})).data || {};
+  const pc = cfg.weekly_poll || {};
+  if (pc.enabled === false) return;
+  const [{ data: state0 }, { data: up }] = await Promise.all([readJSON(env, STATE_PATH, {}), readJSON(env, 'data/upcoming.json', {})]);
+  const state = state0 || {};
+  const wk = weekKey(local());
+  let report = null;
+  const open = state.poll;
+  if (open && open.week === wk) return;   // bu hafta yuborilgan
+  if (open && open.message_id && !open.closed) {
+    const r = await tg(env, 'stopPoll', { chat_id: env.CHANNEL, message_id: open.message_id });
+    if (r.ok) {
+      const res = (r.result.options || []).map((o) => ({ t: o.text, v: o.voter_count || 0 }));
+      report = { week: open.week, q: open.q, total: r.result.total_voter_count || 0, results: res };
+    }
+  }
+  let opts = (pc.options && pc.options.length >= 2) ? pc.options
+    : (up && up.reserve || []).filter((x) => x.left > 0).map((x) => x.name);
+  opts = [...new Set(opts.map((o) => String(o).slice(0, 100)))].slice(0, 10);
+  const q = String(pc.question || "📊 Qaysi seriya sizga ko'proq yoqadi? (bir nechtasini tanlash mumkin)").slice(0, 300);
+  let sent = null;
+  if (opts.length >= 2) {
+    sent = await tg(env, 'sendPoll', { chat_id: env.CHANNEL, question: q, options: opts.map((t) => ({ text: t })), is_anonymous: true,
+      allows_multiple_answers: pc.multiple !== false });
+  }
+  await updateState(env, (s) => {
+    if (report) { s.polls = s.polls || {}; s.polls[report.week] = report; for (const k of Object.keys(s.polls).sort().slice(0, -26)) delete s.polls[k]; }
+    if (sent && sent.ok) s.poll = { week: wk, message_id: sent.result.message_id, q, options: opts, at: new Date().toISOString() };
+    else if (s.poll) s.poll.closed = true;
+    return true;
+  }, "Bot: haftalik so'rovnoma");
+  if (report) {
+    const L = [`📊 <b>So'rovnoma natijasi (${report.week})</b>`, `Ovoz berganlar: ${report.total}`, '',
+      ...report.results.slice().sort((a, b) => b.v - a.v).map((x) => `${x.v} — ${esc(x.t)}`)];
+    for (const a of await admins(env)) await send(env, a, L.join('\n'));
+  }
 }
 
 // ---------- Ko'rinishlar ----------
@@ -216,11 +406,28 @@ function statusText(state, up) {
 
 // ---------- Yangilanishlar ----------
 async function onMessage(env, m, adm) {
-  if ((m.chat || {}).type !== 'private' || !adm.has(String((m.from || {}).id))) return;
+  if ((m.chat || {}).type !== 'private') return;
   const text = (m.text || '').trim();
+  const cmd0 = text.startsWith('/') ? text.split(/\s+/)[0].slice(1).split('@')[0].toLowerCase() : '';
+  const arg0 = text.split(/\s+/)[1] || '';
+  // 🎁 Hamma uchun: /taklif yoki /start taklif
+  if (cmd0 === 'taklif' || (cmd0 === 'start' && arg0 === 'taklif')) return onTaklif(env, m);
+  if (!adm.has(String((m.from || {}).id))) {
+    if (cmd0 === 'start') return send(env, m.chat.id, "🐶 Salom! Men Daily Chinese with Doggy kanalining yordamchisiman.\n\n🎁 Do'stlaringizni kanalga taklif qilib, Doggy sovg'alarini oling: /taklif");
+    return;
+  }
   if (!text.startsWith('/')) return;
-  const cmd = text.split(/\s+/)[0].slice(1).split('@')[0].toLowerCase();
+  const cmd = cmd0;
   const chat = m.chat.id;
+  if (cmd === 'taklif_top') {
+    const { data } = await readRefs(env);
+    const mk = monthKey();
+    const top = refTop(data, mk, 30);
+    const all = Object.values(data.refs || {});
+    return send(env, chat, [`🎁 <b>Taklif tanlovi — shu oy (${mk})</b>`, `Havola olganlar: ${all.length} · jami taklif: ${all.reduce((a, r) => a + (r.n || 0), 0)}`, '',
+      ...(top.length ? top.map((r, i) => `${i + 1}. ${esc(r.name)} — ${r.c} ta (jami ${r.total})`) : ["Shu oy hali taklif yo'q."])].join('\n'));
+  }
+  if (cmd === 'sorovnoma') { await weeklyPoll(env); return send(env, chat, "📊 So'rovnoma tekshirildi (bu hafta yuborilgan bo'lsa — qayta yuborilmaydi)."); }
   if (cmd === 'obhavo_pauza' || cmd === 'obhavo_davom') {
     const pause = cmd === 'obhavo_pauza';
     await updateState(env, (s) => { if (Boolean(s.weather_paused) === pause) return false; s.weather_paused = pause; return true; },
@@ -305,8 +512,13 @@ async function onChatMember(env, cm, adm) {
     for (const k of Object.keys(s.members).sort().slice(0, -12)) delete s.members[k];
     return true;
   }, 'Bot: obunachilar soni');
-  // Ismlar repoga yozilmaydi (repo ochiq) — faqat adminga xabar
-  for (const a of adm) await send(env, a, `👥 ${joined ? "➕ Qo'shildi" : '➖ Chiqdi'}: ${esc(name)}`);
+  let viaRef = '';
+  try {
+    if ((cm.invite_link || {}).name && String(cm.invite_link.name).startsWith('ref:') && joined) viaRef = " · 🎁 taklif havolasi orqali";
+    await refJoin(env, cm, joined, left);
+  } catch (e) { console.log(`ref: ${e.message}`); }
+  // Ismlar repoga ochiq yozilmaydi (repo ochiq) — faqat adminga xabar
+  for (const a of adm) await send(env, a, `👥 ${joined ? "➕ Qo'shildi" : '➖ Chiqdi'}: ${esc(name)}${viaRef}`);
 }
 
 async function handleUpdate(env, u) {
@@ -332,6 +544,11 @@ export default {
 
   // 08:28 — bugungi ro'yxat (soatlik cron ichida), 21:00 (Toshkent) — ertangi ro'yxat adminlarga
   async scheduled(event, env, ctx) {
+    if (event.cron === '28 * * * *') {
+      const l = local(); const h = l.getUTCHours();
+      if (l.getUTCDay() === 0 && h === 18) ctx.waitUntil(weeklyPoll(env).catch((e) => console.log(`poll: ${e.message}`)));   // yakshanba 18:28
+      if (l.getUTCDate() === 1 && h === 10) ctx.waitUntil(refMonthly(env).catch((e) => console.log(`ref: ${e.message}`)));   // oyning 1-kuni 10:28
+    }
     // 07:28 (Toshkent) — ob-havo workflow'ini ishga tushirish: triggers/weather.txt commit qilinadi (push → weather.yml).
     // GitHub'ning o'z jadvali ba'zan soatlab kechikadi yoki o'tkazib yuboriladi; Cloudflare cron esa aniq.
     // 🚨 Har soatda: @rest_osbot (nosozlik signalini yuboruvchi) tirikmi? U o'chsa — kanal boti orqali adminlarga xabar

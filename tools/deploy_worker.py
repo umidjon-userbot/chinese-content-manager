@@ -43,7 +43,11 @@ COMMANDS = [
     {"command": "obhavo_pauza", "description": "Ob-havo postini to'xtatish"},
     {"command": "obhavo_davom", "description": "Ob-havo postini qayta yoqish"},
     {"command": "holat", "description": "Kanal holati"},
+    {"command": "taklif_top", "description": "🎁 Taklif tanlovi: shu oy reytingi"},
+    {"command": "sorovnoma", "description": "📊 Haftalik so'rovnomani hozir tekshirish"},
+    {"command": "taklif", "description": "🎁 Shaxsiy taklif havolam"},
 ]
+PUBLIC_COMMANDS = [{"command": "taklif", "description": "🎁 Do'stni taklif qilish — shaxsiy havola va sovg'alar"}]
 
 
 def env(k):
@@ -267,11 +271,18 @@ def main():
 
     # 5) Admin menyusi va xabar
     cfg = json.load(open(os.path.join(ROOT, "data", "config.json"), encoding="utf-8"))
+    tg(bot, "setMyCommands", {"commands": PUBLIC_COMMANDS})   # hamma uchun
+    me = tg(bot, "getMe", {}) or {}
+    print(f"🤖 Bot: @{me.get('username')} · taklif havolasi: https://t.me/{me.get('username')}?start=taklif")
+    chk = tg(bot, "getChatMember", {"chat_id": CHANNEL, "user_id": me.get("id")}) or {}
+    print("🎁 Taklif havolasi huquqi: " + ("✅ bor" if chk.get("can_invite_users") or chk.get("status") == "creator"
+          else "❌ yo'q — kanal sozlamalarida botga «Foydalanuvchilarni taklif qilish» huquqini bering"))
     for cid in cfg.get("admin_chat_ids") or []:
         tg(bot, "setMyCommands", {"commands": COMMANDS, "scope": {"type": "chat", "chat_id": int(cid)}})
         tg(bot, "sendMessage", {"chat_id": cid, "parse_mode": "HTML", "text":
             "✅ <b>Bot yangilandi</b> — endi buyruqlarga bir necha soniyada javob beradi.\n\n"
-            "/ertaga · /bugun · /obhavo_pauza · /obhavo_davom · /holat"})
+            "/ertaga · /bugun · /obhavo_pauza · /obhavo_davom · /holat\n"
+            "🎁 Yangi: /taklif (hamma uchun) · /taklif_top · 📊 /sorovnoma"})
     print("✅ Tayyor")
 
 

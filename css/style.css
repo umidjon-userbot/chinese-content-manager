@@ -518,3 +518,7 @@ body.locked .app, body.locked .toasts { display: none; }
 .li .scb { width: 18px; flex: 0 0 18px; }
 
 .li.undone .li-hanzi { text-decoration: line-through; opacity: .6; }
+
+.poll-row { display: grid; grid-template-columns: minmax(0, 1.6fr) 2fr auto; gap: 8px; align-items: center; font-size: 13px; margin: 4px 0; }
+.poll-bar { background: var(--border); border-radius: 6px; height: 8px; overflow: hidden; }
+.poll-bar i { display: block; height: 100%; background: var(--accent, #c8102e); }

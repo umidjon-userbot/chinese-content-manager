@@ -1318,6 +1318,15 @@ async function renderBot(el) {
         <button class="btn" data-wf="bot-worker.yml" ${dis}>🤖 Botni qayta joylash</button>
       </div>
       <p class="muted small">Tugmalar uchun token'da <b>Actions: Read and write</b> bo'lishi kerak. <a href="${U.esc(actionsUrl())}" target="_blank" rel="noopener">Actions ↗</a></p>
+      <h3 class="mt">📊 Haftalik so'rovnoma</h3>
+      <p class="muted small">Har yakshanba 18:28 da kanalga chiqadi; o'tgan haftaniki yopilib, natija shu yerda va botda. Sozlash: <code>data/config.json → weekly_poll</code></p>
+      ${(() => { const P = Object.values(st.polls || {}).sort((a, b) => String(b.week).localeCompare(String(a.week))).slice(0, 6);
+        return P.length ? P.map((x) => { const mx = Math.max(1, ...x.results.map((r) => r.v)); return `<details ${x === P[0] ? 'open' : ''}><summary><b>${U.esc(x.week)}</b> · ${x.total} kishi ovoz berdi</summary>
+          ${x.results.slice().sort((a, b) => b.v - a.v).map((r) => `<div class="poll-row"><span>${U.esc(r.t)}</span><span class="poll-bar"><i style="width:${Math.round(100 * r.v / mx)}%"></i></span><b>${r.v}</b></div>`).join('')}</details>`; }).join('')
+          : `<p class="muted small">${st.poll ? `Joriy so'rovnoma: ${U.esc(st.poll.week)} — natija keyingi yakshanba` : 'Hali natija yo\'q — birinchi so\'rovnoma yakshanba kuni chiqadi.'}</p>`; })()}
+      <h3 class="mt">🎁 Do'stni taklif qil</h3>
+      <p class="muted small">Obunachi botga <b>/taklif</b> yozsa — shaxsiy havola. 3 · 10 · 25 taklifda Doggy sovg'asi (<code>assets/gifts/</code>), har oyning 1-kuni g'oliblar kanalda. Ismlar faqat shifrlangan faylda; to'liq reyting — botda <b>/taklif_top</b>.</p>
+      ${Object.keys(st.ref_stats || {}).length ? `<ul class="list">${Object.entries(st.ref_stats).sort().reverse().slice(0, 6).map(([m, r]) => `<li class="li"><span class="li-time">${U.esc(m)}</span><span class="li-meta">${r.people} kishi · ${r.invited} ta yangi obunachi</span></li>`).join('')}</ul>` : '<p class="muted small">Oylik natijalar 1-sanada shu yerda chiqadi.</p>'}
       <h3 class="mt">📚 Seriyalar zaxirasi</h3>
       <p class="muted small">🤖 — AI uchun tayyor prompt (nusxalab ChatGPT/Gemini'ga bering) · 📥 — AI javobini qo'yib, seriyaga qo'shish (ID va sanalar o'zi qo'yiladi)</p>
       <ul class="list st-res">${(up.reserve || []).map((r) => { const ty = r.type || typeByName(r.name); return `<li class="li"><span class="li-hanzi">${U.esc(r.name)}</span>

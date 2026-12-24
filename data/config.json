@@ -15,5 +15,15 @@
   ],
   "admin_chat_ids": [
     "660086073"
-  ]
+  ],
+  "referral": {
+    "enabled": true,
+    "announce": true
+  },
+  "weekly_poll": {
+    "enabled": true,
+    "question": "📊 Qaysi seriya sizga ko'proq yoqadi? (bir nechtasini tanlash mumkin)",
+    "multiple": true,
+    "options": []
+  }
 }

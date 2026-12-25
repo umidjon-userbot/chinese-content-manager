@@ -878,6 +878,12 @@ async function secTick(env) {
 // ---------- Eski xizmat bilan birga ishlash ----------
 // Bot ilgari boshqa joyga (FORWARD_URL) ulangan bo'lsa: lug'atga oid narsalarni o'zimiz,
 // qolgan hammasini (buyruqlar, tugmalar, oddiy matn) o'sha joyga o'zgarishsiz uzatamiz.
+// Boshqa xizmat (tg-laoshi) javob kutyaptimi: /sababli sababi, /savol matni, ism almashtirish… — holat tg_state jadvalida, 10–15 daqiqa
+async function tgWaits(env, chat) {
+  if (!env.HSKX_SERVICE_KEY) return false;
+  try { return !!((await sbq(env, `tg_state?k=eq.${encodeURIComponent('st:' + chat)}&expires_at=gt.${new Date().toISOString()}&select=k&limit=1`)) || []).length; }
+  catch (e) { console.log(`tg_state: ${String(e.message).slice(0, 13)}`); return false; }
+}
 async function isOurs(env, u) {
   if (!env.FORWARD_URL) return true;
   const old = JSON.parse(env.FORWARD_UPDATES || '[]');
@@ -888,6 +894,9 @@ async function isOurs(env, u) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
     if ((m.chat || {}).type === 'private' && /^\/(taklif|taklif_top)(@\w+)?\b|^\/start(@\w+)?\s+taklif\b/.test(t)) return true;   // 🎁
+    // Kutilayotgan javob lug'atga ham, «kod» tekshiruviga ham tushmasin; /bekor ham o'sha xizmatni bekor qilsin (bizda ochiq e'lon/sinov bo'lmasa)
+    if ((m.chat || {}).type === 'private' && t && (!t.startsWith('/') || /^\/bekor\b/.test(t))
+      && !(await elonGet(env, m.chat.id)) && !(await cget(trKey(m.chat.id))) && await tgWaits(env, m.chat.id)) return false;
     if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar|til|lang)\b/.test(t))) return true;
     if ((m.chat || {}).type === 'private' && !t.startsWith('/') && ((await elonGet(env, m.chat.id)) || (await cget(trKey(m.chat.id))))) return true;   // e'lon / sinov matni
     if ((m.chat || {}).type !== 'private') return false;

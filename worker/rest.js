@@ -192,20 +192,25 @@ async function teacherMenu(env, chat) {
 }
 
 async function tryCode(env, chat, raw, from = {}) {
-  const tries = +(await cget(`tries-${chat}`) || 0);
-  if (tries >= 5) return { ok: false, msg: "⏳ Juda ko'p noto'g'ri urinish. 30 daqiqadan keyin qayta urinib ko'ring." };
+  // 🔐 Hisob Supabase'da (soatiga 6 xato, /join va /start bilan umumiy). Kesh har bir data-markazda alohida — limit uchun yaramaydi.
+  const busy = { ok: false, msg: "⚠️ Server band. Birozdan keyin qayta urinib ko'ring." };
+  let may;
+  try { may = await sbq(env, 'rpc/_tg_try', { method: 'POST', body: JSON.stringify({ p_chat: chat }) }); } catch (e) { return busy; }
+  if (may !== true) return { ok: false, msg: "⏳ Juda ko'p noto'g'ri urinish. 1 soatdan keyin qayta urinib ko'ring." };
+  const release = () => sbq(env, 'rpc/_tg_ok', { method: 'POST', body: JSON.stringify({ p_chat: chat }) }).catch(() => null);
   const code = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
   const fail = async (msg) => {
-    await cput(`tries-${chat}`, tries + 1, 1800);
-    await logEv(env, { chat_id: chat, username: from.username || null, kind: 'bad_code', info: `${code.slice(0, 2)}… (${code.length} belgi)` });
+    await logEv(env, { chat_id: chat, username: from.username || null, kind: 'bad_code', info: `${code.length} belgi` });   // kodning o'zi yozilmaydi
     return { ok: false, msg };
   };
-  const fbRead = (path) => env.FB_SA ? fb(env, path).catch(() => null) : fetch(`${FB_DB}/${path}.json`).then((r) => r.json()).catch(() => null);
-  const c = await fbRead(`codes/${await sha('code:' + code)}`);
+  if (!env.FB_SA) { await release(); return busy; }
+  let c, ro;
+  try { c = await fb(env, `codes/${await sha('code:' + code)}`); } catch (e) { await release(); return busy; }
   const gid = c && typeof c.g === 'string' ? c.g : '';
   if (!gid || !/^[A-Za-z0-9_-]{3,40}$/.test(gid)) return fail("❌ Kod noto'g'ri. Laoshi Zhuli'dagi shaxsiy kodingizni tekshirib, qayta yuboring.");
-  const ro = await fbRead(`roster/${gid}/${await sha(gid + ':' + code)}`);
+  try { ro = await fb(env, `roster/${gid}/${await sha(gid + ':' + code)}`); } catch (e) { await release(); return busy; }
   if (!ro || typeof ro.s !== 'string') return fail("❌ Kod noto'g'ri. Laoshi Zhuli'dagi shaxsiy kodingizni tekshirib, qayta yuboring.");
+  await release();   // kod to'g'ri — urinish hisobdan chiqadi
   // O'quvchi HSK Xotira bazasida bo'lishi shart
   let list = await sbq(env, `students?zhuli_sid=eq.${encodeURIComponent(ro.s)}&select=id,name,group_code,frozen_at`) || [];
   if (list.length > 1) {
@@ -221,7 +226,7 @@ async function tryCode(env, chat, raw, from = {}) {
   const row = { chat_id: chat, link_code: null, linked_at: now, blocked_chat: null, blocked_at: null, last_ok: now };
   if (ex.length) await sbq(env, `student_tg?student_id=eq.${encodeURIComponent(s.id)}`, { method: 'PATCH', body: JSON.stringify(row) });
   else await sbq(env, 'student_tg', { method: 'POST', body: JSON.stringify({ student_id: s.id, ...row }) });
-  await cdel(`role-${chat}`); await cdel(`tries-${chat}`);
+  await cdel(`role-${chat}`);
   await logEv(env, { chat_id: chat, username: from.username || null, student_id: s.id, kind: 'link' });
   return { ok: true, name: s.name };
 }
@@ -758,9 +763,10 @@ async function secWatch(env) {
   for (const c of await adminChats(env)) await tg(env, 'sendMessage', { chat_id: c, text, parse_mode: 'HTML' });
 }
 
-// ---------- 🔐 O'quvchi kodini server tekshiradi: bir IP dan 15 daqiqada 10 xato → 15 daqiqa blok ----------
-// Hisob Supabase'da (code_tries, _code_gate/_code_fail) — HSK Xotira (student-auth) bilan umumiy. Blok paytida to'g'ri kod ham
-// tekshirilmaydi (aks holda taxmin qilish davom etardi). Javob: {ok, g, s, n, h} yoki {ok:false, left} / 429 {blocked, wait}.
+// ---------- 🔐 O'quvchi kodini server tekshiradi: tarmoqda 30, qurilmada (dev kelsa) 10 xato → 15/30/60 daqiqa blok ----------
+// Hisob Supabase'da (_auth_try/_auth_done) — HSK Xotira (student-auth) bilan umumiy. Urinish kod tekshirilishidan OLDIN band qilinadi:
+// parallel so'rovlar limitdan o'tolmaydi. Himoya javob bermasa kod ham tekshirilmaydi (503). Server xatosi o'quvchi xatosi hisoblanmaydi.
+// Javob: {ok, g, s, n, h} yoki {ok:false, left} / 429 {blocked, wait}.
 async function codeCheck(env, req) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
   if (req.method !== 'POST') return secJson(req, { ok: false }, 405);
@@ -770,21 +776,27 @@ async function codeCheck(env, req) {
   if (gid0 && !/^[A-Za-z0-9_-]{3,40}$/.test(gid0)) return secJson(req, { ok: false }, 400);
   const ip = String(req.headers.get('cf-connecting-ip') || '').slice(0, 45);
   const rpc = (fn, args) => sbq(env, `rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+  const dev = /^[A-Za-z0-9_-]{6,40}$/.test(String(body.dev || '')) ? String(body.dev) : null;
+  const down = () => secJson(req, { ok: false, blocked: true, wait: 60, error: 'server' }, 503);   // sayt «1 daqiqadan keyin» deb ko'rsatadi
   let gate;
-  try { gate = await rpc('_code_gate', { p_ip: ip }); } catch (e) { console.log(`code gate: ${e.message}`); gate = { blocked: false, left: 10 }; }
-  if (gate && gate.blocked) return secJson(req, { ok: false, blocked: true, wait: gate.wait }, 429);
+  try { gate = await rpc('_auth_try', { p_scope: 'code', p_ip: ip, p_key: dev }); } catch (e) { console.log(`code gate: ${String(e.message).slice(0, 13)}`); }
+  if (!gate || (!gate.blocked && !gate.id)) return down();
+  if (gate.blocked) return secJson(req, { ok: false, blocked: true, wait: gate.wait }, 429);
+  const done = (ok) => rpc('_auth_done', { p_id: gate.id, p_ok: ok }).catch(() => null);   // yozilmasa ham 30 soniyadan keyin xato hisoblanadi
   const bad = async () => {
-    let r = { left: null };
-    try { r = await rpc('_code_fail', { p_ip: ip, p_src: 'zhuli' }); } catch (e) { console.log(`code fail: ${e.message}`); }
-    return r && r.blocked ? secJson(req, { ok: false, blocked: true, wait: r.wait }, 429) : secJson(req, { ok: false, left: r ? r.left : null });
+    const r = await done(false);
+    return r && r.blocked ? secJson(req, { ok: false, blocked: true, wait: r.wait }, 429) : secJson(req, { ok: false, left: r && r.left != null ? r.left : null });
   };
   if (code.length < 4 || code.length > 12) return bad();
-  let g = gid0;
-  if (!g) { const c = await fb(env, `codes/${await sha('code:' + code)}`).catch(() => null); g = c && typeof c.g === 'string' ? c.g : ''; }
-  if (!g || !/^[A-Za-z0-9_-]{3,40}$/.test(g)) return bad();
-  const h = await sha(g + ':' + code);
-  const r = await fb(env, `roster/${g}/${h}`).catch(() => null);
+  let g = gid0, h, r;
+  try {
+    if (!g) { const c = await fb(env, `codes/${await sha('code:' + code)}`); g = c && typeof c.g === 'string' ? c.g : ''; }
+    if (!g || !/^[A-Za-z0-9_-]{3,40}$/.test(g)) return bad();
+    h = await sha(g + ':' + code);
+    r = await fb(env, `roster/${g}/${h}`);
+  } catch (e) { await done(true); console.log(`code fb: ${String(e.message).slice(0, 13)}`); return down(); }
   if (!r || typeof r.s !== 'string') return bad();
+  await done(true);
   return secJson(req, { ok: true, g, s: r.s, n: r.n || '', h });
 }
 async function secTick(env) {

@@ -583,7 +583,7 @@ async function secLangOf(env, uid, chat) {
   return null;
 }
 async function secKill(env, uid, whyKey, label) {
-  await fb(env, '', 'PATCH', { [`staffCutoff/${uid}`]: { '.sv': 'timestamp' }, [`staffOnline/${uid}`]: null });
+  await fb(env, '', 'PATCH', { [`staffCutoff/${uid}`]: { '.sv': 'timestamp' }, [`staffOnline/${uid}`]: null, [`secOk/${uid}`]: null });
   const p = await secPeople(env, uid).catch(() => ({}));
   try { if (p.tid) await sbq(env, `teacher_sessions?teacher_id=eq.${p.tid}`, { method: 'DELETE' }); } catch (e) { console.log(`sec sessions: ${e.message}`); }
   const prof = await fb(env, `teachers/${uid}`).catch(() => null) || {};
@@ -597,6 +597,23 @@ async function secKill(env, uid, whyKey, label) {
 }
 const secKb = (pid, own, lang) => ({ inline_keyboard: [[
   { text: st(own ? 'yes' : 'yesA', lang), callback_data: `rs:zd:${pid}y` }, { text: st(own ? 'no' : 'noA', lang), callback_data: `rs:zd:${pid}n` }]] });
+// 🔐 B-2: tasdiqlangan kirish belgisi. Firebase qoidalari va serverlar secCfg/gate === true bo'lganda shuni talab qiladi.
+const okMark = (uid, at, dh) => ({ [`secOk/${uid}/${Number(at) || 0}`]: { dh, at: { '.sv': 'timestamp' } } });
+// Bitta hisobga soatiga 5 ta yangi tasdiq so'rovi (B-14). ETag bilan: parallel so'rovlar ham limitdan o'tolmaydi.
+const SEC_ASK = 5;
+async function secAsk(env, uid) {
+  const u = `${FB}/secLim/${uid}.json`, h = { Authorization: `Bearer ${await fbToken(env)}`, 'Content-Type': 'application/json' };
+  for (let i = 0; i < 6; i++) {
+    const r = await fetch(u, { headers: { ...h, 'X-Firebase-ETag': 'true' } });
+    if (!r.ok) return { ok: false, wait: 60 };
+    const v = await r.json(), now = Date.now(), fresh = !v || now - v.t >= 3600e3, n = fresh ? 1 : v.n + 1, t = fresh ? now : v.t;
+    if (n > SEC_ASK + 1) return { ok: false, wait: Math.ceil((t + 3600e3 - now) / 1000) };
+    const w = await fetch(u, { method: 'PUT', headers: { ...h, 'if-match': r.headers.get('ETag') || '' }, body: JSON.stringify({ t, n }) });
+    if (w.ok) return { ok: n <= SEC_ASK, first: n === SEC_ASK + 1, wait: Math.ceil((t + 3600e3 - now) / 1000) };
+    if (w.status !== 412) return { ok: false, wait: 60 };
+  }
+  return { ok: false, wait: 5 };
+}
 async function secDevice(env, req, url) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
   if (!env.FB_SA) return secJson(req, { ok: true, off: true });
@@ -613,11 +630,12 @@ async function secDevice(env, req, url) {
   }
   const mode = await secMode(env);
   const prof = await fb(env, `teachers/${uid}`).catch(() => null);
-  if (!prof || mode === 'off') return secJson(req, { ok: true, mode });   // o'quvchi va boshqalar — tekshirilmaydi
+  if (!prof) return secJson(req, { ok: true, mode });   // o'quvchi va boshqalar — tekshirilmaydi
   const body = await req.json().catch(() => ({}));
   const dev = String(body.dev || ''); const label = String(body.label || 'Noma\'lum qurilma').replace(/[<>]/g, '').slice(0, 60);
   if (!/^[a-f0-9]{32}$/.test(dev)) return secJson(req, { ok: false }, 400);
-  const dh = (await sha(`dev|${uid}|${dev}`)).slice(0, 24);
+  // localStorage yopiq brauzer '000…' yuboradi — buni hamma biladi, shuning uchun u faqat shu kirish uchun amal qiladi
+  const dh = (await sha(/^0+$/.test(dev) ? `dev|${uid}|0|${who.authTime}` : `dev|${uid}|${dev}`)).slice(0, 24);
   const ip = String(req.headers.get('cf-connecting-ip') || '').slice(0, 45);
   await fb(env, `secLogins/${uid}`, 'PATCH', { rep: who.authTime, repAt: { '.sv': 'timestamp' } });
   const kick = await fb(env, `secKick/${uid}/${dh}`).catch(() => null);
@@ -625,9 +643,10 @@ async function secDevice(env, req, url) {
     if (who.authTime * 1000 <= Number(kick)) return secJson(req, { ok: false, kicked: true });
     await fb(env, `secKick/${uid}/${dh}`, 'DELETE').catch(() => {});
   }
+  if (mode === 'off') { await fb(env, '', 'PATCH', okMark(uid, who.authTime, dh)); return secJson(req, { ok: true, mode }); }
   const known = await fb(env, `secDevices/${uid}/${dh}`).catch(() => null);
   if (known) {
-    const up = { [`secDevices/${uid}/${dh}/last`]: { '.sv': 'timestamp' }, [`secDevices/${uid}/${dh}/ip`]: ip || null };
+    const up = { [`secDevices/${uid}/${dh}/last`]: { '.sv': 'timestamp' }, [`secDevices/${uid}/${dh}/ip`]: ip || null, ...okMark(uid, who.authTime, dh) };
     if (SEC_LANGS.includes(body.lang)) up[`secLang/${uid}`] = body.lang;   // faqat tanish qurilmadan kelgan til saqlanadi
     await fb(env, '', 'PATCH', up);
     return secJson(req, { ok: true });
@@ -637,14 +656,21 @@ async function secDevice(env, req, url) {
   const pend = await fb(env, `secPending/${uid}`).catch(() => null) || {};
   const same = Object.entries(pend).find(([, x]) => x && x.dh === dh && x.st === 'wait' && Date.now() - x.at < 15 * 60e3);
   if (same) return secJson(req, { ok: false, pending: same[0], mode });
-  const pid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const ppl = await secPeople(env, uid);
+  // 📲 Botga ulanmagan laoshi: adminga so'rov yuborilmaydi, kiradi va botga ulanish taklif qilinadi. Administrator uchun bu istisno yo'q.
+  if (!ppl.own && prof.role !== 'admin') { await fb(env, '', 'PATCH', okMark(uid, who.authTime, dh)); return secJson(req, { ok: true, unlinked: true }); }
+  const lim = await secAsk(env, uid);
+  if (!lim.ok) {
+    if (lim.first) for (const c of ppl.own ? [ppl.own] : await adminChats(env)) await tg(env, 'sendMessage', { chat_id: c, parse_mode: 'HTML', text: `🚨 <b>${esc(prof.name || uid)}</b>: 1 soatda ${SEC_ASK} martadan ko'p yangi qurilmadan kirishga urinildi. Yangi so'rovlar to'xtatildi. Bu siz bo'lmasangiz, parolni almashtiring.` });
+    return secJson(req, { ok: false, limited: true, wait: lim.wait }, 429);
+  }
+  const pid = [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, '0')).join('');
   const to = ppl.own ? [ppl.own] : (await adminChats(env)).map(Number);
   const cf = req.cf || {};
   const where = [cf.city, cf.country].filter(Boolean).join(', ').slice(0, 60);
   await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}`]: { dh, label, at: Date.now(), st: 'wait', to, where, ip: ip || null, auth: who.authTime, own: !!ppl.own }, [`secPid/${pid}`]: uid });
   if (!to.length) {   // so'raydigan odam yo'q — qulflab qo'ymaymiz
-    await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'ok', [`secDevices/${uid}/${dh}`]: { label, ip: ip || null, first: { '.sv': 'timestamp' }, by: 'auto' } });
+    await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'ok', [`secDevices/${uid}/${dh}`]: { label, ip: ip || null, first: { '.sv': 'timestamp' }, by: 'auto' }, ...okMark(uid, who.authTime, dh) });
     return secJson(req, { ok: true, note: 'no-telegram' });
   }
   const own = !!ppl.own, lang = own ? await secLangOf(env, uid, ppl.own) : null;
@@ -657,6 +683,7 @@ async function secDevice(env, req, url) {
     if (r && r.ok && r.result) msgs[c] = r.result.message_id;
   }
   await fb(env, `secPending/${uid}/${pid}`, 'PATCH', { msgs, lang: lang || '' });
+  if (mode === 'notify') await fb(env, '', 'PATCH', okMark(uid, who.authTime, dh));
   return secJson(req, { ok: mode === 'notify', pending: pid, mode });
 }
 // Admin: xodimlar qurilmalari va oxirgi IP (Kabinet → Xodimlar → Sessiyalar). Faqat admin ID tokeni bilan.
@@ -693,7 +720,7 @@ async function onSecCb(env, cq, a, b) {
   if (op === 'y' || op === 'n') {
     if (pd.st !== 'wait') return answer('done');
     if (op === 'y') {
-      await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'ok', [`secPending/${uid}/${pid}/okAt`]: Date.now(), [`secDevices/${uid}/${pd.dh}`]: { label: pd.label, ip: pd.ip || null, first: { '.sv': 'timestamp' }, by } });
+      await fb(env, '', 'PATCH', { [`secPending/${uid}/${pid}/st`]: 'ok', [`secPending/${uid}/${pid}/okAt`]: Date.now(), [`secDevices/${uid}/${pd.dh}`]: { label: pd.label, ip: pd.ip || null, first: { '.sv': 'timestamp' }, by }, ...okMark(uid, pd.auth, pd.dh) });
       await answer('okT', false);
       return edit(st('ok', lang), { inline_keyboard: [[{ text: st('undo', lang), callback_data: `rs:zd:${pid}u` }]] });
     }
@@ -1013,7 +1040,9 @@ async function kickOne(env, who, k, id) {
   if (k === 'd' && who.kind === 'teacher' && who.t.fb_uid && env.FB_SA) {
     const uid = who.t.fb_uid, ds = await fb(env, `secDevices/${uid}`).catch(() => null) || {};
     const dh = Object.keys(ds).find((x) => x.startsWith(id)); if (!dh) return false;
-    await fb(env, '', 'PATCH', { [`secDevices/${uid}/${dh}`]: null, [`secKick/${uid}/${dh}`]: { '.sv': 'timestamp' } });
+    const marks = await fb(env, `secOk/${uid}`).catch(() => null) || {}, off = {};
+    for (const [at, m] of Object.entries(marks)) if (m && m.dh === dh) off[`secOk/${uid}/${at}`] = null;   // chiqarilgan qurilma darhol ma'lumotdan uziladi
+    await fb(env, '', 'PATCH', { [`secDevices/${uid}/${dh}`]: null, [`secKick/${uid}/${dh}`]: { '.sv': 'timestamp' }, ...off });
     return true;
   }
   return false;

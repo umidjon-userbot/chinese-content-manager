@@ -1,56 +1,7 @@
 {
-  "generated_at": "2026-12-25T01:46:45+05:00",
+  "generated_at": "2026-12-25T15:12:40+05:00",
   "days": {
     "2026-12-25": [
-      {
-        "id": "hsk1-135",
-        "time": "09:00",
-        "at": "2026-12-25T09:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 哪些",
-        "image": "assets/images/hsk1-135.jpg"
-      },
-      {
-        "id": "hsk2-428",
-        "time": "10:00",
-        "at": "2026-12-25T10:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 上网",
-        "image": "assets/images/hsk2-428.jpg"
-      },
-      {
-        "id": "hsk3-566",
-        "time": "11:00",
-        "at": "2026-12-25T11:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 除了",
-        "image": "assets/images/hsk3-566.jpg"
-      },
-      {
-        "id": "hsk4-1016",
-        "time": "12:00",
-        "at": "2026-12-25T12:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 抱",
-        "image": "assets/images/hsk4-1016.jpg"
-      },
-      {
-        "id": "hsk1-136",
-        "time": "13:00",
-        "at": "2026-12-25T13:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 那",
-        "image": "assets/images/hsk1-136.jpg"
-      },
-      {
-        "id": "hsk2-429",
-        "time": "14:00",
-        "at": "2026-12-25T14:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 身体",
-        "image": "assets/images/hsk2-429.jpg"
-      },
-      {
-        "id": "hsk3-567",
-        "time": "15:00",
-        "at": "2026-12-25T15:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 船",
-        "image": "assets/images/hsk3-567.jpg"
-      },
       {
         "id": "dlg-h1-04-2",
         "time": "16:00",
@@ -358,7 +309,7 @@
   ],
   "summary": {
     "date": "2026-12-25",
-    "sent": 0,
+    "sent": 7,
     "failed": [],
     "expired": [
       "2026-11-21-pm-grammar"

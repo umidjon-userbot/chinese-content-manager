@@ -136,6 +136,8 @@ def single_posts(want, pub, force, limit=6):
         except Exception:  # noqa
             d = {}
         if isinstance(d, dict) and d.get("custom") and d.get("images") and not d.get("disabled"):
+            if d.get("draw") == "gemini" and not want:   # rasmlari Gemini'da chiziladi — Cloudflare o'zi chizmasin
+                continue
             custom.append(f)
     for name in SINGLE_FILES + custom:
         path = os.path.join(sd, name)

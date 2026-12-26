@@ -8,6 +8,7 @@
   "uz": "Bayramlar"
  },
  "images": true,
+ "draw": "gemini",
  "about": "Yangi yil (元旦) va Bahor bayrami (春节 2027) maxsus seriyasi: tabriklar, urf-odatlar, so'zlar. Umumiy shablon; rasm — Doggy (gen_komiks.py, scene).",
  "posts": [
   {

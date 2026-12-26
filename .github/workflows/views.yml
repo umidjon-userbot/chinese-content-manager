@@ -1,0 +1,44 @@
+name: Ko'rishlar statistikasi
+
+on:
+  # Har kuni 10:41 (Toshkent): ko'rishlar yig'iladi; sinov tugagach adminga hisobot
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+    inputs:
+      show:
+        description: "Faqat ko'rsatish (xabar yuborilmaydi)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: views
+  cancel-in-progress: false
+
+jobs:
+  views:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yig'ish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 scripts/views.py ${{ inputs.show && '--show' || '' }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/views.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -q -m "Ko'rishlar statistikasi [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q && exit 0; sleep $((i * 5)); done
+          exit 1
+      - name: Xato bo'lsa adminga xabar
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 -c "import sys; sys.path.insert(0,'scripts'); from notify import notify; notify('Ko\'rishlar statistikasi xato bilan tugadi.')"

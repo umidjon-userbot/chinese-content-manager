@@ -25,5 +25,12 @@
     "question": "📊 Qaysi seriya sizga ko'proq yoqadi? (bir nechtasini tanlash mumkin)",
     "multiple": true,
     "options": []
+  },
+  "trial": {
+    "title": "Kamroq post sinovi",
+    "from": "2026-12-28",
+    "to": "2027-01-10",
+    "base_from": "2026-12-14",
+    "base_to": "2026-12-27"
   }
 }

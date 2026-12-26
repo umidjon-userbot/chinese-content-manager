@@ -357,6 +357,7 @@ async function onMessage(env, m) {
   if (m.contact) return appContact(env, m);
   if (/^\/start(@\w+)?\s+ariza/.test(text)) return appStart(env, m);
   if (/^\/(til|lang)\b/.test(text)) return langCmd(env, m.chat.id, await langOf(env, m.chat.id));
+  if (/^\/chat\b/.test(text)) return chatCmd(env, m);
   if (/^\/arizalar\b/.test(text)) return appsCmd(env, m);
   if (/^\/elon\b/.test(text)) return elonCmd(env, m);
   if (/^\/bekor\b/.test(text)) { await cdel(elonKey(m.chat.id)); await cdel(trKey(m.chat.id)); return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bekor qilindi.' }); }
@@ -875,6 +876,56 @@ async function secTick(env) {
   if (Object.keys(up).length) await fb(env, '', 'PATCH', up);
 }
 
+// ---------- 💬 Suhbatlar (laoshi-zhuli/chat): kelgan xabarlar nusxasi ----------
+// Fonda, bitta so'rov (_bot_tap). Xato bersa — bot odatdagidek ishlayveradi. Kodlar, havola kalitlari va telefon raqami yozilmaydi.
+export function tapMsg(m) {
+  if (!m || !m.chat || !['private', 'group', 'supergroup'].includes(m.chat.type)) return null;
+  const pv = m.chat.type === 'private', f = m.from || {}, fn = (x) => [x.first_name, x.last_name].filter(Boolean).join(' ').slice(0, 80);
+  if (f.is_bot && !m.sender_chat && !m.new_chat_members) return null;
+  const o = { chat: m.chat.id, msg: m.message_id, at: m.date, type: m.chat.type, title: pv ? fn(m.chat) : m.chat.title, user: m.chat.username || null,
+    from: m.sender_chat ? null : f.id || null, name: m.sender_chat ? m.sender_chat.title : fn(f), kind: 'text', svc: false, reply: (m.reply_to_message || {}).message_id || null };
+  const file = (x, kind, extra) => { o.kind = kind; o.file = { id: x.file_id, size: x.file_size || 0, mime: x.mime_type || null, name: x.file_name || null, dur: x.duration || null, ...extra }; };
+  if (m.new_chat_members) { o.kind = 'join'; o.text = m.new_chat_members.filter((x) => !x.is_bot).map(fn).join(', '); return o.text ? o : null; }
+  if (m.left_chat_member) { o.kind = 'left'; o.text = fn(m.left_chat_member); return m.left_chat_member.is_bot ? null : o; }
+  if (m.photo) file(m.photo[m.photo.length - 1], 'photo', { mime: 'image/jpeg' });
+  else if (m.voice) file(m.voice, 'voice'); else if (m.audio) file(m.audio, 'audio'); else if (m.video_note) file(m.video_note, 'video', { mime: 'video/mp4' }); else if (m.video) file(m.video, 'video');
+  else if (m.animation) file(m.animation, 'video'); else if (m.document) file(m.document, 'document'); else if (m.sticker) { o.kind = 'sticker'; o.text = m.sticker.emoji || '🙂'; }
+  else if (m.contact) { o.kind = 'contact'; o.svc = true; return o; } else if (m.location) o.kind = 'location'; else if (m.poll) { o.kind = 'poll'; o.text = m.poll.question; }
+  let t = String(m.text || m.caption || '').trim();
+  if (t) o.text = t;
+  if (o.kind === 'text') {
+    if (!t) return null;
+    const c = t.match(/^\/([a-z_]+)(?:@\w+)?(?:\s+([\s\S]*))?$/i);
+    if (c) { if (/^(savol|sababli)$/i.test(c[1]) && c[2]) o.text = c[2]; else { o.svc = true; o.text = '/' + c[1] + (c[2] ? ' …' : ''); } }
+    else if (pv && /^[A-Za-z0-9]{4,12}$/.test(t.replace(/[\s-]/g, ''))) {
+      const k = t.replace(/[\s-]/g, '');
+      if (/\d/.test(k) && /[A-Za-z]/.test(k) || (k === k.toUpperCase() && /[A-Z]/.test(k))) { o.svc = true; o.text = '•••••• (kod)'; } else if (k.length === 6) o.code = true;   // bazada: ulanmagan odam yozgan bo'lsa yashiriladi
+    } else if (pv && /^[㐀-鿿]{1,6}$/.test(t) && !/老师|谢谢|你好|再见/.test(t)) o.svc = true;   // lug'at so'rovi
+  }
+  return o;
+}
+async function tap(env, u) {
+  if (!env.HSKX_SERVICE_KEY || !u || !u.message) return;
+  const p = tapMsg(u.message);
+  if (p) await sbq(env, 'rpc/_bot_tap', { method: 'POST', body: JSON.stringify({ p }) });
+}
+// Admin ilovadan javob yozgan bo'lsa (24 soat), oddiy matnga lug'at salomi yoki «kod xato» chiqmasin — xabar suhbatga tushadi, xolos
+async function inTalk(env, u) {
+  const m = u && u.message, t = m ? String(m.text || '').trim() : '';
+  if (!env.HSKX_SERVICE_KEY || !t || t.startsWith('/') || m.chat.type !== 'private' || m.reply_to_message) return false;
+  const p = tapMsg(m); if (!p || p.svc) return false;
+  try {
+    if (await sbq(env, 'rpc/_bot_open', { method: 'POST', body: JSON.stringify({ p_chat: m.chat.id }) }) !== true) return false;
+    if (p.code && !(await role(env, m.chat.id))) return false;
+    return !(await elonGet(env, m.chat.id)) && !(await cget(trKey(m.chat.id))) && !(await tgWaits(env, m.chat.id));
+  } catch (e) { return false; }
+}
+async function chatCmd(env, m) {
+  const t = await teacherOf(env, m.chat.id);
+  if (!t || t.role !== 'admin') return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bu buyruq faqat admin uchun.' });
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, text: '💬 Botga kelgan xabarlar va guruhlar holati', reply_markup: { inline_keyboard: [[{ text: '💬 Suhbatlarni ochish', web_app: { url: 'https://darsliklar.github.io/laoshi-zhuli/chat/' } }]] } });
+}
+
 // ---------- Eski xizmat bilan birga ishlash ----------
 // Bot ilgari boshqa joyga (FORWARD_URL) ulangan bo'lsa: lug'atga oid narsalarni o'zimiz,
 // qolgan hammasini (buyruqlar, tugmalar, oddiy matn) o'sha joyga o'zgarishsiz uzatamiz.
@@ -897,7 +948,7 @@ async function isOurs(env, u) {
     // Kutilayotgan javob lug'atga ham, «kod» tekshiruviga ham tushmasin; /bekor ham o'sha xizmatni bekor qilsin (bizda ochiq e'lon/sinov bo'lmasa)
     if ((m.chat || {}).type === 'private' && t && (!t.startsWith('/') || /^\/bekor\b/.test(t))
       && !(await elonGet(env, m.chat.id)) && !(await cget(trKey(m.chat.id))) && await tgWaits(env, m.chat.id)) return false;
-    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar|til|lang)\b/.test(t))) return true;
+    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar|til|lang|chat)\b/.test(t))) return true;
     if ((m.chat || {}).type === 'private' && !t.startsWith('/') && ((await elonGet(env, m.chat.id)) || (await cget(trKey(m.chat.id))))) return true;   // e'lon / sinov matni
     if ((m.chat || {}).type !== 'private') return false;
     if (/^\/(lugat|sessiyalar|secret_code|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
@@ -2917,7 +2968,7 @@ export default {
     try { await trialWatch(env); } catch (e) { console.log(`trialWatch: ${e.message}`); }
     try { await lockWatch(env); } catch (e) { console.log(`lockWatch: ${e.message}`); }
   },
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/health') return new Response('ok');
     if (url.pathname.startsWith('/admin/')) return adminApi(env, request, url);
@@ -2929,10 +2980,12 @@ export default {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();
       let u = null; try { u = JSON.parse(raw); } catch (e) { /* */ }
+      if (u && ctx) ctx.waitUntil(tap(env, u).catch((e) => console.log(`tap: ${String(e.message).slice(0, 13)}`)));   // 💬 nusxa, botni kutdirmaydi
       if (u && u.message && /^\/stop\b/.test(String(u.message.text || '')) && u.message.chat) await cdel(`role-${u.message.chat.id}`);
       { const fr = u && ((u.message && u.message.from) || (u.callback_query && u.callback_query.from) || (u.inline_query && u.inline_query.from));
         if (fr && fr.language_code) LCODE.set(fr.id, fr.language_code);
         if (u && u.callback_query) { CBQ.set(u.callback_query.id, u.callback_query.from.id); if (CBQ.size > 500) CBQ.delete(CBQ.keys().next().value); } }
+      if (await inTalk(env, u)) return new Response('ok');
       if (u && !(await isOurs(env, u))) {
         const res = await forward(env, raw);
         // /join, /start va h.k. HSK Xotira'da akkauntni ulashi mumkin — lug'at ruxsati keshini darhol yangilaymiz

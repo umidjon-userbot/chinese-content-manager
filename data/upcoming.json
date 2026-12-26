@@ -1,49 +1,7 @@
 {
-  "generated_at": "2026-12-26T01:44:59+05:00",
+  "generated_at": "2026-12-26T14:42:50+05:00",
   "days": {
     "2026-12-26": [
-      {
-        "id": "hsk1-138",
-        "time": "09:00",
-        "at": "2026-12-26T09:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 那个",
-        "image": "assets/images/hsk1-138.jpg"
-      },
-      {
-        "id": "hsk2-431",
-        "time": "10:00",
-        "at": "2026-12-26T10:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 时",
-        "image": "assets/images/hsk2-431.jpg"
-      },
-      {
-        "id": "hsk3-569",
-        "time": "11:00",
-        "at": "2026-12-26T11:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 词典",
-        "image": "assets/images/hsk3-569.jpg"
-      },
-      {
-        "id": "hsk4-1017",
-        "time": "12:00",
-        "at": "2026-12-26T12:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 报考",
-        "image": "assets/images/hsk4-1017.jpg"
-      },
-      {
-        "id": "hsk1-139",
-        "time": "13:00",
-        "at": "2026-12-26T13:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 那里",
-        "image": "assets/images/hsk1-139.jpg"
-      },
-      {
-        "id": "hsk2-432",
-        "time": "14:00",
-        "at": "2026-12-26T14:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 事情",
-        "image": "assets/images/hsk2-432.jpg"
-      },
       {
         "id": "hsk3-570",
         "time": "15:00",
@@ -169,6 +127,12 @@
         "at": "2026-12-27T19:00:00+05:00",
         "label": "🎯 HSK so'zlari — 大人",
         "image": "assets/images/hsk3-574.jpg"
+      },
+      {
+        "id": "ohang-02",
+        "time": "20:00",
+        "at": "2026-12-27T20:00:00+05:00",
+        "label": "🎧 Ohang mashqi — 1-ohang va 4-ohang"
       }
     ],
     "2026-12-28": [
@@ -265,6 +229,13 @@
   },
   "reserve": [
     {
+      "name": "🧧 🧧 Bayramlar",
+      "type": "bayram",
+      "left": 14,
+      "last": "20.02.2027",
+      "days": 56
+    },
+    {
       "name": "🔤 Ieroglif kaliti",
       "type": "bushou",
       "left": 7,
@@ -323,9 +294,9 @@
     {
       "name": "🎧 Ohang mashqi",
       "type": "ohang",
-      "left": 7,
-      "last": "01.04.2027",
-      "days": 96
+      "left": 34,
+      "last": "02.05.2027",
+      "days": 127
     },
     {
       "name": "📜 Tarix",
@@ -358,7 +329,7 @@
   ],
   "summary": {
     "date": "2026-12-26",
-    "sent": 0,
+    "sent": 6,
     "failed": [],
     "expired": [
       "2026-11-21-pm-grammar"

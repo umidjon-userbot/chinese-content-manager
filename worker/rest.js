@@ -270,6 +270,7 @@ function aboutText(r, isAdmin, bot, CH) {
 • 🏆 Kunlik chellenj natijangiz
 • 📖 Lug'at: xitoycha so'z yoki gap yuboring — pinyin, tarjima, HSK darajasi, misol, yozilishi
 • 💬 Istalgan chatda: <code>@${esc(bot)} 你好</code> — kartochkani do'stingizga yuboring
+• 📣 /kanal — kanalga obuna bo'lganlarga <b>+200 XP</b> (bir marta)
 • 📕 /xatolar — testlarda xato qilgan savollaringiz daftari; har shanba 5 tasi quiz bo'lib keladi, to'g'ri javob bergani o'chadi
 • 🗂 /mavzu — kanaldagi postlarni mavzu bo'yicha topish (ovqat, oila, sayohat…) yoki <code>/mavzu choy</code>
 <i>Ulanish: Laoshi Zhuli'dagi shaxsiy kodingizni shu botga yuboring (katta-kichik harf farqsiz). Kodingiz bilan boshqa akkaunt kirmoqchi bo'lsa, sizdan tasdiq so'raladi.</i>
@@ -297,6 +298,7 @@ function aboutText(r, isAdmin, bot, CH) {
 /lugat — lug'atdan foydalanish
 /mavzu — postlarni mavzu bo'yicha qidirish
 /xatolar — xatolar daftari (o'quvchi)
+/kanal — obuna sovg'asi: +200 XP (o'quvchi)
 /sessiyalar — mening sessiyalarim (qurilma, IP), keraksizini chiqarish; o'qituvchi uchun o'quvchilar ulanishi ham
 /secret_code — maxfiy kodim: ko'rish va yangilash (o'quvchi)
 /davomat — davomat (o'qituvchi)
@@ -348,6 +350,7 @@ async function onMessage(env, m) {
   if ((m.chat || {}).type !== 'private') return;
   if (/^\/taklif_top\b/.test(text)) return taklifTopCmd(env, m);
   if (/^\/taklif(@\w+)?\b/.test(text) || /^\/start(@\w+)?\s+taklif\b/.test(text)) return taklifCmd(env, m);
+  if (/^\/kanal(@\w+)?$/.test(text) || /^\/start(@\w+)?\s+kanal$/.test(text)) return kanalCheck(env, m.chat.id, m.from || {});
   if (/^\/xatolar\b/.test(text)) return mistakesCmd(env, m);
   const hm = text.match(/^\/hisobot(?:@\w+)?\s*(\d*)/);
   if (hm) return reportCmd(env, m, hm[1]);
@@ -488,6 +491,49 @@ async function taklifTopCmd(env, m) {
   const all = Object.values(data.refs || {});
   return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', text: [`🎁 <b>Taklif tanlovi — shu oy (${mk})</b>`, `Havola olganlar: ${all.length} · jami taklif: ${all.reduce((a, r) => a + (r.n || 0), 0)}`, '',
     ...(top.length ? top.map((r, i) => `${i + 1}. ${esc(r.name)} — ${r.c} ta (jami ${r.t})`) : ["Shu oy hali taklif yo'q."])].join('\n') });
+}
+
+// ---------- 📣 Kanalga obuna uchun XP (bir martalik) ----------
+// /kanal yoki /start kanal (HSK Xotira'dagi kartadan). A'zolikni kanal boti (DOGGY_BOT_TOKEN, kanal admini) tekshiradi,
+// mukofotni server beradi: Supabase _channel_reward (o'quvchi va Telegram hisobi uchun faqat bir marta).
+const KANAL_IN = new Set(['member', 'administrator', 'creator']);
+async function kanalMember(env, uid) {
+  try {
+    const j = await fetch(`https://api.telegram.org/bot${refTok(env)}/getChatMember`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: REF_CHANNEL, user_id: uid }) }).then((x) => x.json());
+    if (!j.ok) return /not found|invalid|PARTICIPANT/i.test(String(j.description || '')) ? false : null;
+    const c = j.result || {};
+    return KANAL_IN.has(c.status) || (c.status === 'restricted' && c.is_member === true);
+  } catch { return null; }   // null — tekshirib bo'lmadi (Telegram javob bermadi)
+}
+async function kanalCheck(env, chat, from, cq = null) {
+  const say = (t, kb) => tg(env, 'sendMessage', { chat_id: chat, text: t, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, ...(kb ? { reply_markup: { inline_keyboard: kb } } : {}) });
+  const ans = (t) => (cq ? tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: t, show_alert: true }) : say(t));
+  if (!refTok(env) || !env.HSKX_SERVICE_KEY) return ans("Bu bo'lim hozircha sozlanmagan.");
+  const open = [{ text: '📣 Kanalni ochish', url: `https://t.me/${REF_CHANNEL.slice(1)}` }]; const chk = [{ text: '✅ Obuna bo\'ldim — tekshirish', callback_data: 'rs:kn' }];
+  let st = null;
+  try { st = (await sbq(env, `student_tg?chat_id=eq.${chat}&select=student_id&limit=1`) || [])[0]; } catch { return ans("⚠️ Server band. Birozdan keyin qayta urinib ko'ring."); }
+  if (!st) {
+    const teacher = await teacherOf(env, chat).catch(() => null);
+    return teacher ? ans("🎁 Bu sovg'a o'quvchilar uchun. O'quvchilaringizga ayting: kanalga obuna — +200 XP!")
+      : (cq ? tg(env, 'answerCallbackQuery', { callback_query_id: cq.id }) : null, say("Avval botni hisobingizga ulang: Laoshi Zhuli'dagi <b>shaxsiy kodingizni</b> shu yerga yuboring yoki HSK Xotira → Profil → «Telegram bot» → «Ulash» ni bosing. Keyin yana /kanal yozing.",
+        [[{ text: '🎮 HSK Xotira', url: `${LZ}hsk-xotira/#profile` }]]));
+  }
+  const mem = await kanalMember(env, from.id || chat);
+  if (mem === null) return ans("⚠️ Telegram hozir javob bermadi. Birozdan keyin qayta bosing.");
+  if (!mem) {
+    if (cq) return ans('Hali obuna bo\'lmagansiz. «Kanalni ochish» → «Obuna bo\'lish» (Подписаться) ni bosing, keyin qayta tekshiring.');
+    return say(`📣 <b>Daily Chinese with Doggy</b> kanaliga obuna bo'ling — sizga <b>+200 XP</b> va «Kanal do'sti» nishoni!\n\n1️⃣ Kanalni oching va obuna bo'ling\n2️⃣ Shu yerga qaytib, «Tekshirish» ni bosing`, [open, chk]);
+  }
+  let r;
+  try { r = await sbq(env, 'rpc/_channel_reward', { method: 'POST', body: JSON.stringify({ p_chat: chat }) }); } catch (e) { console.log(`kanal: ${String(e.message).slice(0, 60)}`); return ans("⚠️ Server band. Birozdan keyin qayta urinib ko'ring."); }
+  const s = (r || {}).st;
+  if (s === 'granted') {
+    if (cq) { await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: '🎉 +200 XP!' });
+      await tg(env, 'editMessageReplyMarkup', { chat_id: chat, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [open] } }); }
+    return say(`🎉 Rahmat${r.name ? `, <b>${esc(String(r.name).split(' ')[0])}</b>` : ''}! Sizga <b>+200 XP</b> va «📣 Kanal do'sti» nishoni yuborildi.\n\nHSK Xotira'ni oching — sovg'a qutisi sizni kutyapti 🎁`, [[{ text: "🎁 Sovg'ani ochish", url: `${LZ}hsk-xotira/#gifts` }]]);
+  }
+  return ans(s === 'already' ? "✅ Siz bu sovg'ani olgansiz. Obuna bo'lganingiz uchun rahmat!" : s === 'chat_used' ? "Bu Telegram hisobi bilan sovg'a avval olingan." : s === 'frozen' ? "Hisobingiz hozir muzlatilgan — ustozingizga murojaat qiling." : "Bot hisobingizga ulanmagan. Shaxsiy kodingizni yuboring.");
 }
 
 /** doggy-bot (service binding) → shu bot nomidan foydalanuvchiga sovg'a/xabar yuborish */
@@ -944,7 +990,7 @@ async function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
-    if ((m.chat || {}).type === 'private' && /^\/(taklif|taklif_top)(@\w+)?\b|^\/start(@\w+)?\s+taklif\b/.test(t)) return true;   // 🎁
+    if ((m.chat || {}).type === 'private' && /^\/(taklif|taklif_top|kanal)(@\w+)?\b|^\/start(@\w+)?\s+(taklif|kanal)\b/.test(t)) return true;   // 🎁
     // Kutilayotgan javob lug'atga ham, «kod» tekshiruviga ham tushmasin; /bekor ham o'sha xizmatni bekor qilsin (bizda ochiq e'lon/sinov bo'lmasa)
     if ((m.chat || {}).type === 'private' && t && (!t.startsWith('/') || /^\/bekor\b/.test(t))
       && !(await elonGet(env, m.chat.id)) && !(await cget(trKey(m.chat.id))) && await tgWaits(env, m.chat.id)) return false;
@@ -1205,6 +1251,7 @@ const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts',
 async function onCallback(env, cq) {
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (act === 'lg') return setLang(env, cq, sid === 'zh' ? 'zh' : 'uz');
+  if (act === 'kn') return kanalCheck(env, cq.message.chat.id, cq.from, cq);   // 📣 obuna sovg'asi
   if (act === 'zd') return onSecCb(env, cq, sid);
   // 16:47 dagi eski xavfsizlik xabarlari (rs:dv:<uid>:<pid>y|n). Davomatning «dv» tugmasi bu shaklga mos kelmaydi.
   if (act === 'dv' && String(cq.data).split(':').length === 4 && /^[a-z0-9]{8,20}[yn]$/.test(extra || '')) return onSecCb(env, cq, sid, extra);

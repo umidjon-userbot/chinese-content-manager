@@ -57,11 +57,11 @@
    "quiz": {
     "q": "元旦 qaysi kun?",
     "options": [
-     "1-yanvar",
      "Bahor bayrami",
+     "1-yanvar",
      "31-dekabr"
     ],
-    "answer": 0,
+    "answer": 1,
     "why": "元旦 — 1-yanvar; 春节 — oy taqvimi bo'yicha Yangi yil."
    },
    "scene": "watching a big red sun rise over the horizon line from a hill, one paw raised in greeting",
@@ -230,11 +230,11 @@
    "quiz": {
     "q": "«Har kuni davom ettiraman» — qaysi so'z mos?",
     "options": [
-     "坚持",
      "放假",
-     "跨年"
+     "跨年",
+     "坚持"
     ],
-    "answer": 0,
+    "answer": 2,
     "why": "坚持 — biror ishni tashlamay davom ettirmoq: 每天坚持学习。"
    },
    "scene": "sitting at a desk writing in an open blank notebook with a pencil, looking determined",
@@ -403,11 +403,11 @@
    "quiz": {
     "q": "Nega 福 teskari osiladi?",
     "options": [
-     "倒 va 到 bir xil o'qiladi",
      "Chiroyli ko'rinadi",
-     "Xato qilishgan"
+     "Xato qilishgan",
+     "倒 va 到 bir xil o'qiladi"
     ],
-    "answer": 0,
+    "answer": 2,
     "why": "倒 (teskari) va 到 (kelmoq) — ikkalasi ham dào."
    },
    "scene": "standing on a small stool sticking a blank red diamond-shaped paper on a door",
@@ -466,11 +466,11 @@
    "quiz": {
     "q": "Qizil konvertni qanday olish kerak?",
     "options": [
-     "Ikki qo'llab",
      "Bir qo'lda, darhol ochib",
+     "Ikki qo'llab",
      "Olmaslik kerak"
     ],
-    "answer": 0,
+    "answer": 1,
     "why": "Ikki qo'llab olinadi va bergan odamning oldida ochilmaydi."
    },
    "scene": "holding a blank red envelope with both front paws, eyes sparkling with joy",
@@ -592,11 +592,11 @@
    "quiz": {
     "q": "Nega dasturxonda baliq bo'ladi?",
     "options": [
-     "鱼 va 余 bir xil o'qiladi",
      "Baliq eng arzon",
-     "Baliq — yil ramzi"
+     "Baliq — yil ramzi",
+     "鱼 va 余 bir xil o'qiladi"
     ],
-    "answer": 0,
+    "answer": 2,
     "why": "鱼 yú (baliq) = 余 yú (mo'l-ko'llik)."
    },
    "scene": "sitting at a round table with a plate of whole fish and a plate of dumplings, holding chopsticks",
@@ -708,11 +708,11 @@
    "quiz": {
     "q": "«给您拜年了» qachon aytiladi?",
     "options": [
-     "Bahor bayramida",
      "Tug'ilgan kunda",
+     "Bahor bayramida",
      "Imtihondan oldin"
     ],
-    "answer": 0,
+    "answer": 1,
     "why": "拜年 — faqat Yangi yil / Bahor bayrami tabrigi."
    },
    "scene": "standing at a doorway carrying a small basket of fruit and a gift box, bowing politely",
@@ -771,11 +771,11 @@
    "quiz": {
     "q": "Bayramda piyola sinsa, nima deyishadi?",
     "options": [
-     "碎碎平安",
      "恭喜发财",
-     "过年好"
+     "过年好",
+     "碎碎平安"
     ],
-    "answer": 0,
+    "answer": 2,
     "why": "碎 (sinmoq) = 岁 (yil): 岁岁平安 — har yili tinchlik."
    },
    "scene": "looking surprised at a teacup broken into pieces on the floor, one paw on its cheek",
@@ -834,11 +834,11 @@
    "quiz": {
     "q": "Fonarlar bayrami qachon?",
     "options": [
-     "Oy taqvimida 1-oyning 15-kuni",
      "1-yanvar",
+     "Oy taqvimida 1-oyning 15-kuni",
      "12-oyning 8-kuni"
     ],
-    "answer": 0,
+    "answer": 1,
     "why": "正月十五 — birinchi oyning 15-kuni, to'lin oy."
    },
    "scene": "carrying a round red lantern on a stick at night under a full moon, looking up happily",

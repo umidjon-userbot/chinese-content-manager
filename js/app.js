@@ -1655,7 +1655,7 @@ function renderSettings(el) {
     </form>
     <div class="card">
       <h3>☁️ GitHub orqali saqlash</h3>
-      <p class="muted small" id="ghState">${hasGh() ? "✅ Token kiritilgan — o'zgarishlar repo'ga to'g'ridan-to'g'ri saqlanadi. Token faqat shu brauzerda." : "Token kiritilmagan — o'zgarishlarni JSON yuklab olib, GitHub'ga qo'lda joylash kerak."}</p>
+      <p class="muted small" id="ghState">${hasGh() ? '⏳ Token bor — yozish ruxsati tekshirilmoqda…' : "Token kiritilmagan — o'zgarishlarni JSON yuklab olib, GitHub'ga qo'lda joylash kerak."}</p>
       <div class="row wrap">
         <input type="password" id="ghTok" placeholder="github_pat_…" autocomplete="off" style="flex:1;min-width:220px">
         <button class="btn" id="ghSave">Saqlash va tekshirish</button>
@@ -1689,6 +1689,11 @@ function renderSettings(el) {
     applyTheme();
     toast('Saqlandi');
   });
+  if (hasGh()) testGh().then((r) => {
+    const st = $('#ghState'); if (!st) return;
+    if (r.push) { st.textContent = "✅ Token ishlayapti — o'zgarishlar repo'ga to'g'ridan-to'g'ri saqlanadi. Token faqat shu brauzerda."; return; }
+    st.outerHTML = `<div class="msg err" id="ghState">⚠️ Token bor, lekin faqat <b>o'qiy oladi</b> — saqlash ishlamaydi. Yangisini ochish shart emas: <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub'dagi tokenlar ↗</a> → shu token → Edit → Repository permissions → <b>Contents: Read and write</b> (va <b>Actions: Read and write</b>) → Update. Keyin bu sahifani yangilang.</div>`;
+  }).catch((e) => { const st = $('#ghState'); if (st) st.textContent = `⚠️ Token tekshirilmadi: ${e.message}`; });
   $('#ghSave').addEventListener('click', async () => {
     const v = $('#ghTok').value.trim();
     if (!v && !hasGh()) { toast('Tokenni kiriting', 'bad'); return; }

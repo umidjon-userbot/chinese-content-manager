@@ -47,7 +47,20 @@ export async function testGh() {
   const r = await gh(repoPath());
   if (r.status === 404) throw new Error("Repo topilmadi — token shu repo uchun ochilganini tekshiring");
   const j = await r.json();
-  return { name: j.full_name, push: Boolean(j.permissions && j.permissions.push) };
+  return { name: j.full_name, push: await canWrite() };
+}
+
+/** Token haqiqatan yoza oladimi? (repo.permissions tokenning emas, hisobning huquqini ko'rsatadi — unga ishonib bo'lmaydi.)
+ *  Ataylab noto'g'ri sha bilan yozib ko'ramiz: huquq bo'lsa GitHub 409 (sha mos emas) qaytaradi, bo'lmasa 403. Hech narsa o'zgarmaydi. */
+async function canWrite() {
+  const url = `${repoPath()}/contents/data/config.json`;
+  const cur = await gh(`${url}?ref=${encodeURIComponent(branch())}`);
+  if (!cur.ok) return false;
+  const j = await cur.json();
+  try {
+    const r = await gh(url, { method: 'PUT', body: JSON.stringify({ message: 'probe', content: String(j.content).replace(/\n/g, ''), branch: branch(), sha: '0'.repeat(40) }), headers: { 'Content-Type': 'application/json' } });
+    return r.status === 409 || r.status === 422;
+  } catch (e) { if (/ruxsat yo'q/.test(e.message)) return false; throw e; }
 }
 
 /** Faylning hozirgi sha'si (katta fayllar uchun ham — papka ro'yxatidan) */

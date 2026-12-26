@@ -1,5 +1,5 @@
 // Service worker: hamma narsa network-first (yangi versiya darhol ko'rinadi), oflaynda — kesh.
-const CACHE = 'ccm-v26';
+const CACHE = 'ccm-v27';
 const ASSETS = [
   './',
   'index.html',

@@ -483,6 +483,8 @@ body.locked .app, body.locked .toasts { display: none; }
 .sch-stimes { width: 110px; font-family: ui-monospace, monospace; }
 .sch-series td { vertical-align: top; }
 .sch-series tbody tr { cursor: default; }
+.sch-series select[data-se2] { min-width: 112px; }
+.sch-wd { min-width: 190px; flex-wrap: nowrap; }
 
 /* ✏️ Seriya tahrirlash */
 .se-card label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted, #666); }

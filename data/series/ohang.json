@@ -1,6 +1,6 @@
 {
  "version": 1,
- "about": "🎧 Ohang mashqi — ikki haftada bir, payshanba 16:30. Audio + viktorina.",
+ "about": "🎧 Ohang mashqi — har hafta payshanba va yakshanba 20:00. Ohanglar, o'zgaradigan ohang, o'xshash tovushlar. Audio + viktorina.",
  "posts": [
   {
    "id": "ohang-01",
@@ -111,7 +111,7 @@
    "tags": [
     "OhangMashqi"
    ],
-   "scheduled_at": "2027-01-07T16:30:00+05:00",
+   "scheduled_at": "2026-12-27T20:00:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -173,7 +173,7 @@
    "tags": [
     "OhangMashqi"
    ],
-   "scheduled_at": "2027-01-21T16:30:00+05:00",
+   "scheduled_at": "2027-01-10T20:00:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -235,7 +235,7 @@
    "tags": [
     "OhangMashqi"
    ],
-   "scheduled_at": "2027-02-04T16:30:00+05:00",
+   "scheduled_at": "2027-01-17T20:00:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -297,7 +297,7 @@
    "tags": [
     "OhangMashqi"
    ],
-   "scheduled_at": "2027-02-18T16:30:00+05:00",
+   "scheduled_at": "2027-01-24T20:00:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -359,7 +359,7 @@
    "tags": [
     "OhangMashqi"
    ],
-   "scheduled_at": "2027-03-04T16:30:00+05:00",
+   "scheduled_at": "2027-01-31T20:00:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -421,7 +421,7 @@
    "tags": [
     "OhangMashqi"
    ],
-   "scheduled_at": "2027-03-18T16:30:00+05:00",
+   "scheduled_at": "2027-02-11T20:00:00+05:00",
    "status": "Scheduled"
   },
   {
@@ -471,7 +471,1525 @@
    "tags": [
     "OhangMashqi"
    ],
-   "scheduled_at": "2027-04-01T16:30:00+05:00",
+   "scheduled_at": "2027-02-18T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-09",
+   "type": "ohang",
+   "title": "Ikkita 3-ohang yonma-yon",
+   "intro": "Ikkita 3-ohang ketma-ket kelsa, birinchisi 2-ohangga aylanadi: 你好 nǐ hǎo deb yoziladi, lekin «ní hǎo» deb aytiladi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "你好",
+      "pinyin": "nǐ hǎo",
+      "uz": "salom"
+     },
+     "b": {
+      "zh": "您好",
+      "pinyin": "nín hǎo",
+      "uz": "assalomu alaykum (hurmat bilan)"
+     }
+    },
+    {
+     "a": {
+      "zh": "可以",
+      "pinyin": "kěyǐ",
+      "uz": "mumkin"
+     },
+     "b": {
+      "zh": "刻意",
+      "pinyin": "kèyì",
+      "uz": "ataylab"
+     }
+    }
+   ],
+   "listen": "可以",
+   "tip": "Yozuvda pinyin o'zgarmaydi, faqat talaffuz o'zgaradi: kěyǐ → «kéyǐ».",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "你好 nǐ hǎo",
+     "您好 nín hǎo",
+     "可以 kěyǐ",
+     "刻意 kèyì"
+    ],
+    "answer": 2,
+    "why": "可以 kěyǐ — «kéyǐ» deb aytiladi, 刻意 esa ikki marta keskin tushadi."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-01-07T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-10",
+   "type": "ohang",
+   "title": "不: bù yoki bú?",
+   "intro": "不 odatda 4-ohang (bù), lekin 4-ohangli so'zdan oldin 2-ohangga aylanadi (bú).",
+   "pairs": [
+    {
+     "a": {
+      "zh": "不好",
+      "pinyin": "bù hǎo",
+      "uz": "yaxshi emas"
+     },
+     "b": {
+      "zh": "不对",
+      "pinyin": "bú duì",
+      "uz": "noto'g'ri"
+     }
+    },
+    {
+     "a": {
+      "zh": "不来",
+      "pinyin": "bù lái",
+      "uz": "kelmaydi"
+     },
+     "b": {
+      "zh": "不去",
+      "pinyin": "bú qù",
+      "uz": "bormaydi"
+     }
+    }
+   ],
+   "listen": "不去",
+   "tip": "Ikkita keskin tushish yonma-yon kelmasin: 不 + 4-ohang = bú.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "不去 bú qù",
+     "不好 bù hǎo",
+     "不对 bú duì",
+     "不来 bù lái"
+    ],
+    "answer": 0,
+    "why": "不去 bú qù — 去 4-ohang, shuning uchun 不 ko'tariladi."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-01-14T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-11",
+   "type": "ohang",
+   "title": "一: yī, yí yoki yì?",
+   "intro": "Yakka holda yī. 4-ohangdan oldin yí, 1-, 2-, 3-ohangdan oldin yì.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "一样",
+      "pinyin": "yíyàng",
+      "uz": "bir xil"
+     },
+     "b": {
+      "zh": "一天",
+      "pinyin": "yì tiān",
+      "uz": "bir kun"
+     }
+    },
+    {
+     "a": {
+      "zh": "一起",
+      "pinyin": "yìqǐ",
+      "uz": "birga"
+     },
+     "b": {
+      "zh": "一定",
+      "pinyin": "yídìng",
+      "uz": "albatta"
+     }
+    }
+   ],
+   "listen": "一起",
+   "tip": "Sanaganda va raqamlarda 一 o'zgarmaydi: 一、二、三 — yī, èr, sān.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "一样 yíyàng",
+     "一天 yì tiān",
+     "一定 yídìng",
+     "一起 yìqǐ"
+    ],
+    "answer": 3,
+    "why": "一起 yìqǐ — 起 3-ohang, shuning uchun 一 tushadi: yì."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-01-21T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-12",
+   "type": "ohang",
+   "title": "Yengil ohang",
+   "intro": "Ba'zi so'zlarda ikkinchi bo'g'in ohangsiz, qisqa va yengil aytiladi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "妈妈",
+      "pinyin": "māma",
+      "uz": "ona"
+     },
+     "b": {
+      "zh": "麻烦",
+      "pinyin": "máfan",
+      "uz": "ovora; bezovta qilmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "朋友",
+      "pinyin": "péngyou",
+      "uz": "do'st"
+     },
+     "b": {
+      "zh": "便宜",
+      "pinyin": "piányi",
+      "uz": "arzon"
+     }
+    }
+   ],
+   "listen": "便宜",
+   "tip": "Yengil bo'g'inga urg'u bermang — uni oldingi bo'g'inga «ilashtirib» ayting.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "妈妈 māma",
+     "便宜 piányi",
+     "麻烦 máfan",
+     "朋友 péngyou"
+    ],
+    "answer": 1,
+    "why": "便宜 piányi — arzon."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-01-28T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-13",
+   "type": "ohang",
+   "title": "Ustoz yoki rostgo'y?",
+   "intro": "Faqat ikkinchi bo'g'in farq qiladi: 老师 va 老实, 眼睛 va 眼镜.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "老师",
+      "pinyin": "lǎoshī",
+      "uz": "ustoz"
+     },
+     "b": {
+      "zh": "老实",
+      "pinyin": "lǎoshi",
+      "uz": "rostgo'y"
+     }
+    },
+    {
+     "a": {
+      "zh": "眼睛",
+      "pinyin": "yǎnjing",
+      "uz": "ko'z"
+     },
+     "b": {
+      "zh": "眼镜",
+      "pinyin": "yǎnjìng",
+      "uz": "ko'zoynak"
+     }
+    }
+   ],
+   "listen": "眼镜",
+   "tip": "眼镜 da ikkinchi bo'g'in keskin tushadi, 眼睛 da esa yengil.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "老师 lǎoshī",
+     "眼镜 yǎnjìng",
+     "老实 lǎoshi",
+     "眼睛 yǎnjing"
+    ],
+    "answer": 1,
+    "why": "眼镜 yǎnjìng — ko'zoynak, ikkinchi bo'g'in 4-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-02-07T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-14",
+   "type": "ohang",
+   "title": "Uxlayman yoki chuchvara yeyman?",
+   "intro": "Mashhur hazil: 我要睡觉 (uxlamoqchiman) desam, menga 水饺 (chuchvara) olib kelishdi!",
+   "pairs": [
+    {
+     "a": {
+      "zh": "睡觉",
+      "pinyin": "shuìjiào",
+      "uz": "uxlamoq"
+     },
+     "b": {
+      "zh": "水饺",
+      "pinyin": "shuǐjiǎo",
+      "uz": "qaynatilgan chuchvara"
+     }
+    },
+    {
+     "a": {
+      "zh": "请问",
+      "pinyin": "qǐngwèn",
+      "uz": "so'rasam maylimi"
+     },
+     "b": {
+      "zh": "亲吻",
+      "pinyin": "qīnwěn",
+      "uz": "o'pmoq"
+     }
+    }
+   ],
+   "listen": "水饺",
+   "tip": "请问 da 问 albatta 4-ohang bo'lsin — aks holda gap butunlay boshqa ma'noga ketadi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "睡觉 shuìjiào",
+     "请问 qǐngwèn",
+     "亲吻 qīnwěn",
+     "水饺 shuǐjiǎo"
+    ],
+    "answer": 3,
+    "why": "水饺 shuǐjiǎo — ikkala bo'g'in ham 3-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-02-14T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-15",
+   "type": "ohang",
+   "title": "Stakan yoki ko'rpa?",
+   "intro": "-子 bilan tugagan so'zlarda butun farq birinchi bo'g'inda.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "杯子",
+      "pinyin": "bēizi",
+      "uz": "stakan"
+     },
+     "b": {
+      "zh": "被子",
+      "pinyin": "bèizi",
+      "uz": "ko'rpa"
+     }
+    },
+    {
+     "a": {
+      "zh": "梨子",
+      "pinyin": "lízi",
+      "uz": "nok"
+     },
+     "b": {
+      "zh": "栗子",
+      "pinyin": "lìzi",
+      "uz": "kashtan"
+     }
+    }
+   ],
+   "listen": "被子",
+   "tip": "Mehmonxonada ko'rpa so'raysizmi — 被子, bèi keskin tushadi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "被子 bèizi",
+     "杯子 bēizi",
+     "梨子 lízi",
+     "栗子 lìzi"
+    ],
+    "answer": 0,
+    "why": "被子 bèizi — ko'rpa, 4-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-02-21T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-16",
+   "type": "ohang",
+   "title": "Pekin yoki fon?",
+   "intro": "Bo'g'inlar bir xil, ohanglar boshqa: natijada butunlay boshqa so'z.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "北京",
+      "pinyin": "Běijīng",
+      "uz": "Pekin"
+     },
+     "b": {
+      "zh": "背景",
+      "pinyin": "bèijǐng",
+      "uz": "fon, orqa ko'rinish"
+     }
+    },
+    {
+     "a": {
+      "zh": "时间",
+      "pinyin": "shíjiān",
+      "uz": "vaqt"
+     },
+     "b": {
+      "zh": "事件",
+      "pinyin": "shìjiàn",
+      "uz": "voqea"
+     }
+    }
+   ],
+   "listen": "背景",
+   "tip": "北京 — past boshlanib baland tugaydi; 背景 — aksincha.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "北京 Běijīng",
+     "时间 shíjiān",
+     "背景 bèijǐng",
+     "事件 shìjiàn"
+    ],
+    "answer": 2,
+    "why": "背景 bèijǐng — fon."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-02-25T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-17",
+   "type": "ohang",
+   "title": "Mashq yoki aloqa?",
+   "intro": "HSK'da ko'p uchraydigan ikki juftlik.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "练习",
+      "pinyin": "liànxí",
+      "uz": "mashq qilmoq"
+     },
+     "b": {
+      "zh": "联系",
+      "pinyin": "liánxì",
+      "uz": "bog'lanmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "教室",
+      "pinyin": "jiàoshì",
+      "uz": "sinfxona"
+     },
+     "b": {
+      "zh": "教师",
+      "pinyin": "jiàoshī",
+      "uz": "o'qituvchi"
+     }
+    }
+   ],
+   "listen": "教师",
+   "tip": "练习 — tushib ko'tariladi, 联系 — ko'tarilib tushadi. Ko'zgudagi aks!",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "练习 liànxí",
+     "联系 liánxì",
+     "教师 jiàoshī",
+     "教室 jiàoshì"
+    ],
+    "answer": 2,
+    "why": "教师 jiàoshī — ikkinchi bo'g'in baland va tekis."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-02-28T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-18",
+   "type": "ohang",
+   "title": "Menejer yoki kechinma?",
+   "intro": "Ish suhbatida kerak bo'ladigan juftliklar.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "经理",
+      "pinyin": "jīnglǐ",
+      "uz": "menejer, boshqaruvchi"
+     },
+     "b": {
+      "zh": "经历",
+      "pinyin": "jīnglì",
+      "uz": "boshdan kechirgan narsa"
+     }
+    },
+    {
+     "a": {
+      "zh": "知道",
+      "pinyin": "zhīdào",
+      "uz": "bilmoq"
+     },
+     "b": {
+      "zh": "指导",
+      "pinyin": "zhǐdǎo",
+      "uz": "yo'l-yo'riq ko'rsatmoq"
+     }
+    }
+   ],
+   "listen": "经历",
+   "tip": "经理 — odam, 经历 — hayot tajribasi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "经历 jīnglì",
+     "经理 jīnglǐ",
+     "知道 zhīdào",
+     "指导 zhǐdǎo"
+    ],
+    "answer": 0,
+    "why": "经历 jīnglì — ikkinchi bo'g'in 4-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-04T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-19",
+   "type": "ohang",
+   "title": "Rozi bo'lish va e'tibor",
+   "intro": "Imtihonda ham, hayotda ham kerak bo'ladigan to'rt so'z.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "同意",
+      "pinyin": "tóngyì",
+      "uz": "rozi bo'lmoq"
+     },
+     "b": {
+      "zh": "统一",
+      "pinyin": "tǒngyī",
+      "uz": "birlashtirmoq; yagona"
+     }
+    },
+    {
+     "a": {
+      "zh": "主意",
+      "pinyin": "zhǔyi",
+      "uz": "fikr, g'oya"
+     },
+     "b": {
+      "zh": "注意",
+      "pinyin": "zhùyì",
+      "uz": "e'tibor bermoq"
+     }
+    }
+   ],
+   "listen": "注意",
+   "tip": "好主意! (zo'r g'oya!) — bu yerda 意 yengil aytiladi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "同意 tóngyì",
+     "统一 tǒngyī",
+     "主意 zhǔyi",
+     "注意 zhùyì"
+    ],
+    "answer": 3,
+    "why": "注意 zhùyì — ikkala bo'g'in ham 4-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-07T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-20",
+   "type": "ohang",
+   "title": "Xitoy tilimi yoki koreys tili?",
+   "intro": "Bitta ohang — boshqa til yoki boshqa viloyat!",
+   "pairs": [
+    {
+     "a": {
+      "zh": "汉语",
+      "pinyin": "Hànyǔ",
+      "uz": "xitoy tili"
+     },
+     "b": {
+      "zh": "韩语",
+      "pinyin": "Hányǔ",
+      "uz": "koreys tili"
+     }
+    },
+    {
+     "a": {
+      "zh": "山西",
+      "pinyin": "Shānxī",
+      "uz": "Shansi viloyati"
+     },
+     "b": {
+      "zh": "陕西",
+      "pinyin": "Shǎnxī",
+      "uz": "Shensi viloyati"
+     }
+    }
+   ],
+   "listen": "陕西",
+   "tip": "我学汉语 desangiz, 汉 keskin tushsin — bo'lmasa «koreys tilini o'rganaman» bo'ladi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "汉语 Hànyǔ",
+     "陕西 Shǎnxī",
+     "韩语 Hányǔ",
+     "山西 Shānxī"
+    ],
+    "answer": 1,
+    "why": "陕西 Shǎnxī — birinchi bo'g'in 3-ohang. Sian shahri shu viloyatda."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-11T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-21",
+   "type": "ohang",
+   "title": "Restoranda adashmang",
+   "intro": "Ofitsiantdan so'rashdan oldin mashq qiling.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "盐",
+      "pinyin": "yán",
+      "uz": "tuz"
+     },
+     "b": {
+      "zh": "烟",
+      "pinyin": "yān",
+      "uz": "sigaret; tutun"
+     }
+    },
+    {
+     "a": {
+      "zh": "勺子",
+      "pinyin": "sháozi",
+      "uz": "qoshiq"
+     },
+     "b": {
+      "zh": "哨子",
+      "pinyin": "shàozi",
+      "uz": "hushtak"
+     }
+    }
+   ],
+   "listen": "盐",
+   "tip": "Tuz so'raganda ovoz ko'tarilsin: yán?",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "烟 yān",
+     "盐 yán",
+     "勺子 sháozi",
+     "哨子 shàozi"
+    ],
+    "answer": 1,
+    "why": "盐 yán — tuz, 2-ohang."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-14T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-22",
+   "type": "ohang",
+   "title": "b va p",
+   "intro": "Xitoycha b jarangsiz va havosiz, p esa kuchli havo bilan aytiladi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "爸",
+      "pinyin": "bà",
+      "uz": "ota"
+     },
+     "b": {
+      "zh": "怕",
+      "pinyin": "pà",
+      "uz": "qo'rqmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "饱",
+      "pinyin": "bǎo",
+      "uz": "to'q (och emas)"
+     },
+     "b": {
+      "zh": "跑",
+      "pinyin": "pǎo",
+      "uz": "yugurmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "白",
+      "pinyin": "bái",
+      "uz": "oq"
+     },
+     "b": {
+      "zh": "排",
+      "pinyin": "pái",
+      "uz": "qator"
+     }
+    }
+   ],
+   "listen": "跑",
+   "tip": "Og'zingiz oldiga qog'oz tuting: p da u silkinadi, b da — yo'q.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "爸 bà",
+     "怕 pà",
+     "饱 bǎo",
+     "跑 pǎo"
+    ],
+    "answer": 3,
+    "why": "跑 pǎo — havo bilan aytiladi."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-18T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-23",
+   "type": "ohang",
+   "title": "d va t",
+   "intro": "d — havosiz, t — kuchli havo bilan.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "肚子",
+      "pinyin": "dùzi",
+      "uz": "qorin"
+     },
+     "b": {
+      "zh": "兔子",
+      "pinyin": "tùzi",
+      "uz": "quyon"
+     }
+    },
+    {
+     "a": {
+      "zh": "读",
+      "pinyin": "dú",
+      "uz": "o'qimoq"
+     },
+     "b": {
+      "zh": "图",
+      "pinyin": "tú",
+      "uz": "rasm, chizma"
+     }
+    },
+    {
+     "a": {
+      "zh": "动",
+      "pinyin": "dòng",
+      "uz": "qimirlamoq"
+     },
+     "b": {
+      "zh": "痛",
+      "pinyin": "tòng",
+      "uz": "og'rimoq"
+     }
+    }
+   ],
+   "listen": "兔子",
+   "tip": "肚子痛 (qornim og'riyapti) — bitta gapda ikkala tovush ham bor!",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "兔子 tùzi",
+     "肚子 dùzi",
+     "读 dú",
+     "图 tú"
+    ],
+    "answer": 0,
+    "why": "兔子 tùzi — quyon."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-21T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-24",
+   "type": "ohang",
+   "title": "g va k",
+   "intro": "g — havosiz, k — kuchli havo bilan.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "狗",
+      "pinyin": "gǒu",
+      "uz": "it"
+     },
+     "b": {
+      "zh": "口",
+      "pinyin": "kǒu",
+      "uz": "og'iz"
+     }
+    },
+    {
+     "a": {
+      "zh": "古",
+      "pinyin": "gǔ",
+      "uz": "qadimgi"
+     },
+     "b": {
+      "zh": "苦",
+      "pinyin": "kǔ",
+      "uz": "achchiq (taxir)"
+     }
+    },
+    {
+     "a": {
+      "zh": "关",
+      "pinyin": "guān",
+      "uz": "yopmoq"
+     },
+     "b": {
+      "zh": "宽",
+      "pinyin": "kuān",
+      "uz": "keng"
+     }
+    }
+   ],
+   "listen": "狗",
+   "tip": "k ni aytganda kaftingizda iliq havo sezilishi kerak.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "口 kǒu",
+     "古 gǔ",
+     "狗 gǒu",
+     "苦 kǔ"
+    ],
+    "answer": 2,
+    "why": "狗 gǒu — it. Doggy sizga salom aytyapti!"
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-25T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-25",
+   "type": "ohang",
+   "title": "zh va j",
+   "intro": "zh — til uchi orqaga qayriladi, j — til pastda, lablar tabassumda.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "知",
+      "pinyin": "zhī",
+      "uz": "bilmoq"
+     },
+     "b": {
+      "zh": "鸡",
+      "pinyin": "jī",
+      "uz": "tovuq"
+     }
+    },
+    {
+     "a": {
+      "zh": "找",
+      "pinyin": "zhǎo",
+      "uz": "qidirmoq"
+     },
+     "b": {
+      "zh": "脚",
+      "pinyin": "jiǎo",
+      "uz": "oyoq (panja)"
+     }
+    },
+    {
+     "a": {
+      "zh": "张",
+      "pinyin": "zhāng",
+      "uz": "varaq (sanoq so'zi)"
+     },
+     "b": {
+      "zh": "江",
+      "pinyin": "jiāng",
+      "uz": "katta daryo"
+     }
+    }
+   ],
+   "listen": "脚",
+   "tip": "j dan keyin doim i yoki ü keladi, zh dan keyin esa hech qachon.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "知 zhī",
+     "鸡 jī",
+     "脚 jiǎo",
+     "找 zhǎo"
+    ],
+    "answer": 2,
+    "why": "脚 jiǎo — oyoq."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-03-28T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-26",
+   "type": "ohang",
+   "title": "sh va x",
+   "intro": "sh — til orqaga qayriladi, x — til oldinda, ovoz yumshoq.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "十",
+      "pinyin": "shí",
+      "uz": "o'n"
+     },
+     "b": {
+      "zh": "习",
+      "pinyin": "xí",
+      "uz": "mashq qilmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "山",
+      "pinyin": "shān",
+      "uz": "tog'"
+     },
+     "b": {
+      "zh": "先",
+      "pinyin": "xiān",
+      "uz": "avval"
+     }
+    },
+    {
+     "a": {
+      "zh": "上",
+      "pinyin": "shàng",
+      "uz": "ustida; chiqmoq"
+     },
+     "b": {
+      "zh": "向",
+      "pinyin": "xiàng",
+      "uz": "tomon, -ga qarab"
+     }
+    }
+   ],
+   "listen": "山",
+   "tip": "x ni aytganda jilmaying — shunda o'zi to'g'ri chiqadi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "山 shān",
+     "十 shí",
+     "习 xí",
+     "先 xiān"
+    ],
+    "answer": 0,
+    "why": "山 shān — tog'."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-01T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-27",
+   "type": "ohang",
+   "title": "ch va q",
+   "intro": "Ikkalasi ham havo bilan, lekin til o'rni boshqa: ch — orqada, q — oldinda.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "吃",
+      "pinyin": "chī",
+      "uz": "yemoq"
+     },
+     "b": {
+      "zh": "七",
+      "pinyin": "qī",
+      "uz": "yetti"
+     }
+    },
+    {
+     "a": {
+      "zh": "船",
+      "pinyin": "chuán",
+      "uz": "kema"
+     },
+     "b": {
+      "zh": "全",
+      "pinyin": "quán",
+      "uz": "hamma, butun"
+     }
+    },
+    {
+     "a": {
+      "zh": "潮",
+      "pinyin": "cháo",
+      "uz": "nam"
+     },
+     "b": {
+      "zh": "桥",
+      "pinyin": "qiáo",
+      "uz": "ko'prik"
+     }
+    }
+   ],
+   "listen": "全",
+   "tip": "q dan keyingi u aslida ü dir: quán = q + üán.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "吃 chī",
+     "七 qī",
+     "船 chuán",
+     "全 quán"
+    ],
+    "answer": 3,
+    "why": "全 quán — hamma, butun."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-04T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-28",
+   "type": "ohang",
+   "title": "z va zh",
+   "intro": "z — til tekis, tishga yaqin; zh — til uchi orqaga qayriladi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "早",
+      "pinyin": "zǎo",
+      "uz": "erta"
+     },
+     "b": {
+      "zh": "找",
+      "pinyin": "zhǎo",
+      "uz": "qidirmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "自",
+      "pinyin": "zì",
+      "uz": "o'z"
+     },
+     "b": {
+      "zh": "治",
+      "pinyin": "zhì",
+      "uz": "davolamoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "走",
+      "pinyin": "zǒu",
+      "uz": "yurmoq"
+     },
+     "b": {
+      "zh": "肘",
+      "pinyin": "zhǒu",
+      "uz": "tirsak"
+     }
+    }
+   ],
+   "listen": "找",
+   "tip": "Janubiy xitoyliklarning o'zlari ham bu ikkisini ko'p aralashtirishadi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "早 zǎo",
+     "找 zhǎo",
+     "自 zì",
+     "治 zhì"
+    ],
+    "answer": 1,
+    "why": "找 zhǎo — qidirmoq."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-08T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-29",
+   "type": "ohang",
+   "title": "s va sh: to'rt va o'n",
+   "intro": "Xitoycha tez aytishlarning eng mashhuri aynan shu tovushlarda qurilgan.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "四",
+      "pinyin": "sì",
+      "uz": "to'rt"
+     },
+     "b": {
+      "zh": "是",
+      "pinyin": "shì",
+      "uz": "bo'lmoq (ha)"
+     }
+    },
+    {
+     "a": {
+      "zh": "十四",
+      "pinyin": "shísì",
+      "uz": "o'n to'rt"
+     },
+     "b": {
+      "zh": "四十",
+      "pinyin": "sìshí",
+      "uz": "qirq"
+     }
+    },
+    {
+     "a": {
+      "zh": "三",
+      "pinyin": "sān",
+      "uz": "uch"
+     },
+     "b": {
+      "zh": "山",
+      "pinyin": "shān",
+      "uz": "tog'"
+     }
+    }
+   ],
+   "listen": "四十",
+   "tip": "Bozorda narx eshitsangiz ehtiyot bo'ling: 14 mi yoki 40?",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "四 sì",
+     "四十 sìshí",
+     "是 shì",
+     "十四 shísì"
+    ],
+    "answer": 1,
+    "why": "四十 sìshí — qirq: avval s, keyin sh."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-11T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-30",
+   "type": "ohang",
+   "title": "c va ch",
+   "intro": "c — «ts» havo bilan, ch — til orqaga qayriladi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "草",
+      "pinyin": "cǎo",
+      "uz": "o't, maysa"
+     },
+     "b": {
+      "zh": "炒",
+      "pinyin": "chǎo",
+      "uz": "qovurmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "村",
+      "pinyin": "cūn",
+      "uz": "qishloq"
+     },
+     "b": {
+      "zh": "春",
+      "pinyin": "chūn",
+      "uz": "bahor"
+     }
+    },
+    {
+     "a": {
+      "zh": "粗",
+      "pinyin": "cū",
+      "uz": "yo'g'on"
+     },
+     "b": {
+      "zh": "出",
+      "pinyin": "chū",
+      "uz": "chiqmoq"
+     }
+    }
+   ],
+   "listen": "春",
+   "tip": "c hech qachon «k» deb o'qilmaydi: 草 — «tsao».",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "草 cǎo",
+     "炒 chǎo",
+     "村 cūn",
+     "春 chūn"
+    ],
+    "answer": 3,
+    "why": "春 chūn — bahor, 春节 dagi kabi."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-15T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-31",
+   "type": "ohang",
+   "title": "n va l",
+   "intro": "Janubiy xitoyliklar adashtiradigan juftlik, quloqni sinab ko'ring.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "年",
+      "pinyin": "nián",
+      "uz": "yil"
+     },
+     "b": {
+      "zh": "连",
+      "pinyin": "lián",
+      "uz": "ulamoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "脑",
+      "pinyin": "nǎo",
+      "uz": "miya"
+     },
+     "b": {
+      "zh": "老",
+      "pinyin": "lǎo",
+      "uz": "keksa"
+     }
+    },
+    {
+     "a": {
+      "zh": "牛",
+      "pinyin": "niú",
+      "uz": "sigir"
+     },
+     "b": {
+      "zh": "流",
+      "pinyin": "liú",
+      "uz": "oqmoq"
+     }
+    }
+   ],
+   "listen": "脑",
+   "tip": "Burningizni qisib ko'ring: n bo'g'ilib qoladi, l esa chiqaveradi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "脑 nǎo",
+     "年 nián",
+     "连 lián",
+     "老 lǎo"
+    ],
+    "answer": 0,
+    "why": "脑 nǎo — miya, 电脑 (kompyuter) dagi kabi."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-18T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-32",
+   "type": "ohang",
+   "title": "-an va -ang",
+   "intro": "-an da til oldinga tegadi, -ang da ovoz burunda jaranglab qoladi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "饭",
+      "pinyin": "fàn",
+      "uz": "ovqat"
+     },
+     "b": {
+      "zh": "放",
+      "pinyin": "fàng",
+      "uz": "qo'ymoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "船",
+      "pinyin": "chuán",
+      "uz": "kema"
+     },
+     "b": {
+      "zh": "床",
+      "pinyin": "chuáng",
+      "uz": "karavot"
+     }
+    },
+    {
+     "a": {
+      "zh": "山",
+      "pinyin": "shān",
+      "uz": "tog'"
+     },
+     "b": {
+      "zh": "伤",
+      "pinyin": "shāng",
+      "uz": "jarohat"
+     }
+    }
+   ],
+   "listen": "床",
+   "tip": "-ang — o'zbekcha «tong» so'zining oxiridagi ng kabi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "饭 fàn",
+     "放 fàng",
+     "床 chuáng",
+     "船 chuán"
+    ],
+    "answer": 2,
+    "why": "床 chuáng — karavot."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-22T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-33",
+   "type": "ohang",
+   "title": "-in/-en va -ing/-eng",
+   "intro": "Farq faqat oxirgi tovushda: n yoki ng.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "信",
+      "pinyin": "xìn",
+      "uz": "xat; ishonmoq"
+     },
+     "b": {
+      "zh": "姓",
+      "pinyin": "xìng",
+      "uz": "familiya"
+     }
+    },
+    {
+     "a": {
+      "zh": "真",
+      "pinyin": "zhēn",
+      "uz": "rost, haqiqiy"
+     },
+     "b": {
+      "zh": "蒸",
+      "pinyin": "zhēng",
+      "uz": "bug'da pishirmoq"
+     }
+    },
+    {
+     "a": {
+      "zh": "人民",
+      "pinyin": "rénmín",
+      "uz": "xalq"
+     },
+     "b": {
+      "zh": "人名",
+      "pinyin": "rénmíng",
+      "uz": "kishi ismi"
+     }
+    }
+   ],
+   "listen": "姓",
+   "tip": "您贵姓? (familiyangiz nima?) — 姓 ni ng bilan tugating.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "信 xìn",
+     "真 zhēn",
+     "姓 xìng",
+     "蒸 zhēng"
+    ],
+    "answer": 2,
+    "why": "姓 xìng — familiya."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-25T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-34",
+   "type": "ohang",
+   "title": "u va ü",
+   "intro": "ü — «i» deb turib, labni «u» qiling. O'zbekchadagi «u» emas!",
+   "pairs": [
+    {
+     "a": {
+      "zh": "路",
+      "pinyin": "lù",
+      "uz": "yo'l"
+     },
+     "b": {
+      "zh": "绿",
+      "pinyin": "lǜ",
+      "uz": "yashil"
+     }
+    },
+    {
+     "a": {
+      "zh": "五",
+      "pinyin": "wǔ",
+      "uz": "besh"
+     },
+     "b": {
+      "zh": "雨",
+      "pinyin": "yǔ",
+      "uz": "yomg'ir"
+     }
+    },
+    {
+     "a": {
+      "zh": "书",
+      "pinyin": "shū",
+      "uz": "kitob"
+     },
+     "b": {
+      "zh": "需",
+      "pinyin": "xū",
+      "uz": "kerak bo'lmoq"
+     }
+    }
+   ],
+   "listen": "五",
+   "tip": "y, j, q, x dan keyin yozilgan u doim ü deb o'qiladi.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "五 wǔ",
+     "路 lù",
+     "绿 lǜ",
+     "雨 yǔ"
+    ],
+    "answer": 0,
+    "why": "五 wǔ — besh."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-04-29T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "ohang-35",
+   "type": "ohang",
+   "title": "r va l",
+   "intro": "Xitoycha r titramaydi: til uchi orqada, tanglayga tegmaydi.",
+   "pairs": [
+    {
+     "a": {
+      "zh": "肉",
+      "pinyin": "ròu",
+      "uz": "go'sht"
+     },
+     "b": {
+      "zh": "漏",
+      "pinyin": "lòu",
+      "uz": "oqmoq (teshikdan)"
+     }
+    },
+    {
+     "a": {
+      "zh": "入",
+      "pinyin": "rù",
+      "uz": "kirmoq"
+     },
+     "b": {
+      "zh": "路",
+      "pinyin": "lù",
+      "uz": "yo'l"
+     }
+    },
+    {
+     "a": {
+      "zh": "软",
+      "pinyin": "ruǎn",
+      "uz": "yumshoq"
+     },
+     "b": {
+      "zh": "卵",
+      "pinyin": "luǎn",
+      "uz": "tuxum (biol.)"
+     }
+    }
+   ],
+   "listen": "肉",
+   "tip": "r ni o'zbekcha «r» dek titratmang, «j» ga yaqinroq ayting.",
+   "quiz": {
+    "q": "Audio oxirida qaysi so'z aytildi?",
+    "options": [
+     "漏 lòu",
+     "入 rù",
+     "路 lù",
+     "肉 ròu"
+    ],
+    "answer": 3,
+    "why": "肉 ròu — go'sht."
+   },
+   "tags": [
+    "OhangMashqi"
+   ],
+   "scheduled_at": "2027-05-02T20:00:00+05:00",
    "status": "Scheduled"
   }
  ]

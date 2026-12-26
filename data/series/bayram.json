@@ -1,0 +1,854 @@
+{
+ "series": "bayram",
+ "custom": true,
+ "title": "🧧 Bayramlar",
+ "meta": {
+  "emoji": "🧧",
+  "zh": "中国节日",
+  "uz": "Bayramlar"
+ },
+ "images": true,
+ "about": "Yangi yil (元旦) va Bahor bayrami (春节 2027) maxsus seriyasi: tabriklar, urf-odatlar, so'zlar. Umumiy shablon; rasm — Doggy (gen_komiks.py, scene).",
+ "posts": [
+  {
+   "id": "bayram-01",
+   "type": "bayram",
+   "title": "🎆 Xitoyda 1-yanvar: 元旦",
+   "zh": "元旦",
+   "pinyin": "Yuándàn",
+   "uz": "Yangi yil kuni (1-yanvar)",
+   "text": "Xitoyda «Yangi yil» ikki marta keladi: 1-yanvarda 元旦 va qish oxirida, oy taqvimi bo'yicha 春节 (Bahor bayrami). 元旦 — rasmiy dam olish kuni, lekin eng katta oilaviy bayram baribir 春节.\n旦 ieroglifiga qarang: tepada 日 (quyosh), pastda chiziq — ufq. Yangi kunning tongi!",
+   "words": [
+    {
+     "hanzi": "元旦",
+     "pinyin": "Yuándàn",
+     "uz": "1-yanvar, Yangi yil kuni"
+    },
+    {
+     "hanzi": "新年",
+     "pinyin": "xīnnián",
+     "uz": "yangi yil"
+    },
+    {
+     "hanzi": "放假",
+     "pinyin": "fàngjià",
+     "uz": "dam olish kuni bermoq"
+    },
+    {
+     "hanzi": "春节",
+     "pinyin": "Chūnjié",
+     "uz": "Bahor bayrami"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "元旦你们放假吗？",
+     "pinyin": "Yuándàn nǐmen fàngjià ma?",
+     "uz": "1-yanvarda dam olasizlarmi?"
+    },
+    {
+     "zh": "元旦我们放一天假。",
+     "pinyin": "Yuándàn wǒmen fàng yì tiān jià.",
+     "uz": "1-yanvarda bir kun dam olamiz."
+    }
+   ],
+   "tip": "放假 — ajraladigan fe'l: 放一天假 (bir kun dam olmoq), 放三天假 (uch kun dam olmoq).",
+   "quiz": {
+    "q": "元旦 qaysi kun?",
+    "options": [
+     "1-yanvar",
+     "Bahor bayrami",
+     "31-dekabr"
+    ],
+    "answer": 0,
+    "why": "元旦 — 1-yanvar; 春节 — oy taqvimi bo'yicha Yangi yil."
+   },
+   "scene": "watching a big red sun rise over the horizon line from a hill, one paw raised in greeting",
+   "image": "assets/images/custom/bayram-01.jpg",
+   "tags": [
+    "YangiYil",
+    "元旦"
+   ],
+   "scheduled_at": "2026-12-30T21:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-02",
+   "type": "bayram",
+   "title": "🥳 Yangi yil kechasi: 跨年",
+   "zh": "我们一起跨年吧！",
+   "pinyin": "Wǒmen yìqǐ kuànián ba!",
+   "uz": "Keling, Yangi yilni birga kutib olaylik!",
+   "text": "跨 — «hatlab o'tmoq», 年 — «yil». Ya'ni 跨年 — eski yildan yangisiga hatlab o'tish. Bugun kechqurun xitoylik do'stlaringizga shu iboralarni yozing!",
+   "words": [
+    {
+     "hanzi": "跨年",
+     "pinyin": "kuànián",
+     "uz": "Yangi yilni kutib olmoq"
+    },
+    {
+     "hanzi": "倒计时",
+     "pinyin": "dàojìshí",
+     "uz": "teskari sanoq"
+    },
+    {
+     "hanzi": "烟花",
+     "pinyin": "yānhuā",
+     "uz": "mushak"
+    },
+    {
+     "hanzi": "祝",
+     "pinyin": "zhù",
+     "uz": "tilamoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "新年快乐！",
+     "pinyin": "Xīnnián kuàilè!",
+     "uz": "Yangi yilingiz bilan!"
+    },
+    {
+     "zh": "祝你新年快乐，万事如意！",
+     "pinyin": "Zhù nǐ xīnnián kuàilè, wànshì rúyì!",
+     "uz": "Yangi yil muborak, barcha ishlaringiz o'ngidan kelsin!"
+    },
+    {
+     "zh": "祝你身体健康，学习进步！",
+     "pinyin": "Zhù nǐ shēntǐ jiànkāng, xuéxí jìnbù!",
+     "uz": "Sog'lik va o'qishda yutuqlar tilayman!"
+    },
+    {
+     "zh": "倒计时开始：五、四、三、二、一！",
+     "pinyin": "Dàojìshí kāishǐ: wǔ, sì, sān, èr, yī!",
+     "uz": "Teskari sanoq boshlandi: besh, to'rt, uch, ikki, bir!"
+    }
+   ],
+   "tip": "祝 + kim + tilak: 祝你…… (senga tilayman), 祝大家…… (hammaga tilayman).",
+   "scene": "jumping over a small red ribbon on the ground with a joyful face while fireworks burst in the sky",
+   "image": "assets/images/custom/bayram-02.jpg",
+   "tags": [
+    "YangiYil",
+    "元旦",
+    "新年快乐"
+   ],
+   "scheduled_at": "2026-12-31T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-03",
+   "type": "bayram",
+   "title": "🎉 2027-yil muborak!",
+   "zh": "祝大家新年快乐！",
+   "pinyin": "Zhù dàjiā xīnnián kuàilè!",
+   "uz": "Hammangizni Yangi yil bilan tabriklaymiz!",
+   "text": "Aziz obunachilar! Yangi yilda sog'lik, omad va xitoy tilida katta yutuqlar tilaymiz. Birga o'rganganingiz uchun rahmat! 🐶",
+   "words": [
+    {
+     "hanzi": "一帆风顺",
+     "pinyin": "yì fān fēng shùn",
+     "uz": "yo'lingiz ochiq, ishlaringiz silliq bo'lsin"
+    },
+    {
+     "hanzi": "心想事成",
+     "pinyin": "xīn xiǎng shì chéng",
+     "uz": "ko'ngildagi niyatlar ushalsin"
+    },
+    {
+     "hanzi": "学业有成",
+     "pinyin": "xuéyè yǒu chéng",
+     "uz": "o'qishda muvaffaqiyat"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "祝你心想事成！",
+     "pinyin": "Zhù nǐ xīn xiǎng shì chéng!",
+     "uz": "Niyatlaring ushalsin!"
+    }
+   ],
+   "tip": "Yuqoridagi uchtasi — tayyor to'rt bo'g'inli tilaklar: 祝你 dan keyin qo'yib ishlatasiz.",
+   "scene": "holding a round red lantern in one paw and waving happily with the other, small confetti around",
+   "image": "assets/images/custom/bayram-03.jpg",
+   "tags": [
+    "YangiYil",
+    "元旦",
+    "新年快乐"
+   ],
+   "scheduled_at": "2027-01-01T09:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-04",
+   "type": "bayram",
+   "title": "📝 Yangi yil rejalari: 新年计划",
+   "zh": "今年我要学好中文。",
+   "pinyin": "Jīnnián wǒ yào xué hǎo Zhōngwén.",
+   "uz": "Bu yil xitoy tilini yaxshi o'rganaman.",
+   "text": "Yil boshida hamma reja tuzadi. Siz ham bugun bitta reja yozing — xitoycha! Izohlarda bo'lishing.",
+   "words": [
+    {
+     "hanzi": "计划",
+     "pinyin": "jìhuà",
+     "uz": "reja; rejalashtirmoq"
+    },
+    {
+     "hanzi": "目标",
+     "pinyin": "mùbiāo",
+     "uz": "maqsad"
+    },
+    {
+     "hanzi": "坚持",
+     "pinyin": "jiānchí",
+     "uz": "qat'iy davom ettirmoq"
+    },
+    {
+     "hanzi": "实现",
+     "pinyin": "shíxiàn",
+     "uz": "amalga oshirmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "你今年有什么计划？",
+     "pinyin": "Nǐ jīnnián yǒu shénme jìhuà?",
+     "uz": "Bu yil qanday rejang bor?"
+    },
+    {
+     "zh": "我打算每天学五个生词。",
+     "pinyin": "Wǒ dǎsuàn měi tiān xué wǔ ge shēngcí.",
+     "uz": "Har kuni beshta yangi so'z o'rganmoqchiman."
+    },
+    {
+     "zh": "我想通过HSK三级考试。",
+     "pinyin": "Wǒ xiǎng tōngguò HSK sān jí kǎoshì.",
+     "uz": "HSK 3 imtihonidan o'tmoqchiman."
+    }
+   ],
+   "tip": "打算 — «…moqchi» (og'zaki niyat), 计划 — tartibli reja. Ikkalasidan keyin fe'l keladi.",
+   "quiz": {
+    "q": "«Har kuni davom ettiraman» — qaysi so'z mos?",
+    "options": [
+     "坚持",
+     "放假",
+     "跨年"
+    ],
+    "answer": 0,
+    "why": "坚持 — biror ishni tashlamay davom ettirmoq: 每天坚持学习。"
+   },
+   "scene": "sitting at a desk writing in an open blank notebook with a pencil, looking determined",
+   "image": "assets/images/custom/bayram-04.jpg",
+   "tags": [
+    "YangiYil",
+    "新年计划"
+   ],
+   "scheduled_at": "2027-01-03T20:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-05",
+   "type": "bayram",
+   "title": "🥣 Bahor bayramiga yo'l: 腊八节",
+   "zh": "过了腊八就是年。",
+   "pinyin": "Guòle Làbā jiù shì nián.",
+   "uz": "Laba o'tdi — Yangi yil keldi (maqol).",
+   "text": "Bugun oy taqvimida 12-oyning 8-kuni — 腊八节. Xitoyda shu kuni 腊八粥 pishiriladi: guruch, loviya, yong'oq, chilonjiyda va boshqa masalliqlardan shirin bo'tqa. Shu kundan Bahor bayramiga tayyorgarlik boshlanadi — 22 kun qoldi!",
+   "words": [
+    {
+     "hanzi": "腊八节",
+     "pinyin": "Làbā Jié",
+     "uz": "Laba bayrami"
+    },
+    {
+     "hanzi": "粥",
+     "pinyin": "zhōu",
+     "uz": "bo'tqa"
+    },
+    {
+     "hanzi": "红枣",
+     "pinyin": "hóngzǎo",
+     "uz": "qizil chilonjiyda"
+    },
+    {
+     "hanzi": "豆子",
+     "pinyin": "dòuzi",
+     "uz": "loviya, dukkaklilar"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "今天是腊八节，我们喝腊八粥吧。",
+     "pinyin": "Jīntiān shì Làbā Jié, wǒmen hē làbāzhōu ba.",
+     "uz": "Bugun Laba bayrami, keling, Laba bo'tqasini ichamiz."
+    }
+   ],
+   "tip": "Xitoyda bo'tqa «ichiladi»: 喝粥. 吃粥 ham uchraydi, lekin 喝粥 odatiyroq.",
+   "quiz": {
+    "q": "粥 bilan qaysi fe'l ko'proq ishlatiladi?",
+    "options": [
+     "喝",
+     "打",
+     "看"
+    ],
+    "answer": 0,
+    "why": "喝粥 — bo'tqa ichmoq."
+   },
+   "scene": "sitting beside a big steaming bowl of porridge with beans and dates, holding a spoon",
+   "image": "assets/images/custom/bayram-05.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "腊八节"
+   ],
+   "scheduled_at": "2027-01-15T21:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-06",
+   "type": "bayram",
+   "title": "🧹 Katta tozalash: 小年",
+   "zh": "小年到，打扫忙。",
+   "pinyin": "Xiǎonián dào, dǎsǎo máng.",
+   "uz": "Kichik yil keldi, hamma tozalash bilan band.",
+   "text": "小年 — «kichik yil», Bahor bayramidan bir hafta oldin. Shimolda bugun (12-oyning 23-kuni), janubda ertaga nishonlanadi. Odamlar uyni boshidan oxirigacha tozalaydi: eski yilning omadsizligi chang bilan birga chiqib ketsin, deyishadi.",
+   "words": [
+    {
+     "hanzi": "小年",
+     "pinyin": "Xiǎonián",
+     "uz": "Kichik yil bayrami"
+    },
+    {
+     "hanzi": "打扫",
+     "pinyin": "dǎsǎo",
+     "uz": "supurib-sidirmoq, tozalamoq"
+    },
+    {
+     "hanzi": "干净",
+     "pinyin": "gānjìng",
+     "uz": "toza"
+    },
+    {
+     "hanzi": "年货",
+     "pinyin": "niánhuò",
+     "uz": "bayram xaridlari"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "春节以前，我们要把房间打扫干净。",
+     "pinyin": "Chūnjié yǐqián, wǒmen yào bǎ fángjiān dǎsǎo gānjìng.",
+     "uz": "Bahor bayramidan oldin xonani toza qilib yig'ishtirishimiz kerak."
+    },
+    {
+     "zh": "周末我们去买年货吧。",
+     "pinyin": "Zhōumò wǒmen qù mǎi niánhuò ba.",
+     "uz": "Dam olish kuni bayram xaridiga boraylik."
+    }
+   ],
+   "tip": "把 + narsa + fe'l + natija: 把房间打扫干净, 把衣服洗干净.",
+   "scene": "sweeping the floor with a big broom, little dust puffs around, wearing a small red headscarf",
+   "image": "assets/images/custom/bayram-06.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "小年"
+   ],
+   "scheduled_at": "2027-01-30T21:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-07",
+   "type": "bayram",
+   "title": "🏮 Eshikdagi qizil qog'ozlar: 春联 va 福",
+   "zh": "福到了！",
+   "pinyin": "Fú dào le!",
+   "uz": "Baxt keldi!",
+   "text": "Bayram oldidan eshikning ikki tomoniga qizil qog'ozga yozilgan qo'sh misra — 春联 yopishtiriladi. O'rtada ko'pincha 福 (baxt) ieroglifi turadi, uni ba'zan ataylab teskari osishadi. Nega? Chunki 倒 (dào — teskari) va 到 (dào — keldi) bir xil talaffuz qilinadi: 福倒了 = 福到了!",
+   "words": [
+    {
+     "hanzi": "春联",
+     "pinyin": "chūnlián",
+     "uz": "bayram qo'sh misrasi"
+    },
+    {
+     "hanzi": "贴",
+     "pinyin": "tiē",
+     "uz": "yopishtirmoq"
+    },
+    {
+     "hanzi": "福",
+     "pinyin": "fú",
+     "uz": "baxt, omad"
+    },
+    {
+     "hanzi": "倒",
+     "pinyin": "dào",
+     "uz": "teskari"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "爸爸在门上贴春联。",
+     "pinyin": "Bàba zài mén shang tiē chūnlián.",
+     "uz": "Dadam eshikka chunlyan yopishtiryapti."
+    },
+    {
+     "zh": "这个“福”字贴倒了！",
+     "pinyin": "Zhège “fú” zì tiē dào le!",
+     "uz": "Bu «福» teskari yopishtirilibdi!"
+    }
+   ],
+   "tip": "Sizga «福倒了» deyishsa, xafa bo'lmang — bu yaxshi tilak: «baxt keldi».",
+   "quiz": {
+    "q": "Nega 福 teskari osiladi?",
+    "options": [
+     "倒 va 到 bir xil o'qiladi",
+     "Chiroyli ko'rinadi",
+     "Xato qilishgan"
+    ],
+    "answer": 0,
+    "why": "倒 (teskari) va 到 (kelmoq) — ikkalasi ham dào."
+   },
+   "scene": "standing on a small stool sticking a blank red diamond-shaped paper on a door",
+   "image": "assets/images/custom/bayram-07.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "春联"
+   ],
+   "scheduled_at": "2027-02-01T21:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-08",
+   "type": "bayram",
+   "title": "🧧 Qizil konvert: 红包",
+   "zh": "恭喜发财，红包拿来！",
+   "pinyin": "Gōngxǐ fācái, hóngbāo ná lái!",
+   "uz": "Boylik tilayman, qizil konvertni bering! (hazil)",
+   "text": "Kattalar bolalarga qizil konvertda pul beradi — 压岁钱. Hozir esa ko'pchilik WeChat'da «qizil konvert» jo'natadi va guruhda hamma uni talashib ochadi: 抢红包!",
+   "words": [
+    {
+     "hanzi": "红包",
+     "pinyin": "hóngbāo",
+     "uz": "qizil konvert (pul bilan)"
+    },
+    {
+     "hanzi": "压岁钱",
+     "pinyin": "yāsuìqián",
+     "uz": "bolalarga beriladigan bayram puli"
+    },
+    {
+     "hanzi": "抢",
+     "pinyin": "qiǎng",
+     "uz": "talashmoq, tortib olmoq"
+    },
+    {
+     "hanzi": "恭喜发财",
+     "pinyin": "gōngxǐ fācái",
+     "uz": "boy bo'ling! (tilak)"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "奶奶给了我一个大红包。",
+     "pinyin": "Nǎinai gěile wǒ yí ge dà hóngbāo.",
+     "uz": "Buvim menga katta qizil konvert berdi."
+    },
+    {
+     "zh": "快来抢红包！",
+     "pinyin": "Kuài lái qiǎng hóngbāo!",
+     "uz": "Tez kelinglar, konvert ochamiz!"
+    }
+   ],
+   "tip": "Konvertni ikki qo'llab oling va bergan odamning oldida ochmang — bu odob.",
+   "quiz": {
+    "q": "Qizil konvertni qanday olish kerak?",
+    "options": [
+     "Ikki qo'llab",
+     "Bir qo'lda, darhol ochib",
+     "Olmaslik kerak"
+    ],
+    "answer": 0,
+    "why": "Ikki qo'llab olinadi va bergan odamning oldida ochilmaydi."
+   },
+   "scene": "holding a blank red envelope with both front paws, eyes sparkling with joy",
+   "image": "assets/images/custom/bayram-08.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "红包"
+   ],
+   "scheduled_at": "2027-02-03T21:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-09",
+   "type": "bayram",
+   "title": "🐏 2027 — Qo'y yili: 羊年",
+   "zh": "你属什么？",
+   "pinyin": "Nǐ shǔ shénme?",
+   "uz": "Muchalingiz nima?",
+   "text": "6-fevraldan 羊年 — Qo'y yili boshlanadi! Xitoy muchalida 12 hayvon bor: 鼠牛虎兔龙蛇马羊猴鸡狗猪. 1967, 1979, 1991, 2003, 2015-yillarda tug'ilganlar — 属羊 (yanvar–fevralda tug'ilganlar avvalgi yilga kirishi mumkin). O'z muchal yili 本命年 deyiladi va qizil narsa taqib yurishadi.",
+   "words": [
+    {
+     "hanzi": "属",
+     "pinyin": "shǔ",
+     "uz": "(muchalga) mansub bo'lmoq"
+    },
+    {
+     "hanzi": "生肖",
+     "pinyin": "shēngxiào",
+     "uz": "muchal hayvoni"
+    },
+    {
+     "hanzi": "羊",
+     "pinyin": "yáng",
+     "uz": "qo'y"
+    },
+    {
+     "hanzi": "本命年",
+     "pinyin": "běnmìngnián",
+     "uz": "o'z muchal yili"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我属羊，今年是我的本命年。",
+     "pinyin": "Wǒ shǔ yáng, jīnnián shì wǒ de běnmìngnián.",
+     "uz": "Muchalim qo'y, bu yil mening muchal yilim."
+    },
+    {
+     "zh": "你妹妹属什么？——她属猴。",
+     "pinyin": "Nǐ mèimei shǔ shénme? — Tā shǔ hóu.",
+     "uz": "Singlingning muchali nima? — Maymun."
+    }
+   ],
+   "tip": "羊年大吉 (yángnián dàjí) — «Qo'y yili omadli bo'lsin!» Izohda muchalingizni yozing: 我属……",
+   "quiz": {
+    "q": "2003-yil avgustda tug'ilgan odamning muchali?",
+    "options": [
+     "羊",
+     "马",
+     "狗"
+    ],
+    "answer": 0,
+    "why": "2003 — 羊年: 2003, 2015, 2027 (har 12 yilda)."
+   },
+   "scene": "standing next to a small fluffy cartoon sheep, both smiling, a little red scarf on each",
+   "image": "assets/images/custom/bayram-09.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "羊年"
+   ],
+   "scheduled_at": "2027-02-04T21:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-10",
+   "type": "bayram",
+   "title": "🥟 Bayram kechasi: 除夕",
+   "zh": "年年有余！",
+   "pinyin": "Niánnián yǒu yú!",
+   "uz": "Har yili to'kin-sochin bo'lsin!",
+   "text": "Bugun 除夕 — eski yilning oxirgi kechasi. Butun oila bir dasturxon atrofida 年夜饭 yeydi, 春晚 konsertini ko'radi va tunni uxlamay kutadi — 守岁. Dasturxonda albatta baliq bo'ladi: 鱼 (yú — baliq) va 余 (yú — ortiqcha, mo'l-ko'llik) bir xil o'qiladi. Shimolda esa chuchvara — 饺子 tugiladi.",
+   "words": [
+    {
+     "hanzi": "除夕",
+     "pinyin": "chúxī",
+     "uz": "Yangi yil arafasi kechasi"
+    },
+    {
+     "hanzi": "年夜饭",
+     "pinyin": "niányèfàn",
+     "uz": "bayram kechasi dasturxoni"
+    },
+    {
+     "hanzi": "团圆",
+     "pinyin": "tuányuán",
+     "uz": "oila jam bo'lishi"
+    },
+    {
+     "hanzi": "春晚",
+     "pinyin": "Chūnwǎn",
+     "uz": "bayram konserti (TV)"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "除夕晚上，全家人一起吃年夜饭。",
+     "pinyin": "Chúxī wǎnshang, quán jiā rén yìqǐ chī niányèfàn.",
+     "uz": "Arafa kechasi butun oila birga bayram taomini yeydi."
+    },
+    {
+     "zh": "我们一边包饺子，一边看春晚。",
+     "pinyin": "Wǒmen yìbiān bāo jiǎozi, yìbiān kàn Chūnwǎn.",
+     "uz": "Chuchvara tugib, bayram konsertini ko'ramiz."
+    }
+   ],
+   "tip": "Ba'zi oilalarda baliqni oxirigacha yeyishmaydi — ertaga ham «ortib qolsin» (有余) deb.",
+   "quiz": {
+    "q": "Nega dasturxonda baliq bo'ladi?",
+    "options": [
+     "鱼 va 余 bir xil o'qiladi",
+     "Baliq eng arzon",
+     "Baliq — yil ramzi"
+    ],
+    "answer": 0,
+    "why": "鱼 yú (baliq) = 余 yú (mo'l-ko'llik)."
+   },
+   "scene": "sitting at a round table with a plate of whole fish and a plate of dumplings, holding chopsticks",
+   "image": "assets/images/custom/bayram-10.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "除夕"
+   ],
+   "scheduled_at": "2027-02-05T18:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-11",
+   "type": "bayram",
+   "title": "🧨 Bahor bayrami muborak!",
+   "zh": "春节快乐，羊年大吉！",
+   "pinyin": "Chūnjié kuàilè, yángnián dàjí!",
+   "uz": "Bahor bayramingiz muborak, Qo'y yili omad keltirsin!",
+   "text": "Bugun 春节 — Xitoyning eng katta bayrami! Hamma yangi kiyim kiyib, bir-birini tabriklaydi. Xitoylik ustoz va do'stlaringizni quyidagi tilaklar bilan tabriklang.",
+   "words": [
+    {
+     "hanzi": "过年好",
+     "pinyin": "guònián hǎo",
+     "uz": "bayram muborak (og'zaki)"
+    },
+    {
+     "hanzi": "大吉大利",
+     "pinyin": "dàjí dàlì",
+     "uz": "katta omad"
+    },
+    {
+     "hanzi": "阖家幸福",
+     "pinyin": "héjiā xìngfú",
+     "uz": "butun oilangizga baxt"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "老师，过年好！祝您身体健康！",
+     "pinyin": "Lǎoshī, guònián hǎo! Zhù nín shēntǐ jiànkāng!",
+     "uz": "Ustoz, bayramingiz muborak! Sizga sog'lik tilayman!"
+    },
+    {
+     "zh": "祝你和家人春节快乐！",
+     "pinyin": "Zhù nǐ hé jiārén Chūnjié kuàilè!",
+     "uz": "Senga va oilangga Bahor bayrami muborak!"
+    }
+   ],
+   "tip": "Ustoz va kattalarga 您 ishlating: 祝您…… Do'stlarga 祝你…….",
+   "scene": "wearing a small red Chinese festive jacket, front paws clasped together in a greeting, lanterns hanging above",
+   "image": "assets/images/custom/bayram-11.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "春节快乐"
+   ],
+   "scheduled_at": "2027-02-06T09:30:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-12",
+   "type": "bayram",
+   "title": "🙏 Mehmondorchilik: 拜年",
+   "zh": "给您拜年了！",
+   "pinyin": "Gěi nín bàinián le!",
+   "uz": "Sizni bayram bilan tabriklagani keldim!",
+   "text": "Bayramning birinchi kunlari odamlar qarindosh va do'stlarinikiga tabriklab boradi — 拜年. Sovg'a olib borishadi: meva, choy, shirinlik. Bir qo'lni musht qilib, ikkinchisi bilan yopib salomlashish 拱手 deyiladi.",
+   "words": [
+    {
+     "hanzi": "拜年",
+     "pinyin": "bàinián",
+     "uz": "bayram bilan tabriklab bormoq"
+    },
+    {
+     "hanzi": "亲戚",
+     "pinyin": "qīnqi",
+     "uz": "qarindosh"
+    },
+    {
+     "hanzi": "做客",
+     "pinyin": "zuòkè",
+     "uz": "mehmonga bormoq"
+    },
+    {
+     "hanzi": "礼物",
+     "pinyin": "lǐwù",
+     "uz": "sovg'a"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "初一我们去爷爷家拜年。",
+     "pinyin": "Chūyī wǒmen qù yéye jiā bàinián.",
+     "uz": "Bayramning birinchi kuni bobomnikiga tabriklab boramiz."
+    },
+    {
+     "zh": "这是一点儿小礼物，请您收下。",
+     "pinyin": "Zhè shì yìdiǎnr xiǎo lǐwù, qǐng nín shōuxia.",
+     "uz": "Bu kichik sovg'a, marhamat, qabul qiling."
+    },
+    {
+     "zh": "来就来，还带什么礼物！",
+     "pinyin": "Lái jiù lái, hái dài shénme lǐwù!",
+     "uz": "Kelsang bo'ldi-da, sovg'aning nima keragi bor edi!"
+    }
+   ],
+   "tip": "Sovg'a olganda «还带什么礼物» deyish — samimiy kamtarlik, norozilik emas.",
+   "quiz": {
+    "q": "«给您拜年了» qachon aytiladi?",
+    "options": [
+     "Bahor bayramida",
+     "Tug'ilgan kunda",
+     "Imtihondan oldin"
+    ],
+    "answer": 0,
+    "why": "拜年 — faqat Yangi yil / Bahor bayrami tabrigi."
+   },
+   "scene": "standing at a doorway carrying a small basket of fruit and a gift box, bowing politely",
+   "image": "assets/images/custom/bayram-12.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "拜年"
+   ],
+   "scheduled_at": "2027-02-07T21:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-13",
+   "type": "bayram",
+   "title": "🚫 Bayramda nima qilinmaydi: 春节禁忌",
+   "zh": "碎碎平安！",
+   "pinyin": "Suìsuì píng'ān!",
+   "uz": "Yil-u yil tinchlik bo'lsin!",
+   "text": "Eski odatlarga ko'ra bayramning birinchi kuni:\n• uy supurilmaydi — omadni supurib yuborasiz;\n• soch oldirilmaydi;\n• «o'lim», «kasallik» kabi so'zlar aytilmaydi;\n• idish sindirilmaydi. Sinib qolsa, darhol 碎碎平安 deyishadi: 碎 (suì — sinmoq) va 岁 (suì — yil) bir xil o'qiladi.",
+   "words": [
+    {
+     "hanzi": "禁忌",
+     "pinyin": "jìnjì",
+     "uz": "taqiq, irim"
+    },
+    {
+     "hanzi": "碎",
+     "pinyin": "suì",
+     "uz": "sinmoq, parchalanmoq"
+    },
+    {
+     "hanzi": "平安",
+     "pinyin": "píng'ān",
+     "uz": "tinchlik, omonlik"
+    },
+    {
+     "hanzi": "运气",
+     "pinyin": "yùnqi",
+     "uz": "omad"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "春节的时候别说不吉利的话。",
+     "pinyin": "Chūnjié de shíhou bié shuō bù jílì de huà.",
+     "uz": "Bahor bayramida xosiyatsiz gap aytma."
+    },
+    {
+     "zh": "哎呀，杯子碎了！——没事，碎碎平安！",
+     "pinyin": "Āiyā, bēizi suì le! — Méi shì, suìsuì píng'ān!",
+     "uz": "Voy, piyola sindi! — Hechqisi yo'q, tinchlik bo'lsin!"
+    }
+   ],
+   "tip": "Yoshlar bu irimlarga hozir unchalik amal qilmaydi, lekin kattalar oldida bilib turgan yaxshi.",
+   "quiz": {
+    "q": "Bayramda piyola sinsa, nima deyishadi?",
+    "options": [
+     "碎碎平安",
+     "恭喜发财",
+     "过年好"
+    ],
+    "answer": 0,
+    "why": "碎 (sinmoq) = 岁 (yil): 岁岁平安 — har yili tinchlik."
+   },
+   "scene": "looking surprised at a teacup broken into pieces on the floor, one paw on its cheek",
+   "image": "assets/images/custom/bayram-13.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "春节禁忌"
+   ],
+   "scheduled_at": "2027-02-09T21:00:00+05:00",
+   "status": "Scheduled"
+  },
+  {
+   "id": "bayram-14",
+   "type": "bayram",
+   "title": "🏮 Fonarlar bayrami: 元宵节",
+   "zh": "元宵节快乐！",
+   "pinyin": "Yuánxiāo Jié kuàilè!",
+   "uz": "Fonarlar bayramingiz muborak!",
+   "text": "Bahor bayramidan keyingi birinchi to'lin oy — 元宵节, bayram shu kecha tugaydi. Ko'chalar fonarlarga to'ladi, odamlar fonarlarga yozilgan topishmoqlarni topadi — 猜灯谜. Shimolda 元宵, janubda 汤圆 — ichi shirin guruch koptoklari yeyiladi: dumaloq shakli oila jamligini bildiradi.",
+   "words": [
+    {
+     "hanzi": "元宵节",
+     "pinyin": "Yuánxiāo Jié",
+     "uz": "Fonarlar bayrami"
+    },
+    {
+     "hanzi": "汤圆",
+     "pinyin": "tāngyuán",
+     "uz": "guruch koptokchalari"
+    },
+    {
+     "hanzi": "灯笼",
+     "pinyin": "dēnglong",
+     "uz": "fonar"
+    },
+    {
+     "hanzi": "猜灯谜",
+     "pinyin": "cāi dēngmí",
+     "uz": "fonar topishmog'ini topmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "元宵节的时候，我们去看灯笼。",
+     "pinyin": "Yuánxiāo Jié de shíhou, wǒmen qù kàn dēnglong.",
+     "uz": "Fonarlar bayramida fonar ko'rgani boramiz."
+    },
+    {
+     "zh": "你喜欢吃甜的汤圆吗？",
+     "pinyin": "Nǐ xǐhuan chī tián de tāngyuán ma?",
+     "uz": "Shirin tangyuanni yoqtirasanmi?"
+    }
+   ],
+   "tip": "Topishmoq: 一口咬掉牛尾巴 («sigirning dumini tishlab uzdi») — bitta ieroglif toping! Javob: 告 (牛 ning dumi yo'q + 口).",
+   "quiz": {
+    "q": "Fonarlar bayrami qachon?",
+    "options": [
+     "Oy taqvimida 1-oyning 15-kuni",
+     "1-yanvar",
+     "12-oyning 8-kuni"
+    ],
+    "answer": 0,
+    "why": "正月十五 — birinchi oyning 15-kuni, to'lin oy."
+   },
+   "scene": "carrying a round red lantern on a stick at night under a full moon, looking up happily",
+   "image": "assets/images/custom/bayram-14.jpg",
+   "tags": [
+    "BahorBayrami",
+    "春节",
+    "元宵节"
+   ],
+   "scheduled_at": "2027-02-20T21:00:00+05:00",
+   "status": "Scheduled"
+  }
+ ]
+}

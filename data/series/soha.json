@@ -1,0 +1,1983 @@
+{
+ "series": "soha",
+ "custom": true,
+ "title": "🧰 Sohalar",
+ "meta": {
+  "emoji": "🧰",
+  "zh": "行业中文",
+  "uz": "Sohaviy xitoy tili"
+ },
+ "images": true,
+ "draw": "gemini",
+ "about": "Har post — bitta soha: shu sohada ko'p aytiladigan gap, 8 ta kerakli so'z, 2 misol, eslatma va viktorina. Chorshanba va shanba 12:30. Yangi soha: dashboard → Jadval rejasi → «✍️ Qo'lda» yoki «🤖 Prompt».",
+ "posts": [
+  {
+   "id": "soha-01",
+   "type": "soha",
+   "title": "🏥 Tibbiyot",
+   "zh": "您哪儿不舒服？",
+   "pinyin": "Nín nǎr bù shūfu?",
+   "uz": "Qayeringiz bezovta qilyapti?",
+   "text": "Shifokor qabulida eng birinchi eshitadigan savolingiz shu.",
+   "words": [
+    {
+     "hanzi": "医生",
+     "pinyin": "yīshēng",
+     "uz": "shifokor"
+    },
+    {
+     "hanzi": "护士",
+     "pinyin": "hùshi",
+     "uz": "hamshira"
+    },
+    {
+     "hanzi": "病人",
+     "pinyin": "bìngrén",
+     "uz": "bemor"
+    },
+    {
+     "hanzi": "挂号",
+     "pinyin": "guàhào",
+     "uz": "navbatga yozilmoq"
+    },
+    {
+     "hanzi": "检查",
+     "pinyin": "jiǎnchá",
+     "uz": "tekshirmoq"
+    },
+    {
+     "hanzi": "发烧",
+     "pinyin": "fāshāo",
+     "uz": "isitmalamoq"
+    },
+    {
+     "hanzi": "咳嗽",
+     "pinyin": "késou",
+     "uz": "yo'talmoq"
+    },
+    {
+     "hanzi": "药方",
+     "pinyin": "yàofāng",
+     "uz": "retsept"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我头疼，还有点儿发烧。",
+     "pinyin": "Wǒ tóuténg, hái yǒudiǎnr fāshāo.",
+     "uz": "Boshim og'riyapti, ozgina isitmam ham bor."
+    },
+    {
+     "zh": "这个药一天吃三次。",
+     "pinyin": "Zhège yào yì tiān chī sān cì.",
+     "uz": "Bu dori kuniga uch marta ichiladi."
+    }
+   ],
+   "tip": "Xitoychada dori «yeyiladi»: 吃药. Faqat suyuq dorilar haqida 喝药 deyiladi.",
+   "quiz": {
+    "q": "Shifokorga borganda avval nima qilinadi?",
+    "options": [
+     "发烧",
+     "咳嗽",
+     "挂号"
+    ],
+    "answer": 2,
+    "why": "挂号 — ro'yxatga yozilib, navbat olish."
+   },
+   "scene": "wearing a small white doctor coat and a stethoscope, listening to a teddy bear",
+   "image": "assets/images/custom/soha-01.jpg",
+   "tags": [
+    "Soha",
+    "Tibbiyot"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2026-12-30T12:30:00+05:00"
+  },
+  {
+   "id": "soha-02",
+   "type": "soha",
+   "title": "🧳 Turizm",
+   "zh": "请大家跟我来。",
+   "pinyin": "Qǐng dàjiā gēn wǒ lái.",
+   "uz": "Marhamat, hammangiz ortimdan yuring.",
+   "text": "Samarqandga xitoylik sayyohlar ko'p keladi. Gid ishlatadigan asosiy so'zlar:",
+   "words": [
+    {
+     "hanzi": "导游",
+     "pinyin": "dǎoyóu",
+     "uz": "gid"
+    },
+    {
+     "hanzi": "游客",
+     "pinyin": "yóukè",
+     "uz": "sayyoh"
+    },
+    {
+     "hanzi": "旅行团",
+     "pinyin": "lǚxíngtuán",
+     "uz": "sayohat guruhi"
+    },
+    {
+     "hanzi": "景点",
+     "pinyin": "jǐngdiǎn",
+     "uz": "diqqatga sazovor joy"
+    },
+    {
+     "hanzi": "门票",
+     "pinyin": "ménpiào",
+     "uz": "kirish chiptasi"
+    },
+    {
+     "hanzi": "古城",
+     "pinyin": "gǔchéng",
+     "uz": "qadimiy shahar"
+    },
+    {
+     "hanzi": "拍照",
+     "pinyin": "pāizhào",
+     "uz": "suratga olmoq"
+    },
+    {
+     "hanzi": "集合",
+     "pinyin": "jíhé",
+     "uz": "yig'ilmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我是你们的导游。",
+     "pinyin": "Wǒ shì nǐmen de dǎoyóu.",
+     "uz": "Men sizlarning gidingizman."
+    },
+    {
+     "zh": "我们下午五点在门口集合。",
+     "pinyin": "Wǒmen xiàwǔ wǔ diǎn zài ménkǒu jíhé.",
+     "uz": "Soat 17:00 da kirish oldida yig'ilamiz."
+    }
+   ],
+   "tip": "跟我来 — «ortimdan yuring», 跟我说 — «ortimdan qaytaring». 跟 juda qulay so'z!",
+   "quiz": {
+    "q": "集合 nima degani?",
+    "options": [
+     "yig'ilmoq",
+     "chipta olmoq",
+     "suratga tushmoq"
+    ],
+    "answer": 0,
+    "why": "五点集合 — soat beshda yig'ilamiz."
+   },
+   "scene": "holding a small blank red flag like a tour guide, an old city gate with a dome behind",
+   "image": "assets/images/custom/soha-02.jpg",
+   "tags": [
+    "Soha",
+    "Turizm"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-02T12:30:00+05:00"
+  },
+  {
+   "id": "soha-03",
+   "type": "soha",
+   "title": "🤝 Biznes va muzokara",
+   "zh": "合作愉快！",
+   "pinyin": "Hézuò yúkuài!",
+   "uz": "Hamkorligimiz omadli bo'lsin!",
+   "text": "Shartnoma imzolangach, qo'l siqishib aynan shu iborani aytishadi.",
+   "words": [
+    {
+     "hanzi": "公司",
+     "pinyin": "gōngsī",
+     "uz": "kompaniya"
+    },
+    {
+     "hanzi": "老板",
+     "pinyin": "lǎobǎn",
+     "uz": "rahbar, boshliq"
+    },
+    {
+     "hanzi": "合作",
+     "pinyin": "hézuò",
+     "uz": "hamkorlik qilmoq"
+    },
+    {
+     "hanzi": "合同",
+     "pinyin": "hétong",
+     "uz": "shartnoma"
+    },
+    {
+     "hanzi": "签字",
+     "pinyin": "qiānzì",
+     "uz": "imzo qo'ymoq"
+    },
+    {
+     "hanzi": "价格",
+     "pinyin": "jiàgé",
+     "uz": "narx"
+    },
+    {
+     "hanzi": "谈判",
+     "pinyin": "tánpàn",
+     "uz": "muzokara olib bormoq"
+    },
+    {
+     "hanzi": "名片",
+     "pinyin": "míngpiàn",
+     "uz": "tashrif qog'ozi"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我们想跟贵公司合作。",
+     "pinyin": "Wǒmen xiǎng gēn guì gōngsī hézuò.",
+     "uz": "Kompaniyangiz bilan hamkorlik qilmoqchimiz."
+    },
+    {
+     "zh": "价格可以再谈。",
+     "pinyin": "Jiàgé kěyǐ zài tán.",
+     "uz": "Narxni yana kelishsa bo'ladi."
+    }
+   ],
+   "tip": "Tashrif qog'ozini ikki qo'llab bering va oling. 贵公司 — «sizning kompaniyangiz» (hurmat bilan).",
+   "quiz": {
+    "q": "合同 nima?",
+    "options": [
+     "narx",
+     "tashrif qog'ozi",
+     "shartnoma"
+    ],
+    "answer": 2,
+    "why": "签合同 — shartnoma imzolamoq."
+   },
+   "scene": "wearing a red tie, shaking paws with a panda across a table with a blank paper on it",
+   "image": "assets/images/custom/soha-03.jpg",
+   "tags": [
+    "Soha",
+    "Biznes"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-06T12:30:00+05:00"
+  },
+  {
+   "id": "soha-04",
+   "type": "soha",
+   "title": "💻 IT va dasturlash",
+   "zh": "程序又出问题了。",
+   "pinyin": "Chéngxù yòu chū wèntí le.",
+   "uz": "Dasturda yana muammo chiqdi.",
+   "text": "Dasturchilar har kuni aytadigan gap. Sohadagi asosiy so'zlar:",
+   "words": [
+    {
+     "hanzi": "程序员",
+     "pinyin": "chéngxùyuán",
+     "uz": "dasturchi"
+    },
+    {
+     "hanzi": "软件",
+     "pinyin": "ruǎnjiàn",
+     "uz": "dasturiy ta'minot"
+    },
+    {
+     "hanzi": "代码",
+     "pinyin": "dàimǎ",
+     "uz": "kod"
+    },
+    {
+     "hanzi": "数据",
+     "pinyin": "shùjù",
+     "uz": "ma'lumotlar"
+    },
+    {
+     "hanzi": "网站",
+     "pinyin": "wǎngzhàn",
+     "uz": "veb-sayt"
+    },
+    {
+     "hanzi": "密码",
+     "pinyin": "mìmǎ",
+     "uz": "parol"
+    },
+    {
+     "hanzi": "下载",
+     "pinyin": "xiàzài",
+     "uz": "yuklab olmoq"
+    },
+    {
+     "hanzi": "人工智能",
+     "pinyin": "réngōng zhìnéng",
+     "uz": "sun'iy intellekt"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我在写代码。",
+     "pinyin": "Wǒ zài xiě dàimǎ.",
+     "uz": "Men kod yozyapman."
+    },
+    {
+     "zh": "请先下载这个软件。",
+     "pinyin": "Qǐng xiān xiàzài zhège ruǎnjiàn.",
+     "uz": "Avval mana bu dasturni yuklab oling."
+    }
+   ],
+   "tip": "软 — yumshoq, 硬 — qattiq: 软件 (soft-ware), 硬件 (hard-ware). Mantiq bir xil!",
+   "quiz": {
+    "q": "Parol xitoycha qanday?",
+    "options": [
+     "密码",
+     "代码",
+     "数据"
+    ],
+    "answer": 0,
+    "why": "密 — maxfiy, 码 — kod: 密码."
+   },
+   "scene": "typing on a laptop with a blank screen at a desk, wearing round glasses, a small bug beside",
+   "image": "assets/images/custom/soha-04.jpg",
+   "tags": [
+    "Soha",
+    "IT"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-09T12:30:00+05:00"
+  },
+  {
+   "id": "soha-05",
+   "type": "soha",
+   "title": "🏦 Bank va moliya",
+   "zh": "我想开一个账户。",
+   "pinyin": "Wǒ xiǎng kāi yí ge zhànghù.",
+   "uz": "Hisob ochmoqchiman.",
+   "text": "Xitoyga o'qishga borgan talaba birinchi haftadayoq bankka boradi.",
+   "words": [
+    {
+     "hanzi": "银行",
+     "pinyin": "yínháng",
+     "uz": "bank"
+    },
+    {
+     "hanzi": "账户",
+     "pinyin": "zhànghù",
+     "uz": "hisob raqami"
+    },
+    {
+     "hanzi": "存钱",
+     "pinyin": "cúnqián",
+     "uz": "pul qo'ymoq"
+    },
+    {
+     "hanzi": "取钱",
+     "pinyin": "qǔqián",
+     "uz": "pul yechmoq"
+    },
+    {
+     "hanzi": "转账",
+     "pinyin": "zhuǎnzhàng",
+     "uz": "pul o'tkazmoq"
+    },
+    {
+     "hanzi": "利息",
+     "pinyin": "lìxī",
+     "uz": "foiz"
+    },
+    {
+     "hanzi": "贷款",
+     "pinyin": "dàikuǎn",
+     "uz": "kredit"
+    },
+    {
+     "hanzi": "汇率",
+     "pinyin": "huìlǜ",
+     "uz": "valyuta kursi"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "今天的汇率是多少？",
+     "pinyin": "Jīntiān de huìlǜ shì duōshao?",
+     "uz": "Bugungi kurs qancha?"
+    },
+    {
+     "zh": "我要取一千块钱。",
+     "pinyin": "Wǒ yào qǔ yìqiān kuài qián.",
+     "uz": "Ming yuan yechmoqchiman."
+    }
+   ],
+   "tip": "银行 dagi 行 — háng deb o'qiladi, 行 «bo'ladi» ma'nosida esa xíng.",
+   "quiz": {
+    "q": "Pul yechish qaysi?",
+    "options": [
+     "存钱",
+     "取钱",
+     "转账"
+    ],
+    "answer": 1,
+    "why": "存 — qo'ymoq, 取 — olmoq."
+   },
+   "scene": "putting a gold coin into a big red piggy bank",
+   "image": "assets/images/custom/soha-05.jpg",
+   "tags": [
+    "Soha",
+    "Moliya"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-13T12:30:00+05:00"
+  },
+  {
+   "id": "soha-06",
+   "type": "soha",
+   "title": "🚚 Logistika va savdo yo'llari",
+   "zh": "货什么时候到？",
+   "pinyin": "Huò shénme shíhou dào?",
+   "uz": "Yuk qachon yetib keladi?",
+   "text": "Xitoydan tovar olib keladiganlar eng ko'p beradigan savol.",
+   "words": [
+    {
+     "hanzi": "物流",
+     "pinyin": "wùliú",
+     "uz": "logistika"
+    },
+    {
+     "hanzi": "货物",
+     "pinyin": "huòwù",
+     "uz": "yuk, tovar"
+    },
+    {
+     "hanzi": "仓库",
+     "pinyin": "cāngkù",
+     "uz": "ombor"
+    },
+    {
+     "hanzi": "运费",
+     "pinyin": "yùnfèi",
+     "uz": "yo'lkira haqi"
+    },
+    {
+     "hanzi": "集装箱",
+     "pinyin": "jízhuāngxiāng",
+     "uz": "konteyner"
+    },
+    {
+     "hanzi": "海关",
+     "pinyin": "hǎiguān",
+     "uz": "bojxona"
+    },
+    {
+     "hanzi": "进口",
+     "pinyin": "jìnkǒu",
+     "uz": "import"
+    },
+    {
+     "hanzi": "出口",
+     "pinyin": "chūkǒu",
+     "uz": "eksport"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "货已经到海关了。",
+     "pinyin": "Huò yǐjīng dào hǎiguān le.",
+     "uz": "Yuk bojxonaga yetib keldi."
+    },
+    {
+     "zh": "运费由谁付？",
+     "pinyin": "Yùnfèi yóu shéi fù?",
+     "uz": "Yo'lkirani kim to'laydi?"
+    }
+   ],
+   "tip": "出口 ikki ma'noli: «eksport» va «chiqish joyi» (metroda shu yozuvni qidiring).",
+   "quiz": {
+    "q": "海关 nima?",
+    "options": [
+     "ombor",
+     "bojxona",
+     "konteyner"
+    ],
+    "answer": 1,
+    "why": "海关 — bojxona; 仓库 — ombor."
+   },
+   "scene": "driving a small red delivery truck loaded with plain blank boxes",
+   "image": "assets/images/custom/soha-06.jpg",
+   "tags": [
+    "Soha",
+    "Logistika"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-16T12:30:00+05:00"
+  },
+  {
+   "id": "soha-07",
+   "type": "soha",
+   "title": "👨‍🍳 Oshxona va restoran",
+   "zh": "欢迎光临！几位？",
+   "pinyin": "Huānyíng guānglín! Jǐ wèi?",
+   "uz": "Xush kelibsiz! Necha kishisiz?",
+   "text": "Restoran ishchilari bilishi kerak bo'lgan so'zlar:",
+   "words": [
+    {
+     "hanzi": "厨师",
+     "pinyin": "chúshī",
+     "uz": "oshpaz"
+    },
+    {
+     "hanzi": "服务员",
+     "pinyin": "fúwùyuán",
+     "uz": "ofitsiant"
+    },
+    {
+     "hanzi": "菜单",
+     "pinyin": "càidān",
+     "uz": "taomnoma"
+    },
+    {
+     "hanzi": "招牌菜",
+     "pinyin": "zhāopáicài",
+     "uz": "firma taomi"
+    },
+    {
+     "hanzi": "炒",
+     "pinyin": "chǎo",
+     "uz": "qovurmoq"
+    },
+    {
+     "hanzi": "蒸",
+     "pinyin": "zhēng",
+     "uz": "bug'da pishirmoq"
+    },
+    {
+     "hanzi": "辣",
+     "pinyin": "là",
+     "uz": "achchiq"
+    },
+    {
+     "hanzi": "买单",
+     "pinyin": "mǎidān",
+     "uz": "hisob-kitob qilmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这是我们的招牌菜。",
+     "pinyin": "Zhè shì wǒmen de zhāopáicài.",
+     "uz": "Bu bizning firma taomimiz."
+    },
+    {
+     "zh": "能不能少放辣？",
+     "pinyin": "Néng bu néng shǎo fàng là?",
+     "uz": "Achchig'ini kamroq qilsa bo'ladimi?"
+    }
+   ],
+   "tip": "位 — odam sanashning hurmatli shakli: 三位. O'zimiz haqimizda esa 三个人 deymiz.",
+   "quiz": {
+    "q": "«Bug'da pishirmoq» qaysi?",
+    "options": [
+     "炒",
+     "辣",
+     "蒸"
+    ],
+    "answer": 2,
+    "why": "蒸包子, 蒸鱼 — bug'da pishirilgan taomlar."
+   },
+   "scene": "wearing a tall chef hat, tossing vegetables in a wok over a small red flame",
+   "image": "assets/images/custom/soha-07.jpg",
+   "tags": [
+    "Soha",
+    "Restoran"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-20T12:30:00+05:00"
+  },
+  {
+   "id": "soha-08",
+   "type": "soha",
+   "title": "🎓 Ta'lim",
+   "zh": "上课了，请安静！",
+   "pinyin": "Shàngkè le, qǐng ānjìng!",
+   "uz": "Dars boshlandi, jim bo'ling!",
+   "text": "Xitoy tili ustozlari uchun eng kerakli to'plam:",
+   "words": [
+    {
+     "hanzi": "教育",
+     "pinyin": "jiàoyù",
+     "uz": "ta'lim"
+    },
+    {
+     "hanzi": "教师",
+     "pinyin": "jiàoshī",
+     "uz": "o'qituvchi"
+    },
+    {
+     "hanzi": "课程",
+     "pinyin": "kèchéng",
+     "uz": "kurs"
+    },
+    {
+     "hanzi": "作业",
+     "pinyin": "zuòyè",
+     "uz": "uy vazifasi"
+    },
+    {
+     "hanzi": "考试",
+     "pinyin": "kǎoshì",
+     "uz": "imtihon"
+    },
+    {
+     "hanzi": "成绩",
+     "pinyin": "chéngjì",
+     "uz": "baho, natija"
+    },
+    {
+     "hanzi": "毕业",
+     "pinyin": "bìyè",
+     "uz": "bitirmoq"
+    },
+    {
+     "hanzi": "奖学金",
+     "pinyin": "jiǎngxuéjīn",
+     "uz": "stipendiya, grant"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "请把作业交给我。",
+     "pinyin": "Qǐng bǎ zuòyè jiāo gěi wǒ.",
+     "uz": "Uy vazifasini menga topshiring."
+    },
+    {
+     "zh": "她拿到了奖学金。",
+     "pinyin": "Tā nádàole jiǎngxuéjīn.",
+     "uz": "U grant yutdi."
+    }
+   ],
+   "tip": "毕业 dan keyin to'ldiruvchi kelmaydi: 大学毕业 (to'g'ri), 毕业大学 (xato).",
+   "quiz": {
+    "q": "奖学金 nima?",
+    "options": [
+     "stipendiya, grant",
+     "imtihon",
+     "uy vazifasi"
+    ],
+    "answer": 0,
+    "why": "奖 — mukofot, 学 — o'qish, 金 — pul."
+   },
+   "scene": "standing at a completely blank green chalkboard with a pointer, like a teacher",
+   "image": "assets/images/custom/soha-08.jpg",
+   "tags": [
+    "Soha",
+    "Talim"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-23T12:30:00+05:00"
+  },
+  {
+   "id": "soha-09",
+   "type": "soha",
+   "title": "🛒 Onlayn savdo",
+   "zh": "亲，包邮哦！",
+   "pinyin": "Qīn, bāoyóu o!",
+   "uz": "Azizim, yetkazib berish bepul!",
+   "text": "Taobao sotuvchilari mijozga shunday murojaat qiladi: 亲 — «azizim».",
+   "words": [
+    {
+     "hanzi": "网店",
+     "pinyin": "wǎngdiàn",
+     "uz": "onlayn do'kon"
+    },
+    {
+     "hanzi": "卖家",
+     "pinyin": "màijiā",
+     "uz": "sotuvchi"
+    },
+    {
+     "hanzi": "买家",
+     "pinyin": "mǎijiā",
+     "uz": "xaridor"
+    },
+    {
+     "hanzi": "下单",
+     "pinyin": "xiàdān",
+     "uz": "buyurtma bermoq"
+    },
+    {
+     "hanzi": "包邮",
+     "pinyin": "bāoyóu",
+     "uz": "bepul yetkazish"
+    },
+    {
+     "hanzi": "快递",
+     "pinyin": "kuàidì",
+     "uz": "kuryer pochtasi"
+    },
+    {
+     "hanzi": "退货",
+     "pinyin": "tuìhuò",
+     "uz": "tovarni qaytarish"
+    },
+    {
+     "hanzi": "好评",
+     "pinyin": "hǎopíng",
+     "uz": "ijobiy sharh"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我昨天下单了，还没发货。",
+     "pinyin": "Wǒ zuótiān xiàdān le, hái méi fāhuò.",
+     "uz": "Kecha buyurtma berdim, hali jo'natilmabdi."
+    },
+    {
+     "zh": "不喜欢可以退货吗？",
+     "pinyin": "Bù xǐhuan kěyǐ tuìhuò ma?",
+     "uz": "Yoqmasa, qaytarsa bo'ladimi?"
+    }
+   ],
+   "tip": "卖 (mài — sotmoq) va 买 (mǎi — olmoq): farqi tepadagi 十 va ohang.",
+   "quiz": {
+    "q": "包邮 nima degani?",
+    "options": [
+     "tovar qaytarilmaydi",
+     "chegirma bor",
+     "yetkazib berish bepul"
+    ],
+    "answer": 2,
+    "why": "包 — ichiga kiradi, 邮 — pochta."
+   },
+   "scene": "opening a cardboard box with plain blank sides, a red scarf inside, very excited",
+   "image": "assets/images/custom/soha-09.jpg",
+   "tags": [
+    "Soha",
+    "OnlaynSavdo"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-27T12:30:00+05:00"
+  },
+  {
+   "id": "soha-10",
+   "type": "soha",
+   "title": "🏗 Qurilish",
+   "zh": "注意安全！",
+   "pinyin": "Zhùyì ānquán!",
+   "uz": "Xavfsizlikka e'tibor bering!",
+   "text": "Har bir qurilish maydonida osilgan yozuv. O'zbekistondagi qo'shma loyihalarda juda kerak:",
+   "words": [
+    {
+     "hanzi": "工地",
+     "pinyin": "gōngdì",
+     "uz": "qurilish maydoni"
+    },
+    {
+     "hanzi": "工人",
+     "pinyin": "gōngrén",
+     "uz": "ishchi"
+    },
+    {
+     "hanzi": "工程师",
+     "pinyin": "gōngchéngshī",
+     "uz": "muhandis"
+    },
+    {
+     "hanzi": "图纸",
+     "pinyin": "túzhǐ",
+     "uz": "chizma"
+    },
+    {
+     "hanzi": "水泥",
+     "pinyin": "shuǐní",
+     "uz": "sement"
+    },
+    {
+     "hanzi": "钢筋",
+     "pinyin": "gāngjīn",
+     "uz": "armatura"
+    },
+    {
+     "hanzi": "安全帽",
+     "pinyin": "ānquánmào",
+     "uz": "kaska"
+    },
+    {
+     "hanzi": "起重机",
+     "pinyin": "qǐzhòngjī",
+     "uz": "kran"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "请戴好安全帽。",
+     "pinyin": "Qǐng dàihǎo ānquánmào.",
+     "uz": "Kaskangizni kiyib oling."
+    },
+    {
+     "zh": "图纸有问题，要改一下。",
+     "pinyin": "Túzhǐ yǒu wèntí, yào gǎi yíxià.",
+     "uz": "Chizmada xato bor, tuzatish kerak."
+    }
+   ],
+   "tip": "Bosh kiyim, ko'zoynak uchun 戴 ishlatiladi, kiyim uchun esa 穿: 戴帽子, 穿衣服.",
+   "quiz": {
+    "q": "安全帽 bilan qaysi fe'l?",
+    "options": [
+     "戴",
+     "穿",
+     "放"
+    ],
+    "answer": 0,
+    "why": "戴安全帽 — kaska kiymoq."
+   },
+   "scene": "wearing a red construction helmet, building a small brick wall",
+   "image": "assets/images/custom/soha-10.jpg",
+   "tags": [
+    "Soha",
+    "Qurilish"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-30T12:30:00+05:00"
+  },
+  {
+   "id": "soha-11",
+   "type": "soha",
+   "title": "⚖️ Huquq",
+   "zh": "我需要一位律师。",
+   "pinyin": "Wǒ xūyào yí wèi lǜshī.",
+   "uz": "Menga advokat kerak.",
+   "text": "Shartnoma va hujjatlar bilan ishlaydiganlar uchun:",
+   "words": [
+    {
+     "hanzi": "法律",
+     "pinyin": "fǎlǜ",
+     "uz": "qonun"
+    },
+    {
+     "hanzi": "律师",
+     "pinyin": "lǜshī",
+     "uz": "advokat"
+    },
+    {
+     "hanzi": "法院",
+     "pinyin": "fǎyuàn",
+     "uz": "sud (binosi)"
+    },
+    {
+     "hanzi": "法官",
+     "pinyin": "fǎguān",
+     "uz": "sudya"
+    },
+    {
+     "hanzi": "权利",
+     "pinyin": "quánlì",
+     "uz": "huquq"
+    },
+    {
+     "hanzi": "义务",
+     "pinyin": "yìwù",
+     "uz": "majburiyat"
+    },
+    {
+     "hanzi": "证据",
+     "pinyin": "zhèngjù",
+     "uz": "dalil"
+    },
+    {
+     "hanzi": "赔偿",
+     "pinyin": "péicháng",
+     "uz": "tovon to'lamoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这是违法的。",
+     "pinyin": "Zhè shì wéifǎ de.",
+     "uz": "Bu qonunga zid."
+    },
+    {
+     "zh": "你有权利问问题。",
+     "pinyin": "Nǐ yǒu quánlì wèn wèntí.",
+     "uz": "Savol berishga haqqingiz bor."
+    }
+   ],
+   "tip": "权利 (huquq) va 权力 (hokimiyat, vakolat) bir xil o'qiladi: quánlì. Yozuvda adashtirmang!",
+   "quiz": {
+    "q": "证据 nima?",
+    "options": [
+     "qonun",
+     "dalil",
+     "sudya"
+    ],
+    "answer": 1,
+    "why": "证 — isbot, 据 — asos."
+   },
+   "scene": "wearing a black judge robe, holding a small wooden gavel next to balance scales",
+   "image": "assets/images/custom/soha-11.jpg",
+   "tags": [
+    "Soha",
+    "Huquq"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-03T12:30:00+05:00"
+  },
+  {
+   "id": "soha-12",
+   "type": "soha",
+   "title": "💼 Ishga kirish",
+   "zh": "请先自我介绍一下。",
+   "pinyin": "Qǐng xiān zìwǒ jièshào yíxià.",
+   "uz": "Avval o'zingizni tanishtiring.",
+   "text": "Suhbat (面试) deyarli har doim shu gap bilan boshlanadi.",
+   "words": [
+    {
+     "hanzi": "面试",
+     "pinyin": "miànshì",
+     "uz": "suhbat (ishga)"
+    },
+    {
+     "hanzi": "简历",
+     "pinyin": "jiǎnlì",
+     "uz": "rezyume"
+    },
+    {
+     "hanzi": "招聘",
+     "pinyin": "zhāopìn",
+     "uz": "ishga olish"
+    },
+    {
+     "hanzi": "经验",
+     "pinyin": "jīngyàn",
+     "uz": "tajriba"
+    },
+    {
+     "hanzi": "工资",
+     "pinyin": "gōngzī",
+     "uz": "maosh"
+    },
+    {
+     "hanzi": "加班",
+     "pinyin": "jiābān",
+     "uz": "qo'shimcha ishlash"
+    },
+    {
+     "hanzi": "同事",
+     "pinyin": "tóngshì",
+     "uz": "hamkasb"
+    },
+    {
+     "hanzi": "辞职",
+     "pinyin": "cízhí",
+     "uz": "ishdan bo'shamoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我有三年工作经验。",
+     "pinyin": "Wǒ yǒu sān nián gōngzuò jīngyàn.",
+     "uz": "Uch yillik ish tajribam bor."
+    },
+    {
+     "zh": "工资什么时候发？",
+     "pinyin": "Gōngzī shénme shíhou fā?",
+     "uz": "Maosh qachon beriladi?"
+    }
+   ],
+   "tip": "经验 — ish tajribasi (malaka), 经历 — boshdan o'tgan voqea. Rezyumeda: 工作经验.",
+   "quiz": {
+    "q": "Rezyume qaysi?",
+    "options": [
+     "面试",
+     "简历",
+     "工资"
+    ],
+    "answer": 1,
+    "why": "简 — qisqa, 历 — tarix: qisqa tarjimayi hol."
+   },
+   "scene": "sitting upright on a chair at a job interview, wearing a red tie, holding a blank sheet of paper",
+   "image": "assets/images/custom/soha-12.jpg",
+   "tags": [
+    "Soha",
+    "Ish"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-06T12:30:00+05:00"
+  },
+  {
+   "id": "soha-13",
+   "type": "soha",
+   "title": "🌾 Qishloq xo'jaligi",
+   "zh": "今年收成很好。",
+   "pinyin": "Jīnnián shōucheng hěn hǎo.",
+   "uz": "Bu yil hosil yaxshi bo'ldi.",
+   "text": "Paxta, meva-sabzavot va sut mahsulotlari sohasi uchun:",
+   "words": [
+    {
+     "hanzi": "农民",
+     "pinyin": "nóngmín",
+     "uz": "dehqon"
+    },
+    {
+     "hanzi": "土地",
+     "pinyin": "tǔdì",
+     "uz": "yer"
+    },
+    {
+     "hanzi": "种子",
+     "pinyin": "zhǒngzi",
+     "uz": "urug'"
+    },
+    {
+     "hanzi": "棉花",
+     "pinyin": "miánhua",
+     "uz": "paxta"
+    },
+    {
+     "hanzi": "小麦",
+     "pinyin": "xiǎomài",
+     "uz": "bug'doy"
+    },
+    {
+     "hanzi": "浇水",
+     "pinyin": "jiāoshuǐ",
+     "uz": "sug'ormoq"
+    },
+    {
+     "hanzi": "化肥",
+     "pinyin": "huàféi",
+     "uz": "mineral o'g'it"
+    },
+    {
+     "hanzi": "温室",
+     "pinyin": "wēnshì",
+     "uz": "issiqxona"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这里种了很多棉花。",
+     "pinyin": "Zhèlǐ zhòngle hěn duō miánhua.",
+     "uz": "Bu yerda ko'p paxta ekilgan."
+    },
+    {
+     "zh": "天气太干，要多浇水。",
+     "pinyin": "Tiānqì tài gān, yào duō jiāoshuǐ.",
+     "uz": "Havo juda quruq, ko'proq sug'orish kerak."
+    }
+   ],
+   "tip": "种 ikki xil o'qiladi: zhǒng — urug', tur (种子); zhòng — ekmoq (种花).",
+   "quiz": {
+    "q": "棉花 nima?",
+    "options": [
+     "bug'doy",
+     "urug'",
+     "paxta"
+    ],
+    "answer": 2,
+    "why": "O'zbekiston — paxta yurti: 棉花之国."
+   },
+   "scene": "watering a small green plant in a field with a red watering can, wearing a straw hat",
+   "image": "assets/images/custom/soha-13.jpg",
+   "tags": [
+    "Soha",
+    "QishloqXojaligi"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-10T12:30:00+05:00"
+  },
+  {
+   "id": "soha-14",
+   "type": "soha",
+   "title": "🚗 Avtomobil",
+   "zh": "我的车打不着火了。",
+   "pinyin": "Wǒ de chē dǎ bu zháo huǒ le.",
+   "uz": "Mashinam o't olmayapti.",
+   "text": "Xitoy avtomobillari ko'paydi, ustaxonada bu so'zlar asqotadi:",
+   "words": [
+    {
+     "hanzi": "汽车",
+     "pinyin": "qìchē",
+     "uz": "avtomobil"
+    },
+    {
+     "hanzi": "司机",
+     "pinyin": "sījī",
+     "uz": "haydovchi"
+    },
+    {
+     "hanzi": "轮胎",
+     "pinyin": "lúntāi",
+     "uz": "shina"
+    },
+    {
+     "hanzi": "刹车",
+     "pinyin": "shāchē",
+     "uz": "tormoz"
+    },
+    {
+     "hanzi": "发动机",
+     "pinyin": "fādòngjī",
+     "uz": "dvigatel"
+    },
+    {
+     "hanzi": "加油",
+     "pinyin": "jiāyóu",
+     "uz": "yoqilg'i quymoq"
+    },
+    {
+     "hanzi": "充电",
+     "pinyin": "chōngdiàn",
+     "uz": "quvvatlamoq"
+    },
+    {
+     "hanzi": "修理",
+     "pinyin": "xiūlǐ",
+     "uz": "ta'mirlamoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这辆车是电动的。",
+     "pinyin": "Zhè liàng chē shì diàndòng de.",
+     "uz": "Bu mashina elektr bilan yuradi."
+    },
+    {
+     "zh": "轮胎没气了。",
+     "pinyin": "Lúntāi méi qì le.",
+     "uz": "Shinaning dami chiqib ketibdi."
+    }
+   ],
+   "tip": "加油 — «yoqilg'i quymoq», lekin sportda «Olg'a!» degani ham: 加油！加油！",
+   "quiz": {
+    "q": "刹车 nima?",
+    "options": [
+     "tormoz",
+     "shina",
+     "dvigatel"
+    ],
+    "answer": 0,
+    "why": "踩刹车 — tormozni bosmoq."
+   },
+   "scene": "fixing a small red car with a wrench, a tire next to it",
+   "image": "assets/images/custom/soha-14.jpg",
+   "tags": [
+    "Soha",
+    "Avtomobil"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-13T12:30:00+05:00"
+  },
+  {
+   "id": "soha-15",
+   "type": "soha",
+   "title": "✈️ Aviatsiya",
+   "zh": "请系好安全带。",
+   "pinyin": "Qǐng jìhǎo ānquándài.",
+   "uz": "Xavfsizlik kamarini taqing.",
+   "text": "Samolyotda albatta eshitasiz. Aeroport va reys so'zlari:",
+   "words": [
+    {
+     "hanzi": "飞机",
+     "pinyin": "fēijī",
+     "uz": "samolyot"
+    },
+    {
+     "hanzi": "航班",
+     "pinyin": "hángbān",
+     "uz": "reys"
+    },
+    {
+     "hanzi": "机长",
+     "pinyin": "jīzhǎng",
+     "uz": "kema komandiri"
+    },
+    {
+     "hanzi": "空姐",
+     "pinyin": "kōngjiě",
+     "uz": "styuardessa"
+    },
+    {
+     "hanzi": "登机牌",
+     "pinyin": "dēngjīpái",
+     "uz": "chiqish taloni"
+    },
+    {
+     "hanzi": "行李",
+     "pinyin": "xíngli",
+     "uz": "yuk, bagaj"
+    },
+    {
+     "hanzi": "起飞",
+     "pinyin": "qǐfēi",
+     "uz": "uchmoq (ko'tarilmoq)"
+    },
+    {
+     "hanzi": "降落",
+     "pinyin": "jiàngluò",
+     "uz": "qo'nmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "航班晚点了两个小时。",
+     "pinyin": "Hángbān wǎndiǎnle liǎng ge xiǎoshí.",
+     "uz": "Reys ikki soat kechikdi."
+    },
+    {
+     "zh": "请出示您的登机牌。",
+     "pinyin": "Qǐng chūshì nín de dēngjīpái.",
+     "uz": "Chiqish talonini ko'rsating."
+    }
+   ],
+   "tip": "系 bu yerda jì (bog'lamoq) deb o'qiladi; 关系, 联系 da esa xì.",
+   "quiz": {
+    "q": "起飞 ning teskarisi?",
+    "options": [
+     "登机",
+     "晚点",
+     "降落"
+    ],
+    "answer": 2,
+    "why": "起飞 — ko'tarilmoq, 降落 — qo'nmoq."
+   },
+   "scene": "wearing a pilot cap and a red scarf, sitting in a small toy airplane among clouds",
+   "image": "assets/images/custom/soha-15.jpg",
+   "tags": [
+    "Soha",
+    "Aviatsiya"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-17T12:30:00+05:00"
+  },
+  {
+   "id": "soha-16",
+   "type": "soha",
+   "title": "🌐 Tarjimonlik",
+   "zh": "这句话怎么翻译？",
+   "pinyin": "Zhè jù huà zěnme fānyì?",
+   "uz": "Bu gap qanday tarjima qilinadi?",
+   "text": "Xitoy tilini o'rganganlarning eng ko'p tanlaydigan kasbi.",
+   "words": [
+    {
+     "hanzi": "翻译",
+     "pinyin": "fānyì",
+     "uz": "tarjima qilmoq, tarjimon"
+    },
+    {
+     "hanzi": "口译",
+     "pinyin": "kǒuyì",
+     "uz": "og'zaki tarjima"
+    },
+    {
+     "hanzi": "笔译",
+     "pinyin": "bǐyì",
+     "uz": "yozma tarjima"
+    },
+    {
+     "hanzi": "同声传译",
+     "pinyin": "tóngshēng chuányì",
+     "uz": "sinxron tarjima"
+    },
+    {
+     "hanzi": "原文",
+     "pinyin": "yuánwén",
+     "uz": "asl matn"
+    },
+    {
+     "hanzi": "译文",
+     "pinyin": "yìwén",
+     "uz": "tarjima matni"
+    },
+    {
+     "hanzi": "母语",
+     "pinyin": "mǔyǔ",
+     "uz": "ona tili"
+    },
+    {
+     "hanzi": "准确",
+     "pinyin": "zhǔnquè",
+     "uz": "aniq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "他是一名同声传译。",
+     "pinyin": "Tā shì yì míng tóngshēng chuányì.",
+     "uz": "U sinxron tarjimon."
+    },
+    {
+     "zh": "翻译要准确，也要自然。",
+     "pinyin": "Fānyì yào zhǔnquè, yě yào zìrán.",
+     "uz": "Tarjima aniq ham, tabiiy ham bo'lishi kerak."
+    }
+   ],
+   "tip": "翻译 ham fe'l, ham kasb: 我翻译 (tarjima qilaman), 我是翻译 (tarjimonman).",
+   "quiz": {
+    "q": "Og'zaki tarjima qaysi?",
+    "options": [
+     "口译",
+     "笔译",
+     "译文"
+    ],
+    "answer": 0,
+    "why": "口 — og'iz, 笔 — qalam: 口译 / 笔译."
+   },
+   "scene": "wearing headphones with a microphone, sitting between a panda and a camel who are talking",
+   "image": "assets/images/custom/soha-16.jpg",
+   "tags": [
+    "Soha",
+    "Tarjimonlik"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-20T12:30:00+05:00"
+  },
+  {
+   "id": "soha-17",
+   "type": "soha",
+   "title": "🏛 Diplomatiya",
+   "zh": "欢迎您来访。",
+   "pinyin": "Huānyíng nín lái fǎng.",
+   "uz": "Tashrifingizdan mamnunmiz.",
+   "text": "Rasmiy uchrashuv va xalqaro munosabatlar tili:",
+   "words": [
+    {
+     "hanzi": "外交",
+     "pinyin": "wàijiāo",
+     "uz": "diplomatiya"
+    },
+    {
+     "hanzi": "大使馆",
+     "pinyin": "dàshǐguǎn",
+     "uz": "elchixona"
+    },
+    {
+     "hanzi": "大使",
+     "pinyin": "dàshǐ",
+     "uz": "elchi"
+    },
+    {
+     "hanzi": "代表团",
+     "pinyin": "dàibiǎotuán",
+     "uz": "delegatsiya"
+    },
+    {
+     "hanzi": "会谈",
+     "pinyin": "huìtán",
+     "uz": "muzokara"
+    },
+    {
+     "hanzi": "访问",
+     "pinyin": "fǎngwèn",
+     "uz": "tashrif buyurmoq"
+    },
+    {
+     "hanzi": "签证",
+     "pinyin": "qiānzhèng",
+     "uz": "viza"
+    },
+    {
+     "hanzi": "友好",
+     "pinyin": "yǒuhǎo",
+     "uz": "do'stona"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "代表团明天到达撒马尔罕。",
+     "pinyin": "Dàibiǎotuán míngtiān dàodá Sāmǎ'ěrhǎn.",
+     "uz": "Delegatsiya ertaga Samarqandga yetib keladi."
+    },
+    {
+     "zh": "两国关系很友好。",
+     "pinyin": "Liǎng guó guānxi hěn yǒuhǎo.",
+     "uz": "Ikki davlat munosabatlari do'stona."
+    }
+   ],
+   "tip": "Rasmiy nutqda 来 o'rniga 来访, 到 o'rniga 到达 ishlatiladi: ikki bo'g'inli so'z jiddiyroq eshitiladi.",
+   "quiz": {
+    "q": "大使馆 nima?",
+    "options": [
+     "delegatsiya",
+     "elchixona",
+     "viza"
+    ],
+    "answer": 1,
+    "why": "大使 — elchi, 馆 — bino."
+   },
+   "scene": "wearing a small black suit with a red tie, standing between two blank flags, bowing slightly",
+   "image": "assets/images/custom/soha-17.jpg",
+   "tags": [
+    "Soha",
+    "Diplomatiya"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-24T12:30:00+05:00"
+  },
+  {
+   "id": "soha-18",
+   "type": "soha",
+   "title": "📰 Jurnalistika va media",
+   "zh": "我可以采访您吗？",
+   "pinyin": "Wǒ kěyǐ cǎifǎng nín ma?",
+   "uz": "Sizdan intervyu olsam bo'ladimi?",
+   "text": "Muxbir va blogerlar uchun:",
+   "words": [
+    {
+     "hanzi": "记者",
+     "pinyin": "jìzhě",
+     "uz": "jurnalist"
+    },
+    {
+     "hanzi": "采访",
+     "pinyin": "cǎifǎng",
+     "uz": "intervyu olmoq"
+    },
+    {
+     "hanzi": "新闻",
+     "pinyin": "xīnwén",
+     "uz": "yangilik"
+    },
+    {
+     "hanzi": "报纸",
+     "pinyin": "bàozhǐ",
+     "uz": "gazeta"
+    },
+    {
+     "hanzi": "直播",
+     "pinyin": "zhíbō",
+     "uz": "jonli efir"
+    },
+    {
+     "hanzi": "主持人",
+     "pinyin": "zhǔchírén",
+     "uz": "boshlovchi"
+    },
+    {
+     "hanzi": "视频",
+     "pinyin": "shìpín",
+     "uz": "video"
+    },
+    {
+     "hanzi": "粉丝",
+     "pinyin": "fěnsī",
+     "uz": "obunachi, muxlis"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "她是电视台的记者。",
+     "pinyin": "Tā shì diànshìtái de jìzhě.",
+     "uz": "U telekanal jurnalisti."
+    },
+    {
+     "zh": "今晚八点有直播。",
+     "pinyin": "Jīnwǎn bā diǎn yǒu zhíbō.",
+     "uz": "Bugun kechqurun sakkizda jonli efir bor."
+    }
+   ],
+   "tip": "粉丝 aslida «guruch ugrasi» degani; inglizcha «fans» ga o'xshagani uchun «muxlis» ma'nosini olgan!",
+   "quiz": {
+    "q": "直播 nima?",
+    "options": [
+     "gazeta",
+     "jonli efir",
+     "boshlovchi"
+    ],
+    "answer": 1,
+    "why": "直 — to'g'ridan-to'g'ri, 播 — efirga uzatmoq."
+   },
+   "scene": "holding a microphone and interviewing a cat, a small video camera on a tripod nearby",
+   "image": "assets/images/custom/soha-18.jpg",
+   "tags": [
+    "Soha",
+    "Media"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-27T12:30:00+05:00"
+  },
+  {
+   "id": "soha-19",
+   "type": "soha",
+   "title": "👗 To'qimachilik va moda",
+   "zh": "这个布料很舒服。",
+   "pinyin": "Zhège bùliào hěn shūfu.",
+   "uz": "Bu mato juda qulay ekan.",
+   "text": "O'zbekiston to'qimachiligi Xitoy bilan faol ishlaydi:",
+   "words": [
+    {
+     "hanzi": "布料",
+     "pinyin": "bùliào",
+     "uz": "mato"
+    },
+    {
+     "hanzi": "丝绸",
+     "pinyin": "sīchóu",
+     "uz": "ipak"
+    },
+    {
+     "hanzi": "棉布",
+     "pinyin": "miánbù",
+     "uz": "paxta mato"
+    },
+    {
+     "hanzi": "颜色",
+     "pinyin": "yánsè",
+     "uz": "rang"
+    },
+    {
+     "hanzi": "尺寸",
+     "pinyin": "chǐcùn",
+     "uz": "o'lcham"
+    },
+    {
+     "hanzi": "款式",
+     "pinyin": "kuǎnshì",
+     "uz": "fason"
+    },
+    {
+     "hanzi": "裁缝",
+     "pinyin": "cáifeng",
+     "uz": "tikuvchi"
+    },
+    {
+     "hanzi": "样品",
+     "pinyin": "yàngpǐn",
+     "uz": "namuna"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "能先给我看看样品吗？",
+     "pinyin": "Néng xiān gěi wǒ kànkan yàngpǐn ma?",
+     "uz": "Avval namunasini ko'rsatsangiz bo'ladimi?"
+    },
+    {
+     "zh": "这种款式有大号的吗？",
+     "pinyin": "Zhè zhǒng kuǎnshì yǒu dà hào de ma?",
+     "uz": "Bu fasonning kattasi bormi?"
+    }
+   ],
+   "tip": "Ipak yo'li — 丝绸之路. Shu 丝绸 so'zi tarixni ham, bozorni ham ochib beradi.",
+   "quiz": {
+    "q": "样品 nima?",
+    "options": [
+     "ipak",
+     "o'lcham",
+     "namuna"
+    ],
+    "answer": 2,
+    "why": "Katta buyurtmadan oldin 样品 so'rang."
+   },
+   "scene": "sewing a red cloth on a small sewing machine, a measuring tape around its neck",
+   "image": "assets/images/custom/soha-19.jpg",
+   "tags": [
+    "Soha",
+    "Moda"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-03T12:30:00+05:00"
+  },
+  {
+   "id": "soha-20",
+   "type": "soha",
+   "title": "⚡ Energetika",
+   "zh": "停电了！",
+   "pinyin": "Tíngdiàn le!",
+   "uz": "Tok o'chib qoldi!",
+   "text": "Quyosh va shamol stansiyalari loyihalarida kerakli so'zlar:",
+   "words": [
+    {
+     "hanzi": "能源",
+     "pinyin": "néngyuán",
+     "uz": "energiya manbai"
+    },
+    {
+     "hanzi": "电力",
+     "pinyin": "diànlì",
+     "uz": "elektr energiyasi"
+    },
+    {
+     "hanzi": "太阳能",
+     "pinyin": "tàiyángnéng",
+     "uz": "quyosh energiyasi"
+    },
+    {
+     "hanzi": "风能",
+     "pinyin": "fēngnéng",
+     "uz": "shamol energiyasi"
+    },
+    {
+     "hanzi": "天然气",
+     "pinyin": "tiānránqì",
+     "uz": "tabiiy gaz"
+    },
+    {
+     "hanzi": "石油",
+     "pinyin": "shíyóu",
+     "uz": "neft"
+    },
+    {
+     "hanzi": "发电站",
+     "pinyin": "fādiànzhàn",
+     "uz": "elektr stansiyasi"
+    },
+    {
+     "hanzi": "节约",
+     "pinyin": "jiéyuē",
+     "uz": "tejamoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这里要建太阳能发电站。",
+     "pinyin": "Zhèlǐ yào jiàn tàiyángnéng fādiànzhàn.",
+     "uz": "Bu yerda quyosh elektr stansiyasi quriladi."
+    },
+    {
+     "zh": "请节约用电。",
+     "pinyin": "Qǐng jiéyuē yòngdiàn.",
+     "uz": "Elektrni tejang."
+    }
+   ],
+   "tip": "能 qo'shilsa — energiya: 太阳 + 能, 风 + 能, 核 (hé — yadro) + 能.",
+   "quiz": {
+    "q": "天然气 nima?",
+    "options": [
+     "tabiiy gaz",
+     "neft",
+     "shamol energiyasi"
+    ],
+    "answer": 0,
+    "why": "天然 — tabiiy, 气 — gaz."
+   },
+   "scene": "standing next to a solar panel and a wind turbine, pointing at a smiling red sun",
+   "image": "assets/images/custom/soha-20.jpg",
+   "tags": [
+    "Soha",
+    "Energetika"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-06T12:30:00+05:00"
+  },
+  {
+   "id": "soha-21",
+   "type": "soha",
+   "title": "🌱 Ekologiya",
+   "zh": "保护环境，人人有责。",
+   "pinyin": "Bǎohù huánjìng, rénrén yǒu zé.",
+   "uz": "Atrof-muhitni asrash har birimizning burchimiz.",
+   "text": "Xitoyda har qadamda uchraydigan shior.",
+   "words": [
+    {
+     "hanzi": "环境",
+     "pinyin": "huánjìng",
+     "uz": "atrof-muhit"
+    },
+    {
+     "hanzi": "保护",
+     "pinyin": "bǎohù",
+     "uz": "himoya qilmoq"
+    },
+    {
+     "hanzi": "污染",
+     "pinyin": "wūrǎn",
+     "uz": "ifloslanish"
+    },
+    {
+     "hanzi": "垃圾",
+     "pinyin": "lājī",
+     "uz": "axlat"
+    },
+    {
+     "hanzi": "回收",
+     "pinyin": "huíshōu",
+     "uz": "qayta ishlashga yig'moq"
+    },
+    {
+     "hanzi": "空气",
+     "pinyin": "kōngqì",
+     "uz": "havo"
+    },
+    {
+     "hanzi": "气候",
+     "pinyin": "qìhòu",
+     "uz": "iqlim"
+    },
+    {
+     "hanzi": "植树",
+     "pinyin": "zhíshù",
+     "uz": "daraxt ekmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "请不要乱扔垃圾。",
+     "pinyin": "Qǐng bú yào luàn rēng lājī.",
+     "uz": "Axlatni duch kelgan joyga tashlamang."
+    },
+    {
+     "zh": "今天空气很新鲜。",
+     "pinyin": "Jīntiān kōngqì hěn xīnxiān.",
+     "uz": "Bugun havo juda toza."
+    }
+   ],
+   "tip": "人人 — «har bir odam», 天天 — «har kuni». So'zni takrorlash = «har».",
+   "quiz": {
+    "q": "污染 nima?",
+    "options": [
+     "iqlim",
+     "axlat",
+     "ifloslanish"
+    ],
+    "answer": 2,
+    "why": "空气污染 — havo ifloslanishi."
+   },
+   "scene": "planting a small tree with a red shovel, a watering can next to it",
+   "image": "assets/images/custom/soha-21.jpg",
+   "tags": [
+    "Soha",
+    "Ekologiya"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-10T12:30:00+05:00"
+  },
+  {
+   "id": "soha-22",
+   "type": "soha",
+   "title": "⚽ Sport",
+   "zh": "比赛几比几？",
+   "pinyin": "Bǐsài jǐ bǐ jǐ?",
+   "uz": "O'yin hisobi necha-necha?",
+   "text": "Muxlislar uchun birinchi savol. Javobi: 二比一 — 2:1.",
+   "words": [
+    {
+     "hanzi": "运动员",
+     "pinyin": "yùndòngyuán",
+     "uz": "sportchi"
+    },
+    {
+     "hanzi": "教练",
+     "pinyin": "jiàoliàn",
+     "uz": "murabbiy"
+    },
+    {
+     "hanzi": "比赛",
+     "pinyin": "bǐsài",
+     "uz": "musobaqa"
+    },
+    {
+     "hanzi": "冠军",
+     "pinyin": "guànjūn",
+     "uz": "chempion"
+    },
+    {
+     "hanzi": "赢",
+     "pinyin": "yíng",
+     "uz": "yutmoq"
+    },
+    {
+     "hanzi": "输",
+     "pinyin": "shū",
+     "uz": "yutqazmoq"
+    },
+    {
+     "hanzi": "足球",
+     "pinyin": "zúqiú",
+     "uz": "futbol"
+    },
+    {
+     "hanzi": "健身房",
+     "pinyin": "jiànshēnfáng",
+     "uz": "sport zali"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我们队赢了！",
+     "pinyin": "Wǒmen duì yíng le!",
+     "uz": "Jamoamiz yutdi!"
+    },
+    {
+     "zh": "教练让我每天跑五公里。",
+     "pinyin": "Jiàoliàn ràng wǒ měi tiān pǎo wǔ gōnglǐ.",
+     "uz": "Murabbiy har kuni 5 km yugurtiradi."
+    }
+   ],
+   "tip": "冠军 — 1-o'rin, 亚军 (yàjūn) — 2-o'rin, 季军 (jìjūn) — 3-o'rin.",
+   "quiz": {
+    "q": "冠军 nima?",
+    "options": [
+     "chempion",
+     "murabbiy",
+     "jamoa"
+    ],
+    "answer": 0,
+    "why": "冠 — toj: «tojli» g'olib."
+   },
+   "scene": "standing on a winner podium with a gold medal and a small red cape, paws raised",
+   "image": "assets/images/custom/soha-22.jpg",
+   "tags": [
+    "Soha",
+    "Sport"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-13T12:30:00+05:00"
+  },
+  {
+   "id": "soha-23",
+   "type": "soha",
+   "title": "🎨 San'at va muzey",
+   "zh": "这幅画是谁画的？",
+   "pinyin": "Zhè fú huà shì shéi huà de?",
+   "uz": "Bu rasmni kim chizgan?",
+   "text": "Muzey va ko'rgazmalarda gaplashish uchun:",
+   "words": [
+    {
+     "hanzi": "艺术",
+     "pinyin": "yìshù",
+     "uz": "san'at"
+    },
+    {
+     "hanzi": "画家",
+     "pinyin": "huàjiā",
+     "uz": "rassom"
+    },
+    {
+     "hanzi": "博物馆",
+     "pinyin": "bówùguǎn",
+     "uz": "muzey"
+    },
+    {
+     "hanzi": "展览",
+     "pinyin": "zhǎnlǎn",
+     "uz": "ko'rgazma"
+    },
+    {
+     "hanzi": "书法",
+     "pinyin": "shūfǎ",
+     "uz": "xattotlik"
+    },
+    {
+     "hanzi": "瓷器",
+     "pinyin": "cíqì",
+     "uz": "chinni buyum"
+    },
+    {
+     "hanzi": "文物",
+     "pinyin": "wénwù",
+     "uz": "tarixiy yodgorlik"
+    },
+    {
+     "hanzi": "音乐",
+     "pinyin": "yīnyuè",
+     "uz": "musiqa"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "博物馆里不能拍照。",
+     "pinyin": "Bówùguǎn li bù néng pāizhào.",
+     "uz": "Muzeyda suratga olish mumkin emas."
+    },
+    {
+     "zh": "他从小学习书法。",
+     "pinyin": "Tā cóng xiǎo xuéxí shūfǎ.",
+     "uz": "U bolaligidan xattotlikni o'rganadi."
+    }
+   ],
+   "tip": "画 ham «rasm», ham «chizmoq»: 画画儿 — rasm chizmoq. O'lchov so'zi 幅: 一幅画.",
+   "quiz": {
+    "q": "书法 nima?",
+    "options": [
+     "ko'rgazma",
+     "xattotlik",
+     "chinni"
+    ],
+    "answer": 1,
+    "why": "书 — yozuv, 法 — usul."
+   },
+   "scene": "painting a simple red flower on a blank canvas on an easel, wearing a beret",
+   "image": "assets/images/custom/soha-23.jpg",
+   "tags": [
+    "Soha",
+    "Sanat"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-17T12:30:00+05:00"
+  },
+  {
+   "id": "soha-24",
+   "type": "soha",
+   "title": "💇 Go'zallik saloni",
+   "zh": "您想怎么剪？",
+   "pinyin": "Nín xiǎng zěnme jiǎn?",
+   "uz": "Sochingizni qanday oldirmoqchisiz?",
+   "text": "Sartarosh va kosmetologlar uchun:",
+   "words": [
+    {
+     "hanzi": "理发师",
+     "pinyin": "lǐfàshī",
+     "uz": "sartarosh"
+    },
+    {
+     "hanzi": "剪头发",
+     "pinyin": "jiǎn tóufa",
+     "uz": "soch olmoq"
+    },
+    {
+     "hanzi": "染发",
+     "pinyin": "rǎnfà",
+     "uz": "soch bo'yamoq"
+    },
+    {
+     "hanzi": "化妆",
+     "pinyin": "huàzhuāng",
+     "uz": "pardoz qilmoq"
+    },
+    {
+     "hanzi": "皮肤",
+     "pinyin": "pífū",
+     "uz": "teri"
+    },
+    {
+     "hanzi": "美甲",
+     "pinyin": "měijiǎ",
+     "uz": "manikyur"
+    },
+    {
+     "hanzi": "洗发水",
+     "pinyin": "xǐfàshuǐ",
+     "uz": "shampun"
+    },
+    {
+     "hanzi": "预约",
+     "pinyin": "yùyuē",
+     "uz": "oldindan yozilmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "剪短一点儿就行。",
+     "pinyin": "Jiǎnduǎn yìdiǎnr jiù xíng.",
+     "uz": "Sal kaltaroq qilsangiz bo'ldi."
+    },
+    {
+     "zh": "我预约了下午三点。",
+     "pinyin": "Wǒ yùyuēle xiàwǔ sān diǎn.",
+     "uz": "Soat uchga yozilganman."
+    }
+   ],
+   "tip": "头发 dagi 发 — fà (soch), 发烧, 发现 da esa fā.",
+   "quiz": {
+    "q": "预约 nima?",
+    "options": [
+     "soch bo'yamoq",
+     "oldindan yozilmoq",
+     "pardoz qilmoq"
+    ],
+    "answer": 1,
+    "why": "预 — oldindan, 约 — kelishmoq."
+   },
+   "scene": "sitting in a barber chair with a red cape around its neck, holding a hand mirror and a comb",
+   "image": "assets/images/custom/soha-24.jpg",
+   "tags": [
+    "Soha",
+    "Gozallik"
+   ],
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-20T12:30:00+05:00"
+  }
+ ]
+}

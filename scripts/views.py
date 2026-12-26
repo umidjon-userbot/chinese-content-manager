@@ -78,7 +78,8 @@ def days(a, b):
 
 def summary(items, a, b):
     """a..b (sana) oralig'idagi postlar: soni, o'rtacha ko'rish, turlar bo'yicha"""
-    L = [x for x in items if a <= x["at"][:10] <= b and x.get("v3") is not None]
+    # faqat 3–5 kunligida o'lchanganlar: kattaroq yoshdagi post ko'rishni ko'proq yig'gan bo'ladi, taqqoslash adolatsiz chiqadi
+    L = [x for x in items if a <= x["at"][:10] <= b and x.get("v3") is not None and x.get("age", 9) <= 5]
     by = {}
     for x in L:
         by.setdefault(x["type"], []).append(x["v3"])
@@ -103,11 +104,11 @@ def text(tr, base, tri, mb, mt):
          f"📤 Kuniga post: <b>{f(base['per_day'])} → {f(tri['per_day'])}</b>",
          f"👁 Bitta postga ko'rish: <b>{f(base['avg'])} → {f(tri['avg'])}</b>{d(base['avg'], tri['avg'])}",
          f"👁 Kunlik jami ko'rish: {f(base['sum_day'])} → {f(tri['sum_day'])}{d(base['sum_day'], tri['sum_day'])}",
-         f"➕ Qo'shildi: {mb['joined']} → {mt['joined']}   ➖ Chiqdi: {mb['left']} → {mt['left']}", ""]
+         f"👥 2 haftada: ➕ qo'shildi {mb['joined']} → {mt['joined']}, ➖ chiqdi {mb['left']} → {mt['left']}", ""]
     if tri["types"]:
         L.append("🏆 <b>Sinovda eng ko'p ko'rilgan turlar</b>")
         L += [f"{i + 1}. {html.escape(NAMES.get(k, k))} — {f(v)} ({n} ta)" for i, (k, n, v) in enumerate(tri["types"][:6])]
-    L += ["", "ℹ️ Bayram kunlari va ta'til ham ta'sir qilgan bo'lishi mumkin. «Oldin» davridagi postlar sinov boshlanganda o'lchangan (3–13 kunlik), shuning uchun ularning soni biroz yuqori.",
+    L += ["", "ℹ️ Har post 3–5 kunligida o'lchangan. Bayram kunlari va ta'til ham ta'sir qilgan bo'lishi mumkin.",
           "", "Sinovdan keyin jadval kuniga 10 ta HSK postiga qaytgan. Kamroq variantni qoldirish — dashboard → Jadval rejasi."]
     return "\n".join(L)
 
@@ -142,7 +143,7 @@ def main():
     tr = (P.load_json(P.CONFIG_F, {}) or {}).get("trial") if hasattr(P, "CONFIG_F") else P.load_json(os.path.join(P.DATA, "config.json"), {}).get("trial")
     if tr:
         base, tri = summary(items, tr["base_from"], tr["base_to"]), summary(items, tr["from"], tr["to"])
-        msg = text(tr, base, tri, members(tr["base_from"], tr["base_to"]), members(tr["from"], tr["to"]))
+        msg = text(tr, base, tri, members(tr.get("members_from") or tr["base_from"], tr["base_to"]), members(tr["from"], tr["to"]))
         ready = t.date() > (datetime.fromisoformat(tr["to"]) + timedelta(days=3)).date()
         if a.show:
             P.log(msg)

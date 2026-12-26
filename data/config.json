@@ -30,7 +30,8 @@
     "title": "Kamroq post sinovi",
     "from": "2026-12-28",
     "to": "2027-01-10",
-    "base_from": "2026-12-14",
-    "base_to": "2026-12-27"
+    "base_from": "2026-12-22",
+    "base_to": "2026-12-27",
+    "members_from": "2026-12-14"
   }
 }

@@ -21,6 +21,12 @@ export function komiksPrompt(p) {
   return `${PROMPT_HEAD.replace('{grid}', GRID[pan.length] || GRID[4])}\n${pan.map((x, i) => `${i + 1}. ${String(x.scene || '...').replace(/\.*$/, '')}.`).join('\n')}`;
 }
 
+/** Bitta rasmli postlar uchun Gemini prompti (namuna rasm bilan yuboriladi) */
+export const singlePrompt = (scene) => `Use the attached image as the exact character reference: the same white puppy mascot.
+Draw ONE square 1:1 illustration: cute cartoon white Shiba Inu puppy with rosy red cheeks and a curled fluffy tail, simple black ink doodle line art, thick clean outlines, flat white fill, only small red accents, no shading, plain pure white background, lots of empty space around.
+ABSOLUTELY NO TEXT: no letters, no numbers, no Chinese characters, no signature. Any paper, sign, envelope or screen is completely blank.
+Scene: the puppy is ${String(scene || '...').replace(/\.*$/, '')}.`;
+
 const fileOf = (p) => `data/series/${p._series}.json`;
 const clean = (p) => { const o = { ...p }; for (const k of ['_series', 'published_at', 'hanzi']) delete o[k]; return o; };
 
@@ -129,7 +135,13 @@ export function renderSeriesEditor(el, p, h) {
       <button class="btn" id="sePrompt">📋 Gemini prompti</button>
       <label class="btn">⬆️ Sahifani yuklash<input type="file" id="sePage" accept="image/*" hidden></label>
       ${work.page ? `<span class="muted small">Yuklangan: <code>${U.esc(work.page)}</code></span>` : ''}
-    </div>` : ''}
+    </div>` : `
+    <h4 class="mt">🖼 Rasm</h4>
+    <p class="muted small">O'zingizning rasmingizni (masalan, Gemini chizganini) qo'ying: faylni tanlang yoki rasmni nusxalab, shu sahifada <b>Ctrl+V</b> (Mac'da ⌘V) bosing. Eskisi o'rniga yoziladi.</p>
+    <div class="row wrap">
+      <button class="btn" id="seOneP">📋 Gemini prompti</button>
+      <label class="btn">⬆️ Rasmni almashtirish<input type="file" id="seImg" accept="image/*" hidden></label>
+    </div>`}
     <details class="mt"><summary>🧩 Kengaytirilgan: postning to'liq JSON'i</summary>
       <textarea id="seJson" rows="14" class="mono">${U.esc(JSON.stringify(work, null, 1))}</textarea>
       <p class="muted small">Bu yerda istalgan maydonni o'zgartirish mumkin (masalan, tarix manbalari, viktorina). Forma bilan birga ishlatmang — saqlashda JSON ustun turadi, agar uni o'zgartirgan bo'lsangiz.</p>
@@ -155,10 +167,37 @@ export function renderSeriesEditor(el, p, h) {
     $('#seVocab', el).innerHTML = (work.vocab || []).map(vrow).join('');
   };
 
+  /** Bitta rasmli post: rasmni fayl yoki clipboard'dan almashtirish */
+  let busyImg = false;
+  const putImage = async (f) => {
+    if (busyImg) return;
+    if (!f || !/^image\//.test(f.type)) return h.toast('Faqat rasm fayl', 'warn');
+    const path = /^assets\/images\/[\w./-]+\.jpe?g$/i.test(p.image || '') && !p.image.includes('..') ? p.image : `assets/images/${imgDir(p.type) || 'custom'}/${p.id}.jpg`;
+    busyImg = true; $('#seMsg', el).textContent = '⏳ Rasm yuklanmoqda…';
+    try {
+      await writeBinary(path, await imageToB64(f, 1280), `Rasm: ${p.id} almashtirildi (dashboard)`);
+      if (p.image !== path) await savePost(p, (cur) => { cur.image = path; }, `Seriya: ${p.id} — rasm ulandi`);
+      h.toast(`✅ ${p.id} rasmi almashtirildi (saytda 1–2 daqiqada ko'rinadi)`);
+      $('#seMsg', el).textContent = '✅ Rasm yuklandi';
+    } catch (err) { h.toast(err.message, 'bad'); $('#seMsg', el).textContent = ''; } finally { busyImg = false; }
+  };
+  if (!k) {
+    const onPaste = (e) => {
+      if (!document.contains(jsonBox)) return document.removeEventListener('paste', onPaste);   // boshqa sahifaga o'tilgan
+      const f = [...(e.clipboardData?.files || [])].find((x) => x.type.startsWith('image/'));
+      if (f) { e.preventDefault(); putImage(f); }
+    };
+    document.addEventListener('paste', onPaste);
+  }
+
   el.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.id === 'seAddP') { collect(); if (work.panels.length >= 6) return h.toast("Ko'pi bilan 6 ta kadr", 'warn'); work.panels.push({ scene: '', zh: '', pinyin: '', uz: '', _src: 0 }); redraw(); }
+    if (b.id === 'seOneP') {
+      const txt = singlePrompt(work.scene);
+      try { await navigator.clipboard.writeText(txt); h.toast('📋 Prompt nusxalandi — Gemini\'ga namuna rasm bilan yuboring'); }
+      catch { prompt('Promptni nusxalang:', txt); }
+    } else if (b.id === 'seAddP') { collect(); if (work.panels.length >= 6) return h.toast("Ko'pi bilan 6 ta kadr", 'warn'); work.panels.push({ scene: '', zh: '', pinyin: '', uz: '', _src: 0 }); redraw(); }
     else if (b.hasAttribute('data-delp')) { collect(); if (work.panels.length <= 3) return h.toast('Kamida 3 ta kadr', 'warn'); work.panels.splice(Number(b.closest('.kp').dataset.pi), 1); redraw(); }
     else if (b.id === 'seAddV') { collect(); work.vocab = [...(work.vocab || []), { hanzi: '', pinyin: '', uz: '' }]; redraw(); }
     else if (b.hasAttribute('data-delv')) { collect(); work.vocab.splice(Number(b.closest('.kv').dataset.vi), 1); redraw(); }
@@ -203,6 +242,7 @@ export function renderSeriesEditor(el, p, h) {
     }
   });
   el.addEventListener('change', async (e) => {
+    if (e.target.id === 'seImg' && e.target.files[0]) { const f = e.target.files[0]; e.target.value = ''; return putImage(f); }
     if (e.target.id !== 'sePage' || !e.target.files[0]) return;
     collect();
     const f = e.target.files[0];

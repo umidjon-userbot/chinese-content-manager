@@ -416,6 +416,8 @@ function seriesGroups(seriesPosts, SERIES_TYPES) {
     x.all.push(p);
     if (p.status !== 'Published' && p.status !== 'Skipped' && p.scheduled_at) x.pending.push(p);
   }
+  // hali posti yo'q (yangi yaratilgan) seriyalar ham ko'rinsin
+  for (const [k, t] of Object.entries(SERIES_TYPES)) if (t.custom && !g.has(k)) g.set(k, { file: k, type: k, name: `${t.emoji || '▫️'} ${t.uz || k}`, all: [], pending: [] });
   for (const x of g.values()) {
     x.pending.sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at) || String(a.id).localeCompare(String(b.id)));
     // hozirgi naqsh: hafta kunlari va vaqtlar (kelgusi postlardan)
@@ -497,7 +499,7 @@ export function renderSeriesSchedule(box, h) {
         <td><input class="sch-stimes" data-st value="${U.esc(r.times)}" placeholder="16:30"></td>
         <td><input type="date" data-sf value="${r.from}" min="${U.todayKey()}"></td>
         <td data-se></td>
-        <td><button class="btn small" data-sapply ${g.pending.length ? '' : 'disabled'}>✅ Qo'llash</button></td></tr>`;
+        <td><button class="btn small" data-sapply ${g.pending.length ? '' : 'disabled'}>✅ Qo'llash</button></td></tr>${h.canAdd && h.canAdd(g.type) ? `<tr class="sch-addrow" data-type="${U.esc(g.type)}"><td colspan="8"><div class="sch-add"><button class="btn small" data-add="form" title="Formada qo'lda yozish">✍️ Qo'lda</button><button class="btn small ghost" data-add="prompt" title="AI uchun tayyor prompt">🤖 Prompt</button><button class="btn small ghost" data-add="import" title="AI javobidagi postlarni birdan qo'shish">📥 AI javobi</button></div></td></tr>` : ''}`;
     }).join('')}</tbody></table></div><div data-swarn></div>` : '<p class="muted">Seriya topilmadi.</p>';
 
   const refresh = (tr) => {
@@ -535,6 +537,8 @@ export function renderSeriesSchedule(box, h) {
   });
   box.addEventListener('change', (e) => { if (e.target.matches('[data-se2]')) e.target.dispatchEvent(new Event('input', { bubbles: true })); });
   box.addEventListener('click', async (e) => {
+    const ad = e.target.closest('[data-add]');
+    if (ad) return h.addPost(ad.dataset.add, ad.closest('[data-type]').dataset.type);
     const b = e.target.closest('[data-sapply]');
     if (!b) return;
     const tr = b.closest('tr[data-f]');

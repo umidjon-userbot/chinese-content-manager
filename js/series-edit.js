@@ -142,6 +142,7 @@ export function renderSeriesEditor(el, p, h) {
       <button class="btn" id="seOneP">📋 Gemini prompti</button>
       <label class="btn">⬆️ Rasmni almashtirish<input type="file" id="seImg" accept="image/*" hidden></label>
     </div>`}
+    ${!k && h.openForm ? '<div class="row wrap mt"><button class="btn" id="seForm">✏️ Matnni formada tahrirlash</button></div>' : ''}
     <details class="mt"><summary>🧩 Kengaytirilgan: postning to'liq JSON'i</summary>
       <textarea id="seJson" rows="14" class="mono">${U.esc(JSON.stringify(work, null, 1))}</textarea>
       <p class="muted small">Bu yerda istalgan maydonni o'zgartirish mumkin (masalan, tarix manbalari, viktorina). Forma bilan birga ishlatmang — saqlashda JSON ustun turadi, agar uni o'zgartirgan bo'lsangiz.</p>
@@ -193,6 +194,7 @@ export function renderSeriesEditor(el, p, h) {
   el.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.id === 'seForm') return h.openForm(p);
     if (b.id === 'seOneP') {
       const txt = singlePrompt(work.scene);
       try { await navigator.clipboard.writeText(txt); h.toast('📋 Prompt nusxalandi — Gemini\'ga namuna rasm bilan yuboring'); }
@@ -278,7 +280,7 @@ export async function newKomiks(h) {
 
 /* ---------- Qo'lda boshqarish: istalgan seriyaga yangi post, ommaviy amallar, seriyani to'xtatish ---------- */
 const IMG_DIRS = { komiks: 'komiks', tarix: 'tarix', kino: 'kino', vaziyat: 'vaziyat' };
-const imgDir = (kind) => IMG_DIRS[kind] || (SERIES_TYPES[kind] && SERIES_TYPES[kind].custom && SERIES_TYPES[kind].images ? 'custom' : '');   // rasmi avtomatik chiziladiganlar
+export const imgDir = (kind) => IMG_DIRS[kind] || (SERIES_TYPES[kind] && SERIES_TYPES[kind].custom && SERIES_TYPES[kind].images ? 'custom' : '');   // rasmi avtomatik chiziladiganlar
 const busySet = () => new Set([...(state.server.series || []), ...state.posts].filter((x) => x.scheduled_at).map((x) => `${U.postKey(x)}|${U.postTime(x)}`));
 
 /** ➕ Istalgan seriyaga yangi post: oxirgi postni namuna qilib nusxalaydi (holati «Chiqmasin»), keyin JSON/forma bilan tahrirlanadi */

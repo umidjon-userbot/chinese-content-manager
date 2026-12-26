@@ -9,10 +9,11 @@ import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, 
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import { renderSchedule } from './schedule.js';
-import { renderSeriesEditor, newKomiks, imageToB64, newSeriesPost, bulkSeries, newSeries, deleteSeries } from './series-edit.js';
+import { renderSeriesEditor, imageToB64, bulkSeries, newSeries, deleteSeries } from './series-edit.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
-import { typeByName, promptDialog, importDialog } from './series-tool.js';
+import { typeByName, promptDialog, importDialog, canAdd } from './series-tool.js';
+import { openSeriesForm } from './series-form.js';
 import { getTg, setTg, clearTg, hasTg, testTg, sendDirect, messageLink, TOKEN_RE } from './telegram.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1129,7 +1130,8 @@ function renderSeries(el, arg) {
     <p class="sub">Avtomatik chiqadigan seriyalar · fayllar: <code>data/series/</code> · postni bosib tahrirlang</p></div>
     <div class="row wrap">${hasGh() ? `<button class="btn ghost" id="newSeries">✨ Yangi seriya</button>
       ${(SERIES_TYPES[f.kind] || {}).custom ? '<button class="btn ghost danger" id="delSeries">🗑 Seriyani o\'chirish</button>' : ''}
-      <button class="btn primary" id="newSPost">＋ Yangi post: ${U.esc((SERIES_TYPES[f.kind] || {}).uz || '')}</button>` : '<span class="muted small">Tahrirlash uchun Sozlamalarda GitHub token kiriting</span>'}</div></div>
+      ` : '<span class="muted small">Saqlash uchun Sozlamalarda GitHub token kiriting</span>'}
+      ${canAdd(f.kind) ? `<button class="btn primary" id="newSPost">✍️ Qo'lda qo'shish: ${U.esc((SERIES_TYPES[f.kind] || {}).uz || '')}</button><button class="btn" id="sPrompt">🤖 Prompt</button><button class="btn" id="sImport">📥 AI javobi</button>` : ''}</div></div>
   <div class="card" id="nsForm" hidden>
     <h3>✨ Yangi seriya</h3>
     <p class="muted small">Kanalda umumiy shablonda chiqadi: sarlavha · asosiy ibora (xitoycha, pinyin, tarjima) · matn · so'zlar · misollar · maslahat · viktorina · havola. Postlarni keyin «＋ Yangi post» bilan qo'shasiz.</p>
@@ -1221,9 +1223,17 @@ function renderSeries(el, arg) {
     if (!(await confirmBox(`«${t.uz}» seriyasi o'chirilsinmi? Navbatdagi postlari chiqmaydi (chiqqanlari kanalda qoladi). Amallar tarixidan qaytarish mumkin.`, "O'chirish", true))) return;
     try { await deleteSeries(f.kind); toast('🗑 Seriya o\'chirildi'); f.kind = 'dialog'; renderSeries(el); } catch (err) { toast(err.message, 'bad'); }
   });
-  const nk = $('#newSPost');
-  if (nk) nk.addEventListener('click', async () => { nk.disabled = true; try { await newSeriesPost(f.kind, { toast, go }); } catch (e) { toast(e.message, 'bad'); nk.disabled = false; } });
+  $('#newSPost')?.addEventListener('click', () => addSeriesPost('form', f.kind, () => renderSeries(el)));
+  $('#sPrompt')?.addEventListener('click', () => addSeriesPost('prompt', f.kind, () => renderSeries(el)));
+  $('#sImport')?.addEventListener('click', () => addSeriesPost('import', f.kind, () => renderSeries(el)));
   draw();
+}
+
+/** Seriyaga post qo'shish: form — qo'lda, prompt — AI uchun prompt, import — AI javobini joylash */
+function addSeriesPost(how, type, onDone) {
+  if (how === 'prompt') return promptDialog(type, toast, onDone);
+  if (how === 'import') return importDialog(type, toast, onDone);
+  return openSeriesForm(type, { toast, onDone });
 }
 
 function renderSeriesItem(el, p) {
@@ -1270,7 +1280,8 @@ function renderSeriesItem(el, p) {
       </div>
     </aside>
   </div>`;
-  renderSeriesEditor($('#seEdit', el), p, { toast, confirmBox, go, hasGh });
+  renderSeriesEditor($('#seEdit', el), p, { toast, confirmBox, go, hasGh,
+    openForm: canAdd(p.type) ? (x) => openSeriesForm(x.type, { toast, post: x, onDone: () => renderSeries(el, p.id) }) : null });
 }
 
 /* ---------- 🤖 Bot va ob-havo ---------- */
@@ -1345,7 +1356,7 @@ async function renderBot(el) {
     </div>
   </div>`;
   $('#botReload').addEventListener('click', () => renderBot(el));
-  $$('[data-sp]', el).forEach((b) => b.addEventListener('click', () => promptDialog(b.dataset.sp, toast)));
+  $$('[data-sp]', el).forEach((b) => b.addEventListener('click', () => promptDialog(b.dataset.sp, toast, () => renderBot(el))));
   $$('[data-si]', el).forEach((b) => b.addEventListener('click', () => importDialog(b.dataset.si, toast, () => renderBot(el))));
   $('#wToggle')?.addEventListener('click', async (e) => {
     e.currentTarget.disabled = true;
@@ -1894,6 +1905,7 @@ const VIEWS = {
   series: renderSeries,
   jadval: (el) => renderSchedule(el, {
     toast, confirmBox, updateChrome, hasGh, rerender: () => route(), seriesPosts, SERIES_TYPES, ghUpdate,
+    canAdd, addPost: (how, type) => addSeriesPost(how, type, () => route()),
     saveToRepo: async (msg) => { const payload = exportPayload(); await ghWrite('data/posts.json', JSON.stringify(payload, null, 2) + '\n', msg); markSaved(payload); updateChrome(); },
   }),
   bot: renderBot,

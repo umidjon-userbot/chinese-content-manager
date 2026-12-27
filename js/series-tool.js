@@ -44,7 +44,7 @@ export const genericSample = (type) => ({ title: 'Sarlavha', zh: '欲速则不�
 export const typeByName = (name) => Object.keys(NAMES).find((k) => NAMES[k] === name) || null;
 
 /* Tizim maydonlari — AI yozmaydi, joylashtirishda avtomatik qo'yiladi */
-export const SYSTEM = ['id', 'type', 'status', 'scheduled_at', 'image'];
+export const SYSTEM = ['id', 'type', 'status', 'scheduled_at', 'image', 'anim'];
 /* Mavzuni aniqlash uchun maydonlar (takrorlanmaslik ro'yxati) */
 const TOPIC_KEYS = ['char', 'radical', 'mw', 'title_zh', 'title', 'lesson_title', 'listen', 'wrong', 'intro'];
 

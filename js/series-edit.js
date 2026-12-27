@@ -306,7 +306,7 @@ export async function newSeriesPost(kind, h) {
   let d = U.postKey(last) < U.todayKey() ? U.todayKey() : U.postKey(last);
   for (let i = 0; i < 400; i++) { d = U.addDays(d, 1); if (dows.has(U.dowOf(d)) && !busy.has(`${d}|${time}`)) break; }
   const post = JSON.parse(JSON.stringify(last));
-  for (const k of ['_series', 'published_at', 'hanzi', 'message_id', 'link']) delete post[k];
+  for (const k of ['_series', 'published_at', 'hanzi', 'message_id', 'link', 'anim']) delete post[k];
   if (kind === 'kino' && last.link) post.link = { url: '', text: last.link.text || '' };
   Object.assign(post, { id, scheduled_at: U.toISO(d, time), status: 'Skipped' });
   if (imgDir(kind)) post.image = `assets/images/${imgDir(kind)}/${id}.jpg`; else delete post.image;

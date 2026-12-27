@@ -1245,6 +1245,7 @@ function renderSeriesItem(el, p) {
   const text = formatPost(p);
   const len = tgLength(text);
   const img = p.image ? imageUrl(p.image) : '';
+  const anim = /^assets\/anim\/[\w-]+\.(mp4|gif)$/.test(p.anim || '') ? p.anim : '';
   const quiz = p.quiz && Array.isArray(p.quiz.options) ? p.quiz : null;
   el.innerHTML = `
   <div class="page-head"><div><h1>${t.emoji} ${U.esc(t.uz)}</h1>
@@ -1254,6 +1255,7 @@ function renderSeriesItem(el, p) {
     <div class="se-col"><div class="card">
       <h3>Nima chiqadi</h3>
       <ul class="muted small">
+        ${anim ? `<li>🎞 Rasm o'rniga jonli animatsiya chiqadi · <a href="${U.esc(anim)}" target="_blank" rel="noopener">ko'rish</a></li>` : ''}
         <li>${img ? (len <= CAPTION_LIMIT ? 'Rasm + matn bitta xabarda' : 'Rasm, keyin matn alohida xabarda (matn uzun)') : 'Matnli xabar'} · ${len} belgi</li>
         <li>${p.type === 'dialog' ? "🔊 Ovozli dialog — har bir rol o'z ovozida" : '🔊 Misollar ovozi'}</li>
         ${quiz ? '<li>🧠 Post ostida viktorina (Telegram quiz)</li>' : ''}

@@ -568,6 +568,20 @@ def local_image(image):
     return path
 
 
+def local_anim(p):
+    """🎞 Post animatsiyasi ("anim": "assets/anim/<id>.mp4" yoki .gif). Fayl bo'lmasa — None, oddiy rasm yuboriladi."""
+    a = str((p or {}).get("anim") or "").strip()
+    return a if re.match(r"^assets/anim/[\w-]+\.(mp4|gif)$", a) and local_image(a) else None
+
+
+def send_animation(token, chat_id, path, extra):
+    with open(local_image(path), "rb") as fh:
+        data = fh.read()
+    ctype = "video/mp4" if path.endswith(".mp4") else "image/gif"
+    return send_with_retry(token, "sendAnimation", {"chat_id": chat_id, **extra},
+                           files={"animation": (os.path.basename(path), data, ctype)})
+
+
 def send_photo(token, chat_id, image, extra):
     """Avval rasm faylini o'zini yuklaydi. Shunda Telegram GitHub'dan rasmni yuklab ololmay
     qoladigan ("failed to get HTTP URL content") xato bo'lmaydi. Fayl topilmasa — havola orqali."""
@@ -596,9 +610,17 @@ def post_buttons(p):
     return json.dumps({"inline_keyboard": [[{"text": b["text"], "url": b["url"]}] for b in btns]}, ensure_ascii=False)
 
 
-def send_post(token, chat_id, text, image=None, markup=None):
-    """Rasm bo'lsa sendPhoto (matn sig'sa caption sifatida), aks holda sendMessage. Oxirgi xabarni qaytaradi."""
+def send_post(token, chat_id, text, image=None, markup=None, anim=None):
+    """Animatsiya bo'lsa sendAnimation, rasm bo'lsa sendPhoto (matn sig'sa caption sifatida), aks holda sendMessage.
+    Oxirgi xabarni qaytaradi. Animatsiya yuborilmasa — rasmning o'zi chiqadi."""
     extra = {"reply_markup": markup} if markup else {}
+    if anim and tg_length(text) <= CAPTION_LIMIT:
+        try:
+            return send_animation(token, chat_id, anim, {"caption": text, "parse_mode": "HTML", **extra})
+        except TgError as e:
+            if e.code != 400:   # tarmoq xatosida qayta yuborsak, post ikki marta chiqib qolishi mumkin
+                raise
+            log(f"::warning::animatsiya qabul qilinmadi ({anim}), rasm yuboriladi: {redact(str(e))[:200]}")
     if image:
         if tg_length(text) <= CAPTION_LIMIT:
             return send_photo(token, chat_id, image, {"caption": text, "parse_mode": "HTML", **extra})
@@ -972,7 +994,7 @@ def run(dry_run, post_id=None):
             log(f"::warning::{pid}: rasm topilmadi ({image}) — rasmsiz yuboriladi")
             image = None
         try:
-            msg = send_post(token, chat_id, text, image, post_buttons(p))
+            msg = send_post(token, chat_id, text, image, post_buttons(p), local_anim(p))
             if p.get("pin") and (msg or {}).get("message_id"):
                 try:
                     send_with_retry(token, "pinChatMessage", {"chat_id": chat_id, "message_id": msg["message_id"],

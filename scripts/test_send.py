@@ -33,7 +33,7 @@ def main(argv):
             head = f"🧪 <b>Sinov</b> · {P.esc(pid)} · kanalga chiqmadi\n🗓 Kanalda: {P.esc(str(p.get('scheduled_at') or '—')[:16].replace('T', ' '))}"
             msg = P.send_with_retry(token, "sendMessage", {"chat_id": chat, "text": head, "parse_mode": "HTML"})
             if not only_audio:
-                msg = P.send_post(token, chat, P.format_post(p), image, P.post_buttons(p))
+                msg = P.send_post(token, chat, P.format_post(p), image, P.post_buttons(p), P.local_anim(p))
         except P.TgError as e:
             print(f"::error::{pid}: {P.redact(str(e))}"); bad += 1; continue
         print(f"✅ {pid}: adminga yuborildi")

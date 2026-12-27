@@ -353,6 +353,7 @@ async function onMessage(env, m) {
   if (/^\/taklif_top\b/.test(text)) return taklifTopCmd(env, m);
   if (/^\/taklif(@\w+)?\b/.test(text) || /^\/start(@\w+)?\s+taklif\b/.test(text)) return taklifCmd(env, m);
   if (/^\/kanal(@\w+)?$/.test(text) || /^\/start(@\w+)?\s+kanal$/.test(text)) return kanalCheck(env, m.chat.id, m.from || {});
+  if (DG_RE.test(text)) return dgameCmd(env, m);   // 🏹
   if (/^\/xatolar\b/.test(text)) return mistakesCmd(env, m);
   const hm = text.match(/^\/hisobot(?:@\w+)?\s*(\d*)/);
   if (hm) return reportCmd(env, m, hm[1]);
@@ -982,15 +983,15 @@ const STARTED = new Map();   // ketma-ket /start: 20 soniyada bitta javob
 // true — javob berildi; matn — tg-notify'ga uzatiladigan yangi so'rov; null — odatdagi yo'l
 async function startIn(env, u) {
   const m = u && u.message; if (!m || !m.chat || m.chat.type !== 'private' || !env.HSKX_SERVICE_KEY) return null;
-  const t = String(m.text || '').trim(), chat = m.chat.id, say = (x) => tg(env, 'sendMessage', { chat_id: chat, text: x, parse_mode: 'HTML' });
+  const t = String(m.text || '').trim(), chat = m.chat.id, say = (x, kb) => tg(env, 'sendMessage', { chat_id: chat, text: x, parse_mode: 'HTML', ...(kb ? { reply_markup: kb } : {}) });
   if (/^\/start(@\w+)?(\s+kod)?$/i.test(t)) {
     const now = Date.now(); if (now - (STARTED.get(chat) || 0) < 20e3) return true;
     const r = await role(env, chat); if (r === 'trial') return null;
     STARTED.set(chat, now); if (STARTED.size > 500) STARTED.delete(STARTED.keys().next().value);
-    await say(r ? await linkedText(env, chat, r) : START_ASK); return true;
+    await say(r ? await linkedText(env, chat, r) : START_ASK, r ? dgBtn() : null); return true;
   }
   const c = t.match(/^\/start(?:@\w+\s+|\s*)([A-Za-z0-9]{4,12})$/i);
-  if (!c || /^(taklif|kanal|help|lugat|about|ariza)$/i.test(c[1])) return null;
+  if (!c || /^(taklif|kanal|help|lugat|about|ariza|doggy)$/i.test(c[1])) return null;
   const code = c[1].toUpperCase(), q = (fn) => sbq(env, 'rpc/' + fn, { method: 'POST', body: JSON.stringify({ p_chat: chat }) });
   // Laoshi panelidagi bir martalik kod bo'lishi mumkin: tekshirish ham soatiga 6 urinish hisobiga kiradi
   if (await q('_tg_try') !== true) { await say("⏳ Juda ko'p noto'g'ri urinish. 1 soatdan keyin qayta urinib ko'ring."); return true; }
@@ -1000,6 +1001,79 @@ async function startIn(env, u) {
   if (r && r !== 'trial') { await say(await linkedText(env, chat, r)); return true; }
   await q('_tg_ok');   // tryCode urinishni o'zi hisoblaydi
   await onMessage(env, { ...m, text: code }); return true;
+}
+// ---------- 🏹 Doggy sarguzashtlari (umidjon-userbot.github.io/DoggyGames) ----------
+// O'yin bot ichida Mini App bo'lib ochiladi, odamni Telegram imzosi (initData) tanitadi — kod kerak emas. Baza: laoshi-zhuli tools/dgame.sql.
+// HSK Xotira va Kabinetdan ochilsa — bir martalik chipta. Natijani o'yinning o'zi yuboradi: faqat o'yin reytingi, XP va baholarga tegmaydi.
+const DGAME = 'https://umidjon-userbot.github.io/DoggyGames/', DG_LINK = 'https://t.me/rest_osbot?start=doggy';
+const DG_RE = /^\/(?:oyin|doggy)(?:@\w+)?$|^\/start(?:@\w+)?\s+doggy$/i;
+const dgBtn = () => ({ inline_keyboard: [[{ text: "🏹 O'yinni ochish", web_app: { url: DGAME } }]] });
+async function dgameCmd(env, m) {
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', reply_markup: dgBtn(),
+    text: "🏹 <b>Doggy sarguzashtlari · 神犬奇遇记</b>\n\nXitoy afsonalari bo'yicha 10 ta o'yin, HSK so'zlari bilan. HSK 1 va 2 hammaga ochiq, keyingilarini ball yig'ib ochasiz. Suyakchalarga Doggy uchun libos va aksessuarlar olasiz.\n\nKod kerak emas 👇" });
+}
+/** Mini App imzosini tekshiradi → foydalanuvchi yoki null */
+async function tgInit(env, raw) {
+  const q = new URLSearchParams(String(raw || '').slice(0, 4096)), hash = q.get('hash') || ''; q.delete('hash');
+  if (!/^[0-9a-f]{64}$/.test(hash)) return null;
+  const age = Date.now() / 1000 - Number(q.get('auth_date')); if (!(age > -60 && age < 3600)) return null;
+  const te = new TextEncoder(), key = (k) => crypto.subtle.importKey('raw', k, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+  const sec = await crypto.subtle.sign('HMAC', await key(te.encode('WebAppData')), te.encode(env.TELEGRAM_BOT_TOKEN));
+  const data = [...q].map(([k, v]) => `${k}=${v}`).sort().join('\n');
+  if (!(await crypto.subtle.verify('HMAC', await key(sec), Uint8Array.from(hash.match(/../g), (x) => parseInt(x, 16)), te.encode(data)))) return null;
+  try { const u = JSON.parse(q.get('user')); return Number.isSafeInteger(u.id) && u.id > 0 && !u.is_bot ? u : null; } catch { return null; }
+}
+async function dgameApi(env, req) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
+  if (req.method !== 'POST') return secJson(req, { ok: false }, 405);
+  const raw = await req.text(); if (raw.length > 12000) return secJson(req, { ok: false }, 413);
+  let b; try { b = JSON.parse(raw) || {}; } catch { return secJson(req, { ok: false }, 400); }
+  const rpc = (fn, args) => sbq(env, `rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+  const int = (x) => (Number.isInteger(x) && Math.abs(x) < 1e6 ? x : null), str = (x, n) => (typeof x === 'string' ? x.slice(0, n) : null);
+  const tok = () => [...crypto.getRandomValues(new Uint8Array(32))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const init = b.init && typeof b.init === 'object' ? { bones: int(b.init.bones) || 0, owned: Array.isArray(b.init.owned) ? b.init.owned.slice(0, 6).map(String) : [] } : null;
+  const t = str(b.tok, 64);
+  try {
+    if (b.a === 'tg') {
+      const u = await tgInit(env, b.data); if (!u) return secJson(req, { ok: false, need: 'login' }, 401);
+      const k = tok(), name = [u.first_name, u.last_name].filter(Boolean).join(' ').slice(0, 60), go = (mem) => rpc('dgame_tg', { p_chat: u.id, p_name: name, p_member: mem, p_tok: k, p_init: init });
+      let r = await go(null);
+      if (r && r.need === 'check') { const mem = refTok(env) ? await kanalMember(env, u.id) : null; if (mem === null) return secJson(req, { ok: false, err: 'server' }, 503); r = await go(mem); }
+      if (r && r.need === 'sub') r.url = `https://t.me/${REF_CHANNEL.slice(1)}`;
+      return secJson(req, r && r.ok ? { ...r, tok: k } : r || { ok: false });
+    }
+    if (b.a === 'ticket') {
+      if (!/^[0-9a-f]{64}$/.test(String(b.k || ''))) return secJson(req, { ok: false, need: 'login' }, 401);
+      const k = tok(), r = await rpc('dgame_ticket_use', { p_ticket: b.k, p_tok: k, p_init: init });
+      return secJson(req, r && r.ok ? { ...r, tok: k } : r || { ok: false });
+    }
+    if (!t || !/^[0-9a-f]{64}$/.test(t)) return secJson(req, { ok: false, need: 'login' }, 401);
+    const R = { state: ['dgame_state', {}], round: ['dgame_round', { p_level: int(b.level), p_lesson: int(b.lesson), p_game: int(b.game), p_grade: int(b.grade), p_hits: int(b.hits), p_tries: int(b.tries), p_won: b.won === true }],
+      buy: ['dgame_buy', { p_item: str(b.item, 20) }], wear: ['dgame_wear', { p_items: Array.isArray(b.items) ? b.items.slice(0, 12).map((x) => String(x).slice(0, 20)) : [] }],
+      top: ['dgame_top', { p_days: b.days === 7 ? 7 : 1 }], groups: ['dgame_groups', {}],
+      gift: ['dgame_gift', { p_group: str(b.group, 20), p_sid: str(b.sid, 60), p_bones: int(b.bones), p_item: str(b.item, 20), p_msg: str(b.msg, 200) }] }[b.a];
+    if (!R || !Object.hasOwn({ state: 1, round: 1, buy: 1, wear: 1, top: 1, groups: 1, gift: 1 }, b.a)) return secJson(req, { ok: false }, 400);
+    return secJson(req, await rpc(R[0], { p_tok: t, ...R[1] }));
+  } catch (e) {
+    const m = String(e.message);
+    if (/bad_session/.test(m)) return secJson(req, { ok: false, need: 'login' }, 401);
+    if (/cap_blocked|no_access/.test(m)) return secJson(req, { ok: false, err: 'no_access' }, 403);
+    if (/bad_(item|round)/.test(m)) return secJson(req, { ok: false, err: 'bad' }, 400);
+    console.log(`dgame ${b.a}: ${m.slice(0, 13)}`); return secJson(req, { ok: false, err: 'server' }, 503);
+  }
+}
+/** 🏆 Guruhga kuniga bitta xabar: birinchi natijada jim yuboriladi, keyin shu xabarning o'zi tahrirlanadi */
+async function dgameBoard(env) {
+  const rpc = (fn, args) => sbq(env, `rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+  for (const x of (await rpc('dgame_board_due', {})) || []) {
+    const old = x.day !== new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+    const text = `🏆 <b>${old ? 'Kechagi' : 'Bugungi'} Doggy chempionlari</b>\n\n` + x.top.map((p, i) => `${['🥇', '🥈', '🥉'][i] || `${i + 1}.`} ${nm(p.n)} — <b>${p.p}</b> ball`).join('\n')
+      + (x.n > x.top.length ? `\n… va yana ${x.n - x.top.length} kishi` : '') + (old ? '' : "\n\n<i>Ro'yxat o'zi yangilanib turadi.</i>");
+    const p = { chat_id: x.chat, text, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: "🏹 Men ham o'ynayman", url: DG_LINK }]] } };
+    const j = await tg(env, x.msg ? 'editMessageText' : 'sendMessage', x.msg ? { ...p, message_id: x.msg } : { ...p, disable_notification: true });
+    // Xabar o'chirilgan bo'lsa ham o'sha kuni qayta yuborilmaydi
+    await rpc('dgame_board_sent', { p_code: x.code, p_day: x.day, p_chat: x.chat, p_msg: x.msg || (j && j.ok && j.result && j.result.message_id) || null, p_h: x.h });
+  }
 }
 async function chatCmd(env, m) {
   const t = await teacherOf(env, m.chat.id);
@@ -1025,6 +1099,7 @@ async function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
+    if ((m.chat || {}).type === 'private' && DG_RE.test(t)) return true;   // 🏹
     if ((m.chat || {}).type === 'private' && /^\/(taklif|taklif_top|kanal)(@\w+)?\b|^\/start(@\w+)?\s+(taklif|kanal)\b/.test(t)) return true;   // 🎁
     // Kutilayotgan javob lug'atga ham, «kod» tekshiruviga ham tushmasin; /bekor ham o'sha xizmatni bekor qilsin (bizda ochiq e'lon/sinov bo'lmasa)
     if ((m.chat || {}).type === 'private' && t && (!t.startsWith('/') || /^\/bekor\b/.test(t))
@@ -3045,6 +3120,7 @@ export default {
       try { await weeklyReport(env); } catch (e) { console.log(`weeklyReport: ${e.message}`); }
       return;
     }
+    if (now.getUTCMinutes() % 5 === 1) { try { await dgameBoard(env); } catch (e) { console.log(`dgameBoard: ${String(e.message).slice(0, 13)}`); } }   // 🏆
     if (now.getUTCMinutes() % 10 === 3) { try { await healthWatch(env); } catch (e) { console.log(`healthWatch: ${e.message}`); } return; }
     try { await appWatch(env); } catch (e) { console.log(`appWatch: ${e.message}`); }
     try { await trialWatch(env); } catch (e) { console.log(`trialWatch: ${e.message}`); }
@@ -3058,6 +3134,7 @@ export default {
     if (url.pathname === '/auth/device') return secDevice(env, request, url);
     if (url.pathname === '/auth/ips') return secIps(env, request);
     if (url.pathname === '/code/check') return codeCheck(env, request);
+    if (url.pathname === '/dgame') return dgameApi(env, request);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();

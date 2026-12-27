@@ -128,6 +128,8 @@ async function tg(env, method, payload) {
   });
   const j = await r.json().catch(() => ({}));
   if (!j.ok) console.log(`tg ${method}: ${j.description || r.status}`);
+  // 💬 Suhbatlar: botning shu xabarga bergan javobi ham ko'rinsin (kodlar va kalitlar bazada yashiriladi)
+  else if (env._re && method === 'sendMessage' && +payload.chat_id === env._re.chat) { const w = sbq(env, 'rpc/_bot_auto', { method: 'POST', body: JSON.stringify({ p_chat: env._re.chat, p_msg: j.result.message_id, p_text: payload.protect_content ? '🔒 (maxfiy xabar)' : payload.text }) }).catch(() => null); if (env._re.ctx) env._re.ctx.waitUntil(w); else await w; }
   return j;
 }
 
@@ -389,6 +391,7 @@ async function onMessage(env, m) {
     }
     return reply(ASK_CODE);
   }
+  if (looksCode(text) && env.HSKX_SERVICE_KEY && !/^HSK/i.test(text)) { const r = await role(env, m.chat.id); if (r === 'student' || r === 'teacher') return reply(await linkedText(env, m.chat.id, r)); }
   if (CJK.test(text)) await markUse(env, m.from || { id: m.chat.id });
   const mz = text.match(/^\/mavzu(?:@\w+)?\s*(.*)$/);
   if (mz) return topicCmd(env, m, mz[1].trim());
@@ -942,7 +945,8 @@ export function tapMsg(m) {
   if (o.kind === 'text') {
     if (!t) return null;
     const c = t.match(/^\/([a-z_]+)(?:@\w+)?(?:\s+([\s\S]*))?$/i);
-    if (c) { if (/^(savol|sababli)$/i.test(c[1]) && c[2]) o.text = c[2]; else { o.svc = true; o.text = '/' + c[1] + (c[2] ? ' …' : ''); } }
+    if (!c && t.startsWith('/')) { o.svc = true; o.text = /^\/start/i.test(t) ? '/start …' : '/…'; }   // «/startKOD» kabi qo'shib yozilgan kod ham yashirilsin
+    else if (c) { if (/^(savol|sababli)$/i.test(c[1]) && c[2]) o.text = c[2]; else { o.svc = true; o.text = '/' + c[1] + (c[2] ? ' …' : ''); } }
     else if (pv && /^[A-Za-z0-9]{4,12}$/.test(t.replace(/[\s-]/g, ''))) {
       const k = t.replace(/[\s-]/g, '');
       if (/\d/.test(k) && /[A-Za-z]/.test(k) || (k === k.toUpperCase() && /[A-Z]/.test(k))) { o.svc = true; o.text = '•••••• (kod)'; } else if (k.length === 6) o.code = true;   // bazada: ulanmagan odam yozgan bo'lsa yashiriladi
@@ -965,6 +969,37 @@ async function inTalk(env, u) {
     if (p.code && !(await role(env, m.chat.id))) return false;
     return !(await elonGet(env, m.chat.id)) && !(await cget(trKey(m.chat.id))) && !(await tgWaits(env, m.chat.id));
   } catch (e) { return false; }
+}
+// ---------- /start: ulangan-ulanmaganini aytadi, /start bilan (yoki qo'shib) yozilgan kodni ham qabul qiladi ----------
+const START_ASK = "👋 Salom! Bu — <b>HSK Xotira</b> boti 🐶\n\n<b>O'quvchi bo'lsangiz</b>: Laoshi Zhuli'dagi shaxsiy kodingizni shu yerga yozing. Faqat kodning o'zi yetarli, masalan: <code>AB12CD</code>\n\nKodingizni bilmasangiz, ustozingizdan so'rang.";
+const looksCode = (t) => /^[A-Za-z0-9]{6}$/.test(t) && (/\d/.test(t) && /[A-Za-z]/.test(t) || /^[A-Z]{6}$/.test(t));
+async function linkedText(env, chat, r) {
+  if (r === 'teacher') return "✅ Siz botga laoshi sifatida ulangansiz.\n\n/laoshi — guruhlarim";
+  const st = (await sbq(env, `student_tg?chat_id=eq.${chat}&select=student_id&limit=1`) || [])[0], s = st && (await sbq(env, `students?id=eq.${encodeURIComponent(st.student_id)}&select=name&limit=1`) || [])[0];
+  return `✅ ${s ? '<b>' + nm(s.name) + '</b>, siz' : 'Siz'} botga allaqachon ulangansiz. Kodni qayta yozish shart emas.\n\n✍️ Xitoycha so'z yozsangiz, ma'nosini ko'rsataman — masalan <b>你好</b>.`;
+}
+const STARTED = new Map();   // ketma-ket /start: 20 soniyada bitta javob
+// true — javob berildi; matn — tg-notify'ga uzatiladigan yangi so'rov; null — odatdagi yo'l
+async function startIn(env, u) {
+  const m = u && u.message; if (!m || !m.chat || m.chat.type !== 'private' || !env.HSKX_SERVICE_KEY) return null;
+  const t = String(m.text || '').trim(), chat = m.chat.id, say = (x) => tg(env, 'sendMessage', { chat_id: chat, text: x, parse_mode: 'HTML' });
+  if (/^\/start(@\w+)?(\s+kod)?$/i.test(t)) {
+    const now = Date.now(); if (now - (STARTED.get(chat) || 0) < 20e3) return true;
+    const r = await role(env, chat); if (r === 'trial') return null;
+    STARTED.set(chat, now); if (STARTED.size > 500) STARTED.delete(STARTED.keys().next().value);
+    await say(r ? await linkedText(env, chat, r) : START_ASK); return true;
+  }
+  const c = t.match(/^\/start(?:@\w+\s+|\s*)([A-Za-z0-9]{4,12})$/i);
+  if (!c || /^(taklif|kanal|help|lugat|about|ariza)$/i.test(c[1])) return null;
+  const code = c[1].toUpperCase(), q = (fn) => sbq(env, 'rpc/' + fn, { method: 'POST', body: JSON.stringify({ p_chat: chat }) });
+  // Laoshi panelidagi bir martalik kod bo'lishi mumkin: tekshirish ham soatiga 6 urinish hisobiga kiradi
+  if (await q('_tg_try') !== true) { await say("⏳ Juda ko'p noto'g'ri urinish. 1 soatdan keyin qayta urinib ko'ring."); return true; }
+  const l = await sbq(env, `tg_links?link_code=eq.${code}&select=teacher_id&limit=1`) || [];
+  if (l.length) { await q('_tg_ok'); m.text = '/start ' + code; return JSON.stringify(u); }
+  const r = await role(env, chat);
+  if (r && r !== 'trial') { await say(await linkedText(env, chat, r)); return true; }
+  await q('_tg_ok');   // tryCode urinishni o'zi hisoblaydi
+  await onMessage(env, { ...m, text: code }); return true;
 }
 async function chatCmd(env, m) {
   const t = await teacherOf(env, m.chat.id);
@@ -3032,7 +3067,9 @@ export default {
       { const fr = u && ((u.message && u.message.from) || (u.callback_query && u.callback_query.from) || (u.inline_query && u.inline_query.from));
         if (fr && fr.language_code) LCODE.set(fr.id, fr.language_code);
         if (u && u.callback_query) { CBQ.set(u.callback_query.id, u.callback_query.from.id); if (CBQ.size > 500) CBQ.delete(CBQ.keys().next().value); } }
+      { const mc = u && ((u.message && u.message.chat) || (u.callback_query && u.callback_query.message && u.callback_query.message.chat)); if (mc && mc.type === 'private') { env = Object.create(env); env._re = { chat: mc.id, ctx }; } }
       if (await inTalk(env, u)) return new Response('ok');
+      try { const s = await startIn(env, u); if (s === true) return new Response('ok'); if (s) return forward(env, s); } catch (e) { console.log(`start: ${String(e.message).slice(0, 13)}`); }
       if (u && !(await isOurs(env, u))) {
         const res = await forward(env, raw);
         // /join, /start va h.k. HSK Xotira'da akkauntni ulashi mumkin — lug'at ruxsati keshini darhol yangilaymiz

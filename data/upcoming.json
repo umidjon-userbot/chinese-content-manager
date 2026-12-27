@@ -1,55 +1,6 @@
 {
-  "generated_at": "2026-12-27T15:02:33+05:00",
+  "generated_at": "2026-12-28T00:56:05+05:00",
   "days": {
-    "2026-12-27": [
-      {
-        "id": "hsk3-573",
-        "time": "15:00",
-        "at": "2026-12-27T15:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 大概",
-        "image": "assets/images/hsk3-573.jpg"
-      },
-      {
-        "id": "dlg-h1-05-1",
-        "time": "16:00",
-        "at": "2026-12-27T16:00:00+05:00",
-        "label": "💬 Kunlik dialog — 今天我休息"
-      },
-      {
-        "id": "farq-04",
-        "time": "16:30",
-        "at": "2026-12-27T16:30:00+05:00",
-        "label": "🤔 Farqi nima? — 的 · 得 · 地",
-        "image": "assets/images/farq/farq-04.jpg"
-      },
-      {
-        "id": "hsk1-143",
-        "time": "17:00",
-        "at": "2026-12-27T17:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 男朋友",
-        "image": "assets/images/hsk1-143.jpg"
-      },
-      {
-        "id": "hsk2-436",
-        "time": "18:00",
-        "at": "2026-12-27T18:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 舒服",
-        "image": "assets/images/hsk2-436.jpg"
-      },
-      {
-        "id": "hsk3-574",
-        "time": "19:00",
-        "at": "2026-12-27T19:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 大人",
-        "image": "assets/images/hsk3-574.jpg"
-      },
-      {
-        "id": "ohang-02",
-        "time": "20:00",
-        "at": "2026-12-27T20:00:00+05:00",
-        "label": "🎧 Ohang mashqi — 1-ohang va 4-ohang"
-      }
-    ],
     "2026-12-28": [
       {
         "id": "hsk1-144",
@@ -133,6 +84,49 @@
         "label": "🎬 Kinodan bir ibora — 《让子弹飞》",
         "image": "assets/images/kino/kino-02.jpg"
       }
+    ],
+    "2026-12-30": [
+      {
+        "id": "hsk3-576",
+        "time": "09:00",
+        "at": "2026-12-30T09:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 大熊猫",
+        "image": "assets/images/hsk3-576.jpg"
+      },
+      {
+        "id": "soha-01",
+        "time": "12:30",
+        "at": "2026-12-30T12:30:00+05:00",
+        "label": "🧰 Sohaviy xitoy tili — 🏥 Tibbiyot",
+        "image": "assets/images/custom/soha-01.jpg"
+      },
+      {
+        "id": "dlg-h1-06-1",
+        "time": "16:00",
+        "at": "2026-12-30T16:00:00+05:00",
+        "label": "💬 Kunlik dialog — 你的手机号是多少？"
+      },
+      {
+        "id": "farq-05",
+        "time": "16:30",
+        "at": "2026-12-30T16:30:00+05:00",
+        "label": "🤔 Farqi nima? — 次 · 遍",
+        "image": "assets/images/farq/farq-05.jpg"
+      },
+      {
+        "id": "vaziyat-02",
+        "time": "20:00",
+        "at": "2026-12-30T20:00:00+05:00",
+        "label": "🗣 Vaziyatli iboralar — 打车",
+        "image": "assets/images/vaziyat/vaziyat-02.jpg"
+      },
+      {
+        "id": "bayram-01",
+        "time": "21:00",
+        "at": "2026-12-30T21:00:00+05:00",
+        "label": "🧧 Bayramlar — 🎆 Xitoyda 1-yanvar: 元旦",
+        "image": "assets/images/custom/bayram-01.jpg"
+      }
     ]
   },
   "reserve": [
@@ -141,21 +135,21 @@
       "type": "bayram",
       "left": 14,
       "last": "20.02.2027",
-      "days": 55
+      "days": 54
     },
     {
       "name": "🔤 Ieroglif kaliti",
       "type": "bushou",
       "left": 7,
       "last": "30.03.2027",
-      "days": 93
+      "days": 92
     },
     {
       "name": "💬 Kunlik dialog",
       "type": "dialog",
-      "left": 131,
+      "left": 130,
       "last": "06.05.2027",
-      "days": 130
+      "days": 129
     },
     {
       "name": "🔀 Bitta ieroglif, ikki o'qilish",
@@ -169,49 +163,49 @@
       "type": "fanyi",
       "left": 8,
       "last": "05.04.2027",
-      "days": 99
+      "days": 98
     },
     {
       "name": "🤔 Farqi nima?",
       "type": "farq",
-      "left": 27,
+      "left": 26,
       "last": "28.03.2027",
-      "days": 91
+      "days": 90
     },
     {
       "name": "🎬 Kinodan bir ibora",
       "type": "kino",
       "left": 23,
       "last": "16.03.2027",
-      "days": 79
+      "days": 78
     },
     {
       "name": "🐶 Doggy komiksi",
       "type": "komiks",
       "left": 15,
       "last": "03.04.2027",
-      "days": 97
+      "days": 96
     },
     {
       "name": "📏 O'lchov so'zlari",
       "type": "liangci",
       "left": 7,
       "last": "02.04.2027",
-      "days": 96
+      "days": 95
     },
     {
       "name": "🧠 Ieroglif hikoyasi",
       "type": "mnemonika",
       "left": 8,
       "last": "08.04.2027",
-      "days": 102
+      "days": 101
     },
     {
       "name": "🎧 Ohang mashqi",
       "type": "ohang",
-      "left": 34,
+      "left": 33,
       "last": "02.05.2027",
-      "days": 126
+      "days": 125
     },
     {
       "name": "🧰 Sohalar",
@@ -225,33 +219,33 @@
       "type": "tarix",
       "left": 10,
       "last": "24.04.2027",
-      "days": 118
+      "days": 117
     },
     {
       "name": "🗣 Vaziyatli iboralar",
       "type": "vaziyat",
       "left": 24,
       "last": "17.03.2027",
-      "days": 80
+      "days": 79
     },
     {
       "name": "❌ O'zbeklar ko'p qiladigan xato",
       "type": "xato",
       "left": 9,
       "last": "26.02.2027",
-      "days": 61
+      "days": 60
     },
     {
       "name": "🀄 Bir ieroglif, ko'p so'z",
       "type": "yizi",
       "left": 8,
       "last": "06.04.2027",
-      "days": 100
+      "days": 99
     }
   ],
   "summary": {
-    "date": "2026-12-27",
-    "sent": 6,
+    "date": "2026-12-28",
+    "sent": 0,
     "failed": [],
     "expired": [
       "2026-11-21-pm-grammar"

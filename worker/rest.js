@@ -349,11 +349,11 @@ async function onInline(env, q) {
 async function onMessage(env, m) {
   const text = (m.text || '').trim();
   if (/^\/davomat(@\w+)?\b/.test(text)) return attCmd(env, m);   // guruh chatida ham
+  if (DG_RE.test(text)) return dgameCmd(env, m);   // 🏹 guruhda ham
   if ((m.chat || {}).type !== 'private') return;
   if (/^\/taklif_top\b/.test(text)) return taklifTopCmd(env, m);
   if (/^\/taklif(@\w+)?\b/.test(text) || /^\/start(@\w+)?\s+taklif\b/.test(text)) return taklifCmd(env, m);
   if (/^\/kanal(@\w+)?$/.test(text) || /^\/start(@\w+)?\s+kanal$/.test(text)) return kanalCheck(env, m.chat.id, m.from || {});
-  if (DG_RE.test(text)) return dgameCmd(env, m);   // 🏹
   if (/^\/xatolar\b/.test(text)) return mistakesCmd(env, m);
   const hm = text.match(/^\/hisobot(?:@\w+)?\s*(\d*)/);
   if (hm) return reportCmd(env, m, hm[1]);
@@ -1006,9 +1006,16 @@ async function startIn(env, u) {
 // O'yin bot ichida Mini App bo'lib ochiladi, odamni Telegram imzosi (initData) tanitadi — kod kerak emas. Baza: laoshi-zhuli tools/dgame.sql.
 // HSK Xotira va Kabinetdan ochilsa — bir martalik chipta. Natijani o'yinning o'zi yuboradi: faqat o'yin reytingi, XP va baholarga tegmaydi.
 const DGAME = 'https://umidjon-userbot.github.io/DoggyGames/', DG_LINK = 'https://t.me/rest_osbot?start=doggy';
-const DG_RE = /^\/(?:oyin|doggy)(?:@\w+)?$|^\/start(?:@\w+)?\s+doggy$/i;
+const DG_RE = /^\/(?:oyin|doggy)(?:@rest_osbot)?$|^\/start(?:@rest_osbot)?\s+doggy$/i;
 const dgBtn = () => ({ inline_keyboard: [[{ text: "🏹 O'yinni ochish", web_app: { url: DGAME } }]] });
+const DG_AT = new Map();   // guruhda ketma-ket /oyin: daqiqada bitta javob
 async function dgameCmd(env, m) {
+  if (m.chat.type !== 'private') {   // guruhda Mini App tugmasi ishlamaydi, shuning uchun botga havola
+    const now = Date.now(); if (!/group$/.test(m.chat.type || '') || now - (DG_AT.get(m.chat.id) || 0) < 60e3) return;
+    DG_AT.set(m.chat.id, now); if (DG_AT.size > 300) DG_AT.delete(DG_AT.keys().next().value);
+    return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', disable_notification: true, ...(m.is_topic_message && m.message_thread_id ? { message_thread_id: m.message_thread_id } : {}),
+      text: "🏹 <b>Doggy sarguzashtlari · 神犬奇遇记</b>\n\nTugmani bosing, botda «Start» va «O'yinni ochish» ni bosing. Kod kerak emas.\n🏆 O'quvchilarning ballari guruh reytingiga tushadi.", reply_markup: { inline_keyboard: [[{ text: "🏹 O'ynash", url: DG_LINK }]] } });
+  }
   return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', reply_markup: dgBtn(),
     text: "🏹 <b>Doggy sarguzashtlari · 神犬奇遇记</b>\n\nXitoy afsonalari bo'yicha 10 ta o'yin, HSK so'zlari bilan. HSK 1 va 2 hammaga ochiq, keyingilarini ball yig'ib ochasiz. Suyakchalarga Doggy uchun libos va aksessuarlar olasiz.\n\nKod kerak emas 👇" });
 }
@@ -1099,7 +1106,7 @@ async function isOurs(env, u) {
   if (u.message) {
     const m = u.message, t = (m.text || '').trim();
     if (/^\/davomat(@\w+)?\b/.test(t)) return true;   // guruh chatida ham bizniki
-    if ((m.chat || {}).type === 'private' && DG_RE.test(t)) return true;   // 🏹
+    if (DG_RE.test(t)) return true;   // 🏹 guruhda ham
     if ((m.chat || {}).type === 'private' && /^\/(taklif|taklif_top|kanal)(@\w+)?\b|^\/start(@\w+)?\s+(taklif|kanal)\b/.test(t)) return true;   // 🎁
     // Kutilayotgan javob lug'atga ham, «kod» tekshiruviga ham tushmasin; /bekor ham o'sha xizmatni bekor qilsin (bizda ochiq e'lon/sinov bo'lmasa)
     if ((m.chat || {}).type === 'private' && t && (!t.startsWith('/') || /^\/bekor\b/.test(t))

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/zcool-kuaile/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/500.css">
+<style>@font-face{font-family:"PY";font-weight:800;src:url(node_modules/@fontsource/nunito/files/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+1E00-1EFF;}@font-face{font-family:"PY";font-weight:800;src:url(node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2) format("woff2");}</style>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1080px; background: #fff; overflow: hidden; }
+.card { position: relative; width: 1080px; height: 1080px; padding: 40px 50px 0; font-family: 'Fredoka', sans-serif; color: #151515; }
+.char { font: 400 330px/1 'ZCOOL KuaiLe', sans-serif; color: #D7261E; text-align: center; height: 340px; }
+.cols { display: flex; height: 620px; margin-top: 10px; }
+.col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; padding: 0 14px; }
+.col + .col { border-left: 5px dashed #e3e3e6; }
+.py { font: 800 76px/1 'PY', sans-serif; color: #fff; background: #D7261E; border-radius: 46px 56px 44px 52px / 46px 50px 56px 44px; padding: 20px 44px 26px; white-space: nowrap; }
+.col:nth-child(2) .py { background: #151515; }
+.col:nth-child(3) .py { background: #fff; color: #D7261E; box-shadow: inset 0 0 0 7px #D7261E; }
+.dog { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; padding: 14px 0 6px; }
+.dog img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.word { font: 400 92px/1.05 'ZCOOL KuaiLe', sans-serif; white-space: nowrap; }
+.uz { font-weight: 700; font-size: 40px; line-height: 1.1; margin-top: 8px; text-align: center; white-space: nowrap; color: #55555c; }
+.foot { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font: 500 26px 'Fredoka'; color: #a3a3a3; }
+.foot b { color: #D7261E; font-family: 'ZCOOL KuaiLe'; font-weight: 400; }
+</style></head>
+<body><div class="card">
+  <div class="char" id="char"></div>
+  <div class="cols" id="cols"></div>
+  <div class="foot"><b>多音字</b> · Daily Chinese with Doggy · ©</div>
+</div>
+<script>
+window.renderCard = async (c) => {
+  document.getElementById('char').textContent = c.char;
+  const box = document.getElementById('cols'); box.textContent = '';
+  const add = (p, cls, t) => { const e = document.createElement('div'); e.className = cls; e.textContent = t || ''; p.append(e); return e; };
+  const waits = [];
+  for (const r of c.readings) {
+    const col = add(box, 'col'); add(col, 'py', r.pinyin);
+    const d = add(col, 'dog'); const im = new Image(); waits.push(new Promise((ok) => { im.onload = im.onerror = ok; })); im.src = r.img; d.append(im);
+    const w = add(col, 'word');
+    for (const ch of r.word) { const s = document.createElement('span'); s.textContent = ch; if (ch === c.char) s.style.color = '#D7261E'; w.append(s); }
+    add(col, 'uz', r.uz);
+  }
+  await Promise.all(waits); await document.fonts.ready;
+  for (const e of box.querySelectorAll('.word,.uz,.py')) {   // ustunga sig'guncha kichraytirish
+    const max = e.parentElement.clientWidth - 28; let s = parseFloat(getComputedStyle(e).fontSize);
+    while (s > 22 && e.offsetWidth > max) { s -= 2; e.style.fontSize = s + 'px'; }
+  }
+};
+</script></body></html>

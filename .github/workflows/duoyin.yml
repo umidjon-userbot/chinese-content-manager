@@ -1,0 +1,60 @@
+name: 多音字 kartalari
+
+# 🔀 «Bitta ieroglif, ikki o'qilish» seriyasiga yangi post qo'shilsa — rasm kartasi tayyor Doggy rasmlaridan yasaladi.
+# AI ishlatilmaydi, limit sarflanmaydi. Rasmi bor postga tegilmaydi.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/series/duoyin.json'
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Qayta chiziladigan ID lar (vergul bilan), masalan duoyin-01. Bo'sh — rasmi yo'qlari"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: duoyin
+  cancel-in-progress: false
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IDS: ${{ inputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nechta karta kerak?
+        id: n
+        run: |
+          pip install --quiet pillow
+          N=$(python3 tools/cards/make_duoyin.py --count --ids "$IDS"); echo "Kerak: $N"; echo "n=$N" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.n.outputs.n != '0'
+        with:
+          node-version: 20
+      - name: Kartalarni yasash
+        if: steps.n.outputs.n != '0'
+        run: |
+          (cd tools/cards && npm install --silent && npx playwright install --with-deps chromium)
+          python3 tools/cards/make_duoyin.py --ids "$IDS"
+      - name: Commit
+        if: steps.n.outputs.n != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/custom
+          if git diff --cached --quiet; then echo "O'zgarish yo'q"; exit 0; fi
+          git commit -m "🔀 多音字 kartalari yangilandi [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push && exit 0; sleep 5; done
+          exit 1
+      - name: Xato bo'lsa adminga xabar
+        if: failure()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 -c "import sys; sys.path.insert(0,'scripts'); from notify import notify; notify('多音字 kartalarini yasash ishi xato bilan tugadi.')"

@@ -1,0 +1,1659 @@
+{
+ "series": "duoyin",
+ "custom": true,
+ "title": "Bitta ieroglif, ikki o'qilish",
+ "meta": {
+  "emoji": "🔀",
+  "zh": "多音字",
+  "uz": "Bitta ieroglif, ikki o'qilish"
+ },
+ "images": true,
+ "draw": "card",
+ "about": "Har post — bir necha xil o'qiladigan bitta ieroglif: har o'qilishning ma'nosi, ikkalasi ham uchraydigan gap, so'zlar, misollar va viktorina. Dushanba 12:30. Sarlavha AYNAN shu ko'rinishda bo'lsin: «行 — xíng / háng» — rasm kartasi shundan avtomatik yasaladi (tools/cards/make_duoyin.py).",
+ "posts": [
+  {
+   "id": "duoyin-01",
+   "type": "duoyin",
+   "title": "行 — xíng / háng",
+   "zh": "骑自行车去银行，行吗？",
+   "pinyin": "Qí zìxíngchē qù yínháng, xíng ma?",
+   "uz": "Bankka velosipedda borsak bo'ladimi?",
+   "text": "🔹 xíng — yurmoq; «bo'ladi»\n🔹 háng — qator, soha, muassasa",
+   "words": [
+    {
+     "hanzi": "自行车",
+     "pinyin": "zìxíngchē",
+     "uz": "velosiped"
+    },
+    {
+     "hanzi": "旅行",
+     "pinyin": "lǚxíng",
+     "uz": "sayohat"
+    },
+    {
+     "hanzi": "不行",
+     "pinyin": "bùxíng",
+     "uz": "bo'lmaydi"
+    },
+    {
+     "hanzi": "银行",
+     "pinyin": "yínháng",
+     "uz": "bank"
+    },
+    {
+     "hanzi": "行业",
+     "pinyin": "hángyè",
+     "uz": "soha, tarmoq"
+    },
+    {
+     "hanzi": "一行字",
+     "pinyin": "yì háng zì",
+     "uz": "bir qator yozuv"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这样做不行。",
+     "pinyin": "Zhèyàng zuò bùxíng.",
+     "uz": "Bunday qilsa bo'lmaydi."
+    },
+    {
+     "zh": "银行九点开门。",
+     "pinyin": "Yínháng jiǔ diǎn kāimén.",
+     "uz": "Bank soat to'qqizda ochiladi."
+    }
+   ],
+   "tip": "Yurish va «bo'ladi» — xíng. Bank, soha, qator — háng.",
+   "quiz": {
+    "q": "行业 qanday o'qiladi?",
+    "options": [
+     "xíngyè",
+     "hàngyè",
+     "hángyè"
+    ],
+    "answer": 2,
+    "why": "«Soha» ma'nosida 行 — háng."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-01.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-11T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-02",
+   "type": "duoyin",
+   "title": "长 — cháng / zhǎng",
+   "zh": "校长的头发很长。",
+   "pinyin": "Xiàozhǎng de tóufa hěn cháng.",
+   "uz": "Direktorning sochi uzun.",
+   "text": "🔹 cháng — uzun, uzoq\n🔹 zhǎng — o'smoq; boshliq",
+   "words": [
+    {
+     "hanzi": "很长",
+     "pinyin": "hěn cháng",
+     "uz": "juda uzun"
+    },
+    {
+     "hanzi": "长城",
+     "pinyin": "Chángchéng",
+     "uz": "Buyuk Xitoy devori"
+    },
+    {
+     "hanzi": "长期",
+     "pinyin": "chángqī",
+     "uz": "uzoq muddatli"
+    },
+    {
+     "hanzi": "校长",
+     "pinyin": "xiàozhǎng",
+     "uz": "maktab direktori"
+    },
+    {
+     "hanzi": "家长",
+     "pinyin": "jiāzhǎng",
+     "uz": "ota-ona"
+    },
+    {
+     "hanzi": "长大",
+     "pinyin": "zhǎngdà",
+     "uz": "ulg'aymoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这条路很长。",
+     "pinyin": "Zhè tiáo lù hěn cháng.",
+     "uz": "Bu yo'l uzun."
+    },
+    {
+     "zh": "孩子们都长大了。",
+     "pinyin": "Háizimen dōu zhǎngdà le.",
+     "uz": "Bolalar ulg'aydi."
+    }
+   ],
+   "tip": "O'lchov bo'lsa — cháng. O'sish yoki boshliq bo'lsa — zhǎng.",
+   "quiz": {
+    "q": "家长 qanday o'qiladi?",
+    "options": [
+     "jiāzhǎng",
+     "jiācháng",
+     "jiāzhāng"
+    ],
+    "answer": 0,
+    "why": "家长 — ota-ona, oila boshlig'i. Boshliq — zhǎng."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-02.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-18T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-03",
+   "type": "duoyin",
+   "title": "还 — hái / huán",
+   "zh": "那本书我还没还。",
+   "pinyin": "Nà běn shū wǒ hái méi huán.",
+   "uz": "U kitobni hali qaytarmaganman.",
+   "text": "🔹 hái — hali, yana\n🔹 huán — qaytarib bermoq",
+   "words": [
+    {
+     "hanzi": "还没",
+     "pinyin": "hái méi",
+     "uz": "hali …magan"
+    },
+    {
+     "hanzi": "还有",
+     "pinyin": "hái yǒu",
+     "uz": "yana bor"
+    },
+    {
+     "hanzi": "还是",
+     "pinyin": "háishi",
+     "uz": "yoki; baribir"
+    },
+    {
+     "hanzi": "还书",
+     "pinyin": "huán shū",
+     "uz": "kitob qaytarmoq"
+    },
+    {
+     "hanzi": "还钱",
+     "pinyin": "huán qián",
+     "uz": "pul qaytarmoq"
+    },
+    {
+     "hanzi": "退还",
+     "pinyin": "tuìhuán",
+     "uz": "qaytarib bermoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "他还在睡觉。",
+     "pinyin": "Tā hái zài shuìjiào.",
+     "uz": "U hali uxlayapti."
+    },
+    {
+     "zh": "我去图书馆还书。",
+     "pinyin": "Wǒ qù túshūguǎn huán shū.",
+     "uz": "Kutubxonaga kitob qaytargani boryapman."
+    }
+   ],
+   "tip": "Keyin fe'l yoki «yo'q» kelsa — hái. Keyin narsa kelsa (书, 钱) — huán.",
+   "quiz": {
+    "q": "还钱 qanday o'qiladi?",
+    "options": [
+     "hái qián",
+     "huán qián",
+     "huān qián"
+    ],
+    "answer": 1,
+    "why": "Pul qaytarish — huán."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-03.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-01-25T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-04",
+   "type": "duoyin",
+   "title": "乐 — lè / yuè",
+   "zh": "听音乐让我很快乐。",
+   "pinyin": "Tīng yīnyuè ràng wǒ hěn kuàilè.",
+   "uz": "Musiqa tinglasam, xursand bo'laman.",
+   "text": "🔹 lè — xursandlik\n🔹 yuè — musiqa",
+   "words": [
+    {
+     "hanzi": "快乐",
+     "pinyin": "kuàilè",
+     "uz": "xursand, baxtli"
+    },
+    {
+     "hanzi": "可乐",
+     "pinyin": "kělè",
+     "uz": "kola"
+    },
+    {
+     "hanzi": "乐观",
+     "pinyin": "lèguān",
+     "uz": "kelajakka umid bilan qaraydigan"
+    },
+    {
+     "hanzi": "音乐",
+     "pinyin": "yīnyuè",
+     "uz": "musiqa"
+    },
+    {
+     "hanzi": "乐队",
+     "pinyin": "yuèduì",
+     "uz": "musiqa guruhi"
+    },
+    {
+     "hanzi": "乐器",
+     "pinyin": "yuèqì",
+     "uz": "cholg'u asbobi"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "祝你生日快乐！",
+     "pinyin": "Zhù nǐ shēngrì kuàilè!",
+     "uz": "Tug'ilgan kuning muborak!"
+    },
+    {
+     "zh": "他会三种乐器。",
+     "pinyin": "Tā huì sān zhǒng yuèqì.",
+     "uz": "U uch xil cholg'u chala oladi."
+    }
+   ],
+   "tip": "Kayfiyat — lè. Musiqa — yuè.",
+   "quiz": {
+    "q": "乐队 qanday o'qiladi?",
+    "options": [
+     "yuèduì",
+     "lèduì",
+     "yuēduì"
+    ],
+    "answer": 0,
+    "why": "Musiqa guruhi — yuè."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-04.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-01T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-05",
+   "type": "duoyin",
+   "title": "觉 — jué / jiào",
+   "zh": "我觉得你应该睡觉了。",
+   "pinyin": "Wǒ juéde nǐ yīnggāi shuìjiào le.",
+   "uz": "Menimcha, uxlashing kerak.",
+   "text": "🔹 jué — sezmoq, his qilmoq\n🔹 jiào — uyqu",
+   "words": [
+    {
+     "hanzi": "觉得",
+     "pinyin": "juéde",
+     "uz": "deb o'ylamoq, his qilmoq"
+    },
+    {
+     "hanzi": "感觉",
+     "pinyin": "gǎnjué",
+     "uz": "his, tuyg'u"
+    },
+    {
+     "hanzi": "发觉",
+     "pinyin": "fājué",
+     "uz": "sezib qolmoq"
+    },
+    {
+     "hanzi": "睡觉",
+     "pinyin": "shuìjiào",
+     "uz": "uxlamoq"
+    },
+    {
+     "hanzi": "午觉",
+     "pinyin": "wǔjiào",
+     "uz": "tushlik uyqusi"
+    },
+    {
+     "hanzi": "睡懒觉",
+     "pinyin": "shuì lǎnjiào",
+     "uz": "kechgacha uxlamoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "你感觉怎么样？",
+     "pinyin": "Nǐ gǎnjué zěnmeyàng?",
+     "uz": "O'zingni qanday his qilyapsan?"
+    },
+    {
+     "zh": "周末我喜欢睡懒觉。",
+     "pinyin": "Zhōumò wǒ xǐhuan shuì lǎnjiào.",
+     "uz": "Dam olish kuni kechgacha uxlashni yaxshi ko'raman."
+    }
+   ],
+   "tip": "Uyqu haqida bo'lsa — jiào. Boshqa hollarda — jué.",
+   "quiz": {
+    "q": "午觉 qanday o'qiladi?",
+    "options": [
+     "wǔjué",
+     "wǔjiào",
+     "wǔjiāo"
+    ],
+    "answer": 1,
+    "why": "午觉 — tushlik uyqusi, uyqu esa jiào."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-05.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-08T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-06",
+   "type": "duoyin",
+   "title": "好 — hǎo / hào",
+   "zh": "你的爱好真好！",
+   "pinyin": "Nǐ de àihào zhēn hǎo!",
+   "uz": "Qiziqishing juda zo'r ekan!",
+   "text": "🔹 hǎo — yaxshi\n🔹 hào — yaxshi ko'rmoq, qiziqmoq",
+   "words": [
+    {
+     "hanzi": "好吃",
+     "pinyin": "hǎochī",
+     "uz": "mazali"
+    },
+    {
+     "hanzi": "好看",
+     "pinyin": "hǎokàn",
+     "uz": "chiroyli"
+    },
+    {
+     "hanzi": "好像",
+     "pinyin": "hǎoxiàng",
+     "uz": "…ga o'xshaydi"
+    },
+    {
+     "hanzi": "爱好",
+     "pinyin": "àihào",
+     "uz": "qiziqish, xobbi"
+    },
+    {
+     "hanzi": "好奇",
+     "pinyin": "hàoqí",
+     "uz": "qiziquvchan"
+    },
+    {
+     "hanzi": "好学",
+     "pinyin": "hàoxué",
+     "uz": "o'qishga havasli"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这个菜很好吃。",
+     "pinyin": "Zhège cài hěn hǎochī.",
+     "uz": "Bu taom juda mazali."
+    },
+    {
+     "zh": "他对什么都很好奇。",
+     "pinyin": "Tā duì shénme dōu hěn hàoqí.",
+     "uz": "U hamma narsaga qiziqadi."
+    }
+   ],
+   "tip": "Baho bersangiz — hǎo. Qiziqish, havas — hào.",
+   "quiz": {
+    "q": "好奇 qanday o'qiladi?",
+    "options": [
+     "hǎoqí",
+     "háoqí",
+     "hàoqí"
+    ],
+    "answer": 2,
+    "why": "Qiziquvchanlik — hào."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-06.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-15T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-07",
+   "type": "duoyin",
+   "title": "只 — zhī / zhǐ",
+   "zh": "我家只有一只猫。",
+   "pinyin": "Wǒ jiā zhǐ yǒu yì zhī māo.",
+   "uz": "Uyimizda faqat bitta mushuk bor.",
+   "text": "🔹 zhī — hayvon, qo'l, quloq kabilarni sanash uchun\n🔹 zhǐ — faqat",
+   "words": [
+    {
+     "hanzi": "一只猫",
+     "pinyin": "yì zhī māo",
+     "uz": "bitta mushuk"
+    },
+    {
+     "hanzi": "两只手",
+     "pinyin": "liǎng zhī shǒu",
+     "uz": "ikkita qo'l"
+    },
+    {
+     "hanzi": "只有",
+     "pinyin": "zhǐyǒu",
+     "uz": "faqat"
+    },
+    {
+     "hanzi": "只是",
+     "pinyin": "zhǐshì",
+     "uz": "shunchaki"
+    },
+    {
+     "hanzi": "只要",
+     "pinyin": "zhǐyào",
+     "uz": "…sa bo'ldi"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "树上有三只鸟。",
+     "pinyin": "Shù shàng yǒu sān zhī niǎo.",
+     "uz": "Daraxtda uchta qush bor."
+    },
+    {
+     "zh": "我只喝水。",
+     "pinyin": "Wǒ zhǐ hē shuǐ.",
+     "uz": "Men faqat suv ichaman."
+    }
+   ],
+   "tip": "Sondan keyin tursa — zhī. Fe'ldan oldin tursa — zhǐ.",
+   "quiz": {
+    "q": "两只狗 dagi 只 qanday o'qiladi?",
+    "options": [
+     "zhǐ",
+     "zhí",
+     "zhī"
+    ],
+    "answer": 2,
+    "why": "Sondan keyin o'lchov so'zi: liǎng zhī gǒu."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-07.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-02-22T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-08",
+   "type": "duoyin",
+   "title": "都 — dōu / dū",
+   "zh": "我们都想去首都。",
+   "pinyin": "Wǒmen dōu xiǎng qù shǒudū.",
+   "uz": "Hammamiz poytaxtga bormoqchimiz.",
+   "text": "🔹 dōu — hammasi\n🔹 dū — katta shahar, poytaxt",
+   "words": [
+    {
+     "hanzi": "都是",
+     "pinyin": "dōu shì",
+     "uz": "hammasi …dir"
+    },
+    {
+     "hanzi": "全都",
+     "pinyin": "quándōu",
+     "uz": "hammasi"
+    },
+    {
+     "hanzi": "首都",
+     "pinyin": "shǒudū",
+     "uz": "poytaxt"
+    },
+    {
+     "hanzi": "成都",
+     "pinyin": "Chéngdū",
+     "uz": "Chendu shahri"
+    },
+    {
+     "hanzi": "都市",
+     "pinyin": "dūshì",
+     "uz": "katta shahar"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "他们都是学生。",
+     "pinyin": "Tāmen dōu shì xuésheng.",
+     "uz": "Ularning hammasi talaba."
+    },
+    {
+     "zh": "北京是中国的首都。",
+     "pinyin": "Běijīng shì Zhōngguó de shǒudū.",
+     "uz": "Pekin — Xitoy poytaxti."
+    }
+   ],
+   "tip": "«Hammasi» — dōu. Shahar haqida — dū.",
+   "quiz": {
+    "q": "成都 qanday o'qiladi?",
+    "options": [
+     "Chéngdū",
+     "Chéngdōu",
+     "Chéngdù"
+    ],
+    "answer": 0,
+    "why": "Shahar nomida 都 — dū."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-08.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-01T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-09",
+   "type": "duoyin",
+   "title": "发 — fā / fà",
+   "zh": "我发现你理发了。",
+   "pinyin": "Wǒ fāxiàn nǐ lǐfà le.",
+   "uz": "Sochingni oldirganingni payqadim.",
+   "text": "🔹 fā — jo'natmoq, yuz bermoq\n🔹 fà — soch",
+   "words": [
+    {
+     "hanzi": "发现",
+     "pinyin": "fāxiàn",
+     "uz": "payqamoq"
+    },
+    {
+     "hanzi": "发烧",
+     "pinyin": "fāshāo",
+     "uz": "isitmasi chiqmoq"
+    },
+    {
+     "hanzi": "发短信",
+     "pinyin": "fā duǎnxìn",
+     "uz": "SMS yubormoq"
+    },
+    {
+     "hanzi": "头发",
+     "pinyin": "tóufa",
+     "uz": "soch"
+    },
+    {
+     "hanzi": "理发",
+     "pinyin": "lǐfà",
+     "uz": "soch oldirmoq"
+    },
+    {
+     "hanzi": "洗发水",
+     "pinyin": "xǐfàshuǐ",
+     "uz": "shampun"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "他昨天发烧了。",
+     "pinyin": "Tā zuótiān fāshāo le.",
+     "uz": "Kecha uning isitmasi chiqdi."
+    },
+    {
+     "zh": "我下午去理发。",
+     "pinyin": "Wǒ xiàwǔ qù lǐfà.",
+     "uz": "Tushdan keyin soch oldirgani boraman."
+    }
+   ],
+   "tip": "Soch — fà. Faqat 头发 so'zida ohangsiz aytiladi: tóufa.",
+   "quiz": {
+    "q": "理发 qanday o'qiladi?",
+    "options": [
+     "lǐfà",
+     "lǐfā",
+     "lǐfá"
+    ],
+    "answer": 0,
+    "why": "Soch bilan bog'liq — fà."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-09.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-08T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-10",
+   "type": "duoyin",
+   "title": "教 — jiāo / jiào",
+   "zh": "王老师在教室教我们汉语。",
+   "pinyin": "Wáng lǎoshī zài jiàoshì jiāo wǒmen Hànyǔ.",
+   "uz": "Van ustoz sinfxonada bizga xitoy tilini o'rgatadi.",
+   "text": "🔹 jiāo — o'rgatmoq\n🔹 jiào — ta'lim (qo'shma so'zlarda)",
+   "words": [
+    {
+     "hanzi": "教汉语",
+     "pinyin": "jiāo Hànyǔ",
+     "uz": "xitoy tilini o'rgatmoq"
+    },
+    {
+     "hanzi": "教书",
+     "pinyin": "jiāoshū",
+     "uz": "dars bermoq"
+    },
+    {
+     "hanzi": "教室",
+     "pinyin": "jiàoshì",
+     "uz": "sinfxona"
+    },
+    {
+     "hanzi": "教师",
+     "pinyin": "jiàoshī",
+     "uz": "o'qituvchi"
+    },
+    {
+     "hanzi": "教育",
+     "pinyin": "jiàoyù",
+     "uz": "ta'lim"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "你能教我写汉字吗？",
+     "pinyin": "Nǐ néng jiāo wǒ xiě Hànzì ma?",
+     "uz": "Menga ieroglif yozishni o'rgata olasanmi?"
+    },
+    {
+     "zh": "教室里没有人。",
+     "pinyin": "Jiàoshì li méiyǒu rén.",
+     "uz": "Sinfxonada hech kim yo'q."
+    }
+   ],
+   "tip": "Kimgadir o'rgatish — jiāo. 教室, 教师, 教育 — jiào.",
+   "quiz": {
+    "q": "教育 qanday o'qiladi?",
+    "options": [
+     "jiāoyù",
+     "jiàoyù",
+     "jiǎoyù"
+    ],
+    "answer": 1,
+    "why": "Ta'lim — jiàoyù."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-10.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-15T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-11",
+   "type": "duoyin",
+   "title": "便 — pián / biàn",
+   "zh": "这家店又便宜又方便。",
+   "pinyin": "Zhè jiā diàn yòu piányi yòu fāngbiàn.",
+   "uz": "Bu do'kon ham arzon, ham qulay.",
+   "text": "🔹 pián — faqat «arzon» so'zida\n🔹 biàn — qulay",
+   "words": [
+    {
+     "hanzi": "便宜",
+     "pinyin": "piányi",
+     "uz": "arzon"
+    },
+    {
+     "hanzi": "方便",
+     "pinyin": "fāngbiàn",
+     "uz": "qulay"
+    },
+    {
+     "hanzi": "随便",
+     "pinyin": "suíbiàn",
+     "uz": "farqi yo'q, bemalol"
+    },
+    {
+     "hanzi": "顺便",
+     "pinyin": "shùnbiàn",
+     "uz": "yo'l-yo'lakay"
+    },
+    {
+     "hanzi": "便利店",
+     "pinyin": "biànlìdiàn",
+     "uz": "kichik do'kon (24 soat)"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "今天苹果很便宜。",
+     "pinyin": "Jīntiān píngguǒ hěn piányi.",
+     "uz": "Bugun olma arzon."
+    },
+    {
+     "zh": "坐地铁很方便。",
+     "pinyin": "Zuò dìtiě hěn fāngbiàn.",
+     "uz": "Metroda yurish qulay."
+    }
+   ],
+   "tip": "Kundalik so'zlardan faqat 便宜 — pián, qolganlari — biàn.",
+   "quiz": {
+    "q": "顺便 qanday o'qiladi?",
+    "options": [
+     "shùnpián",
+     "shùnbiàn",
+     "shǔnbiàn"
+    ],
+    "answer": 1,
+    "why": "顺便 — yo'l-yo'lakay, 便 — biàn."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-11.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-22T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-12",
+   "type": "duoyin",
+   "title": "得 — de / dé / děi",
+   "zh": "想得第一，就得跑得快。",
+   "pinyin": "Xiǎng dé dì-yī, jiù děi pǎo de kuài.",
+   "uz": "Birinchi bo'lmoqchi bo'lsang, tez yugurishing kerak.",
+   "text": "🔹 de — fe'lni bahoga ulaydi\n🔹 dé — olmoq, erishmoq\n🔹 děi — kerak, shart",
+   "words": [
+    {
+     "hanzi": "说得好",
+     "pinyin": "shuō de hǎo",
+     "uz": "yaxshi gapirdi"
+    },
+    {
+     "hanzi": "得到",
+     "pinyin": "dédào",
+     "uz": "qo'lga kiritmoq"
+    },
+    {
+     "hanzi": "得分",
+     "pinyin": "défēn",
+     "uz": "ball olmoq"
+    },
+    {
+     "hanzi": "我得走了",
+     "pinyin": "wǒ děi zǒu le",
+     "uz": "ketishim kerak"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "她汉语说得很好。",
+     "pinyin": "Tā Hànyǔ shuō de hěn hǎo.",
+     "uz": "U xitoychani yaxshi gapiradi."
+    },
+    {
+     "zh": "他得到了一份礼物。",
+     "pinyin": "Tā dédàole yí fèn lǐwù.",
+     "uz": "U sovg'a oldi."
+    }
+   ],
+   "tip": "Fe'ldan keyin — de. «Olmoq» — dé. «Kerak» — děi.",
+   "quiz": {
+    "q": "我得走了 dagi 得 qanday o'qiladi?",
+    "options": [
+     "de",
+     "děi",
+     "dé"
+    ],
+    "answer": 1,
+    "why": "«Ketishim kerak» — děi."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-12.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-03-29T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-13",
+   "type": "duoyin",
+   "title": "地 — de / dì",
+   "zh": "他慢慢地走到地铁站。",
+   "pinyin": "Tā mànmàn de zǒudào dìtiězhàn.",
+   "uz": "U sekin-sekin metro bekatigacha yurib bordi.",
+   "text": "🔹 de — «qanday qilib» (…cha, …lab)\n🔹 dì — yer, joy",
+   "words": [
+    {
+     "hanzi": "慢慢地",
+     "pinyin": "mànmàn de",
+     "uz": "sekin-sekin"
+    },
+    {
+     "hanzi": "高兴地",
+     "pinyin": "gāoxìng de",
+     "uz": "xursand bo'lib"
+    },
+    {
+     "hanzi": "地铁",
+     "pinyin": "dìtiě",
+     "uz": "metro"
+    },
+    {
+     "hanzi": "地方",
+     "pinyin": "dìfang",
+     "uz": "joy"
+    },
+    {
+     "hanzi": "地图",
+     "pinyin": "dìtú",
+     "uz": "xarita"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "她高兴地笑了。",
+     "pinyin": "Tā gāoxìng de xiào le.",
+     "uz": "U xursand bo'lib kuldi."
+    },
+    {
+     "zh": "这个地方很漂亮。",
+     "pinyin": "Zhège dìfang hěn piàoliang.",
+     "uz": "Bu joy juda chiroyli."
+    }
+   ],
+   "tip": "Sifat + 地 + fe'l bo'lsa — de. Yer, joy — dì.",
+   "quiz": {
+    "q": "他认真地学习 dagi 地 qanday o'qiladi?",
+    "options": [
+     "dì",
+     "dí",
+     "de"
+    ],
+    "answer": 2,
+    "why": "«Astoydil o'qiydi» — sifatni fe'lga ulaydi: de."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-13.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-04-05T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-14",
+   "type": "duoyin",
+   "title": "种 — zhǒng / zhòng",
+   "zh": "爷爷种了三种花。",
+   "pinyin": "Yéye zhòngle sān zhǒng huā.",
+   "uz": "Bobom uch xil gul ekdi.",
+   "text": "🔹 zhǒng — tur, xil; urug'\n🔹 zhòng — ekmoq",
+   "words": [
+    {
+     "hanzi": "三种",
+     "pinyin": "sān zhǒng",
+     "uz": "uch xil"
+    },
+    {
+     "hanzi": "各种",
+     "pinyin": "gèzhǒng",
+     "uz": "har xil"
+    },
+    {
+     "hanzi": "种子",
+     "pinyin": "zhǒngzi",
+     "uz": "urug'"
+    },
+    {
+     "hanzi": "种树",
+     "pinyin": "zhòng shù",
+     "uz": "daraxt ekmoq"
+    },
+    {
+     "hanzi": "种花",
+     "pinyin": "zhòng huā",
+     "uz": "gul ekmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "你喜欢哪种茶？",
+     "pinyin": "Nǐ xǐhuan nǎ zhǒng chá?",
+     "uz": "Qaysi turdagi choyni yoqtirasan?"
+    },
+    {
+     "zh": "春天我们一起种树。",
+     "pinyin": "Chūntiān wǒmen yìqǐ zhòng shù.",
+     "uz": "Bahorda birga daraxt ekamiz."
+    }
+   ],
+   "tip": "Ot bo'lsa — zhǒng. Fe'l bo'lsa (ekmoq) — zhòng.",
+   "quiz": {
+    "q": "种子 (urug') qanday o'qiladi?",
+    "options": [
+     "zhǒngzi",
+     "zhòngzi",
+     "zhōngzi"
+    ],
+    "answer": 0,
+    "why": "Urug' — ot, shuning uchun zhǒng."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-14.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-04-12T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-15",
+   "type": "duoyin",
+   "title": "假 — jiǎ / jià",
+   "zh": "放假是真的，不是假的！",
+   "pinyin": "Fàngjià shì zhēn de, bú shì jiǎ de!",
+   "uz": "Ta'til rost, yolg'on emas!",
+   "text": "🔹 jiǎ — soxta, yolg'on\n🔹 jià — ta'til, javob",
+   "words": [
+    {
+     "hanzi": "假的",
+     "pinyin": "jiǎ de",
+     "uz": "soxta"
+    },
+    {
+     "hanzi": "真假",
+     "pinyin": "zhēnjiǎ",
+     "uz": "rost-yolg'on"
+    },
+    {
+     "hanzi": "假如",
+     "pinyin": "jiǎrú",
+     "uz": "agar"
+    },
+    {
+     "hanzi": "放假",
+     "pinyin": "fàngjià",
+     "uz": "ta'til bo'lmoq"
+    },
+    {
+     "hanzi": "请假",
+     "pinyin": "qǐngjià",
+     "uz": "javob so'ramoq"
+    },
+    {
+     "hanzi": "寒假",
+     "pinyin": "hánjià",
+     "uz": "qishki ta'til"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这张照片是假的。",
+     "pinyin": "Zhè zhāng zhàopiàn shì jiǎ de.",
+     "uz": "Bu rasm soxta."
+    },
+    {
+     "zh": "我明天想请假。",
+     "pinyin": "Wǒ míngtiān xiǎng qǐngjià.",
+     "uz": "Ertaga javob so'ramoqchiman."
+    }
+   ],
+   "tip": "Rost emas — jiǎ. Dam olish — jià.",
+   "quiz": {
+    "q": "暑假 (yozgi ta'til) qanday o'qiladi?",
+    "options": [
+     "shǔjià",
+     "shǔjiǎ",
+     "shǔjiā"
+    ],
+    "answer": 0,
+    "why": "Ta'til — jià."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-15.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-04-19T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-16",
+   "type": "duoyin",
+   "title": "为 — wèi / wéi",
+   "zh": "你为什么想成为医生？",
+   "pinyin": "Nǐ wèishénme xiǎng chéngwéi yīshēng?",
+   "uz": "Nega shifokor bo'lmoqchisan?",
+   "text": "🔹 wèi — uchun, sababli\n🔹 wéi — bo'lmoq, deb bilmoq",
+   "words": [
+    {
+     "hanzi": "为什么",
+     "pinyin": "wèishénme",
+     "uz": "nega"
+    },
+    {
+     "hanzi": "因为",
+     "pinyin": "yīnwèi",
+     "uz": "chunki"
+    },
+    {
+     "hanzi": "为了",
+     "pinyin": "wèile",
+     "uz": "uchun, maqsadida"
+    },
+    {
+     "hanzi": "成为",
+     "pinyin": "chéngwéi",
+     "uz": "bo'lmoq (kimdir)"
+    },
+    {
+     "hanzi": "认为",
+     "pinyin": "rènwéi",
+     "uz": "deb hisoblamoq"
+    },
+    {
+     "hanzi": "以为",
+     "pinyin": "yǐwéi",
+     "uz": "deb (xato) o'ylamoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "为了健康，他每天跑步。",
+     "pinyin": "Wèile jiànkāng, tā měi tiān pǎobù.",
+     "uz": "Sog'liq uchun u har kuni yuguradi."
+    },
+    {
+     "zh": "我以为今天没有课。",
+     "pinyin": "Wǒ yǐwéi jīntiān méiyǒu kè.",
+     "uz": "Bugun dars yo'q deb o'ylabman."
+    }
+   ],
+   "tip": "Sabab va maqsad — wèi. «Bo'lmoq, deb bilmoq» — wéi.",
+   "quiz": {
+    "q": "认为 qanday o'qiladi?",
+    "options": [
+     "rènwèi",
+     "rénwéi",
+     "rènwéi"
+    ],
+    "answer": 2,
+    "why": "«Deb hisoblamoq» — wéi."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-16.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-04-26T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-17",
+   "type": "duoyin",
+   "title": "重 — zhòng / chóng",
+   "zh": "这很重要，请重新写一遍。",
+   "pinyin": "Zhè hěn zhòngyào, qǐng chóngxīn xiě yí biàn.",
+   "uz": "Bu muhim, iltimos, qaytadan yozib chiqing.",
+   "text": "🔹 zhòng — og'ir, muhim\n🔹 chóng — qaytadan",
+   "words": [
+    {
+     "hanzi": "重要",
+     "pinyin": "zhòngyào",
+     "uz": "muhim"
+    },
+    {
+     "hanzi": "体重",
+     "pinyin": "tǐzhòng",
+     "uz": "vazn"
+    },
+    {
+     "hanzi": "严重",
+     "pinyin": "yánzhòng",
+     "uz": "jiddiy"
+    },
+    {
+     "hanzi": "重新",
+     "pinyin": "chóngxīn",
+     "uz": "qaytadan"
+    },
+    {
+     "hanzi": "重复",
+     "pinyin": "chóngfù",
+     "uz": "takrorlamoq"
+    },
+    {
+     "hanzi": "重庆",
+     "pinyin": "Chóngqìng",
+     "uz": "Chunsin shahri"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这个箱子很重。",
+     "pinyin": "Zhège xiāngzi hěn zhòng.",
+     "uz": "Bu quti og'ir."
+    },
+    {
+     "zh": "请再重复一遍。",
+     "pinyin": "Qǐng zài chóngfù yí biàn.",
+     "uz": "Iltimos, yana bir bor takrorlang."
+    }
+   ],
+   "tip": "Og'irlik va muhimlik — zhòng. «Yana bir bor» — chóng.",
+   "quiz": {
+    "q": "重复 qanday o'qiladi?",
+    "options": [
+     "chóngfù",
+     "zhòngfù",
+     "chōngfù"
+    ],
+    "answer": 0,
+    "why": "Takrorlash — «yana bir bor», demak chóng."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-17.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-05-03T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-18",
+   "type": "duoyin",
+   "title": "空 — kōng / kòng",
+   "zh": "你有空吗？帮我看看空调。",
+   "pinyin": "Nǐ yǒu kòng ma? Bāng wǒ kànkan kōngtiáo.",
+   "uz": "Vaqting bormi? Konditsionerni ko'rib ber.",
+   "text": "🔹 kōng — havo, osmon; bo'm-bo'sh\n🔹 kòng — bo'sh vaqt, bo'sh joy",
+   "words": [
+    {
+     "hanzi": "空气",
+     "pinyin": "kōngqì",
+     "uz": "havo"
+    },
+    {
+     "hanzi": "天空",
+     "pinyin": "tiānkōng",
+     "uz": "osmon"
+    },
+    {
+     "hanzi": "空调",
+     "pinyin": "kōngtiáo",
+     "uz": "konditsioner"
+    },
+    {
+     "hanzi": "有空",
+     "pinyin": "yǒu kòng",
+     "uz": "vaqti bor"
+    },
+    {
+     "hanzi": "没空",
+     "pinyin": "méi kòng",
+     "uz": "vaqti yo'q"
+    },
+    {
+     "hanzi": "填空",
+     "pinyin": "tiánkòng",
+     "uz": "bo'sh joyni to'ldirmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "山上的空气很好。",
+     "pinyin": "Shān shàng de kōngqì hěn hǎo.",
+     "uz": "Tog'da havo juda yaxshi."
+    },
+    {
+     "zh": "周末你有空吗？",
+     "pinyin": "Zhōumò nǐ yǒu kòng ma?",
+     "uz": "Dam olish kuni vaqting bormi?"
+    }
+   ],
+   "tip": "Havo va osmon — kōng. To'ldirsa bo'ladigan bo'sh vaqt va joy — kòng.",
+   "quiz": {
+    "q": "填空 qanday o'qiladi?",
+    "options": [
+     "tiánkōng",
+     "tiánkǒng",
+     "tiánkòng"
+    ],
+    "answer": 2,
+    "why": "Testdagi bo'sh joyni to'ldirish — kòng."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-18.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-05-10T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-19",
+   "type": "duoyin",
+   "title": "数 — shù / shǔ",
+   "zh": "数学老师让我们数一数。",
+   "pinyin": "Shùxué lǎoshī ràng wǒmen shǔ yi shǔ.",
+   "uz": "Matematika ustozi bizga sanab ko'ringlar dedi.",
+   "text": "🔹 shù — son, raqam\n🔹 shǔ — sanamoq",
+   "words": [
+    {
+     "hanzi": "数学",
+     "pinyin": "shùxué",
+     "uz": "matematika"
+    },
+    {
+     "hanzi": "数字",
+     "pinyin": "shùzì",
+     "uz": "raqam"
+    },
+    {
+     "hanzi": "人数",
+     "pinyin": "rénshù",
+     "uz": "odamlar soni"
+    },
+    {
+     "hanzi": "数一数",
+     "pinyin": "shǔ yi shǔ",
+     "uz": "sanab ko'rmoq"
+    },
+    {
+     "hanzi": "数不清",
+     "pinyin": "shǔ bu qīng",
+     "uz": "sanab bo'lmaydi"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我的数学不太好。",
+     "pinyin": "Wǒ de shùxué bú tài hǎo.",
+     "uz": "Matematikam unchalik yaxshi emas."
+    },
+    {
+     "zh": "天上的星星数不清。",
+     "pinyin": "Tiānshàng de xīngxing shǔ bu qīng.",
+     "uz": "Osmondagi yulduzlarni sanab bo'lmaydi."
+    }
+   ],
+   "tip": "Ot bo'lsa (son, raqam) — shù. Fe'l bo'lsa (sanamoq) — shǔ.",
+   "quiz": {
+    "q": "数一数 (sanab ko'rmoq) dagi 数 qanday o'qiladi?",
+    "options": [
+     "shù",
+     "shū",
+     "shǔ"
+    ],
+    "answer": 2,
+    "why": "Sanamoq — fe'l, demak shǔ."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-19.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-05-17T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-20",
+   "type": "duoyin",
+   "title": "差 — chà / chā / chāi",
+   "zh": "他差不多每个月都出差。",
+   "pinyin": "Tā chàbuduō měi ge yuè dōu chūchāi.",
+   "uz": "U deyarli har oy xizmat safariga chiqadi.",
+   "text": "🔹 chà — yetmaydi; yomon\n🔹 chā — farq\n🔹 chāi — xizmat safari",
+   "words": [
+    {
+     "hanzi": "差不多",
+     "pinyin": "chàbuduō",
+     "uz": "deyarli"
+    },
+    {
+     "hanzi": "很差",
+     "pinyin": "hěn chà",
+     "uz": "yomon, past"
+    },
+    {
+     "hanzi": "差别",
+     "pinyin": "chābié",
+     "uz": "farq"
+    },
+    {
+     "hanzi": "时差",
+     "pinyin": "shíchā",
+     "uz": "vaqt farqi"
+    },
+    {
+     "hanzi": "出差",
+     "pinyin": "chūchāi",
+     "uz": "xizmat safari"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "现在差五分八点。",
+     "pinyin": "Xiànzài chà wǔ fēn bā diǎn.",
+     "uz": "Hozir sakkizga besh daqiqa kam."
+    },
+    {
+     "zh": "北京和塔什干有三个小时的时差。",
+     "pinyin": "Běijīng hé Tǎshígān yǒu sān ge xiǎoshí de shíchā.",
+     "uz": "Pekin va Toshkent orasida uch soat farq bor."
+    }
+   ],
+   "tip": "Yetmaslik — chà. Farq — chā. Xizmat safari — chāi.",
+   "quiz": {
+    "q": "时差 qanday o'qiladi?",
+    "options": [
+     "shíchà",
+     "shíchā",
+     "shíchāi"
+    ],
+    "answer": 1,
+    "why": "Vaqt farqi — chā."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-20.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-05-24T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-21",
+   "type": "duoyin",
+   "title": "背 — bēi / bèi",
+   "zh": "他背着书包背课文。",
+   "pinyin": "Tā bēizhe shūbāo bèi kèwén.",
+   "uz": "U sumkasini orqalab, matn yodlayapti.",
+   "text": "🔹 bēi — orqalab ko'tarmoq\n🔹 bèi — orqa; yodlamoq",
+   "words": [
+    {
+     "hanzi": "背包",
+     "pinyin": "bēibāo",
+     "uz": "ryukzak"
+    },
+    {
+     "hanzi": "背着书包",
+     "pinyin": "bēizhe shūbāo",
+     "uz": "sumkani orqalab"
+    },
+    {
+     "hanzi": "背后",
+     "pinyin": "bèihòu",
+     "uz": "orqasida"
+    },
+    {
+     "hanzi": "背景",
+     "pinyin": "bèijǐng",
+     "uz": "fon"
+    },
+    {
+     "hanzi": "背单词",
+     "pinyin": "bèi dāncí",
+     "uz": "so'z yodlamoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "我想买一个新背包。",
+     "pinyin": "Wǒ xiǎng mǎi yí ge xīn bēibāo.",
+     "uz": "Yangi ryukzak olmoqchiman."
+    },
+    {
+     "zh": "我每天背十个单词。",
+     "pinyin": "Wǒ měi tiān bèi shí ge dāncí.",
+     "uz": "Har kuni o'nta so'z yodlayman."
+    }
+   ],
+   "tip": "Orqada ko'tarish — bēi. Orqa tomon va yodlash — bèi.",
+   "quiz": {
+    "q": "背单词 dagi 背 qanday o'qiladi?",
+    "options": [
+     "bēi",
+     "běi",
+     "bèi"
+    ],
+    "answer": 2,
+    "why": "So'z yodlash — bèi dāncí."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-21.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-05-31T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-22",
+   "type": "duoyin",
+   "title": "干 — gān / gàn",
+   "zh": "你干了什么？房间这么干净！",
+   "pinyin": "Nǐ gànle shénme? Fángjiān zhème gānjìng!",
+   "uz": "Nima qilding? Xona buncha toza!",
+   "text": "🔹 gān — quruq, toza\n🔹 gàn — ish qilmoq",
+   "words": [
+    {
+     "hanzi": "干净",
+     "pinyin": "gānjìng",
+     "uz": "toza"
+    },
+    {
+     "hanzi": "饼干",
+     "pinyin": "bǐnggān",
+     "uz": "pechenye"
+    },
+    {
+     "hanzi": "干杯",
+     "pinyin": "gānbēi",
+     "uz": "oldik! (qadah ko'tarib)"
+    },
+    {
+     "hanzi": "干活儿",
+     "pinyin": "gànhuór",
+     "uz": "ishlamoq"
+    },
+    {
+     "hanzi": "干什么",
+     "pinyin": "gàn shénme",
+     "uz": "nima qilmoq"
+    },
+    {
+     "hanzi": "能干",
+     "pinyin": "nénggàn",
+     "uz": "uddaburon"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "这里的水很干净。",
+     "pinyin": "Zhèlǐ de shuǐ hěn gānjìng.",
+     "uz": "Bu yerning suvi toza."
+    },
+    {
+     "zh": "你在干什么？",
+     "pinyin": "Nǐ zài gàn shénme?",
+     "uz": "Nima qilyapsan?"
+    }
+   ],
+   "tip": "Quruq va toza — gān. Ish — gàn.",
+   "quiz": {
+    "q": "饼干 (pechenye) qanday o'qiladi?",
+    "options": [
+     "bǐnggān",
+     "bǐnggàn",
+     "bīnggān"
+    ],
+    "answer": 0,
+    "why": "Pechenye quruq bo'ladi — gān."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-22.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-06-07T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-23",
+   "type": "duoyin",
+   "title": "着 — zhe / zháo",
+   "zh": "别着急，门还开着呢。",
+   "pinyin": "Bié zháojí, mén hái kāizhe ne.",
+   "uz": "Shoshilma, eshik hali ochiq.",
+   "text": "🔹 zhe — holat davom etyapti\n🔹 zháo — alanga olmoq; 着急, 睡着 so'zlarida",
+   "words": [
+    {
+     "hanzi": "坐着",
+     "pinyin": "zuòzhe",
+     "uz": "o'tirgan holda"
+    },
+    {
+     "hanzi": "看着",
+     "pinyin": "kànzhe",
+     "uz": "qarab turib"
+    },
+    {
+     "hanzi": "着急",
+     "pinyin": "zháojí",
+     "uz": "xavotirlanmoq, shoshmoq"
+    },
+    {
+     "hanzi": "着火",
+     "pinyin": "zháohuǒ",
+     "uz": "yong'in chiqmoq"
+    },
+    {
+     "hanzi": "睡着",
+     "pinyin": "shuìzháo",
+     "uz": "uxlab qolmoq"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "他坐着看书。",
+     "pinyin": "Tā zuòzhe kàn shū.",
+     "uz": "U o'tirib kitob o'qiyapti."
+    },
+    {
+     "zh": "孩子已经睡着了。",
+     "pinyin": "Háizi yǐjīng shuìzháo le.",
+     "uz": "Bola allaqachon uxlab qoldi."
+    }
+   ],
+   "tip": "Fe'l + 着 — holat, zhe. 着急, 着火, 睡着 — zháo.",
+   "quiz": {
+    "q": "孩子睡着了 dagi 着 qanday o'qiladi?",
+    "options": [
+     "zhe",
+     "zháo",
+     "zhāo"
+    ],
+    "answer": 1,
+    "why": "睡着 — uxlab qolmoq: shuìzháo."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-23.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-06-14T12:30:00+05:00"
+  },
+  {
+   "id": "duoyin-24",
+   "type": "duoyin",
+   "title": "了 — le / liǎo",
+   "zh": "我太累了，真受不了！",
+   "pinyin": "Wǒ tài lèi le, zhēn shòubuliǎo!",
+   "uz": "Juda charchadim, chidab bo'lmayapti!",
+   "text": "🔹 le — ish bo'ldi, holat o'zgardi\n🔹 liǎo — tugatmoq, uddalamoq",
+   "words": [
+    {
+     "hanzi": "好了",
+     "pinyin": "hǎo le",
+     "uz": "tayyor, bo'ldi"
+    },
+    {
+     "hanzi": "来了",
+     "pinyin": "lái le",
+     "uz": "keldi"
+    },
+    {
+     "hanzi": "受不了",
+     "pinyin": "shòubuliǎo",
+     "uz": "chidab bo'lmaydi"
+    },
+    {
+     "hanzi": "忘不了",
+     "pinyin": "wàngbuliǎo",
+     "uz": "unutib bo'lmaydi"
+    },
+    {
+     "hanzi": "了解",
+     "pinyin": "liǎojiě",
+     "uz": "yaxshi bilmoq"
+    },
+    {
+     "hanzi": "了不起",
+     "pinyin": "liǎobuqǐ",
+     "uz": "qoyilmaqom"
+    }
+   ],
+   "ex": [
+    {
+     "zh": "老师来了。",
+     "pinyin": "Lǎoshī lái le.",
+     "uz": "Ustoz keldi."
+    },
+    {
+     "zh": "你真了不起！",
+     "pinyin": "Nǐ zhēn liǎobuqǐ!",
+     "uz": "Sen zo'rsan!"
+    }
+   ],
+   "tip": "Gap oxirida — le. 不了 birikmasida va 了解 so'zida — liǎo.",
+   "quiz": {
+    "q": "忘不了 qanday o'qiladi?",
+    "options": [
+     "wàngbule",
+     "wàngbuliǎo",
+     "wàngbuliào"
+    ],
+    "answer": 1,
+    "why": "«…b bo'lmaydi» ma'nosidagi 不了 — bùliǎo."
+   },
+   "tags": [
+    "IkkiOqilish",
+    "多音字"
+   ],
+   "image": "assets/images/custom/duoyin-24.jpg",
+   "status": "Scheduled",
+   "scheduled_at": "2027-06-21T12:30:00+05:00"
+  }
+ ]
+}

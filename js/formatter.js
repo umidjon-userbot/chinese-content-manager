@@ -271,7 +271,7 @@ export function registerCustom(doc) {
   const key = String(doc.series || '').trim();
   if (!/^[a-z][a-z0-9_]{1,30}$/.test(key) || (SERIES_TYPES[key] && !SERIES_TYPES[key].custom)) return;
   const m = doc.meta || {};
-  SERIES_TYPES[key] = { emoji: m.emoji || '📌', zh: m.zh || '', uz: m.uz || doc.title || key, custom: true, images: !!doc.images };
+  SERIES_TYPES[key] = { emoji: m.emoji || '📌', zh: m.zh || '', uz: m.uz || doc.title || key, custom: true, images: !!doc.images, draw: doc.draw || '' };
   SERIES_FMT[key] = (p) => {
     const e = tgEscape; const L = [sHead(p), ''];
     if (p.title) L.push(`<b>${e(p.title)}</b>`);

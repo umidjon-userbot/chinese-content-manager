@@ -105,6 +105,7 @@ export function renderSeriesEditor(el, p, h) {
     return;
   }
   const k = p.type === 'komiks';
+  const card = (SERIES_TYPES[p.type] || {}).draw === 'card';   // rasmi tayyor Doggy'lardan yig'iladi (duoyin.yml)
   const work = JSON.parse(JSON.stringify(clean(p)));
   const date = p.scheduled_at ? U.postKey(p) : U.addDays(U.todayKey(), 1);
   const time = p.scheduled_at ? U.postTime(p) : '20:00';
@@ -137,9 +138,9 @@ export function renderSeriesEditor(el, p, h) {
       ${work.page ? `<span class="muted small">Yuklangan: <code>${U.esc(work.page)}</code></span>` : ''}
     </div>` : `
     <h4 class="mt">🖼 Rasm</h4>
-    <p class="muted small">O'zingizning rasmingizni (masalan, Gemini chizganini) qo'ying: faylni tanlang yoki rasmni nusxalab, shu sahifada <b>Ctrl+V</b> (Mac'da ⌘V) bosing. Eskisi o'rniga yoziladi.</p>
+    <p class="muted small">O'zingizning rasmingizni (masalan, Gemini chizganini) qo'ying: faylni tanlang yoki rasmni nusxalab, shu sahifada <b>Ctrl+V</b> (Mac'da ⌘V) bosing. Eskisi o'rniga yoziladi.${card ? ' Bu seriyada karta tayyor Doggy rasmlaridan <b>o\'zi yasaladi</b>: yangi post saqlangach 2–3 daqiqada chiqadi.' : ''}</p>
     <div class="row wrap">
-      <button class="btn" id="seOneP">📋 Gemini prompti</button>
+      ${card ? '' : '<button class="btn" id="seOneP">📋 Gemini prompti</button>'}
       <label class="btn">⬆️ Rasmni almashtirish<input type="file" id="seImg" accept="image/*" hidden></label>
     </div>`}
     ${!k && h.openForm ? '<div class="row wrap mt"><button class="btn" id="seForm">✏️ Matnni formada tahrirlash</button></div>' : ''}

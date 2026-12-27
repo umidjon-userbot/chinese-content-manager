@@ -1634,6 +1634,9 @@ function renderExport(el) {
 
 /* ---------- Sozlamalar ---------- */
 
+/** GitHub'ning yangi token sahifasi: nomi, egasi va ruxsatlari oldindan to'ldirilgan */
+const tokenUrl = () => `https://github.com/settings/personal-access-tokens/new?name=doggy-dashboard&target_name=${encodeURIComponent(state.settings.owner || '')}&contents=write&actions=write&expires_in=365`;
+
 function renderSettings(el) {
   const s = state.settings;
   el.innerHTML = `
@@ -1664,7 +1667,7 @@ function renderSettings(el) {
         ${hasGh() ? '<button class="btn danger ghost" id="ghClear">O\'chirish</button>' : ''}
       </div>
       <p class="muted small">Fine-grained token: faqat shu repo · <b>Contents: Read and write</b> · tugmalar uchun <b>Actions: Read and write</b>.
-        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Token ochish ↗</a></p>
+        <a href="${U.esc(tokenUrl())}" target="_blank" rel="noopener">Token ochish ↗</a> — GitHub'da <b>${U.esc(state.settings.owner || '')}</b> hisobi ochiq bo'lsin va <b>${U.esc(state.settings.repo || '')}</b> repo'si tanlansin.</p>
       <h3 class="mt">🚀 Darhol jo'natish (Telegram)</h3>
       <p class="muted small" id="tgState">${hasTg() ? `✅ Ulangan: <b>${U.esc(getTg().chatId)}</b>. Token faqat shu brauzerda saqlangan.` : "Ulanmagan. Editor'dagi «Darhol jo'natish» tugmasi uchun bot token va kanalni kiriting (faqat shu brauzerda saqlanadi)."}</p>
       <div class="row"><button class="btn" id="tgSetup">🔑 ${hasTg() ? "O'zgartirish" : 'Ulash'}</button>${hasTg() ? '<button class="btn danger ghost" id="tgClear">Tokenni o\'chirish</button>' : ''}</div>
@@ -1694,7 +1697,7 @@ function renderSettings(el) {
   if (hasGh()) testGh().then((r) => {
     const st = $('#ghState'); if (!st) return;
     if (r.push) { st.textContent = "✅ Token ishlayapti — o'zgarishlar repo'ga to'g'ridan-to'g'ri saqlanadi. Token faqat shu brauzerda."; return; }
-    st.outerHTML = `<div class="msg err" id="ghState">⚠️ Token bor, lekin faqat <b>o'qiy oladi</b> — saqlash ishlamaydi. Yangisini ochish shart emas: <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub'dagi tokenlar ↗</a> → shu token → Edit → Repository permissions → <b>Contents: Read and write</b> (va <b>Actions: Read and write</b>) → Update. Keyin bu sahifani yangilang.</div>`;
+    st.outerHTML = `<div class="msg err" id="ghState">⚠️ Token bor, lekin faqat <b>o'qiy oladi</b> — saqlash ishlamaydi. Ikki sababi bo'lishi mumkin: token <b>boshqa GitHub hisobida</b> (yoki boshqa repo'ga) ochilgan, yoki <b>Contents: Read and write</b> yoqilmagan. Eng osoni — <a href="${U.esc(tokenUrl())}" target="_blank" rel="noopener">yangi token oching ↗</a>: GitHub'da <b>${U.esc(state.settings.owner || '')}</b> hisobi turgan bo'lsin, <b>Only select repositories</b> → <b>${U.esc(state.settings.repo || '')}</b> ni tanlang.</div>`;
   }).catch((e) => { const st = $('#ghState'); if (st) st.textContent = `⚠️ Token tekshirilmadi: ${e.message}`; });
   $('#ghSave').addEventListener('click', async () => {
     const v = $('#ghTok').value.trim();
@@ -1703,7 +1706,7 @@ function renderSettings(el) {
     if (v) setGh(v);
     try {
       const r = await testGh();
-      if (!r.push) throw new Error("Tokenda yozish huquqi yo'q (Contents: Read and write)");
+      if (!r.push) throw new Error(`Bu token ${state.settings.owner}/${state.settings.repo} ga yoza olmaydi. Boshqa hisobda yoki boshqa repo'ga ochilgan bo'lishi mumkin — GitHub'da ${state.settings.owner} hisobi turganini tekshiring`);
       toast(`✅ ${r.name} — yozish mumkin`);
       route();
     } catch (e) {

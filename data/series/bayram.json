@@ -134,7 +134,8 @@
     "新年快乐"
    ],
    "scheduled_at": "2026-12-31T20:00:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "anim": "assets/anim/bayram-02.mp4"
   },
   {
    "id": "bayram-03",
@@ -177,7 +178,8 @@
     "新年快乐"
    ],
    "scheduled_at": "2027-01-01T09:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "anim": "assets/anim/bayram-03.mp4"
   },
   {
    "id": "bayram-04",
@@ -655,7 +657,8 @@
     "春节快乐"
    ],
    "scheduled_at": "2027-02-06T09:30:00+05:00",
-   "status": "Scheduled"
+   "status": "Scheduled",
+   "anim": "assets/anim/bayram-11.mp4"
   },
   {
    "id": "bayram-12",

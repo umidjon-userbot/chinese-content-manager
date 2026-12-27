@@ -8,5 +8,23 @@
       "joined": 7,
       "left": 2
     }
+  },
+  "poll": {
+    "week": "2026-W52",
+    "message_id": 974,
+    "q": "📊 Qaysi seriya sizga ko'proq yoqadi? (bir nechtasini tanlash mumkin)",
+    "options": [
+      "🧧 Bayramlar",
+      "🔤 Ieroglif kaliti",
+      "💬 Kunlik dialog",
+      "🔀 Bitta ieroglif, ikki o'qilish",
+      "↔️ Antonim va sinonim",
+      "🤔 Farqi nima?",
+      "🎬 Kinodan bir ibora",
+      "🐶 Doggy komiksi",
+      "📏 O'lchov so'zlari",
+      "🧠 Ieroglif hikoyasi"
+    ],
+    "at": "2026-12-27T13:28:08.957Z"
   }
 }

@@ -366,5 +366,8 @@
 "👋 Salom! Bu — <b>HSK Xotira</b> boti 🐶\n\n<b>O'quvchi bo'lsangiz</b>: Laoshi Zhuli'dagi shaxsiy kodingizni shu yerga yozing. Faqat kodning o'zi yetarli, masalan: <code>AB12CD</code>\n\nKodingizni bilmasangiz, ustozingizdan so'rang.": "👋 您好！我是 <b>HSK Xotira</b> 机器人 🐶\n\n<b>学生</b>：请在这里发送您在 Laoshi Zhuli 的个人代码，只发代码即可，例如：<code>AB12CD</code>\n\n不知道代码？请向老师询问。",
 "✅ Siz botga laoshi sifatida ulangansiz.\n\n/laoshi — guruhlarim": "✅ 您已以老师身份绑定机器人。\n\n/laoshi — 我的班级",
 ", siz botga allaqachon ulangansiz. Kodni qayta yozish shart emas.": "，您已绑定机器人，无需再次输入代码。",
-"✍️ Xitoycha so'z yozsangiz, ma'nosini ko'rsataman — masalan <b>你好</b>.": "✍️ 发送中文词语，我会显示释义，例如 <b>你好</b>。"
+"✍️ Xitoycha so'z yozsangiz, ma'nosini ko'rsataman — masalan <b>你好</b>.": "✍️ 发送中文词语，我会显示释义，例如 <b>你好</b>。",
+"🏹 O'yinni ochish": "🏹 打开游戏",
+"🏹 Men ham o'ynayman": "🏹 我也来玩",
+"\n\nXitoy afsonalari bo'yicha 10 ta o'yin, HSK so'zlari bilan. HSK 1 va 2 hammaga ochiq, keyingilarini ball yig'ib ochasiz. Suyakchalarga Doggy uchun libos va aksessuarlar olasiz.\n\nKod kerak emas 👇": "\n\n10个中国神话小游戏，边玩边学HSK词汇。HSK 1、2级对所有人开放，更高级别靠积分解锁。骨头可以给小狗换服装和配饰。\n\n无需学员码 👇"
 }

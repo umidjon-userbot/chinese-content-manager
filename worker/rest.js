@@ -1013,7 +1013,9 @@ async function dgameCmd(env, m) {
   if (m.chat.type !== 'private') {   // guruhda Mini App tugmasi ishlamaydi, shuning uchun botga havola
     const now = Date.now(); if (!/group$/.test(m.chat.type || '') || now - (DG_AT.get(m.chat.id) || 0) < 60e3) return;
     DG_AT.set(m.chat.id, now); if (DG_AT.size > 300) DG_AT.delete(DG_AT.keys().next().value);
-    return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', disable_notification: true, ...(m.is_topic_message && m.message_thread_id ? { message_thread_id: m.message_thread_id } : {}),
+    const topic = m.is_topic_message && m.message_thread_id ? { message_thread_id: m.message_thread_id } : {};
+    const g = await tg(env, 'sendGame', { chat_id: m.chat.id, game_short_name: DG_GAME, disable_notification: true, ...topic }); if (g.ok) return g;   // BotFather'da o'yin ochilmagan bo'lsa — oddiy havola
+    return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', disable_notification: true, ...topic,
       text: "🏹 <b>Doggy sarguzashtlari · 神犬奇遇记</b>\n\nTugmani bosing, botda «Start» va «O'yinni ochish» ni bosing. Kod kerak emas.\n🏆 O'quvchilarning ballari guruh reytingiga tushadi.", reply_markup: { inline_keyboard: [[{ text: "🏹 O'ynash", url: DG_LINK }]] } });
   }
   return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML', reply_markup: dgBtn(),
@@ -1030,7 +1032,40 @@ async function tgInit(env, raw) {
   if (!(await crypto.subtle.verify('HMAC', await key(sec), Uint8Array.from(hash.match(/../g), (x) => parseInt(x, 16)), te.encode(data)))) return null;
   try { const u = JSON.parse(q.get('user')); return Number.isSafeInteger(u.id) && u.id > 0 && !u.is_bot ? u : null; } catch { return null; }
 }
-async function dgameApi(env, req) {
+// 🎮 Guruhda — Telegram O'yini (BotFather /newgame, qisqa nomi DG_GAME). Tugma o'yinni guruhdan to'g'ridan-to'g'ri ochadi, yangi rekordni
+// Telegram'ning o'zi bir qator qilib yozadi («… 4500 ball to'pladi») va o'yin xabaridagi jadvalni yangilaydi (setGameScore).
+// Manzildagi ?g= — shifrlangan (AES-GCM, kaliti bot tokenidan), 15 daqiqalik: unda kim va qaysi xabar ekani yotadi.
+const DG_GAME = 'doggy';
+const b64 = (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const dgKey = async (env) => crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${env.TELEGRAM_BOT_TOKEN}|dgame-v1`)), 'AES-GCM', false, ['encrypt', 'decrypt']);
+async function dgSeal(env, o, ttl) {
+  const iv = crypto.getRandomValues(new Uint8Array(12)), c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await dgKey(env), new TextEncoder().encode(JSON.stringify({ ...o, e: Date.now() + ttl })));
+  return b64(new Uint8Array([...iv, ...new Uint8Array(c)]));
+}
+async function dgOpen(env, t, kind) {
+  try {
+    if (!/^[\w-]{40,600}$/.test(String(t || ''))) return null;
+    const u = Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.slice(0, 12) }, await dgKey(env), u.slice(12))));
+    return o.k === kind && o.e > Date.now() ? o : null;
+  } catch { return null; }
+}
+async function dgPlay(env, cq) {
+  const m = cq.message, f = cq.from || {};
+  if (cq.game_short_name !== DG_GAME || !f.id) return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+  const o = { k: 'in', u: f.id, n: [f.first_name, f.last_name].filter(Boolean).join(' ').slice(0, 40), ...(m && m.chat ? { c: m.chat.id, m: m.message_id } : { i: cq.inline_message_id }) };
+  return tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, url: `${DGAME}?g=${await dgSeal(env, o, 900e3)}` });
+}
+/** Rekord. Kechasi, bot pauzasida yoki «Doggy chempionlari» o'chiq bo'lsa — guruhga hech narsa yozilmaydi */
+async function dgScore(env, gs, score) {
+  if (!Number.isInteger(score) || score < 1 || score > 40000) return;
+  const o = await dgOpen(env, gs, 'sc'); if (!o) return;
+  const h = new Date(Date.now() + 5 * 3600e3).getUTCHours(); if (h < 8 || h >= 22) return;
+  const rpc = (fn, args) => sbq(env, `rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+  if (await rpc('zl_auto_open', {}) !== true || await rpc('_auto_on', { k: 'dgame' }) !== true) return;
+  await tg(env, 'setGameScore', { user_id: o.u, score, ...(o.i ? { inline_message_id: o.i } : { chat_id: o.c, message_id: o.m }) });   // rekord oshmagan bo'lsa Telegram rad etadi — shunisi kerak
+}
+async function dgameApi(env, req, ctx) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
   if (req.method !== 'POST') return secJson(req, { ok: false }, 405);
   const raw = await req.text(); if (raw.length > 12000) return secJson(req, { ok: false }, 413);
@@ -1041,13 +1076,15 @@ async function dgameApi(env, req) {
   const init = b.init && typeof b.init === 'object' ? { bones: int(b.init.bones) || 0, owned: Array.isArray(b.init.owned) ? b.init.owned.slice(0, 6).map(String) : [] } : null;
   const t = str(b.tok, 64);
   try {
-    if (b.a === 'tg') {
-      const u = await tgInit(env, b.data); if (!u) return secJson(req, { ok: false, need: 'login' }, 401);
+    if (b.a === 'tg' || b.a === 'game') {
+      const g = b.a === 'game' ? await dgOpen(env, b.g, 'in') : null;
+      const u = g ? { id: g.u, first_name: g.n } : b.a === 'tg' ? await tgInit(env, b.data) : null; if (!u) return secJson(req, { ok: false, need: 'login' }, 401);
       const k = tok(), name = [u.first_name, u.last_name].filter(Boolean).join(' ').slice(0, 60), go = (mem) => rpc('dgame_tg', { p_chat: u.id, p_name: name, p_member: mem, p_tok: k, p_init: init });
       let r = await go(null);
       if (r && r.need === 'check') { const mem = refTok(env) ? await kanalMember(env, u.id) : null; if (mem === null) return secJson(req, { ok: false, err: 'server' }, 503); r = await go(mem); }
       if (r && r.need === 'sub') r.url = `https://t.me/${REF_CHANNEL.slice(1)}`;
-      return secJson(req, r && r.ok ? { ...r, tok: k } : r || { ok: false });
+      const gs = g && r && r.ok ? { gs: await dgSeal(env, { k: 'sc', u: g.u, c: g.c, m: g.m, i: g.i }, 12 * 3600e3) } : {};
+      return secJson(req, r && r.ok ? { ...r, ...gs, tok: k } : r || { ok: false });
     }
     if (b.a === 'ticket') {
       if (!/^[0-9a-f]{64}$/.test(String(b.k || ''))) return secJson(req, { ok: false, need: 'login' }, 401);
@@ -1060,7 +1097,9 @@ async function dgameApi(env, req) {
       top: ['dgame_top', { p_days: b.days === 7 ? 7 : 1 }], groups: ['dgame_groups', {}],
       gift: ['dgame_gift', { p_group: str(b.group, 20), p_sid: str(b.sid, 60), p_bones: int(b.bones), p_item: str(b.item, 20), p_msg: str(b.msg, 200) }] }[b.a];
     if (!R || !Object.hasOwn({ state: 1, round: 1, buy: 1, wear: 1, top: 1, groups: 1, gift: 1 }, b.a)) return secJson(req, { ok: false }, 400);
-    return secJson(req, await rpc(R[0], { p_tok: t, ...R[1] }));
+    const res = await rpc(R[0], { p_tok: t, ...R[1] });
+    if (b.a === 'round' && res && res.ok && b.gs) { const w = dgScore(env, b.gs, b.score).catch((e) => console.log(`dgScore: ${String(e.message).slice(0, 13)}`)); if (ctx) ctx.waitUntil(w); }
+    return secJson(req, res);
   } catch (e) {
     const m = String(e.message);
     if (/bad_session/.test(m)) return secJson(req, { ok: false, need: 'login' }, 401);
@@ -1101,6 +1140,7 @@ async function isOurs(env, u) {
   if (!env.FORWARD_URL) return true;
   const old = JSON.parse(env.FORWARD_UPDATES || '[]');
   if (u.inline_query) return true;
+  if (u.callback_query && u.callback_query.game_short_name) return true;   // 🎮
   if (u.callback_query) return /^rs:/.test(String(u.callback_query.data || ''));
   if (u.poll_answer) return true;
   if (u.message) {
@@ -1366,6 +1406,7 @@ async function onSecretCb(env, cq, op) {
 
 const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts', 'ua', 'u1', 'a5', 'aX', 'ta', 'ff', 'rq', 'rr', 'st', 'so', 'sw', 'su', 'sc', 'sO']);
 async function onCallback(env, cq) {
+  if (cq.game_short_name) return dgPlay(env, cq);
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (act === 'lg') return setLang(env, cq, sid === 'zh' ? 'zh' : 'uz');
   if (act === 'kn') return kanalCheck(env, cq.message.chat.id, cq.from, cq);   // 📣 obuna sovg'asi
@@ -3141,7 +3182,7 @@ export default {
     if (url.pathname === '/auth/device') return secDevice(env, request, url);
     if (url.pathname === '/auth/ips') return secIps(env, request);
     if (url.pathname === '/code/check') return codeCheck(env, request);
-    if (url.pathname === '/dgame') return dgameApi(env, request);
+    if (url.pathname === '/dgame') return dgameApi(env, request, ctx);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();

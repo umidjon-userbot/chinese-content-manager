@@ -115,7 +115,7 @@ async function setLang(env, cq, l) {
   const chat = cq.from.id;
   if (env.HSKX_SERVICE_KEY) await logEv(env, { chat_id: chat, username: cq.from.username || null, kind: 'lang', info: l });
   await cput(`lang-${chat}`, l, 3600);
-  await cdel(`tm8-${chat}`);
+  await cdel(`tm9-${chat}`);
   await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: l === 'zh' ? '✅ 已切换为中文' : "✅ O'zbek tiliga o'tildi" });
   if (cq.message) await tg(env, 'editMessageText', { chat_id: chat, message_id: cq.message.message_id, text: l === 'zh' ? '🌐 界面语言：中文\n\n/about — 机器人功能说明' : "🌐 Interfeys tili: o'zbekcha\n\n/about — bot imkoniyatlari" });
   if ((await role(env, chat)) === 'teacher') await teacherMenu(env, chat);
@@ -179,18 +179,18 @@ async function role(env, chat) {
 
 // O'qituvchining shaxsiy menyusiga /sessiyalar qo'shiladi (boshqalar ko'rmaydi)
 async function teacherMenu(env, chat) {
-  if (await cget(`tm8-${chat}`)) return;
+  if (await cget(`tm9-${chat}`)) return;
   const cur = (await tg(env, 'getMyCommands', {})).result || [];
   const t = await teacherOf(env, chat);
   const extra = [{ command: 'davomat', description: 'Davomat: bugungi dars' }, { command: 'reja', description: 'HSK dars rejasi' },
     { command: 'til', description: 'Til: oʻzbekcha / 中文' }, { command: 'sinov', description: 'Sinov kirishi berish' }, { command: 'sinovlar', description: 'Sinovlar: uzaytirish/yopish' },
     { command: 'hisobot', description: "Yangi kelgan / ketgan o'quvchilar" },
     { command: 'sessiyalar', description: "Sessiyalarim va o'quvchilar ulanishi" }];
-  if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' }, { command: 'arizalar', description: 'Ochiq arizalar' },
+  if (t && t.role === 'admin') extra.push({ command: 'testlar', description: 'Testlar: blokdan ochish, vaqt, sozlamalar' }, { command: 'arizalar', description: 'Ochiq arizalar' }, { command: 'guruhlar', description: 'Guruhlar: botga ulanish va admin' },
     { command: 'elon', description: "E'lon yuborish" }, { command: 'soatlar', description: 'Oylik dars soni (ustozlar)' });
   const cmds = cur.filter((c) => !['sessiyalar', 'testlar', 'davomat', 'reja', 'hisobot', 'arizalar', 'elon', 'soatlar', 'sinov', 'sinovlar', 'til'].includes(c.command)).concat(extra);
   const r = await tg(env, 'setMyCommands', { commands: cmds, scope: { type: 'chat', chat_id: chat } });
-  if (r.ok) await cput(`tm8-${chat}`, 1, 86400 * 7);
+  if (r.ok) await cput(`tm9-${chat}`, 1, 86400 * 7);
 }
 
 async function tryCode(env, chat, raw, from = {}) {
@@ -365,6 +365,7 @@ async function onMessage(env, m) {
   if (/^\/(til|lang)\b/.test(text)) return langCmd(env, m.chat.id, await langOf(env, m.chat.id));
   if (/^\/chat\b/.test(text)) return chatCmd(env, m);
   if (/^\/arizalar\b/.test(text)) return appsCmd(env, m);
+  if (/^\/guruhlar\b/.test(text)) return groupsCmd(env, m);   // 🤖
   if (/^\/elon\b/.test(text)) return elonCmd(env, m);
   if (/^\/bekor\b/.test(text)) { await cdel(elonKey(m.chat.id)); await cdel(trKey(m.chat.id)); return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bekor qilindi.' }); }
   const trm = text.match(/^\/start(?:@\w+)?\s+tr_([a-z0-9]{8,20})$/);
@@ -1151,7 +1152,7 @@ async function isOurs(env, u) {
     // Kutilayotgan javob lug'atga ham, «kod» tekshiruviga ham tushmasin; /bekor ham o'sha xizmatni bekor qilsin (bizda ochiq e'lon/sinov bo'lmasa)
     if ((m.chat || {}).type === 'private' && t && (!t.startsWith('/') || /^\/bekor\b/.test(t))
       && !(await elonGet(env, m.chat.id)) && !(await cget(trKey(m.chat.id))) && await tgWaits(env, m.chat.id)) return false;
-    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|elon|bekor|soatlar|sinov|sinovlar|til|lang|chat)\b/.test(t))) return true;
+    if ((m.chat || {}).type === 'private' && (m.contact || /^\/start(@\w+)?\s+(ariza|tr_)/.test(t) || /^\/(arizalar|guruhlar|elon|bekor|soatlar|sinov|sinovlar|til|lang|chat)\b/.test(t))) return true;
     if ((m.chat || {}).type === 'private' && !t.startsWith('/') && ((await elonGet(env, m.chat.id)) || (await cget(trKey(m.chat.id))))) return true;   // e'lon / sinov matni
     if ((m.chat || {}).type !== 'private') return false;
     if (/^\/(lugat|sessiyalar|secret_code|testlar|mavzu|reja|hisobot|xatolar|about|start (help|lugat|about))\b/.test(t)) return true;
@@ -1408,6 +1409,7 @@ const TEST_ACTS = new Set(['tg', 'tu', 'tO', 'tT', 'tl', 'lk', 'tv', 'sv', 'ts',
 async function onCallback(env, cq) {
   if (cq.game_short_name) return dgPlay(env, cq);
   const [, act, sid, extra] = String(cq.data || '').split(':');
+  if (act === 'ug') return onGroupAsk(env, cq, sid);   // 🤖 /guruhlar
   if (act === 'lg') return setLang(env, cq, sid === 'zh' ? 'zh' : 'uz');
   if (act === 'kn') return kanalCheck(env, cq.message.chat.id, cq.from, cq);   // 📣 obuna sovg'asi
   if (act === 'zd') return onSecCb(env, cq, sid);
@@ -2677,6 +2679,50 @@ async function onAppCb(env, cq, act, id, x) {
     if (act === 'aD') { a = await appSet(env, t, a, 'declined'); await notifyApplicant(env, a); await ans('Rad etildi'); return show(appCard(a), appKb(a)); }
     if (act === 'aR') { a = await appSet(env, t, a, 'called'); await ans('Qayta ochildi'); return show(appCard(a), appKb(a)); }
   } catch (e) { console.log(`app: ${e.message}`); return ans('Xato: ' + e.message.slice(0, 150), true); }
+}
+
+// ---------- 🤖 /guruhlar (admin, shaxsiy chat): guruhga «botga ulaning» tugmasi + egasi va laoshidan botni admin qilishni so'rash
+const UG_AT = new Map();
+/** Guruh holati: bot adminmi, Telegram egasi kim, laoshi kim */
+async function ugInfo(env, g) {
+  const me = Number(String(env.TELEGRAM_BOT_TOKEN).split(':')[0]);
+  const [adm, bot, st, tl] = await Promise.all([tg(env, 'getChatAdministrators', { chat_id: g.chat_id }), tg(env, 'getChatMember', { chat_id: g.chat_id, user_id: me }),
+    sbq(env, 'rpc/_tg_group_status', { method: 'POST', body: JSON.stringify({ p_chat: g.chat_id }) }),
+    g.groups.teacher_id ? sbq(env, `tg_links?teacher_id=eq.${g.groups.teacher_id}&chat_id=not.is.null&select=chat_id,teachers(name)&limit=1`) : []]);
+  const own = adm.ok ? (adm.result.find((x) => x.status === 'creator' && !x.is_anonymous) || {}).user : null, t = (tl || [])[0];
+  let teacher = t ? { id: Number(t.chat_id), name: (t.teachers || {}).name } : null;
+  if (teacher && !(own && own.id === teacher.id)) { const c = await tg(env, 'getChatMember', { chat_id: g.chat_id, user_id: teacher.id }); if (!c.ok || ['left', 'kicked'].includes(c.result.status)) teacher = null; }   // guruhda bo'lmagan odam belgilanmaydi
+  return { ok: bot.ok, admin: bot.ok && bot.result.status === 'administrator', st: st || {}, teacher,
+    owner: own ? { id: own.id, name: [own.first_name, own.last_name].filter(Boolean).join(' ') } : null };
+}
+async function ugGroups(env, code) {   // group_chats → groups orasida tashqi kalit yo'q, shuning uchun ikki so'rov
+  const C = await sbq(env, `group_chats?chat_id=lt.0${code ? `&group_code=eq.${encodeURIComponent(code)}` : ''}&select=group_code,chat_id`) || []; if (!C.length) return [];
+  const G = await sbq(env, `groups?code=in.(${C.map((c) => encodeURIComponent(c.group_code)).join(',')})&frozen_at=is.null&select=code,name,teacher_id&order=name`) || [];
+  return G.map((g) => ({ ...C.find((c) => c.group_code === g.code), groups: g }));
+}
+async function groupsCmd(env, m) {
+  if (!(await isAdminChat(env, m.chat.id))) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bu buyruq faqat admin uchun.' });
+  const L = await ugGroups(env) || [], I = await Promise.all(L.map((g) => ugInfo(env, g)));
+  const who = (x) => (x.owner && x.teacher && x.owner.id === x.teacher.id ? `👑👩‍🏫 ${nm(x.owner.name)}` : `👑 ${x.owner ? nm(x.owner.name) : 'topilmadi'} · 👩‍🏫 ${x.teacher ? nm(x.teacher.name) : 'topilmadi'}`);
+  return tg(env, 'sendMessage', { chat_id: m.chat.id, parse_mode: 'HTML',
+    text: "🤖 <b>Guruhlar va bot</b>\n\n" + L.map((g, i) => `👥 <b>${nm(g.groups.name)}</b>\n${I[i].ok ? (I[i].admin ? '✅ bot admin' : '⚠️ bot admin emas') : '⛔ bot guruhda emas'} · ${I[i].st.ok ? `${I[i].st.n_ok}/${I[i].st.n_all} ulangan` : ''}\n${who(I[i])}`).join('\n\n')
+      + "\n\nTugmani bossangiz, guruhga «Botga ulanish» tugmali xabar ketadi. Bot admin bo'lmasa, egasi va laoshi belgilanib, admin qilish so'raladi.",
+    reply_markup: { inline_keyboard: L.filter((g, i) => I[i].ok).map((g) => [{ text: `📨 ${String(g.groups.name).slice(0, 40)}`, callback_data: `rs:ug:${g.group_code}` }]) } });
+}
+async function onGroupAsk(env, cq, code) {
+  const ans = (t) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: t, show_alert: true });
+  if (!(await isAdminChat(env, cq.from.id))) return ans('Faqat admin uchun');
+  const g = (await ugGroups(env, code) || [])[0]; if (!g) return ans('Guruh topilmadi');
+  if (Date.now() - (UG_AT.get(code) || 0) < 300e3) return ans('Hozirgina yuborildi. 5 daqiqadan keyin qayta yuborish mumkin.');
+  UG_AT.set(code, Date.now());
+  const x = await ugInfo(env, g), men = (p) => `<a href="tg://user?id=${p.id}">${nm(p.name)}</a>`;
+  const ppl = [x.owner, x.teacher && !(x.owner && x.owner.id === x.teacher.id) ? x.teacher : null].filter(Boolean).map(men).join(', ');
+  const text = `🤖 <b>Botga ulaning — 🎁 50 suyak!</b>${x.st.ok ? `\n👥 ${nm(x.st.group)} · ✅ ${x.st.n_ok}/${x.st.n_all} ulangan` : ''}`
+    + "\n\n📚 Dars xulosalari, 📝 uyga vazifa, 🔔 eslatmalar va 🎁 ustoz sovg'alari shaxsan Telegramingizga keladi.\n\n👇 Tugmani bosing → «Start» → Laoshi Zhuli kodingizni yozing."
+    + (x.admin ? '' : `\n\n${ppl ? `👑 ${ppl}, iltimos` : 'Guruh egasi, iltimos'}, <b>@rest_osbot ni guruhga admin qiling</b>: guruh nomi → Tahrirlash → Administratorlar → @rest_osbot.\n请把 @rest_osbot 设为群管理员（群资料 → 编辑 → 管理员）。谢谢！`);
+  const j = await tg(env, 'sendMessage', { chat_id: g.chat_id, text, parse_mode: 'HTML', __raw: 1, reply_markup: { inline_keyboard: [[{ text: '🤖 Botga ulanish · 连接机器人', url: 'https://t.me/rest_osbot?start=kod' }]] } });
+  if (!j.ok) UG_AT.delete(code);
+  return ans(j.ok ? `✅ «${g.groups.name}» guruhiga yuborildi` : `Yuborilmadi: ${String(j.description || '').slice(0, 120)}`);
 }
 
 async function appsCmd(env, m) {

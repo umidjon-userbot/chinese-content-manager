@@ -2841,6 +2841,13 @@
       "hanzi": "大小",
       "sent_at": "2026-12-28T19:00:52+05:00",
       "message_id": 1000
+    },
+    {
+      "id": "vaziyat-01",
+      "type": "vaziyat",
+      "hanzi": "在饭馆",
+      "sent_at": "2026-12-28T20:08:43+05:00",
+      "message_id": 1006
     }
   ]
 }

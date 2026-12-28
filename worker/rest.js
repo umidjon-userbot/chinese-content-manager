@@ -1410,6 +1410,7 @@ async function onCallback(env, cq) {
   if (cq.game_short_name) return dgPlay(env, cq);
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (act === 'ug') return onGroupAsk(env, cq, sid);   // 🤖 /guruhlar
+  if (act === 'gt') return onGtCb(env, cq, sid, extra);   // 🔁 guruhni o'tkazish
   if (act === 'lg') return setLang(env, cq, sid === 'zh' ? 'zh' : 'uz');
   if (act === 'kn') return kanalCheck(env, cq.message.chat.id, cq.from, cq);   // 📣 obuna sovg'asi
   if (act === 'zd') return onSecCb(env, cq, sid);
@@ -2725,6 +2726,114 @@ async function onGroupAsk(env, cq, code) {
   return ans(j.ok ? `✅ «${g.groups.name}» guruhiga yuborildi` : `Yuborilmadi: ${String(j.description || '').slice(0, 120)}`);
 }
 
+// ---------- 🔁 Guruhni boshqa laoshiga o'tkazish ----------
+// Laoshi o'z guruhini taklif qiladi → ikkinchi laoshi saytda yoki shu yerda tasdiqlaydi. Admin va «groups_transfer» ruxsati borlar tasdiqsiz o'tkaza oladi.
+// Guruh egasi Firebase'da (FB_SA bilan yoziladi), so'rovlar va huquqlar Supabase'da: laoshi-zhuli tools/group-transfer.sql.
+const GT_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, GT_KEY = /^[A-Za-z0-9_-]{1,128}$/;
+const gtRpc = (env, fn, args) => sbq(env, `rpc/${fn}`, { method: 'POST', body: JSON.stringify(args) });
+/** Xodim Firebase'da ham faol bo'lishi shart (Supabase sessiyasi 30 kun yashaydi) */
+async function gtMe(env, arg) {
+  const m = await gtRpc(env, 'gt_me', arg); if (!m || !GT_KEY.test(m.uid || '')) return null;
+  const f = await fb(env, `teachers/${m.uid}`); if (!f || f.active === false) return null;
+  const admin = m.admin && f.role === 'admin';
+  return { ...m, admin, transfer: admin || (m.transfer && !m.admin), name: f.name || m.name };
+}
+async function gtTell(env, uid, mk, kb) {
+  const t = (await sbq(env, `teachers?fb_uid=eq.${encodeURIComponent(uid)}&select=id&limit=1`) || [])[0]; if (!t) return false;
+  const l = (await sbq(env, `tg_links?teacher_id=eq.${t.id}&chat_id=not.is.null&select=chat_id&limit=1`) || [])[0]; if (!l) return false;
+  const zh = (await langOf(env, l.chat_id)) === 'zh';
+  const j = await tg(env, 'sendMessage', { chat_id: l.chat_id, text: mk(zh), parse_mode: 'HTML', __raw: 1, ...(kb ? { reply_markup: { inline_keyboard: kb(zh) } } : {}) });
+  return !!(j && j.ok);
+}
+const gtSafe = (p) => p.catch((e) => { console.log(`gt: ${String(e.message).slice(0, 13)}`); return false; });
+/** Egani almashtirish. r — band qilingan (claimed) so'rov. Guruh shu orada boshqaga o'tgan yoki arxivlangan bo'lsa bajarilmaydi */
+async function gtApply(env, r) {
+  let ok = false;
+  try {
+    const [g, to] = await Promise.all([fb(env, `groups/${r.zgid}`), fb(env, `teachers/${r.to_uid}`)]);
+    if (!g || g.ownerUid !== r.from_uid || g.archived || !to || to.active === false) { await gtRpc(env, 'gt_finish', { p_id: r.id, p_ok: false }); if (r.kind === 'ask') await gtRpc(env, 'gt_close', { p_id: r.id, p_uid: r.from_uid, p_any: true, p_to: 'cancelled' }); return 'changed'; }
+    await fb(env, '', 'PATCH', { [`groups/${r.zgid}/ownerUid`]: r.to_uid, [`groups/${r.zgid}/ownerName`]: to.name || r.to_name, [`groups/${r.zgid}/members/${r.to_uid}`]: null,
+      [`groups/${r.zgid}/members/${r.from_uid}`]: r.keep ? true : null, [`roster/${r.zgid}/_owner`]: r.to_uid });
+    ok = true;
+  } finally { if (!ok) await gtSafe(gtRpc(env, 'gt_finish', { p_id: r.id, p_ok: false })); }
+  // Firebase'da egasi almashdi. Supabase nusxasi yozilmay qolsa, bir marta qayta uriniladi (keyin guruhlar sinxroni ham to'g'rilaydi)
+  if ((await gtSafe(gtRpc(env, 'gt_finish', { p_id: r.id, p_ok: true }).then(() => true))) !== true) await gtSafe(gtRpc(env, 'gt_finish', { p_id: r.id, p_ok: true }));
+  return 'ok';
+}
+async function gtAccept(env, me, id) {
+  const r = await gtRpc(env, 'gt_claim', { p_id: id, p_uid: me.uid }); if (!r) return { err: 'gone' };
+  const x = await gtApply(env, r); if (x !== 'ok') return { err: x };
+  const g = nm(r.gname);
+  await gtSafe(gtTell(env, r.from_uid, (z) => z ? `✅ <b>${nm(r.to_name)}</b> 已接收班级「${g}」。${r.keep ? '你仍是该班的协助老师。' : ''}` : `✅ <b>${nm(r.to_name)}</b> «${g}» guruhini qabul qildi.${r.keep ? ' Siz guruhda yordamchi laoshi bo\'lib qoldingiz.' : ''}`));
+  if (r.by_uid !== r.from_uid) await gtSafe(gtTell(env, r.by_uid, (z) => z ? `✅ 班级「${g}」已转给 <b>${nm(r.to_name)}</b>。` : `✅ «${g}» guruhi <b>${nm(r.to_name)}</b>ga o'tdi.`));
+  return { r };
+}
+async function gtDecline(env, me, id) {
+  const r = await gtRpc(env, 'gt_close', { p_id: id, p_uid: me.uid, p_any: false, p_to: 'declined' }); if (!r) return { err: 'gone' };
+  for (const u of new Set([r.from_uid, r.by_uid])) await gtSafe(gtTell(env, u, (z) => z ? `✖️ <b>${nm(r.to_name)}</b> 未接收班级「${nm(r.gname)}」，班级保持不变。` : `✖️ <b>${nm(r.to_name)}</b> «${nm(r.gname)}» guruhini qabul qilmadi. Guruh o'zgarmadi.`));
+  return { r };
+}
+async function gtNew(env, me, b) {
+  const gid = String(b.gid || ''), to = String(b.to || ''), direct = b.direct === true;
+  if (!GT_KEY.test(gid) || !GT_KEY.test(to)) return { err: 'bad' };
+  const [g, T] = await Promise.all([fb(env, `groups/${gid}`), fb(env, `teachers/${to}`)]);
+  if (!g || !g.ownerUid || g.archived) return { err: 'not_found' };
+  if (direct ? !me.transfer : !(me.transfer || (g.ownerUid === me.uid && me.give))) return { err: 'no_access' };
+  if (!T || T.active === false || to === g.ownerUid) return { err: 'bad_teacher' };
+  const from = await fb(env, `teachers/${g.ownerUid}/name`), n = Object.keys(await fb(env, `groupStudents/${gid}`) || {}).length;
+  const row = { zgid: gid, gname: g.name, from_uid: g.ownerUid, from_name: from || g.ownerName || '—', to_uid: to, to_name: T.name || '—', by_uid: me.uid, by_name: me.name || '—', kind: direct ? 'direct' : 'ask', keep: b.keep === true, note: String(b.note || '').slice(0, 300) };
+  let id; try { id = await gtRpc(env, 'gt_new', { p: row }); } catch (e) { const m = /pending_exists|too_many/.exec(e.message); if (m) return { err: m[0] }; throw e; }
+  const G = nm(g.name), note = row.note.trim() ? `\n\n💬 <i>${esc(row.note.trim())}</i>` : '';
+  if (direct) {
+    const x = await gtApply(env, { ...row, id }); if (x !== 'ok') return { err: x };
+    const link = (z) => [[{ text: z ? '👥 打开班级' : '👥 Guruhni ochish', url: LZ + 'laoshi/#groups' }]];
+    const told = to === me.uid ? true : await gtSafe(gtTell(env, to, (z) => z ? `🔁 <b>${nm(me.name)}</b> 把班级「${G}」（${n} 名学生）转给了你。${note}` : `🔁 <b>${nm(me.name)}</b> «${G}» guruhini (${n} o'quvchi) sizga o'tkazdi.${note}`, link));
+    if (g.ownerUid !== me.uid) await gtSafe(gtTell(env, g.ownerUid, (z) => z ? `🔁 <b>${nm(me.name)}</b> 把你的班级「${G}」转给了 <b>${nm(row.to_name)}</b>。${row.keep ? '你仍是该班的协助老师。' : ''}${note}` : `🔁 <b>${nm(me.name)}</b> «${G}» guruhingizni <b>${nm(row.to_name)}</b>ga o'tkazdi.${row.keep ? ' Siz yordamchi laoshi bo\'lib qoldingiz.' : ''}${note}`));
+    return { ok: true, done: true, told };
+  }
+  const told = await gtSafe(gtTell(env, to, (z) => z
+    ? `🔁 <b>${nm(row.from_name)}</b> 想把班级「${G}」交给你\n👥 ${n} 名学生${me.uid !== g.ownerUid ? `\n发起人：${nm(me.name)}` : ''}${note}\n\n接收后，班级、学生、代码、考勤和班级群都由你管理。7 天内有效。`
+    : `🔁 <b>${nm(row.from_name)}</b> «${G}» guruhini sizga topshirmoqchi\n👥 ${n} o'quvchi${me.uid !== g.ownerUid ? `\nSo'rov yuborgan: ${nm(me.name)}` : ''}${note}\n\nQabul qilsangiz, guruh, o'quvchilar, kodlar, davomat va guruh chati sizning nomingizga o'tadi. So'rov 7 kun amal qiladi.`,
+  (z) => [[{ text: z ? '✅ 接收' : '✅ Qabul qilaman', callback_data: `rs:gt:y:${id}` }, { text: z ? '✖️ 不接收' : "✖️ Yo'q", callback_data: `rs:gt:n:${id}` }]]));
+  return { ok: true, id, told };
+}
+async function onGtCb(env, cq, k, id) {
+  const msg = cq.message, ans = (t) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: t, show_alert: true, __raw: 1 });
+  if (!msg || Number(msg.chat.id) !== Number(cq.from.id) || !GT_ID.test(id || '') || !/^[yn]$/.test(k)) return ans('⚠️');
+  const zh = (await langOf(env, cq.from.id)) === 'zh', t = await teacherOf(env, cq.from.id);
+  let me = null, x; try { me = t && await gtMe(env, { p_t: t.id }); if (!me) return ans(zh ? '仅限老师' : 'Faqat laoshilar uchun'); x = await (k === 'y' ? gtAccept : gtDecline)(env, me, id); }
+  catch (e) { console.log(`gt cb: ${String(e.message).slice(0, 13)}`); return ans(zh ? '服务器出错，请稍后再试。' : "Serverda xato. Birozdan keyin qayta bosing."); }
+  const say = x.err ? (zh ? '⚠️ 该请求已失效（已处理、已取消或已过期）。' : "⚠️ So'rov eskirgan: allaqachon hal qilingan, bekor qilingan yoki muddati o'tgan.") : k === 'y' ? (zh ? `✅ 班级「${nm(x.r.gname)}」现在由你负责。` : `✅ «${nm(x.r.gname)}» guruhi endi sizniki.`) : (zh ? `✖️ 你未接收班级「${nm(x.r.gname)}」。` : `✖️ «${nm(x.r.gname)}» guruhini qabul qilmadingiz.`);
+  await tg(env, 'answerCallbackQuery', { callback_query_id: cq.id });
+  return tg(env, 'editMessageText', { chat_id: msg.chat.id, message_id: msg.message_id, text: say, parse_mode: 'HTML', __raw: 1, reply_markup: { inline_keyboard: k === 'y' && !x.err ? [[{ text: zh ? '👥 打开班级' : '👥 Guruhni ochish', url: LZ + 'laoshi/#groups' }]] : [] } });
+}
+async function transferApi(env, req) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
+  if (req.method !== 'POST') return secJson(req, { ok: false }, 405);
+  if (!env.FB_SA) return secJson(req, { ok: false, err: 'server' }, 503);
+  const raw = await req.text(); if (raw.length > 3000) return secJson(req, { ok: false }, 413);
+  let b; try { b = JSON.parse(raw) || {}; } catch { return secJson(req, { ok: false }, 400); }
+  if (!/^[0-9a-f]{64}$/.test(String(b.pin || ''))) return secJson(req, { ok: false, err: 'bad_session' }, 401);
+  try {
+    const me = await gtMe(env, { p_pin: b.pin }); if (!me) return secJson(req, { ok: false, err: 'no_access' }, 403);
+    let x;
+    if (b.a === 'list') {
+      const L = await gtRpc(env, 'gt_list', { p_uid: me.uid, p_all: me.transfer });
+      return secJson(req, { ok: true, me: { uid: me.uid, admin: me.admin, give: me.give, transfer: me.transfer }, ...L });
+    } else if (b.a === 'new') x = await gtNew(env, me, b);
+    else if (!GT_ID.test(String(b.id || ''))) return secJson(req, { ok: false }, 400);
+    else if (b.a === 'accept') x = await gtAccept(env, me, b.id);
+    else if (b.a === 'decline') x = await gtDecline(env, me, b.id);
+    else if (b.a === 'cancel') x = (await gtRpc(env, 'gt_close', { p_id: b.id, p_uid: me.uid, p_any: me.transfer, p_to: 'cancelled' })) ? {} : { err: 'gone' };
+    else return secJson(req, { ok: false }, 400);
+    if (x.err) return secJson(req, { ok: false, err: x.err }, x.err === 'no_access' ? 403 : 409);
+    return secJson(req, { ok: true, done: !!x.done, told: !!x.told });
+  } catch (e) {
+    if (/bad_session/.test(e.message)) return secJson(req, { ok: false, err: 'bad_session' }, 401);
+    console.log(`transfer: ${String(e.message).slice(0, 13)}`); return secJson(req, { ok: false, err: 'server' }, 503);
+  }
+}
+
 async function appsCmd(env, m) {
   const t = await isAdminChat(env, m.chat.id);
   if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bu buyruq faqat admin uchun.' });
@@ -3229,6 +3338,7 @@ export default {
     if (url.pathname === '/auth/ips') return secIps(env, request);
     if (url.pathname === '/code/check') return codeCheck(env, request);
     if (url.pathname === '/dgame') return dgameApi(env, request, ctx);
+    if (url.pathname === '/transfer') return transferApi(env, request);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();

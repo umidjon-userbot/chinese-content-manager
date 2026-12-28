@@ -2827,6 +2827,13 @@
       "hanzi": "今天我休息",
       "sent_at": "2026-12-28T16:08:39+05:00",
       "message_id": 994
+    },
+    {
+      "id": "fanyi-01",
+      "type": "fanyi",
+      "hanzi": "Katta-kichik, tez-sekin",
+      "sent_at": "2026-12-28T16:38:36+05:00",
+      "message_id": 997
     }
   ]
 }

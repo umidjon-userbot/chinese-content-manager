@@ -33,5 +33,30 @@
     "base_from": "2026-12-22",
     "base_to": "2026-12-27",
     "members_from": "2026-12-14"
-  }
+  },
+  "post_buttons": [
+    {
+      "text": "🏹 Doggy o'yini",
+      "url": "https://t.me/rest_osbot?start=doggy",
+      "on": true,
+      "types": []
+    },
+    {
+      "text": "🎮 Bugungi HSK chellenj — bepul o'yin",
+      "url": "https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#dc",
+      "on": true,
+      "types": [
+        "hsk",
+        "dialog",
+        "ohang"
+      ]
+    },
+    {
+      "text": "📤 Do'stlarga ulashish",
+      "url": "https://t.me/share/url?url=https%3A%2F%2Ft.me%2Fxiaogou_hsk&text=Har%20kuni%20xitoycha%20so'z%20%E2%80%94%20Doggy%20bilan%20%F0%9F%90%B6",
+      "on": true,
+      "types": []
+    }
+  ],
+  "button_mode": "all"
 }

@@ -43,15 +43,27 @@ export const TARIX_STATUS = {
   afsona: ['❌', 'Afsona', "keng tarqalgan, lekin noto'g'ri"],
 };
 
-export const STATUSES = ['Draft', 'Approved', 'Scheduled', 'Published', 'Failed'];
+export const STATUSES = ['Draft', 'Approved', 'Scheduled', 'Paused', 'Published', 'Failed'];
 export const STATUS_UZ = {
   Draft: 'Qoralama',
   Approved: 'Tasdiqlangan',
   Scheduled: 'Rejalashtirilgan',
   Published: 'Nashr qilingan',
   Failed: 'Xato',
+  Paused: "To'xtatilgan",
   Skipped: "O'tkazib yuborilgan",
 };
+
+/** Post ostidagi tugmalar — scripts/publish.py → pick_buttons() bilan bir xil qoida */
+export const DEFAULT_BUTTONS = [{ text: "🎮 Bugungi HSK chellenj — bepul o'yin", url: 'https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#dc', on: true,
+  types: ['hsk', 'vocabulary', 'dialog', 'farq', 'xato', 'bushou', 'ohang', 'liangci', 'yizi', 'mnemonika', 'fanyi', 'tarix', 'kino', 'vaziyat', 'soha', 'duoyin'] }];
+export function postButtons(p, cfg = CONFIG) {
+  const kind = p.type === 'vocabulary' ? 'hsk' : p.type;
+  let out = (Array.isArray(cfg.post_buttons) ? cfg.post_buttons : DEFAULT_BUTTONS)
+    .filter((b) => b && String(b.text || '').trim() && b.on !== false && /^https:\/\/\S+$/.test(b.url || '') && (!(b.types || []).length || b.types.includes(kind)));
+  if (cfg.button_mode === 'rotate' && out.length) out = [out[[...String(p.id || '')].reduce((a, c) => a + c.codePointAt(0), 0) % out.length]];
+  return out.slice(0, 8).map((b) => ({ text: [...String(b.text).trim()].slice(0, 64).join(''), url: b.url }));
+}
 
 /** Telegram HTML uchun escape: faqat & < > */
 export function tgEscape(s) {

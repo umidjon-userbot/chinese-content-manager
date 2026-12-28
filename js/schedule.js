@@ -3,6 +3,7 @@
 import { state, persist } from './storage.js';
 import * as U from './utils.js';
 import { getConfig } from './formatter.js';
+import { renderEasy } from './easy.js';
 
 const K_PLAN = 'ccm.plan.v1';
 const PENDING = new Set(['Scheduled', 'Approved']);
@@ -247,11 +248,12 @@ export function renderSchedule(el, h) {
 
   el.innerHTML = `
   <div class="page-head"><div><h1>Jadval rejasi <span class="zh">排期</span></h1>
-    <p class="sub">Har bir HSK darajasidan kuniga nechta va qaysi soatda chiqishini belgilang. Faqat hali chiqmagan postlar ko'chadi, so'zlar tartibi saqlanadi.</p></div>
-    <div class="row"><button class="btn" id="sReset">↺ Hozirgi jadvaldan olish</button></div></div>
-  ${trialEnd() ? `<div class="msg ok">🧪 «${U.esc((getConfig().trial || {}).title || 'Kamroq post sinovi')}» ${fmtD(trialEnd())} gacha davom etadi. O'sha kunlarning jadvaliga tegilmaydi, bu yerdagi o'zgarishlar ${fmtD(floorKey())} dan boshlanadi.</div>` : ''}
-  <div class="card"><h3>Hozirgi holat</h3><div id="sStats"></div></div>
-  <div class="card">
+    <p class="sub">Qaysi daraja chiqishini va kuniga nechtaligini tanlang. Vaqtlari va davomini tizim o'zi tuzadi, so'zlar tartibi saqlanadi.</p></div></div>
+  <div class="card"><h3>⚡ Oson sozlash</h3><div id="sEasy"></div></div>
+  <details class="card sch-adv" ${sessionStorage.getItem('ccm.adv') === '1' ? 'open' : ''}><summary><b>⚙️ Batafsil sozlash</b> <span class="muted small">— soatlarni va davrlarni qo'lda belgilash (shart emas)</span></summary>
+  <div class="row mt"><button class="btn small" id="sReset">↺ Hozirgi jadvaldan olish</button></div>
+  <div class="sch-sub"><h3>Hozirgi holat</h3><div id="sStats"></div></div>
+  <div class="sch-sub">
     <h3>Reja</h3>
     <div class="row wrap sch-top">
       <label>Qaysi kundan<input type="date" id="sFrom" value="${plan.from}" min="${floorKey()}"></label>
@@ -264,11 +266,11 @@ export function renderSchedule(el, h) {
       <span class="muted small">Masalan: 19-maydan HSK3 tugaydi — o'sha kundan yangi davr ochib, vaqtlarni qayta taqsimlang.</span></div>
     <p class="muted small">Vaqtlarni vergul bilan yozing (masalan <code>10:00, 14:30</code>) yoki − / + bilan sonini o'zgartiring. Kanal avtomatik ${CRON_FROM}–${CRON_TO} oralig'ida, har 15 daqiqada tekshirib yuboradi. 16:00 va 16:30 — seriyalar vaqti.</p>
   </div>
-  <div class="card"><h3>Natija (oldindan ko'rish)</h3><div id="sResult"></div>
+  <div class="sch-sub"><h3>Natija (oldindan ko'rish)</h3><div id="sResult"></div>
     <div class="row wrap mt">
       <button class="btn primary" id="sApply">✅ Jadvalni qo'llash</button>
       ${h.hasGh() ? '<button class="btn" id="sApplySave">☁️ Qo\'llash va repo\'ga saqlash</button>' : '<span class="muted small">Qo\'llagandan keyin <a href="#export">Eksport</a> sahifasidan posts.json ni repo\'ga yuklang.</span>'}
-    </div></div>
+    </div></div></details>
   <div class="card"><h3>Seriyalar <span class="zh">系列</span></h3>
     <p class="muted small">Har bir seriya qaysi hafta kunlari va soatda chiqadi. Faqat hali chiqmagan postlar ko'chadi, tartib saqlanadi. ${h.hasGh() ? "Qo'llash bosilganda seriya fayli darhol repo'ga saqlanadi." : "GitHub kaliti kiritilmagan — o'zgargan fayl yuklab olinadi, uni GitHub'dagi data/series papkasiga joylaysiz."}</p>
     <div id="sSeries"></div></div>`;
@@ -337,7 +339,7 @@ export function renderSchedule(el, h) {
   const save = () => { plan.auto = false; savePlan(plan); };
   el.addEventListener('input', (e) => {
     const t = e.target;
-    if (t.closest('#sSeries')) return;
+    if (t.closest('#sSeries, #sEasy')) return;
     const per = plan.periods[Number(t.closest('[data-i]')?.dataset.i)];
     if (t.matches('.sch-times')) {
       per.levels[t.dataset.l] = t.value;
@@ -350,7 +352,7 @@ export function renderSchedule(el, h) {
   });
   el.addEventListener('change', (e) => {
     const t = e.target;
-    if (t.closest('#sSeries')) return;
+    if (t.closest('#sSeries, #sEasy')) return;
     if (t.id === 'sFrom') {
       if (!t.value) return;
       plan.from = t.value < floorKey() ? floorKey() : t.value;
@@ -373,7 +375,7 @@ export function renderSchedule(el, h) {
   });
   el.addEventListener('click', async (e) => {
     const b = e.target.closest('button');
-    if (!b || b.closest('#sSeries')) return;
+    if (!b || b.closest('#sSeries, #sEasy')) return;
     const box = b.closest('[data-i]');
     const per = box ? plan.periods[Number(box.dataset.i)] : null;
     if (b.dataset.m || b.dataset.p) {
@@ -413,6 +415,9 @@ export function renderSchedule(el, h) {
     }
   });
   draw();
+  $('.sch-adv', el).addEventListener('toggle', (e) => { try { sessionStorage.setItem('ccm.adv', e.target.open ? '1' : '0'); } catch { /* */ } });
+  renderEasy($('#sEasy', el), h, { from: startKey(), min: floorKey(),
+    floor: trialEnd() ? `<div class="msg ok">🧪 «${U.esc((getConfig().trial || {}).title || 'Kamroq post sinovi')}» ${fmtD(trialEnd())} gacha davom etadi, o'sha kunlarga tegilmaydi. O'zgarishlar ${fmtD(floorKey())} dan boshlanadi.</div>` : '' });
   renderSeriesSchedule($('#sSeries', el), h);
 }
 

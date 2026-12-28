@@ -5,10 +5,11 @@ import {
   restoreBackup, applyPublished, seriesPosts, markSaved,
 } from './storage.js';
 import { getHistory, undoRedo, clearHistory, getGh, setGh, clearGh, hasGh, testGh, readJSON as ghRead, writeFile as ghWrite, writeBinary as ghWriteBin, updateJSON as ghUpdate, dispatch as ghDispatch, actionsUrl } from './github.js';
-import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength, seriesTitle, TARIX_STATUS } from './formatter.js';
+import { TYPES, SERIES_TYPES, STATUSES, STATUS_UZ, formatPost, renderTgPreview, TG_LIMIT, CAPTION_LIMIT, imageUrl, footerLine, toTgHtml, tgLength, seriesTitle, TARIX_STATUS, postButtons } from './formatter.js';
 import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanzi } from './validator.js';
 import { renderMonth, renderWeek } from './calendar.js';
 import { renderSchedule } from './schedule.js';
+import { renderButtons, buttonsHtml, PRESETS as BTN_PRESETS } from './buttons.js';
 import { renderSeriesEditor, imageToB64, bulkSeries, newSeries, deleteSeries } from './series-edit.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
@@ -100,7 +101,7 @@ function updateChrome() {
 
 function nextFreeSlot(fromKey = U.addDays(U.todayKey(), 1), exceptId = null) {
   const slots = state.settings.slots.slice(0, state.settings.perDay);
-  const taken = new Set(state.posts.filter((p) => p.id !== exceptId && p.scheduled_at && p.status !== 'Failed')
+  const taken = new Set(state.posts.filter((p) => p.id !== exceptId && p.scheduled_at && p.status !== 'Failed' && p.status !== 'Paused')
     .map((p) => `${U.postKey(p)} ${U.postTime(p)}`));
   for (let i = 0; i < 400; i++) {
     const dk = U.addDays(fromKey, i);
@@ -331,6 +332,7 @@ function renderQuick(el) {
       <div id="qpick"></div>
       <div class="section-title">🔗 Havola tugmalari <span class="muted small">(ixtiyoriy · post ostida chiqadi)</span></div>
       <div class="q-btns">${[1, 2].map((i) => `<div class="q-btn"><input name="bt${i}" placeholder="Tugma matni, masalan: 📝 Testni ochish" maxlength="60"><input name="bu${i}" type="url" placeholder="https://..." maxlength="500"></div>`).join('')}</div>
+      <div class="row wrap" id="qpre"><span class="muted small">Tayyoridan:</span>${BTN_PRESETS.map((b, i) => `<button type="button" class="btn small ghost" data-qpre="${i}" title="${U.esc(b.about)}">${U.esc(b.text)}</button>`).join('')}</div>
       <label class="check"><input type="checkbox" name="footer" checked> Oxiriga kanal havolasini qo'shish</label>
       <label class="check"><input type="checkbox" name="silent"> 🔕 Ovozsiz yuborish <span class="muted small">— obunachilarga ovozli bildirishnoma bormaydi</span></label>
       <label class="check"><input type="checkbox" name="keep"> Jo'natilgandan keyin matnni tozalamaslik</label>
@@ -363,6 +365,13 @@ function renderQuick(el) {
     const foot = form.footer.checked ? footerLine() : '';
     return [body, foot].filter(Boolean).join('\n\n');
   };
+  $('#qpre', el).addEventListener('click', (e) => {   // tayyor tugma: bo'sh qatorga, bo'lmasa ikkinchisiga
+    const b = BTN_PRESETS[e.target.closest('[data-qpre]')?.dataset.qpre]; if (!b) return;
+    if ([1, 2].some((i) => form['bu' + i].value === b.url)) return;
+    const n = !form.bt1.value && !form.bu1.value ? 1 : 2;
+    form['bt' + n].value = b.text; form['bu' + n].value = b.url;
+    form['bt' + n].dispatchEvent(new Event('input', { bubbles: true }));
+  });
   let dest = 'channel';
   const buttons = () => [1, 2].map((i) => ({ text: form['bt' + i].value.trim(), url: form['bu' + i].value.trim() })).filter((b) => b.text || b.url);
   const label = () => (form.later.checked ? '⏰ Rejalashtirish' : dest === 'admin' ? "👤 Adminga jo'natish" : "🚀 Kanalga jo'natish");
@@ -866,7 +875,7 @@ function renderEditor(el, arg) {
     <aside class="preview-col">
       <div class="card preview-card">
         <div class="tg-head"><span class="tg-avatar">中</span><div><b>Kanal</b><small>Telegram preview</small></div></div>
-        <img id="previewImg" class="tg-image" alt="" hidden><div class="tg-bubble" id="preview"></div>
+        <img id="previewImg" class="tg-image" alt="" hidden><div class="tg-bubble" id="preview"></div><div id="prevBtns"></div>
         <div class="counter" id="counter"></div>
       </div>
     </aside>
@@ -911,6 +920,7 @@ function renderEditor(el, arg) {
     if (!ro) collect();
     const text = formatPost(p);
     $('#preview').innerHTML = renderTgPreview(text);
+    const pbtn = $('#prevBtns'); if (pbtn) pbtn.innerHTML = buttonsHtml(p);
     const v = validatePost(p);
     const img = $('#previewImg');
     const src = localUrls[0] || imageUrl(p.image);
@@ -923,8 +933,8 @@ function renderEditor(el, arg) {
     const dups = findDuplicates(p, state.posts, state.server.published.items);
     const sched = U.parse(p.scheduled_at);
     const past = sched && sched.getTime() < Date.now() && !ro;
-    const sameDay = p.scheduled_at ? state.posts.filter((q) => q.id !== p.id && U.postKey(q) === U.postKey(p) && q.type === p.type && q.type !== 'hsk' && q.status !== 'Failed') : [];
-    const sameSlot = p.scheduled_at ? state.posts.filter((q) => q.id !== p.id && q.scheduled_at && U.postKey(q) === U.postKey(p) && U.postTime(q) === U.postTime(p) && q.status !== 'Failed') : [];
+    const sameDay = p.scheduled_at ? state.posts.filter((q) => q.id !== p.id && U.postKey(q) === U.postKey(p) && q.type === p.type && q.type !== 'hsk' && q.status !== 'Failed' && q.status !== 'Paused') : [];
+    const sameSlot = p.scheduled_at ? state.posts.filter((q) => q.id !== p.id && q.scheduled_at && U.postKey(q) === U.postKey(p) && U.postTime(q) === U.postTime(p) && q.status !== 'Failed' && q.status !== 'Paused') : [];
     $('#validation').innerHTML = `
       ${v.errors.map((x) => `<div class="msg err">❌ ${U.esc(x)}</div>`).join('')}
       ${v.warnings.map((x) => `<div class="msg warn">⚠️ ${U.esc(x)}</div>`).join('')}
@@ -1259,7 +1269,7 @@ function renderSeriesItem(el, p) {
         <li>${img ? (len <= CAPTION_LIMIT ? 'Rasm + matn bitta xabarda' : 'Rasm, keyin matn alohida xabarda (matn uzun)') : 'Matnli xabar'} · ${len} belgi</li>
         <li>${p.type === 'dialog' ? "🔊 Ovozli dialog — har bir rol o'z ovozida" : '🔊 Misollar ovozi'}</li>
         ${quiz ? '<li>🧠 Post ostida viktorina (Telegram quiz)</li>' : ''}
-        <li>🎮 Tugma: Bugungi HSK chellenj</li>
+        <li>🔘 Tugmalar: ${postButtons(p).map((b) => U.esc(b.text)).join(' · ') || "yo'q"} · <a href="#tugma">o'zgartirish</a></li>
         ${p.published_at ? `<li>✅ Chiqdi: ${U.fmtDT(p.published_at)}</li>` : ''}
       </ul>
       ${quiz ? `<h3 class="mt">🧠 Viktorina</h3>
@@ -1278,7 +1288,7 @@ function renderSeriesItem(el, p) {
     <aside class="preview-col">
       <div class="card preview-card">
         <div class="tg-head"><span class="tg-avatar">中</span><div><b>Kanal</b><small>Telegram preview</small></div></div>
-        ${img ? `<img class="tg-image" alt="" src="${U.esc(img)}?t=${Date.now()}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'muted small',textContent:'🖼 Rasm hali tayyor emas'}))">` : ''}<div class="tg-bubble">${renderTgPreview(text)}</div>
+        ${img ? `<img class="tg-image" alt="" src="${U.esc(img)}?t=${Date.now()}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'muted small',textContent:'🖼 Rasm hali tayyor emas'}))">` : ''}<div class="tg-bubble">${renderTgPreview(text)}</div>${buttonsHtml(p)}
       </div>
     </aside>
   </div>`;
@@ -1919,6 +1929,7 @@ const VIEWS = {
     saveToRepo: async (msg) => { const payload = exportPayload(); await ghWrite('data/posts.json', JSON.stringify(payload, null, 2) + '\n', msg); markSaved(payload); updateChrome(); },
   }),
   bot: renderBot,
+  tugma: (el) => renderButtons(el, { toast, hasGh, ghUpdate, seriesPosts, dispatch: ghDispatch, posts: () => state.posts, preview: (p) => renderTgPreview(formatPost(p)) }),
   lugat: renderDict,
   history: renderHistory,
 };

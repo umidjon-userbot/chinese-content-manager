@@ -192,7 +192,7 @@ def missing_ids():
     raw = os.path.join(ROOT, "assets", "doggy", "raw")
     have = set(os.listdir(raw)) if os.path.isdir(raw) else set()
     ps = [p for p in data["posts"] if re.fullmatch(r"hsk\d-\d+", p.get("id", "")) and f"{p['id']}.jpg" not in have
-          and p.get("status") not in ("Published", "Failed")]
+          and p.get("status") not in ("Published", "Failed", "Paused")]
     ps.sort(key=lambda p: p.get("scheduled_at") or "9999")
     return [p["id"] for p in ps]
 

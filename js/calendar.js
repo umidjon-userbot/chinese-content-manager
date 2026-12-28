@@ -3,6 +3,7 @@ import { TYPES, SERIES_TYPES, STATUS_UZ } from './formatter.js';
 import * as U from './utils.js';
 
 function groupByDay(posts) {
+  posts = posts.filter((p) => p.status !== 'Paused');   // to'xtatilgan daraja postlari kalendarda ko'rinmaydi
   const m = new Map();
   for (const p of posts) {
     const k = U.postKey(p);

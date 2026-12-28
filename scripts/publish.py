@@ -595,19 +595,30 @@ def send_photo(token, chat_id, image, extra):
     return send_with_retry(token, "sendPhoto", {**payload, "photo": image_url(image)})
 
 
-def post_buttons(p):
-    """🎮 Laoshi Zhuli tugmasi (config.json → post_buttons). Faqat ko'rsatilgan turdagi postlarga."""
-    cfg = config()
+DEFAULT_BUTTONS = [{"text": "🎮 Bugungi HSK chellenj — bepul o'yin",
+                    "url": "https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#dc", "on": True,
+                    "types": ["hsk", "vocabulary", "dialog", "farq", "xato", "bushou", "ohang",
+                              "liangci", "yizi", "mnemonika", "fanyi", "tarix", "kino", "vaziyat", "soha", "duoyin"]}]
+
+
+def pick_buttons(p, cfg):
+    """Post ostidagi tugmalar ro'yxati (js/formatter.js → postButtons bilan bir xil qoida).
+    config.json: post_buttons — [{text, url, on, types}] (types bo'sh — hamma postlarda), button_mode: all | rotate (navbat bilan bittadan)."""
     btns = cfg.get("post_buttons")
-    if btns is None:
-        btns = [{"text": "🎮 Bugungi HSK chellenj — bepul o'yin",
-                 "url": "https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#dc"}]
-    types = cfg.get("button_types") or ["hsk", "vocabulary", "dialog", "farq", "xato", "bushou", "ohang",
-                                        "liangci", "yizi", "mnemonika", "fanyi", "tarix", "kino", "vaziyat"]
-    btns = [b for b in btns if b.get("text") and re.match(r"^https://", str(b.get("url") or ""))]
-    if not btns or p.get("type") not in types:
-        return None
-    return json.dumps({"inline_keyboard": [[{"text": b["text"], "url": b["url"]}] for b in btns]}, ensure_ascii=False)
+    if not isinstance(btns, list):
+        btns = DEFAULT_BUTTONS
+    kind = "hsk" if p.get("type") == "vocabulary" else p.get("type")
+    out = [b for b in btns if isinstance(b, dict) and str(b.get("text") or "").strip() and b.get("on") is not False
+           and re.match(r"^https://\S+$", str(b.get("url") or "")) and (not b.get("types") or kind in b["types"])]
+    if cfg.get("button_mode") == "rotate" and out:
+        out = [out[sum(map(ord, str(p.get("id") or ""))) % len(out)]]
+    return [{"text": str(b["text"]).strip()[:64], "url": b["url"]} for b in out[:8]]
+
+
+def post_buttons(p):
+    """🔘 Tugmalar dashboard'dagi «Post tugmalari» sahifasidan boshqariladi."""
+    rows = [[b] for b in pick_buttons(p, config())]
+    return json.dumps({"inline_keyboard": rows}, ensure_ascii=False) if rows else None
 
 
 def send_post(token, chat_id, text, image=None, markup=None, anim=None):

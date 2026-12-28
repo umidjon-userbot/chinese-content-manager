@@ -1,5 +1,5 @@
 // Service worker: hamma narsa network-first (yangi versiya darhol ko'rinadi), oflaynda — kesh.
-const CACHE = 'ccm-v33';
+const CACHE = 'ccm-v34';
 const ASSETS = [
   './',
   'index.html',
@@ -17,6 +17,8 @@ const ASSETS = [
   'js/series-tool.js',
   'js/series-form.js',
   'js/schedule.js',
+  'js/easy.js',
+  'js/buttons.js',
   'js/series-edit.js',
   'manifest.json',
   'prompts/content_prompt.md',

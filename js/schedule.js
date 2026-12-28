@@ -2,6 +2,7 @@
 // Faqat "Rejalashtirilgan" HSK postlarining vaqti o'zgaradi; chiqqan postlarga tegilmaydi, tartib saqlanadi.
 import { state, persist } from './storage.js';
 import * as U from './utils.js';
+import { getConfig } from './formatter.js';
 
 const K_PLAN = 'ccm.plan.v1';
 const PENDING = new Set(['Scheduled', 'Approved']);
@@ -31,6 +32,16 @@ function normTimes(txt) {
   }
   return out.sort();
 }
+
+/** "Kamroq post" sinovi (config.json → trial) tugamagan bo'lsa — uning oxirgi kuni, aks holda null.
+ *  Sinov kunlari qo'lda tuzilgan (har kuni har xil), shuning uchun rejaga kirmaydi va unga tegilmaydi. */
+function trialEnd() {
+  const t = getConfig().trial || {};
+  return /^\d{4}-\d\d-\d\d$/.test(t.to || '') && t.to >= U.todayKey() ? t.to : null;
+}
+/** Reja eng erta qaysi kundan boshlanishi mumkin */
+const floorKey = () => { const t = trialEnd(); return t ? U.addDays(t, 1) : U.todayKey(); };
+const startKey = () => { const f = floorKey(); const t = U.addDays(U.todayKey(), 1); return f > t ? f : t; };
 
 /* ---------- Hozirgi holat ---------- */
 
@@ -98,14 +109,14 @@ function deriveFromSchedule(fromKey, levels) {
 
 export function defaultPlan() {
   const levels = levelStats().filter((s) => s.pending).map((s) => s.L);
-  const from = U.addDays(U.todayKey(), 1);
-  return { from, include: levels, reflow: false, periods: deriveFromSchedule(from, levels) };
+  const from = startKey();
+  return { auto: true, from, include: levels, reflow: false, periods: deriveFromSchedule(from, levels) };
 }
 
 function loadPlan() {
   try {
     const p = JSON.parse(localStorage.getItem(K_PLAN) || 'null');
-    if (p && Array.isArray(p.periods) && p.periods.length && p.from) return p;
+    if (p && !p.auto && Array.isArray(p.periods) && p.periods.length && p.from && p.from >= floorKey()) return p;
   } catch { /* */ }
   return defaultPlan();
 }
@@ -238,11 +249,12 @@ export function renderSchedule(el, h) {
   <div class="page-head"><div><h1>Jadval rejasi <span class="zh">排期</span></h1>
     <p class="sub">Har bir HSK darajasidan kuniga nechta va qaysi soatda chiqishini belgilang. Faqat hali chiqmagan postlar ko'chadi, so'zlar tartibi saqlanadi.</p></div>
     <div class="row"><button class="btn" id="sReset">↺ Hozirgi jadvaldan olish</button></div></div>
+  ${trialEnd() ? `<div class="msg ok">🧪 «${U.esc((getConfig().trial || {}).title || 'Kamroq post sinovi')}» ${fmtD(trialEnd())} gacha davom etadi. O'sha kunlarning jadvaliga tegilmaydi, bu yerdagi o'zgarishlar ${fmtD(floorKey())} dan boshlanadi.</div>` : ''}
   <div class="card"><h3>Hozirgi holat</h3><div id="sStats"></div></div>
   <div class="card">
     <h3>Reja</h3>
     <div class="row wrap sch-top">
-      <label>Qaysi kundan<input type="date" id="sFrom" value="${plan.from}" min="${U.todayKey()}"></label>
+      <label>Qaysi kundan<input type="date" id="sFrom" value="${plan.from}" min="${floorKey()}"></label>
       <div class="sch-inc"><span class="muted small">Rejaga kiradigan darajalar</span><div class="row wrap">${levels.map((L) => `
         <label class="sch-chk"><input type="checkbox" data-inc="${L}" ${plan.include.includes(L) ? 'checked' : ''}><b style="color:${COLORS[L] || 'inherit'}">HSK${L}</b></label>`).join('')}</div></div>
       <label class="sch-chk wide"><input type="checkbox" id="sReflow" ${plan.reflow ? 'checked' : ''}>Daraja tugasa, uning vaqtlari qolgan darajalarga o'tsin</label>
@@ -309,15 +321,20 @@ export function renderSchedule(el, h) {
           ${items.length ? items.map((x) => `<span class="sch-chip" style="--c:${COLORS[x.L] || '#888'}">${x.t} · HSK${x.L}</span>`).join('') : '<span class="muted small">post yo\'q</span>'}</div>`;
       }).join('');
       const changed = [...r.assign].filter(([id, at]) => state.posts.find((p) => p.id === id)?.scheduled_at !== at).length;
-      out.innerHTML = `${sample}
+      const stuck = r.warn.some((w) => w.includes('joylashmadi'));
+      // Hozirgi jadval 12 davrga sig'maydigan darajada aralash bo'lsa: foydalanuvchi o'zgartirmaguncha hech narsa ko'chmaydi
+      const mixed = plan.auto && changed > 0;
+      out.innerHTML = mixed ? '<div class="msg ok">Hozirgi jadval kunma-kun har xil tuzilgan. Hammasi o\'z vaqtida chiqadi, bu yerda hech narsa qilish shart emas. Vaqtlarni o\'zgartirsangiz, natijasi shu yerda ko\'rinadi.</div>' : `${sample}
         <p class="small mt">Rejada <b>${r.total}</b> ta post · vaqti o'zgaradigani: <b>${changed}</b> ta.</p>
-        ${r.warn.length ? [...new Set(r.warn)].slice(0, 8).map((w) => `<div class="msg warn">⚠️ ${U.esc(w)}</div>`).join('') : '<div class="msg ok">✅ To\'qnashuv yo\'q</div>'}`;
-      $('#sApply', el).disabled = !changed;
-      const s2 = $('#sApplySave', el); if (s2) s2.disabled = !changed;
+        ${r.warn.length ? [...new Set(r.warn)].slice(0, 8).map((w) => `<div class="msg warn">⚠️ ${U.esc(w)}</div>`).join('') : '<div class="msg ok">✅ To\'qnashuv yo\'q</div>'}
+        ${stuck ? '<div class="msg err">Joylashmagan postlar bor, shuning uchun qo\'llab bo\'lmaydi. Shu darajaga vaqt bering yoki uni yuqoridagi belgidan chiqaring.</div>' : ''}`;
+      const off = !changed || mixed || stuck;
+      $('#sApply', el).disabled = off;
+      const s2 = $('#sApplySave', el); if (s2) s2.disabled = off;
     }, 120);
   }
 
-  const save = () => savePlan(plan);
+  const save = () => { plan.auto = false; savePlan(plan); };
   el.addEventListener('input', (e) => {
     const t = e.target;
     if (t.closest('#sSeries')) return;
@@ -336,7 +353,8 @@ export function renderSchedule(el, h) {
     if (t.closest('#sSeries')) return;
     if (t.id === 'sFrom') {
       if (!t.value) return;
-      plan.from = t.value < U.todayKey() ? U.todayKey() : t.value;
+      plan.from = t.value < floorKey() ? floorKey() : t.value;
+      t.value = plan.from;
       plan.periods = plan.periods.filter((p, i) => i === 0 || p.start > plan.from);
     } else if (t.dataset.inc) {
       const L = Number(t.dataset.inc);
@@ -374,11 +392,11 @@ export function renderSchedule(el, h) {
       plan.periods.push({ start, levels: { ...last.levels } });
       save(); drawPeriods(); drawResult();
     } else if (b.id === 'sReset') {
-      plan = defaultPlan(); save(); h.rerender();
+      plan = defaultPlan(); savePlan(plan); h.rerender();
     } else if (b.id === 'sApply' || b.id === 'sApplySave') {
       const r = computePlan(plan);
-      const stuck = r.warn.some((w) => w.includes('joylashmadi'));
-      const msg = `${plan.include.map((L) => `HSK${L}`).join(', ')} postlarining vaqti ${fmtD(plan.from)} dan boshlab qayta taqsimlansinmi?${stuck ? ' Diqqat: ba\'zi postlar joylashmaydi — ularning eski vaqti qoladi.' : ''}`;
+      if (r.warn.some((w) => w.includes('joylashmadi'))) { h.toast("Joylashmagan postlar bor — avval ularga vaqt bering", 'bad'); return; }
+      const msg = `${plan.include.map((L) => `HSK${L}`).join(', ')} postlarining vaqti ${fmtD(plan.from)} dan boshlab qayta taqsimlansinmi?`;
       if (!await h.confirmBox(msg, b.id === 'sApply' ? 'Qo\'llash' : 'Qo\'llash va saqlash')) return;
       const { n } = applyPlan(plan);
       h.updateChrome();
@@ -473,11 +491,11 @@ export function renderSeriesSchedule(box, h) {
   const groups = seriesGroups(h.seriesPosts(), h.SERIES_TYPES);
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(K_SPLAN) || '{}') || {}; } catch { /* */ }
-  const from0 = U.addDays(U.todayKey(), 1);
+  const from0 = startKey();
   const rules = {};
   for (const g of groups) {
     const s = saved[g.file];
-    rules[g.file] = s && s.from >= U.todayKey() ? s : { from: from0, days: g.days.length ? g.days : [0, 2, 4], times: g.times.join(', ') || '16:30', every: g.every || 1 };
+    rules[g.file] = s && s.from >= floorKey() ? s : { from: from0, days: g.days.length ? g.days : [0, 2, 4], times: g.times.join(', ') || '16:30', every: g.every || 1 };
   }
   const keepRules = () => { try { localStorage.setItem(K_SPLAN, JSON.stringify(rules)); } catch { /* */ } };
   // HSK va boshqa seriyalar band qilgan daqiqalar (to'qnashuv ogohlantirishi uchun)
@@ -497,7 +515,7 @@ export function renderSeriesSchedule(box, h) {
         <td><div class="sch-wd">${WD.map((w, i) => `<label><input type="checkbox" data-wd="${i}" ${r.days.includes(i) ? 'checked' : ''}>${w}</label>`).join('')}</div></td>
         <td><select data-se2>${[1, 2, 3, 4].map((n) => `<option value="${n}" ${Number(r.every || 1) === n ? 'selected' : ''}>${n === 1 ? 'har hafta' : `${n} haftada`}</option>`).join('')}</select></td>
         <td><input class="sch-stimes" data-st value="${U.esc(r.times)}" placeholder="16:30"></td>
-        <td><input type="date" data-sf value="${r.from}" min="${U.todayKey()}"></td>
+        <td><input type="date" data-sf value="${r.from}" min="${floorKey()}"></td>
         <td data-se></td>
         <td><button class="btn small" data-sapply ${g.pending.length ? '' : 'disabled'}>✅ Qo'llash</button></td></tr>${h.canAdd && h.canAdd(g.type) ? `<tr class="sch-addrow" data-type="${U.esc(g.type)}"><td colspan="8"><div class="sch-add"><button class="btn small" data-add="form" title="Formada qo'lda yozish">✍️ Qo'lda</button><button class="btn small ghost" data-add="prompt" title="AI uchun tayyor prompt">🤖 Prompt</button><button class="btn small ghost" data-add="import" title="AI javobidagi postlarni birdan qo'shish">📥 AI javobi</button></div></td></tr>` : ''}`;
     }).join('')}</tbody></table></div><div data-swarn></div>` : '<p class="muted">Seriya topilmadi.</p>';
@@ -532,7 +550,7 @@ export function renderSeriesSchedule(box, h) {
     if (e.target.matches('[data-wd]')) r.days = $$('[data-wd]', tr).filter((c) => c.checked).map((c) => Number(c.dataset.wd));
     else if (e.target.matches('[data-st]')) r.times = e.target.value;
     else if (e.target.matches('[data-se2]')) r.every = Number(e.target.value) || 1;
-    else if (e.target.matches('[data-sf]') && e.target.value) r.from = e.target.value < U.todayKey() ? U.todayKey() : e.target.value;
+    else if (e.target.matches('[data-sf]') && e.target.value) r.from = e.target.value < floorKey() ? floorKey() : e.target.value;
     keepRules(); refresh(tr);
   });
   box.addEventListener('change', (e) => { if (e.target.matches('[data-se2]')) e.target.dispatchEvent(new Event('input', { bubbles: true })); });

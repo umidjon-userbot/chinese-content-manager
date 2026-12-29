@@ -1410,6 +1410,7 @@ async function onCallback(env, cq) {
   if (cq.game_short_name) return dgPlay(env, cq);
   const [, act, sid, extra] = String(cq.data || '').split(':');
   if (act === 'ug') return onGroupAsk(env, cq, sid);   // 🤖 /guruhlar
+  if (act === 'bg') return onBugCb(env, cq, sid, extra);   // 🐞 muammo hal qilindi
   if (act === 'gt') return onGtCb(env, cq, sid, extra);   // 🔁 guruhni o'tkazish
   if (act === 'lg') return setLang(env, cq, sid === 'zh' ? 'zh' : 'uz');
   if (act === 'kn') return kanalCheck(env, cq.message.chat.id, cq.from, cq);   // 📣 obuna sovg'asi
@@ -2834,6 +2835,58 @@ async function transferApi(env, req) {
   }
 }
 
+// ---------- 🐞 «Muammo bor»: xodim saytdan xabar yuboradi, adminlarga sahifa va qurilma ma'lumoti bilan keladi ----------
+// Baza: laoshi-zhuli tools/bug-reports.sql. Skrinshot bazada saqlanmaydi, faqat admin chatiga boradi.
+async function bugTell(env, tid, mk) {
+  const l = tid && (await sbq(env, `tg_links?teacher_id=eq.${tid}&chat_id=not.is.null&select=chat_id&limit=1`) || [])[0]; if (!l) return false;
+  const j = await tg(env, 'sendMessage', { chat_id: l.chat_id, text: mk((await langOf(env, l.chat_id)) === 'zh'), parse_mode: 'HTML', __raw: 1 }); return !!(j && j.ok);
+}
+const bugDone = (env, r) => gtSafe(bugTell(env, r.by_t, (z) => (z ? `✅ 你反馈的问题 #${r.num} 已处理` : `✅ Siz yozgan muammo #${r.num} hal qilindi`) + `\n<i>${esc(String(r.text).slice(0, 200))}</i>` + (r.answer ? `\n\n💬 ${esc(r.answer)}` : '')));
+async function bugApi(env, req) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: secCors(req) });
+  if (req.method !== 'POST') return secJson(req, { ok: false }, 405);
+  const raw = await req.text(); if (raw.length > 1000000) return secJson(req, { ok: false, err: 'big' }, 413);
+  let b; try { b = JSON.parse(raw) || {}; } catch { return secJson(req, { ok: false }, 400); }
+  if (!/^[0-9a-f]{64}$/.test(String(b.pin || ''))) return secJson(req, { ok: false, err: 'bad_session' }, 401);
+  try {
+    if (b.a === 'done') {
+      if (!GT_ID.test(String(b.id || ''))) return secJson(req, { ok: false }, 400);
+      const r = await gtRpc(env, 'bug_close', { p_pin: b.pin, p_t: null, p_id: b.id, p_answer: String(b.answer || '') }); if (r) await bugDone(env, r);
+      return secJson(req, { ok: !!r, err: r ? undefined : 'gone' }, r ? 200 : 409);
+    }
+    const s = (v, n) => String(v == null ? '' : v).slice(0, n), I = b.info || {}, img = typeof b.img === 'string' && b.img.length > 100 && /^[A-Za-z0-9+/]+={0,2}$/.test(b.img) ? b.img : '';
+    const info = { ua: s(I.ua, 220), scr: s(I.scr, 30), lang: s(I.lang, 5), ver: s(I.ver, 160), role: s(I.role, 20), errs: (Array.isArray(I.errs) ? I.errs : []).slice(-6).map((x) => s(x, 260)) };
+    const r = await gtRpc(env, 'bug_new', { p_pin: b.pin, p_page: s(b.page, 120), p_text: s(b.text, 1000), p_info: info, p_img: !!img });
+    const dev = /iPhone|iPad/.test(info.ua) ? 'iPhone/iPad' : /Android/.test(info.ua) ? 'Android' : /Mac OS/.test(info.ua) ? 'Mac' : /Windows/.test(info.ua) ? 'Windows' : '—', br = (/(Edg|OPR|YaBrowser|SamsungBrowser|Firefox|CriOS|Chrome|Version)\/(\d+)/.exec(info.ua) || []).slice(1).join(' ').replace('Version', 'Safari');
+    const mk = (z) => `🐞 <b>${z ? '问题' : 'Muammo'} #${r.num}</b>\n👤 ${esc(r.name)}\n📍 <code>${esc(s(b.page, 120))}</code>\n📱 ${esc(dev)} · ${esc(br)} · ${esc(info.scr)} · ${esc(info.lang)}\n\n${esc(s(b.text, 600))}` + (info.errs.length ? `\n\n⚠️ <code>${esc(info.errs.slice(-2).join('\n').slice(0, 260))}</code>` : '');
+    const kb = (z) => ({ inline_keyboard: [[{ text: z ? '✅ 已解决' : '✅ Hal qilindi', callback_data: `rs:bg:d:${r.id}` }]] });
+    const ad = await sbq(env, 'teachers?role=eq.admin&select=id') || [], L = ad.length ? await sbq(env, `tg_links?teacher_id=in.(${ad.map((x) => x.id).join(',')})&chat_id=not.is.null&select=chat_id`) || [] : [];
+    let told = 0;
+    for (const l of L) await gtSafe((async () => {
+      const z = (await langOf(env, l.chat_id)) === 'zh';
+      if (img) {
+        const fd = new FormData(); fd.append('chat_id', String(l.chat_id)); fd.append('caption', mk(z)); fd.append('parse_mode', 'HTML'); fd.append('reply_markup', JSON.stringify(kb(z)));
+        fd.append('photo', new Blob([Uint8Array.from(atob(img), (c) => c.charCodeAt(0))], { type: 'image/jpeg' }), 'muammo.jpg');
+        const j = await (await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: 'POST', body: fd })).json(); if (j.ok) { told++; return; }
+      }
+      const j = await tg(env, 'sendMessage', { chat_id: l.chat_id, text: mk(z), parse_mode: 'HTML', __raw: 1, reply_markup: kb(z) }); if (j && j.ok) told++;
+    })());
+    return secJson(req, { ok: true, num: r.num, told: told > 0 });
+  } catch (e) {
+    const m = /bad_session|no_access|invalid|too_many/.exec(e.message); if (!m) console.log(`bug: ${String(e.message).slice(0, 13)}`);
+    return secJson(req, { ok: false, err: m ? m[0] : 'server' }, m ? (m[0] === 'bad_session' ? 401 : 409) : 503);
+  }
+}
+async function onBugCb(env, cq, k, id) {
+  const msg = cq.message, zh = (await langOf(env, cq.from.id)) === 'zh', ans = (t) => tg(env, 'answerCallbackQuery', { callback_query_id: cq.id, text: t, show_alert: true, __raw: 1 });
+  if (!msg || Number(msg.chat.id) !== Number(cq.from.id) || k !== 'd' || !GT_ID.test(id || '')) return ans('⚠️');
+  const t = await teacherOf(env, cq.from.id); if (!t) return ans(zh ? '仅限管理员' : 'Faqat admin uchun');
+  let r; try { r = await gtRpc(env, 'bug_close', { p_pin: null, p_t: t.id, p_id: id, p_answer: '' }); } catch (e) { return ans(/no_access/.test(e.message) ? (zh ? '仅限管理员' : 'Faqat admin uchun') : (zh ? '服务器出错' : 'Serverda xato, qayta bosing')); }
+  if (r) await bugDone(env, r);
+  await tg(env, 'editMessageReplyMarkup', { chat_id: msg.chat.id, message_id: msg.message_id, reply_markup: { inline_keyboard: [] } });
+  return ans(r ? (zh ? `✅ 问题 #${r.num} 已关闭，已通知反馈人` : `✅ Muammo #${r.num} yopildi, yozgan odamga xabar ketdi`) : (zh ? '已经处理过了' : 'Bu allaqachon yopilgan'));
+}
+
 async function appsCmd(env, m) {
   const t = await isAdminChat(env, m.chat.id);
   if (!t) return tg(env, 'sendMessage', { chat_id: m.chat.id, text: 'Bu buyruq faqat admin uchun.' });
@@ -3339,6 +3392,7 @@ export default {
     if (url.pathname === '/code/check') return codeCheck(env, request);
     if (url.pathname === '/dgame') return dgameApi(env, request, ctx);
     if (url.pathname === '/transfer') return transferApi(env, request);
+    if (url.pathname === '/bug') return bugApi(env, request);
     if (request.method === 'POST' && url.pathname === '/tg') {
       if (request.headers.get('X-Telegram-Bot-Api-Secret-Token') !== env.WEBHOOK_SECRET) return new Response('forbidden', { status: 403 });
       const raw = await request.text();

@@ -88,12 +88,13 @@ export async function renderInstagram(el, h) {
     $('#igNext').innerHTML = (st.r || dirty ? '' : '<p class="muted small">⏸ Reels o\'chirilgan, quyidagilar yoqilganda chiqadi.</p>') + plan.map(({ day, w }, i) => line(w.id, `${U.esc(U.fmtDate(day))}${w.on === day ? ' 🎉' : ''}${w.q ? ' 📌' : ''} · `,
       `${i ? `<button class="btn small ghost" data-top ${w8} title="Birinchi qilish" aria-label="Birinchi qilish">↑</button>` : `<button class="btn small" data-now ${w8}>▶ Hozir</button>`}<button class="btn small ghost" data-test ${w8} title="Namunani faqat o'zimga yuborish" aria-label="Namuna">🧪</button><button class="btn small ghost danger" data-skip ${w8} title="Bu so'z chiqmasin" aria-label="Olib tashlash">✕</button>`)).join('');
     $('#igMore').hidden = plan.length < shown;
-    $('#igStory').innerHTML = planStories({ ...d, story: { count: st.n } }, pool, 5, sToday ? U.addDays(today, 1) : today).map((x) => `<div class="ig-day"><div><b>${U.esc(U.fmtDate(x.day))}</b><small>${U.esc(pool.topics[x.t].join(' '))}</small></div>${x.words.map((w) => `<figure>${img(w.id)}<figcaption>${U.esc(info(w.id).hanzi)}</figcaption></figure>`).join('')}</div>`).join('');
+    $('#igStory').innerHTML = planStories({ ...d, story: { count: st.n } }, pool, 5, sToday ? U.addDays(today, 1) : today).map((x) => `<div class="ig-day"><div><b>${U.esc(U.fmtDate(x.day))}</b><small>${U.esc(pool.topics[x.t].slice(0, 2).join(' '))}</small></div>${x.words.map((w) => `<figure>${img(w.id)}<figcaption>${U.esc(info(w.id).hanzi)}</figcaption></figure>`).join('')}</div>`).join('');
     const todo = (d.stories || []).filter((x) => !x.hl); const g = new Map();
-    for (const x of todo) for (const k of [LV(x.id), pool.topics[x.t] ? pool.topics[x.t].join(' ') : '']) if (k) g.set(k, [...(g.get(k) || []), info(x.id).hanzi]);
+    const cov = new Set((d.covers || []).filter((x) => !x.hl).map((x) => (/^hsk\d$/.test(x.k) ? LV(x.k) : (pool.topics[x.k] || []).slice(0, 2).join(' '))));   // sarlavha kartasi chiqqan
+    for (const x of todo) for (const k of [LV(x.id), pool.topics[x.t] ? pool.topics[x.t].slice(0, 2).join(' ') : '']) if (k) g.set(k, [...(g.get(k) || []), info(x.id).hanzi]);
     $('#igHl').innerHTML = `<h3>Highlights'ga qo'shish ${todo.length ? `<span class="badge">${todo.length}</span>` : ''}</h3>
-      <p class="muted small">Instagram buni dasturga ruxsat bermaydi, shuning uchun telefonda qo'lda: <b>Profil → + → Highlight</b> yoki mavjudini bosib turib <b>Edit → Stories</b>. Storis 24 soatdan keyin ham arxivda turadi, haftada bir marta yig'ib qo'shsa bo'ladi.</p>
-      ${g.size ? `<div class="ig-hl">${[...g].sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => `<div><b>${U.esc(k)}</b><span>${U.esc(v.join(' '))}</span></div>`).join('')}</div><button class="btn small" id="igHlOk" ${w8}>✅ Hammasini qo'shib bo'ldim</button>` : '<p>✅ Hammasi qo\'shilgan.</p>'}`;
+      <p class="muted small">Instagram buni dasturga ruxsat bermaydi, shuning uchun qo'lda: profilda <b>New</b> yoki mavjudini bosib turib <b>Edit → Stories</b>. Storislar arxivda saqlanadi, haftada bir marta yig'ib qo'shsa bo'ladi. 🗂 sarlavha kartasini muqova qiling.</p>
+      ${g.size ? `<div class="ig-hl">${[...g].sort((a, b) => a[0].localeCompare(b[0])).map(([k, v]) => `<div><b>${U.esc(k)}</b><span>${cov.has(k) ? '🗂 sarlavha + ' : ''}${U.esc(v.join(' '))}</span></div>`).join('')}</div><button class="btn small" id="igHlOk" ${w8}>✅ Hammasini qo'shib bo'ldim</button>` : '<p>✅ Hammasi qo\'shilgan.</p>'}`;
     $('#igDone').innerHTML = [...d.posted].reverse().slice(0, 30).map((x) => line(x.id, `${U.esc(U.fmtDate(dayOf(x.at)))} · ❤️ ${x.likes ?? 0} 💬 ${x.comments ?? 0} · `, x.link ? `<a class="btn small ghost" href="${U.esc(x.link)}" target="_blank" rel="noopener">↗ Ochish</a>` : '')).join('') || '<div class="empty">Hali chiqmagan</div>';
     drawSet();
   };
@@ -127,7 +128,7 @@ export async function renderInstagram(el, h) {
       const ok = await save((c) => { c.enabled = st.r; c.time = st.rt; c.story = { enabled: st.s, time: st.tt, count: st.n }; }, `Reels ${st.r ? st.rt : "o'chirildi"}, storis ${st.s ? `${st.tt} (${st.n} ta)` : "o'chirildi"}`, '✅ Saqlandi');
       b.textContent = '☁️ Saqlash'; if (ok) reset(); draw(); return;
     }
-    if (b.id === 'igHlOk') { b.disabled = true; await save((c) => { for (const s of c.stories || []) s.hl = 1; }, "storislar Highlights'ga qo'shildi", '✅ Belgilandi'); return; }
+    if (b.id === 'igHlOk') { b.disabled = true; await save((c) => { for (const s of [...(c.stories || []), ...(c.covers || [])]) s.hl = 1; }, "storislar Highlights'ga qo'shildi", '✅ Belgilandi'); return; }
     if (!id) return;
     if (b.matches('[data-top], [data-add]')) { b.disabled = true; await save((c) => { c.queue = [id, ...(c.queue || []).filter((i) => i !== id)]; c.skip = (c.skip || []).filter((i) => i !== id); }, `navbat boshiga ${x.hanzi}`, `📌 ${x.hanzi} — navbat boshida`); }
     else if (b.matches('[data-skip]')) { b.disabled = true; await save((c) => { c.queue = (c.queue || []).filter((i) => i !== id); c.skip = [...new Set([...(c.skip || []), id])]; }, `${x.hanzi} olib tashlandi`, `${x.hanzi} olib tashlandi`); }

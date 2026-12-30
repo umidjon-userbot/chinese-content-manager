@@ -10,10 +10,10 @@ on:
       mode:
         description: "check — ulanishni tekshirish; auto — vaqti kelganlari; reel / story — hozir chiqarish"
         type: choice
-        options: [check, auto, reel, story]
+        options: [check, auto, reel, story, cover]
         default: check
       arg:
-        description: "reel: so'z ID si (masalan hsk3-577), bo'sh — navbatdagisi. story: nechta"
+        description: "reel: so'z ID si (masalan hsk3-577), bo'sh — navbatdagisi. story: nechta. cover: hsk1,hayvon…"
         type: string
         default: ""
 
@@ -42,7 +42,7 @@ jobs:
         run: |
           [ "$MODE" = auto ] && W=$(python3 scripts/instagram.py due) || W="$MODE"
           echo "Ish: ${W:-hech narsa}"
-          case "$W" in *reel*|*story*) [ -n "$IG_TOKEN" ] && echo "go=1" >> "$GITHUB_OUTPUT";; esac
+          case "$W" in *reel*|*story*|*cover*) [ -n "$IG_TOKEN" ] && echo "go=1" >> "$GITHUB_OUTPUT";; esac
           exit 0
       - uses: actions/setup-node@v4
         if: steps.on.outputs.go

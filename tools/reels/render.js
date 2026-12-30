@@ -30,9 +30,9 @@ function align(zh, py) {
 (async () => {
   const [, , inF, outF, ...opt] = process.argv;
   const d = JSON.parse(fs.readFileSync(inF, 'utf8'));
-  d.tokens = align(d.ex_zh, d.ex_py) || [...d.ex_zh].map((zh) => ({ zh, py: '' }));
+  d.tokens = d.ex_zh ? align(d.ex_zh, d.ex_py) || [...d.ex_zh].map((zh) => ({ zh, py: '' })) : [];
   // Karaoke: har bo'lak qaysi soniyada aytiladi (chars — har bir belgining [boshi, oxiri])
-  let pos = 0; const at = d.ex_zh.indexOf(d.hanzi); const len = d.hanzi.length;
+  let pos = 0; const at = (d.ex_zh || '').indexOf(d.hanzi); const len = (d.hanzi || '').length;
   for (const k of d.tokens) {
     const cs = d.chars.slice(pos, pos + k.zh.length).filter(Boolean);
     k.s = cs.length ? cs[0][0] : 0; k.e = cs.length ? cs[cs.length - 1][1] : 0;
@@ -46,6 +46,7 @@ function align(zh, py) {
   await page.evaluate((x) => window.setup(x), d);
   const shot = (t) => page.evaluate((x) => { window.seek(x); }, t).then(() => page.screenshot({ type: 'jpeg', quality: 93 }));
   const si = opt.indexOf('--shots');
+  if (opt.includes('--still')) { fs.writeFileSync(outF, await shot(0)); await b.close(); return; }
   if (si >= 0) {
     for (const t of opt[si + 1].split(',')) fs.writeFileSync(outF.replace(/\.\w+$/, '') + `_${t}.jpg`, await shot(Number(t)));
   } else {

@@ -169,6 +169,24 @@ def build_story(p, out, topic="", fake=False, uz=None):
     return data
 
 
+HSK_N = {"1": 300, "2": 200, "3": 500, "4": 1000, "5": 1600, "6": 1800}   # HSK 3.0
+
+
+def build_cover(key, out, topic=None):
+    """🗂 Highlights sarlavhasi (rasm): key — «hsk1»…«hsk6» yoki soha; topic — [belgi, nomi, muqova so'zi ID si]."""
+    tmp = os.path.join(HERE, "_tmp"); os.makedirs(tmp, exist_ok=True)
+    m = re.fullmatch(r"hsk(\d)", key)
+    if m:
+        d = {"title": f"HSK {m[1]} so'zlari", "num": m[1], "sub": f"{HSK_N[m[1]]} ta so'zdan eng keraklilari:\ntalaffuzi va misoli bilan"}
+    else:
+        dog = os.path.join(tmp, "cover.png"); sticker(os.path.join(ROOT, "assets", "doggy", "raw", f"{topic[2]}.jpg"), dog)
+        d = {"title": topic[1], "dog": "file://" + dog, "sub": "Xitoycha qanday aytiladi?\nKeyingi storislarni ko'ring"}
+    d.update(page="cover.html", t={"end": 0}, chars=[])
+    with open(os.path.join(tmp, "cover.json"), "w", encoding="utf-8") as fh:
+        json.dump(d, fh, ensure_ascii=False)
+    subprocess.run(["node", os.path.join(HERE, "render.js"), os.path.join(tmp, "cover.json"), out, "--still"], check=True, timeout=120)
+
+
 def main(argv):
     a = [x for x in argv if not x.startswith("--")]
     out = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else os.path.join(HERE, "_tmp", "reel.mp4")

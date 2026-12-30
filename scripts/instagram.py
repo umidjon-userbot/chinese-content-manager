@@ -4,6 +4,7 @@
   python3 scripts/instagram.py due               — hozir nima chiqishi kerak: reel, story yoki bo'sh (tarmoqsiz)
   python3 scripts/instagram.py auto              — vaqti kelganini chiqaradi (kuniga 1 Reels va storislar)
   python3 scripts/instagram.py reel [id]         — hozir bitta Reels;  story [n] — hozir n ta storis
+  python3 scripts/instagram.py cover hsk1,uy     — Highlights sarlavha kartalari
 Sozlama va holat: data/instagram.json, so'zlar: data/instagram_pool.json (js/instagram.js tartibi bilan bir xil bo'lsin).
 Kalit: GitHub Secrets → IG_TOKEN. Kalit hech qachon chop etilmaydi."""
 import calendar
@@ -277,10 +278,26 @@ def do_reel(d, uid, pid=None):
     notify(f"📸 Instagram Reels: {p['hanzi']} — {uz} chiqdi\n{link}", header="", link=False); print("✅ Reels:", p["id"], link)
 
 
+def do_cover(d, uid, key, pool):
+    """🗂 Highlights sarlavhasi («HSK 1», «Hayvonlar»…): har biri bir marta, o'z sohasi/darajasi birinchi chiqqan kuni."""
+    import make_reel as M
+    with tempfile.TemporaryDirectory() as t:
+        f = os.path.join(t, "cover.jpg"); M.build_cover(key, f, pool["topics"].get(key)); url = host(f, f"cover-{key}.jpg")
+    mid = push_media(uid, media_type="STORIES", image_url=url)
+    d.setdefault("covers", []).append({"k": key, "media_id": mid, "at": now_iso()}); save(d); print("✅ sarlavha:", key, mid)
+
+
 def do_stories(d, uid, n):
     import make_reel as M
     pool, posts = read(POOL_F), {p["id"]: p for p in read(POSTS_F)["posts"]}
     ws = next_stories(d, pool, n); done = []
+    have = {x["k"] for x in d.get("covers") or []}
+    lv = next((k for k in sorted({w["id"][:4] for w in ws}) if k not in have), None)   # kuniga bittadan daraja sarlavhasi
+    for key in [k for k in (lv, ws[0]["t"] if ws else None) if k and k not in have]:
+        try:
+            do_cover(d, uid, key, pool)
+        except IgError as e:
+            print("ℹ️ sarlavha chiqmadi:", key, e)
     for w in ws:
         p = posts[w["id"]]; uz = w.get("uz") or M.short_uz(p["translation_uz"])
         with tempfile.TemporaryDirectory() as t:
@@ -289,7 +306,7 @@ def do_stories(d, uid, n):
         d.setdefault("stories", []).append({"id": p["id"], "t": w["t"], "media_id": mid, "at": now_iso()}); save(d)
         done.append(f"{p['hanzi']} — {uz}"); print("✅ storis:", p["id"], mid)
     if done:
-        ic, name = pool["topics"][ws[0]["t"]]
+        ic, name = pool["topics"][ws[0]["t"]][:2]
         notify(f"📱 Instagram storis chiqdi · {ic} {name}\n" + "\n".join(done), header="", link=False)
 
 
@@ -312,10 +329,10 @@ def stats(d, uid):
 def merge(run_file):
     """Ish vaqtida dashboard'dan sozlama o'zgargan bo'lsa, ikkalasi ham saqlanadi: sozlamalar — hozirgi fayldan, natijalar — shu yurishdan."""
     d, r = load(), read(run_file)
-    for k in ("posted", "stories"):
-        old = {(x["id"], x["at"]): x for x in d.get(k) or []}
-        d[k] = sorted(({**x, **{q: v for q, v in old.pop((x["id"], x["at"]), {}).items() if q == "hl"}} for x in r.get(k) or []), key=lambda x: x["at"])
-        d[k] = sorted(d[k] + list(old.values()), key=lambda x: x["at"])
+    for k in ("posted", "stories", "covers"):
+        old = {x["at"]: x for x in d.get(k) or []}   # «hl» — dashboard'da qo'yilgan belgi
+        new = [{**x, **{q: v for q, v in old.pop(x["at"], {}).items() if q == "hl"}} for x in r.get(k) or []]
+        d[k] = sorted(new + list(old.values()), key=lambda x: x["at"])
     for k in ("stats", "tries", "user_id"):
         if k in r:
             d[k] = r[k]
@@ -348,6 +365,12 @@ def main(a):
         for w in due(d):
             tried(d, w)
         return 1
+    if cmd == "cover":
+        try:
+            for k in arg.split(","):
+                do_cover(d, uid, k, read(POOL_F))
+        except IgError as e:
+            code = 1; print(f"::error::cover: {e}"); notify(f"📸 Instagram (sarlavha) xatosi: {e}")
     for w in due(d) if cmd == "auto" else [cmd] if cmd in ("reel", "story") else []:
         try:
             if w == "reel":

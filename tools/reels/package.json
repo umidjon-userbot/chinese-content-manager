@@ -1,0 +1,12 @@
+{
+  "name": "doggy-reels",
+  "private": true,
+  "dependencies": {
+    "@fontsource/fredoka": "^5.3.0",
+    "@fontsource/noto-sans-sc": "^5.2.0",
+    "@fontsource/nunito": "^5.3.0",
+    "@fontsource/zcool-kuaile": "^5.3.0",
+    "pinyin-pro": "^3.29.5",
+    "playwright": "^1.49.0"
+  }
+}

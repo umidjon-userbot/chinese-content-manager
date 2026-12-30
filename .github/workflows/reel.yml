@@ -1,0 +1,42 @@
+name: 🎬 Namuna Reels (faqat adminga)
+
+# So'z postidan 1080×1920 video yasab, Telegram'da FAQAT adminga yuboradi. Instagram'ga ham, kanalga ham chiqmaydi.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "HSK posti ID si, masalan hsk3-577"
+        required: true
+      send:
+        description: "Adminga yuborish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Kerakli dasturlar
+        run: |
+          pip install --quiet edge-tts pillow
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          cd tools/reels && npm install --silent && npx playwright install --with-deps chromium >/dev/null
+      - name: Video yasash va yuborish
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          ID: ${{ inputs.id }}
+          SEND: ${{ inputs.send && '--send' || '' }}
+        run: python3 tools/reels/make_reel.py "$ID" --out "$RUNNER_TEMP/reel.mp4" $SEND
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: ${{ runner.temp }}/reel.mp4
+          retention-days: 7

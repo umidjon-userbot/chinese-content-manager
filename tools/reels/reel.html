@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- 🎬 «So'z» Reels (1080×1920). Vaqtni render.js boshqaradi: window.seek(t) — t soniyadagi kadr.
+     Sahnalar: savol → so'z (2 marta o'qiladi) → misol (karaoke) → kanal. Instagram tugmalari yopadigan joylar (tepa 220, past 380 px) bo'sh. -->
+<link rel="stylesheet" href="node_modules/@fontsource/zcool-kuaile/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/700.css">
+<style>
+@font-face{font-family:"PY";font-weight:800;src:url(node_modules/@fontsource/nunito/files/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+0300-036F,U+1E00-1EFF;}
+@font-face{font-family:"PY";font-weight:800;src:url(node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2) format("woff2");}
+:root { --red: #D7261E; --ink: #151515; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+.abs { position: absolute; }
+#stage { position: relative; width: 1080px; height: 1920px; background: var(--red); font-family: 'Fredoka', sans-serif; color: var(--ink); overflow: hidden; }
+.center { left: 60px; right: 60px; text-align: center; }
+/* 1 — savol */
+#hook { top: 270px; color: #fff; }
+#hookW { font-weight: 700; line-height: 1.02; white-space: nowrap; }
+#hookQ { font-weight: 600; font-size: 74px; line-height: 1.12; margin-top: 26px; }
+#panel { inset: 0; background: #fff; }
+#dog { width: 780px; height: 780px; left: 150px; top: 790px; transform-origin: 50% 100%; }
+#dog img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+.qm { font: 400 190px/1 'ZCOOL KuaiLe'; color: #fff; }
+/* 2 — so'z */
+#han { top: 236px; font-family: 'ZCOOL KuaiLe'; color: var(--red); line-height: 1; white-space: nowrap; }
+#row { top: 610px; display: flex; gap: 34px; justify-content: center; align-items: center; }
+#plate { background: var(--red); color: #fff; font: 800 78px/1 'PY'; padding: 30px 52px 36px; border-radius: 60px 76px 56px 70px / 54px 62px 76px 56px; white-space: nowrap; }
+#uz { font-weight: 700; line-height: 1.02; }
+.wave { width: 200px; height: 200px; }
+.wave path { fill: none; stroke: var(--red); stroke-width: 20; stroke-linecap: round; }
+/* 3 — misol */
+#chip { top: 236px; }
+#chip span { display: inline-block; font: 400 92px/1 'ZCOOL KuaiLe'; color: var(--red); border-bottom: 10px solid var(--red); padding-bottom: 14px; }
+#sent { top: 430px; }
+.ln { display: flex; justify-content: center; gap: 20px; margin-bottom: 24px; }
+.tok { text-align: center; }
+.tok .p { font: 800 .43em/1.1 'PY'; color: #9a9a9a; white-space: nowrap; }
+.tok .z { font: 700 1em/1.16 'Noto Sans SC'; white-space: nowrap; }
+#suz { font-weight: 600; font-size: 58px; line-height: 1.16; color: #444; }
+/* 4 — kanal */
+#end { inset: 0; background: var(--red); color: #fff; }
+#end .t { top: 270px; font-weight: 700; font-size: 128px; line-height: 1.02; }
+#end .s { top: 566px; font-weight: 500; font-size: 56px; line-height: 1.2; }
+#pill { top: 730px; }
+#pill span { display: inline-block; background: #fff; color: var(--red); font-weight: 700; font-size: 72px; line-height: 1; padding: 34px 60px 38px; border-radius: 90px; }
+#mas { left: 270px; top: 930px; width: 540px; height: 640px; transform-origin: 50% 100%; }
+#mas img { width: 100%; height: 100%; object-fit: contain; }
+</style></head>
+<body><div id="stage">
+  <div id="hook" class="abs center"><div id="hookW"></div><div id="hookQ">xitoychada<br>nima deyiladi?</div></div>
+  <div id="panel" class="abs"></div>
+  <div id="q1" class="abs qm" style="left:60px;top:560px">？</div><div id="q2" class="abs qm" style="left:830px;top:500px;font-size:230px">？</div>
+  <div id="han" class="abs center"></div>
+  <div id="row" class="abs center"><div id="plate"></div><div id="uz"></div></div>
+  <svg id="w1" class="abs wave" style="left:40px;top:1010px" viewBox="0 0 100 100"><path d="M70 30 Q55 50 70 70"/><path d="M48 16 Q24 50 48 84"/></svg>
+  <svg id="w2" class="abs wave" style="left:840px;top:1010px" viewBox="0 0 100 100"><path d="M30 30 Q45 50 30 70"/><path d="M52 16 Q76 50 52 84"/></svg>
+  <div id="chip" class="abs center"><span></span></div>
+  <div id="sent" class="abs center"></div>
+  <div id="suz" class="abs center"></div>
+  <div id="dog" class="abs"><img id="dogI"></div>
+  <div id="end" class="abs"><div class="abs center t">Har kuni<br>yangi so'z</div><div class="abs center s">Telegram kanalimiz — bepul</div>
+    <div class="abs center" id="pill"><span id="ch"></span></div><div class="abs" id="mas"><img id="masI"></div></div>
+</div>
+<script>
+const $ = (i) => document.getElementById(i);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, s, d) => cl((t - s) / d);
+const out3 = (x) => 1 - Math.pow(1 - x, 3);
+const inOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const mix = (a, b, k) => a + (b - a) * k;
+function fit(el, max, min, width) { let s = max; el.style.fontSize = s + 'px'; while (s > min && el.scrollWidth > width) { s -= 4; el.style.fontSize = s + 'px'; } }
+const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+let D;
+
+window.setup = async (d) => {
+  D = d;
+  $('hookW').textContent = d.uz.toUpperCase(); fit($('hookW'), 176, 70, 960);
+  $('han').textContent = d.hanzi; const n = [...d.hanzi].length; fit($('han'), n === 1 ? 360 : n === 2 ? 340 : n === 3 ? 290 : 230, 110, 960);
+  $('plate').textContent = d.pinyin; const u = $('uz'); u.textContent = d.uz; u.style.fontSize = (d.uz.length <= 7 ? 104 : d.uz.length <= 12 ? 84 : d.uz.length <= 18 ? 64 : 52) + 'px';
+  $('chip').firstElementChild.textContent = d.hanzi;
+  for (const k of d.tokens) {
+    const e = document.createElement('div'); e.className = 'tok';
+    const p = document.createElement('div'); p.className = 'p'; p.textContent = k.py || '\u00a0';
+    const z = document.createElement('div'); z.className = 'z'; z.textContent = k.zh; e.append(p, z); k.el = e;
+  }
+  $('suz').textContent = d.ex_uz; $('ch').textContent = d.channel;
+  const load = (i, s) => new Promise((r) => { i.onload = r; i.onerror = () => r(console.error('rasm yo\'q: ' + s)); i.src = s; });
+  await load($('dogI'), d.dog); await load($('masI'), d.mascot);
+  await document.fonts.ready;
+  // Gapni 1–3 qatorga teng bo'lamiz (oxirida yolg'iz «吧» qolib ketmasin), harfni imkon boricha katta olamiz
+  const sent = $('sent'); const N = d.tokens.length;
+  const lay = (cuts, s) => { sent.style.fontSize = s + 'px'; sent.innerHTML = ''; let a = 0; for (const c of [...cuts, N]) { const l = document.createElement('div'); l.className = 'ln'; l.append(...d.tokens.slice(a, c).map((k) => k.el)); sent.append(l); a = c; } };
+  lay([], 100); const wd = d.tokens.map((k) => k.el.getBoundingClientRect().width + 20);
+  const sum = (a, b) => wd.slice(a, b).reduce((x, y) => x + y, 0); const pen = (c) => (/[，；：。！？]$/.test(d.tokens[c - 1].zh) ? -90 : 0);
+  const best = { 1: [[], sum(0, N)] };
+  for (let i = 1; i < N; i++) { const v = Math.max(sum(0, i), sum(i, N)) + pen(i); if (!best[2] || v < best[2][1]) best[2] = [[i], v]; for (let q = i + 1; q < N; q++) { const v3 = Math.max(sum(0, i), sum(i, q), sum(q, N)) + pen(i) + pen(q); if (!best[3] || v3 < best[3][1]) best[3] = [[i, q], v3]; } }
+  let pick = null;
+  for (const n of [1, 2, 3]) { if (!best[n]) continue; const cuts = best[n][0]; const e = [0, ...cuts, N]; const w = Math.max(...e.slice(1).map((x, i) => sum(e[i], x))); const s = Math.min(n === 1 ? 118 : n === 2 ? 108 : 88, Math.floor(96000 / w)); if (!pick || s > pick[1] + 6) pick = [cuts, s]; }
+  lay(pick[0], pick[1]);
+  $('suz').style.top = 430 + sent.offsetHeight + 24 + 'px';
+  D.dogTop = 430 + sent.offsetHeight + 24 + $('suz').offsetHeight + 40;
+};
+
+window.seek = (t) => {
+  const T = D.t;   // {b, w:[[s,e],[s,e]], c, d, end}
+  // 1 → 2: Doggy ortidan oq doira butun ekranga ochiladi
+  const g = inOut(prog(t, T.b - .3, .5));
+  const pop0 = 1;
+  $('panel').style.clipPath = `circle(${g * 1900}px at 540px 1240px)`;
+  $('hook').style.opacity = 1 - prog(t, T.b - .3, .2);
+  $('hookW').style.transform = `scale(${mix(.9, 1, pop0)})`;
+  for (const [i, el] of [$('q1'), $('q2')].entries()) {
+    const k = 1; show(el, g < .15);
+    el.style.transform = `translateY(${Math.sin(t * 5 + i * 2) * 12}px) rotate(${(i ? 12 : -14) + Math.sin(t * 4 + i) * 4}deg) scale(${k})`;
+  }
+  // 2 — so'z
+  const inB = t >= T.b && t < T.c + .3; const oB = 1 - prog(t, T.c, .22);
+  show($('han'), inB); show($('row'), inB);
+  $('han').style.transform = `scale(${back(prog(t, T.b, .45))})`; $('han').style.opacity = oB;
+  const r = prog(t, T.b + .22, .35); $('row').style.transform = `translateY(${(1 - out3(r)) * 60}px)`; $('row').style.opacity = r * oB;
+  const speak = (list) => list.find(([s, e]) => t >= s && t < e);
+  const w = speak(T.w); const talk = w || speak(T.x);
+  for (const [i, el] of [$('w1'), $('w2')].entries()) {
+    show(el, !!w); if (!w) continue;
+    const [a, b] = el.children; const c = ((t - w[0]) * 3) % 1; a.style.opacity = cl(c * 4); b.style.opacity = cl(c * 4 - 1.2);
+    el.style.transform = `scale(${1 + .06 * Math.sin(t * 16 + i)})`;
+  }
+  $('plate').style.transform = w ? `scale(${1 + .06 * Math.sin(Math.PI * cl((t - w[0]) / (w[1] - w[0])))})` : 'none';
+  // 3 — misol
+  const inC = t >= T.c + .1; const kC = out3(prog(t, T.c + .1, .4));
+  for (const el of [$('chip'), $('sent'), $('suz')]) { show(el, inC); el.style.opacity = kC; }
+  $('chip').style.transform = `translateY(${(1 - kC) * -40}px)`; $('sent').style.transform = `translateY(${(1 - kC) * 50}px)`;
+  $('suz').style.opacity = prog(t, T.c + .45, .35);
+  for (const k of D.tokens) {
+    const said = t >= k.s; const now = said && t < k.e;
+    k.el.lastChild.style.color = k.hit ? '#D7261E' : said || t > T.d ? '#151515' : '#b9b9b9';
+    k.el.firstChild.style.color = now ? '#D7261E' : '#9a9a9a';
+    k.el.style.transform = now ? `translateY(${-10 * Math.sin(Math.PI * cl((t - k.s) / Math.max(.12, k.e - k.s)))}px)` : 'none';
+  }
+  // Doggy: savolda sakrab chiqadi, gapirganda qimirlaydi, misolda pastga kichrayadi
+  const dg = $('dog'); const s0 = 1 + .05 * Math.sin(Math.PI * prog(t, .15, .45)); const mv = inOut(prog(t, T.c, .5));
+  const size = mix(1, Math.min(780, Math.max(400, 1570 - D.dogTop)) / 780, mv); const y = mix(0, 0, mv);
+  const br = Math.sin(t * 3) * .008; const tk = talk ? Math.abs(Math.sin((t - talk[0]) * 9)) * .028 : 0;
+  dg.style.transform = `translateY(${y}px) scale(${size * s0 * (1 - tk * .4 + br * .4)}, ${size * s0 * (1 + tk + br)}) rotate(${talk ? Math.sin((t - talk[0]) * 6) * 1.6 : 0}deg)`;
+  // 4 — kanal: qizil doira pastdan ochiladi
+  const e = inOut(prog(t, T.d, .5)); show($('end'), t >= T.d);
+  $('end').style.clipPath = `circle(${e * 2100}px at 540px 1500px)`;
+  $('pill').style.transform = `scale(${back(prog(t, T.d + .5, .4)) * (1 + .025 * Math.max(0, Math.sin((t - T.d - 1) * 6)))})`;
+  $('mas').style.transform = `translateY(${(1 - out3(prog(t, T.d + .3, .45))) * 300}px) rotate(${Math.sin(t * 5) * 3}deg)`;
+};
+</script></body></html>

@@ -13,6 +13,12 @@ export const PRESETS = [
   { text: "📤 Do'stlarga ulashish", url: `https://t.me/share/url?url=${encodeURIComponent('https://t.me/xiaogou_hsk')}&text=${encodeURIComponent("Har kuni xitoycha so'z — Doggy bilan 🐶")}`, about: 'Kanalni ulashish oynasi' },
 ];
 
+// 🎵 Audio ko'rinishi — scripts/publish.py → DEFAULT_AUDIO bilan bir xil
+export const DEFAULT_AUDIO = { mode: 'voice', performer: '@xiaogou_hsk', links: [
+  { text: 'Daily Chinese with Doggy 🐶', url: 'https://t.me/xiaogou_hsk' },
+  { text: "🏹 Doggy o'yini", url: 'https://t.me/rest_osbot?start=doggy' }] };
+const MAX_LINKS = 4;
+
 /** 't.me/x' → https://t.me/x, '@bot' → https://t.me/bot */
 export function fixUrl(v) {
   const s = String(v || '').trim();
@@ -55,6 +61,7 @@ export function renderButtons(el, h) {
     </div>
     <div class="card mt"><div class="row wrap"><button class="btn primary" id="btSave" disabled>${h.hasGh() ? '☁️ Saqlash' : '🔑 GitHub kaliti kerak'}</button>
       <button class="btn" id="btTest">🧪 O'zimga yuborib ko'rish</button><span class="muted small" id="btMsg"></span></div></div>
+    <div class="card mt" id="auBox"></div>
   </div>
   <aside class="preview-col"><div class="card preview-card">
     <div class="tg-head"><span class="tg-avatar">中</span><div><b>Kanal</b><small>Telegram preview</small></div></div>
@@ -128,5 +135,78 @@ export function renderButtons(el, h) {
       setTimeout(drawPrev, 5000);
     }
   });
+  draw();
+  audioCard($('#auBox'), h, samples);
+}
+
+/** 🎵 Post ostidagi ovoz qanday chiqadi: ovozli xabar yoki nomi va havolalari bor musiqa fayli (config.json → audio_style) */
+function audioCard(el, h, samples) {
+  const cfg = getConfig();
+  let st = { ...U.clone(DEFAULT_AUDIO), ...U.clone(cfg.audio_style || {}) };
+  let dirty = false;
+  const p = samples.find((x) => x.type === 'hsk' || x.type === 'vocabulary') || samples[0];
+  const problem = () => {
+    if (st.mode !== 'music') return '';
+    if (!st.performer.trim()) return "Kanal nomi bo'sh";
+    const i = st.links.findIndex((l) => !l.text.trim() || !okUrl(l.url));
+    return i < 0 ? '' : `${i + 1}-havola: matni va https:// manzili to'liq bo'lsin`;
+  };
+  const prev = () => {
+    const w = p ? (p.hanzi ? `${p.hanzi}${p.pinyin ? ` (${p.pinyin})` : ''}` : p.title || '') : '爱护 (àihù)';
+    el.querySelector('#auPrev').innerHTML = st.mode === 'music'
+      ? `<div class="au-file"><span class="au-ic">▶</span><div><b>${U.esc(st.performer)} – ${U.esc(w)}</b><small class="muted">00:09</small></div></div>${st.links.filter((l) => l.text.trim()).map((l) => `<div class="au-link">${U.esc(l.text)}</div>`).join('')}`
+      : `<div class="au-file"><span class="au-ic">▶</span><div><b class="au-wave">ılıılıılılıılıılılıılı</b><small class="muted">00:09</small></div></div><div>🔊 ${U.esc(p?.hanzi || '爱护')} — talaffuz</div>`;
+    const e = problem();
+    el.querySelector('#auSave').disabled = !dirty || !!e || !h.hasGh();
+    el.querySelector('#auTest').disabled = dirty || !p || !h.hasGh();
+    el.querySelector('#auMsg').textContent = e ? `⚠️ ${e}` : dirty ? "Saqlanmagan o'zgarish bor" : 'Sinov faqat o\'zingizga keladi';
+  };
+  const draw = () => {
+    const music = st.mode === 'music';
+    el.innerHTML = `<h3>🎵 Post ostidagi ovoz</h3>
+      <label class="check"><input type="radio" name="auMode" value="voice" ${music ? '' : 'checked'}> Ovozli xabar <span class="muted small">— to'lqinli, tezligini o'zgartirsa bo'ladi</span></label>
+      <label class="check"><input type="radio" name="auMode" value="music" ${music ? 'checked' : ''}> Musiqa fayli <span class="muted small">— kanal nomi, so'z va havolalar ko'rinadi, ulashilganda ham qoladi</span></label>
+      <div class="au-prev" id="auPrev"></div>
+      <div id="auSet" ${music ? '' : 'hidden'}>
+        <label>Kanal nomi (pleyerda ko'rinadi)<input data-perf value="${U.esc(st.performer)}" maxlength="64"></label>
+        <h4 class="mt">Tagidagi havolalar</h4>
+        ${st.links.map((l, i) => `<div class="au-row" data-l="${i}"><input data-lt value="${U.esc(l.text)}" placeholder="Yozuvi" maxlength="64" aria-label="Havola yozuvi"><input data-lu value="${U.esc(l.url)}" placeholder="https://… yoki @kanal" maxlength="500" aria-label="Havola manzili"><button type="button" class="btn small ghost danger" data-ldel aria-label="O'chirish">✕</button></div>`).join('')}
+        <button type="button" class="btn small ghost" data-ladd ${st.links.length >= MAX_LINKS ? 'disabled' : ''}>＋ Havola qo'shish</button></div>
+      <div class="row wrap mt"><button type="button" class="btn primary" id="auSave">${h.hasGh() ? '☁️ Saqlash' : '🔑 GitHub kaliti kerak'}</button>
+        <button type="button" class="btn" id="auTest">🧪 O'zimga yuborib ko'rish</button><span class="muted small" id="auMsg"></span></div>`;
+    prev();
+  };
+  // Tugmalar bo'limining umumiy tinglovchilari bu kartaga aralashmasin
+  const stop = (fn) => (e) => { e.stopPropagation(); fn(e); };
+  el.addEventListener('input', stop((e) => {
+    const l = st.links[e.target.closest('[data-l]')?.dataset.l];
+    if (e.target.matches('[data-perf]')) st.performer = e.target.value;
+    else if (l && e.target.matches('[data-lt]')) l.text = e.target.value;
+    else if (l && e.target.matches('[data-lu]')) l.url = fixUrl(e.target.value);
+    else return;
+    dirty = true; prev();
+  }));
+  el.addEventListener('change', stop((e) => {
+    if (e.target.name === 'auMode') { st.mode = e.target.value; dirty = true; draw(); }
+    else if (e.target.matches('[data-lu]')) e.target.value = st.links[e.target.closest('[data-l]').dataset.l].url;
+  }));
+  el.addEventListener('click', stop(async (e) => {
+    const x = e.target.closest('button'); if (!x) return;
+    if (x.matches('[data-ladd]')) { st.links.push({ text: '', url: '' }); dirty = true; draw(); }
+    else if (x.matches('[data-ldel]')) { st.links.splice(Number(x.closest('[data-l]').dataset.l), 1); dirty = true; draw(); }
+    else if (x.id === 'auSave') {
+      const out = { mode: st.mode, performer: st.performer.trim(), links: st.links.map((l) => ({ text: l.text.trim(), url: l.url })) };
+      x.disabled = true; x.textContent = '⏳ Saqlanmoqda…';
+      try {
+        await h.ghUpdate('data/config.json', (c) => { c.audio_style = out; return true; }, `Post ostidagi ovoz: ${out.mode === 'music' ? 'musiqa fayli' : 'ovozli xabar'}`);
+        cfg.audio_style = out; dirty = false; h.toast('✅ Saqlandi — keyingi postdan boshlab shunday chiqadi');
+      } catch (err) { h.toast(err.message, 'bad'); }
+      x.textContent = '☁️ Saqlash'; prev();
+    } else if (x.id === 'auTest') {
+      x.disabled = true;
+      try { await h.dispatch('test-send.yml', { ids: p.id, audio: 'true' }); h.toast('🧪 Yuborildi — 1–2 daqiqada BotPapa chatingizga keladi'); } catch (err) { h.toast(err.message, 'bad'); }
+      setTimeout(prev, 5000);
+    }
+  }));
   draw();
 }

@@ -588,3 +588,14 @@ body.locked .app, body.locked .toasts { display: none; }
 .sch-adv, .sch-adv + .card { margin-top: 16px; }
 .ez-opts .sch-chk { white-space: nowrap; }
 @media (max-width: 640px) { .bt-row { grid-template-columns: 46px 1fr; } .bt-act { grid-column: 1 / -1; justify-content: flex-end; } .ez-opts .sch-chk { white-space: normal; } }
+
+/* 🎵 Post ostidagi ovoz (js/buttons.js → audioCard) */
+.au-prev { margin: 10px 0; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); max-width: 420px; }
+.au-file { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; min-width: 0; }
+.au-file > div { min-width: 0; }
+.au-file b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.au-file small { display: block; }
+.au-ic { flex: 0 0 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #3a86d8; color: #fff; }
+.au-link { color: #2f7fd0; text-decoration: underline; margin-top: 8px; }
+.au-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 6px; margin-bottom: 6px; }
+@media (max-width: 640px) { .au-row { grid-template-columns: 1fr auto; } .au-row [data-lu] { grid-column: 1 / -1; grid-row: 2; } }

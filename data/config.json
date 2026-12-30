@@ -58,5 +58,19 @@
       "types": []
     }
   ],
-  "button_mode": "all"
+  "button_mode": "all",
+  "audio_style": {
+    "mode": "music",
+    "performer": "@xiaogou_hsk",
+    "links": [
+      {
+        "text": "Daily Chinese with Doggy 🐶",
+        "url": "https://t.me/xiaogou_hsk"
+      },
+      {
+        "text": "🏹 Doggy o'yini",
+        "url": "https://t.me/rest_osbot?start=doggy"
+      }
+    ]
+  }
 }

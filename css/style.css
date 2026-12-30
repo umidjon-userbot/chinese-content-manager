@@ -599,3 +599,32 @@ body.locked .app, body.locked .toasts { display: none; }
 .au-link { color: #2f7fd0; text-decoration: underline; margin-top: 8px; }
 .au-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 6px; margin-bottom: 6px; }
 @media (max-width: 640px) { .au-row { grid-template-columns: 1fr auto; } .au-row [data-lu] { grid-column: 1 / -1; grid-row: 2; } }
+
+/* 📸 Instagram bo'limi */
+.ig-stats { grid-template-columns: repeat(4, 1fr); }
+.ig-set { display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.ig-set small { display: block; color: var(--muted); }
+.ig-set select, .ig-set input[type="time"] { width: auto; }
+.ig-set select { display: inline-block; padding: 2px 6px; min-height: 0; }
+.ig-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ig-th { width: 52px; height: 52px; object-fit: contain; border-radius: 10px; background: #fff; display: block; }
+.ig-w b { font-family: var(--font-zh); font-size: 1.15rem; }
+.ig-w small { display: block; color: var(--muted); }
+.ig-act { display: flex; gap: 6px; }
+#igMore { margin-top: 12px; }
+.ig-day { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ig-day > div { flex: 1 1 130px; }
+.ig-day small { display: block; color: var(--muted); }
+.ig-day figure { margin: 0; text-align: center; font-family: var(--font-zh); font-size: .85rem; }
+.ig-day .ig-th { margin: 0 auto; }
+.ig-hl { margin: 10px 0; }
+.ig-hl > div { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.ig-hl b { flex: 0 0 150px; }
+.ig-hl span { font-family: var(--font-zh); }
+@media (max-width: 640px) {
+  .ig-stats { grid-template-columns: repeat(2, 1fr); }
+  .ig-stats .stat:last-child { grid-column: auto; }
+  .ig-row { grid-template-columns: 52px minmax(0, 1fr); }
+  .ig-act { grid-column: 1 / -1; justify-content: flex-end; }
+  .ig-act .btn { min-height: 40px; min-width: 44px; }
+}

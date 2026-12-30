@@ -10,6 +10,7 @@ import { normalizePost, validatePost, findDuplicates, parseImport, normalizeHanz
 import { renderMonth, renderWeek } from './calendar.js';
 import { renderSchedule } from './schedule.js';
 import { renderButtons, buttonsHtml, PRESETS as BTN_PRESETS } from './buttons.js';
+import { renderInstagram } from './instagram.js';
 import { renderSeriesEditor, imageToB64, bulkSeries, newSeries, deleteSeries } from './series-edit.js';
 import * as U from './utils.js';
 import { requireUnlock, lock } from './auth.js';
@@ -1929,6 +1930,7 @@ const VIEWS = {
     saveToRepo: async (msg) => { const payload = exportPayload(); await ghWrite('data/posts.json', JSON.stringify(payload, null, 2) + '\n', msg); markSaved(payload); updateChrome(); },
   }),
   bot: renderBot,
+  instagram: (el) => renderInstagram(el, { toast, hasGh, ghRead, ghUpdate, dispatch: ghDispatch, confirmBox, posts: () => state.posts, rawUrl: (p) => `https://raw.githubusercontent.com/${state.settings.owner}/${state.settings.repo}/${state.settings.branch || 'main'}/${p}` }),
   tugma: (el) => renderButtons(el, { toast, hasGh, ghUpdate, seriesPosts, dispatch: ghDispatch, posts: () => state.posts, preview: (p) => renderTgPreview(formatPost(p)) }),
   lugat: renderDict,
   history: renderHistory,

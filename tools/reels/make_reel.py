@@ -107,10 +107,10 @@ def tts_uz(s):
     return re.sub(r"([oOgG])'", "\\1\u02bb", s).replace("'", "\u02bc")
 
 
-def build(p, out, fake=False):
+def build(p, out, fake=False, uz=None):
     tmp = os.path.join(HERE, "_tmp"); os.makedirs(tmp, exist_ok=True)
     f = lambda n: os.path.join(tmp, n)  # noqa: E731
-    uz = short_uz(p["translation_uz"]); ex = p["examples"][0]
+    uz = uz or short_uz(p["translation_uz"]); ex = p["examples"][0]
     dog = os.path.join(ROOT, "assets", "doggy", "raw", f"{p['id']}.jpg")
     if not os.path.exists(dog):
         sys.exit(f"::error::{p['id']}: Doggy rasmi yo'q")

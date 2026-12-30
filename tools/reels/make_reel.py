@@ -119,7 +119,7 @@ def build(p, out, fake=False):
     w1, _ = say(p["hanzi"] + "。", ZH, "-15%", f("w1.wav"), fake)
     w2, _ = say(p["hanzi"] + "。", ZH, "-35%", f("w2.wav"), fake)
     x, marks = say(ex["zh"], ZH, "-18%", f("ex.wav"), fake)
-    e, _ = say(tts_uz("Har kuni yangi so'z. Havola profilda!"), UZ, "+4%", f("end.wav"), fake)
+    e, _ = say(tts_uz("Har kuni yangi so'z. Havola sahifamizda!"), UZ, "+4%", f("end.wav"), fake)
     hs = .3; b = hs + h + .35; s1 = b + .4; s2 = s1 + w1 + .5; c = s2 + w2 + .4; sx = c + .55; d = sx + x + .75; se = d + .45; end = round(se + e + .7, 2)
     t = {"b": b, "w": [[s1, s1 + w1], [s2, s2 + w2]], "x": [[sx, sx + x]], "c": c, "d": d, "end": end}
     # Ovozlarni o'z vaqtiga qo'yamiz; so'z ochilganda yengil "pop"

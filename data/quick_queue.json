@@ -41,7 +41,9 @@
       ],
       "silent": false,
       "to": "channel",
-      "created_at": "2026-12-30T12:00:28+00:00"
+      "created_at": "2026-12-30T12:00:28+00:00",
+      "sent_at": "2026-12-30T12:01:10+00:00",
+      "link": "https://t.me/xiaogou_hsk/1051"
     }
   ]
 }

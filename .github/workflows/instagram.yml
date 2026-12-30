@@ -41,7 +41,7 @@ jobs:
         id: on
         run: |
           [ "$MODE" = auto ] && W=$(python3 scripts/instagram.py due) || W="$MODE"
-          echo "Ish: ${W:-yo'q}"
+          echo "Ish: ${W:-hech narsa}"
           case "$W" in *reel*|*story*) [ -n "$IG_TOKEN" ] && echo "go=1" >> "$GITHUB_OUTPUT";; esac
           exit 0
       - uses: actions/setup-node@v4

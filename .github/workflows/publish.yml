@@ -97,7 +97,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          W=$(python3 scripts/instagram.py due); echo "Instagram: ${W:-hozircha yo'q}"
+          W=$(python3 scripts/instagram.py due); echo "Instagram: ${W:-hozircha hech narsa}"
           if [ -n "$W" ]; then gh workflow run instagram.yml --ref main -f mode=auto; fi
 
       - name: Natijani commit qilish

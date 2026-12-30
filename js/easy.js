@@ -155,7 +155,7 @@ export function renderEasy(box, h, { from, floor, min }) {
         <span class="muted small ez-info">${note}</span></div>`;
     }).join('');
     const err = { off: 'Hamma daraja o\'chirilgan — kanalga HSK so\'zlari chiqmaydi, faqat seriyalar.', zero: 'Hech bo\'lmasa bitta darajaga kuniga 1 ta bering.', many: `Kuniga ko'pi bilan ${MAX_DAY} ta HSK posti.` }[r.error];
-    const can = touched && ch.total > 0 && (!r.error || r.error === 'off');
+    const can = ch.total > 0 && (!r.error || r.error === 'off');
     box.innerHTML = `
       ${floor || ''}
       <div class="ez-rows">${rows}</div>
@@ -170,7 +170,8 @@ export function renderEasy(box, h, { from, floor, min }) {
       <details class="ez-times"><summary>Soatlarini ko'rish</summary>${r.phases.slice(0, 6).map((f) => `<div class="sch-day"><span class="ez-date">${fmtD(f.start)} dan</span>${f.plan.map((x) => `<span class="sch-chip" style="--c:${COLORS[x.L] || '#888'}">${x.t} · HSK${x.L}</span>`).join('')}</div>`).join('')}</details>` : ''}
       <div class="row wrap mt"><button type="button" class="btn primary" id="ezSave" ${can ? '' : 'disabled'}>${h.hasGh() ? '☁️ Saqlash' : '✅ Qo\'llash'}</button>
         ${touched ? '<button type="button" class="btn ghost" id="ezUndo">↺ Hozirgi holatga qaytarish</button>' : ''}
-        <span class="muted small">${!touched ? "Hozirgi jadval ko'rsatilgan. Biror narsani o'zgartirsangiz, natijasi shu zahoti chiqadi."
+        <span class="muted small">${!touched && !ch.total ? "Hozirgi jadval ko'rsatilgan. Biror narsani o'zgartirsangiz, natijasi shu zahoti chiqadi."
+    : !touched ? `Bu — hozirgi kunlik sonlardan tuzilgan taklif, hali saqlanmagan. Saqlasangiz, ${ch.total} ta post vaqti o'zgaradi.`
     : ch.total ? [ch.move && `${ch.move} ta post vaqti o'zgaradi`, ch.pause && `${ch.pause} tasi to'xtaydi`, ch.resume && `${ch.resume} tasi qayta yoqiladi`].filter(Boolean).join(' · ') : "O'zgarish yo'q"}</span></div>`;
   };
 

@@ -3,6 +3,7 @@
   python3 scripts/instagram.py check     — kalit va akkauntni tekshiradi, hech narsa chiqarmaydi
   python3 scripts/instagram.py publish   — data/instagram.json navbatidagi birinchi so'z (faqat enabled: true bo'lsa; --force — qo'lda)
 Kalit: GitHub Secrets → IG_TOKEN. Kalit hech qachon chop etilmaydi."""
+import calendar
 import json
 import os
 import subprocess
@@ -142,6 +143,9 @@ def publish(force=False):
     d = load()
     if not d.get("enabled") and not force:
         print("⏸ data/instagram.json: enabled — false, hech narsa chiqarilmadi"); return 0
+    day = lambda s: time.strftime("%Y-%m-%d", time.gmtime(s + 5 * 3600))  # noqa: E731 — Toshkent kuni
+    if not force and d["posted"] and day(calendar.timegm(time.strptime(d["posted"][-1]["at"], "%Y-%m-%dT%H:%M:%SZ"))) == day(time.time()):
+        print("⏸ bugun bitta Reels chiqqan, navbat ertaga"); return 0
     item = d["queue"][0] if d["queue"] else None
     if not item:
         notify("📸 Instagram navbati tugadi — yangi so'zlar qo'shish kerak."); return 0

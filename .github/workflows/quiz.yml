@@ -36,6 +36,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # navbatda kutgan ish ham oxirgi quiz_log.json ni ko'rsin
       - name: Quiz yuborish
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -50,7 +52,8 @@ jobs:
           [ "$FORCE" = "true" ] && ARGS="$ARGS --force"
           python3 scripts/quiz.py $ARGS
       - name: Logni saqlash
-        if: ${{ inputs.dry_run != true }}
+        # Yarim yo'lda uzilsa ham saqlanadi: keyingi urinish shu joydan davom etadi
+        if: ${{ !cancelled() && inputs.dry_run != true }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

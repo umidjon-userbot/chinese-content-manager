@@ -3,9 +3,10 @@
 
 python3 scripts/quiz.py [--dry-run] [--count 3] [--force]
 Savol turlari: 汉字→tarjima, tarjima→汉字, 汉字→pinyin, gapdagi bo'sh joy.
-Bir kunda ikki marta yuborilmaydi (data/quiz_log.json). Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_ID.
+Bir kunda ikki marta yuborilmaydi (data/quiz_log.json). Yarim yo'lda uzilsa, `partial` yozuvidan davom etadi:
+chiqib bo'lgan savollar takrorlanmaydi. Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_ID.
 """
-import argparse, json, os, random, re, sys, time, unicodedata, urllib.error, urllib.request
+import argparse, http.client, json, os, random, re, sys, time, unicodedata, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +14,8 @@ DATA = os.path.join(ROOT, "data")
 TZ = timezone(timedelta(hours=5))  # Asia/Tashkent
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT = os.environ.get("TELEGRAM_CHANNEL_ID", "").strip()
+API = os.environ.get("TELEGRAM_API", "https://api.telegram.org")
+NET_WAIT = float(os.environ.get("QUIZ_NET_WAIT", "2"))
 TYPES = ["hanzi2uz", "uz2hanzi", "hanzi2py", "blank"]
 
 
@@ -24,23 +27,44 @@ def load(name, default):
         return default
 
 
+def save_log(qlog):
+    path = os.path.join(DATA, "quiz_log.json")
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(qlog, f, ensure_ascii=False, indent=2)
+    os.replace(path + ".tmp", path)
+
+
 def log(msg):
     print(str(msg).replace(TOKEN, "***") if TOKEN else msg, flush=True)
 
 
+class Unsure(Exception):
+    """So'rov ketdi, javob o'qilmadi: xabar chiqqan bo'lishi mumkin, shuning uchun qayta yuborilmaydi."""
+
+
 def tg(method, payload):
-    req = urllib.request.Request(f"https://api.telegram.org/bot{TOKEN}/{method}",
+    req = urllib.request.Request(f"{API}/bot{TOKEN}/{method}",
                                  data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 res = json.load(r)
         except urllib.error.HTTPError as e:
-            res = json.load(e)
+            try:
+                res = json.load(e)
+            except ValueError:
+                raise RuntimeError(f"{method}: HTTP {e.code}") from None
+        except urllib.error.URLError as e:  # ulanishning o'zi uzildi — so'rov Telegram'ga yetmagan, qayta urinish xavfsiz
+            if attempt == 4:
+                raise
+            log(f"{method}: tarmoq uzildi ({e.reason}), qayta urinish {attempt + 1}/4")
+            time.sleep(NET_WAIT * 2 ** attempt); continue
+        except (OSError, http.client.HTTPException, ValueError) as e:
+            raise Unsure(f"{method}: javob o'qilmadi ({e})") from None
         if res.get("ok"):
             return res["result"]
         ra = (res.get("parameters") or {}).get("retry_after")
-        if ra and attempt < 2:
+        if ra and attempt < 4:
             time.sleep(ra + 1); continue
         raise RuntimeError(f"{method}: {res.get('description')}")
 
@@ -127,6 +151,30 @@ def pick_words(posts, published, today, count):
     return todays
 
 
+def build_questions(today, count):
+    posts = load("posts.json", {"posts": []})["posts"]
+    published = load("published.json", {"items": []})["items"]
+    pool = [p for p in posts if p.get("type") == "hsk" and p.get("hanzi") and p.get("pinyin")]
+    words = pick_words(posts, published, today, count)
+    if not words:
+        return []
+
+    rng = random.Random(today)
+    rng.shuffle(words)
+    words = words[: count]
+    start = rng.randrange(len(TYPES))
+    questions = []
+    for n, w in enumerate(words):
+        q, opts, expl = make_question(w, pool, TYPES[(start + n) % len(TYPES)], rng)
+        correct = opts[0]
+        opts = [o[:100] for o in opts]
+        rng.shuffle(opts)
+        questions.append({"id": w["id"], "question": f"🧠 {n + 1}/{len(words)} · {q}"[:300],
+                          "options": opts, "correct": opts.index(correct[:100]), "explanation": expl[:200]})
+
+    return questions
+
+
 def main():
     global TOKEN
     ap = argparse.ArgumentParser()
@@ -154,25 +202,12 @@ def main():
     if today in qlog["days"] and not a.force and not a.dry_run:
         log(f"Bugungi quiz allaqachon yuborilgan ({today})"); return
 
-    posts = load("posts.json", {"posts": []})["posts"]
-    published = load("published.json", {"items": []})["items"]
-    pool = [p for p in posts if p.get("type") == "hsk" and p.get("hanzi") and p.get("pinyin")]
-    words = pick_words(posts, published, today, a.count)
-    if not words:
+    part = qlog.get("partial") or {}
+    if part.get("date") != today or a.force or a.dry_run:
+        part = {"date": today, "intro": False, "sent": [], "questions": build_questions(today, a.count)}
+    questions = part["questions"]
+    if not questions:
         log("Hali HSK so'zlari chiqmagan — quiz yo'q"); return
-
-    rng = random.Random(today)
-    rng.shuffle(words)
-    words = words[: a.count]
-    start = rng.randrange(len(TYPES))
-    questions = []
-    for n, w in enumerate(words):
-        q, opts, expl = make_question(w, pool, TYPES[(start + n) % len(TYPES)], rng)
-        correct = opts[0]
-        opts = [o[:100] for o in opts]
-        rng.shuffle(opts)
-        questions.append({"id": w["id"], "question": f"🧠 {n + 1}/{len(words)} · {q}"[:300],
-                          "options": opts, "correct": opts.index(correct[:100]), "explanation": expl[:200]})
 
     for qq in questions:
         log(f"\n{qq['question']}\n  " + "\n  ".join(("✅ " if i == qq["correct"] else "   ") + o for i, o in enumerate(qq["options"])))
@@ -181,19 +216,33 @@ def main():
     if not TOKEN or not CHAT:
         log("::error::TELEGRAM_BOT_TOKEN yoki TELEGRAM_CHANNEL_ID yo'q"); sys.exit(1)
 
-    tg("sendMessage", {"chat_id": CHAT, "parse_mode": "HTML",
-                       "text": "🐶 <b>Kunlik test!</b> 每日小测验\nBugungi so'zlarni qanchalik eslab qoldingiz? 👇"})
-    sent = []
-    for qq in questions:
-        msg = tg("sendPoll", {"chat_id": CHAT, "question": qq["question"],
-                              "options": [{"text": o} for o in qq["options"]],
-                              "type": "quiz", "correct_option_id": qq["correct"],
-                              "explanation": qq["explanation"], "is_anonymous": True})
-        sent.append({"id": qq["id"], "message_id": msg["message_id"]})
+    qlog["partial"] = part
+    sent = part["sent"]
+    if part["intro"]:
+        log(f"\nDavom etamiz: {len(sent)}/{len(questions)} savol avval chiqqan")
+    else:
+        try:
+            tg("sendMessage", {"chat_id": CHAT, "parse_mode": "HTML",
+                               "text": "🐶 <b>Kunlik test!</b> 每日小测验\nBugungi so'zlarni qanchalik eslab qoldingiz? 👇"})
+        except Unsure as e:
+            log(f"::warning::{e}")
+        part["intro"] = True
+        save_log(qlog)
+    for qq in questions[len(sent):]:
+        try:
+            mid = tg("sendPoll", {"chat_id": CHAT, "question": qq["question"],
+                                  "options": [{"text": o} for o in qq["options"]],
+                                  "type": "quiz", "correct_option_id": qq["correct"],
+                                  "explanation": qq["explanation"], "is_anonymous": True})["message_id"]
+        except Unsure as e:
+            log(f"::warning::{e}")
+            mid = None
+        sent.append({"id": qq["id"], "message_id": mid})
+        save_log(qlog)
         time.sleep(1.5)
     qlog["days"][today] = {"sent_at": now.isoformat(timespec="seconds"), "questions": sent}
-    with open(os.path.join(DATA, "quiz_log.json"), "w", encoding="utf-8") as f:
-        json.dump(qlog, f, ensure_ascii=False, indent=2)
+    qlog.pop("partial", None)
+    save_log(qlog)
     log(f"✅ {len(sent)} ta savol yuborildi")
 
 
@@ -211,7 +260,10 @@ if __name__ == "__main__":
     except Exception as e:  # noqa
         try:
             from notify import notify
-            notify("Kunlik quiz yuborishda xato: " + str(e).replace(os.environ.get("TELEGRAM_BOT_TOKEN", "") or "\0", "***")[:500])
+            part = load("quiz_log.json", {}).get("partial") or {}
+            tail = (f"\n{len(part['sent'])}/{len(part['questions'])} savol chiqdi. Qolgani keyingi urinishda (22:37 gacha) o'zi chiqadi."
+                    if part.get("intro") else "")
+            notify("Kunlik quiz yuborishda xato: " + str(e).replace(os.environ.get("TELEGRAM_BOT_TOKEN", "") or "\0", "***")[:500] + tail)
         except Exception:  # noqa
             pass
         raise

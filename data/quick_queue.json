@@ -21,6 +21,27 @@
       "to": "admin",
       "created_at": "2026-12-30T11:59:13+00:00",
       "sent_at": "2026-12-30T11:59:43+00:00"
+    },
+    {
+      "id": "q-instagram-kanal",
+      "at": "2026-12-30T12:00:28+00:00",
+      "text": "🐶 <b>Doggy endi Instagram'da ham bor!</b>\n\nHar kuni bitta qisqa video: yangi so'z, talaffuzi va misol gap. Bitta so'z uchun 13 soniya kifoya 🎬\n\nBirinchisi chiqdi: <b>新年</b> — Yangi yil 🎆\n\n👉 <a href=\"https://www.instagram.com/learnwithdoggy/\">instagram.com/learnwithdoggy</a>\n\nObuna bo'ling va xitoy tilini o'rganayotgan do'stingizga ham yuboring.",
+      "images": [
+        "assets/quick/instagram-ochildi.jpg"
+      ],
+      "buttons": [
+        {
+          "text": "📸 Instagram'da obuna bo'lish",
+          "url": "https://www.instagram.com/learnwithdoggy/"
+        },
+        {
+          "text": "▶️ Birinchi video",
+          "url": "https://www.instagram.com/reel/DhklpLBx5Rx/"
+        }
+      ],
+      "silent": false,
+      "to": "channel",
+      "created_at": "2026-12-30T12:00:28+00:00"
     }
   ]
 }

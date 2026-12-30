@@ -1,0 +1,27 @@
+name: 🔊 Ovoz variantlari (faqat adminga)
+
+on:
+  workflow_dispatch:
+    inputs:
+      lines:
+        description: "Har qatorda bittadan: M|matn yoki S|matn (M — Madina, S — Sardor)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install --quiet edge-tts pillow
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          LINES_IN: ${{ inputs.lines }}
+        run: |
+          mapfile -t A < <(printf '%s\n' "$LINES_IN" | sed '/^\s*$/d')
+          python3 tools/reels/voices.py "${A[@]}"

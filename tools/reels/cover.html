@@ -8,18 +8,18 @@
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #D7261E; font-family: 'Fredoka', sans-serif; color: #fff; text-align: center; }
 .a { position: absolute; left: 60px; right: 60px; }
 #t { top: 290px; font-weight: 700; line-height: 1.02; }
-#c { position: absolute; left: 190px; top: 610px; width: 700px; height: 700px; border-radius: 50%; background: #fff; color: #D7261E; display: grid; place-items: center; overflow: hidden; }
-#c img { width: 500px; height: 500px; object-fit: contain; }
-#c div { font-weight: 700; line-height: .86; font-size: 360px; margin-top: -34px; }
-#c small { display: block; font-size: 150px; line-height: 1; }
-#s { top: 1390px; font-weight: 500; font-size: 56px; line-height: 1.24; }
-#f { bottom: 250px; font-weight: 700; font-size: 48px; }
+#c { position: absolute; left: 160px; top: 580px; width: 760px; height: 760px; border-radius: 50%; background: #fff; color: #D7261E; display: grid; place-items: center; overflow: hidden; }
+#c img { width: 560px; height: 560px; object-fit: contain; }
+#c div { font-weight: 700; line-height: .86; font-size: 390px; margin-top: -36px; }
+#c small { display: block; font-size: 162px; line-height: 1; }
+#s { top: 1452px; font-weight: 500; font-size: 52px; line-height: 1.2; }
+#f { bottom: 262px; font-weight: 700; font-size: 48px; }
 </style></head><body><div id="t" class="a"></div><div id="c"></div><div id="s" class="a"></div><div id="f" class="a">@learnwithdoggy</div>
 <script>
 window.setup = async (d) => {
-  const $ = (i) => document.getElementById(i); const t = $('t'); t.textContent = d.title; let s = 140; t.style.fontSize = s + 'px'; await document.fonts.ready;
-  while (s > 70 && t.offsetHeight > 270) { s -= 6; t.style.fontSize = s + 'px'; }
-  t.style.top = 580 - 40 - t.offsetHeight + 'px'; $('s').innerText = d.sub;
+  const $ = (i) => document.getElementById(i); const t = $('t'); t.textContent = d.title; let s = 128; t.style.fontSize = s + 'px'; await document.fonts.ready;
+  while (s > 70 && t.offsetHeight > 240) { s -= 6; t.style.fontSize = s + 'px'; }
+  t.style.top = 470 - t.offsetHeight + 'px';   /* 487 px dan Highlights doirasi boshlanadi */ $('s').innerText = d.sub;
   if (d.num) $('c').innerHTML = `<div><small>HSK</small>${d.num}</div>`;
   else await new Promise((r) => { const i = new Image(); i.onload = r; i.onerror = () => r(console.error('rasm yo\'q')); i.src = d.dog; $('c').append(i); });
 };

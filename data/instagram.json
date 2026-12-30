@@ -15,12 +15,43 @@
    "id": "hsk3-903",
    "media_id": "17874643335662858",
    "at": "2026-12-30T11:53:09Z",
-   "link": "https://www.instagram.com/reel/DhklpLBx5Rx/"
+   "link": "https://www.instagram.com/reel/DhklpLBx5Rx/",
+   "likes": 2,
+   "comments": 0
   }
  ],
- "stories": [],
+ "stories": [
+  {
+   "id": "hsk1-119",
+   "t": "hayvon",
+   "media_id": "18116406890309726",
+   "at": "2026-12-30T12:13:12Z"
+  },
+  {
+   "id": "hsk3-576",
+   "t": "hayvon",
+   "media_id": "18197612776405348",
+   "at": "2026-12-30T12:14:15Z"
+  },
+  {
+   "id": "hsk4-1455",
+   "t": "hayvon",
+   "media_id": "18120324935026755",
+   "at": "2026-12-30T12:15:57Z"
+  }
+ ],
  "tries": {
   "day": "2026-12-30",
   "story": 3
+ },
+ "stats": {
+  "followers": 1,
+  "at": "2026-12-30T12:15:58Z",
+  "history": [
+   [
+    "2026-12-30",
+    1
+   ]
+  ]
  }
 }

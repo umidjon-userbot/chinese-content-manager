@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""📸 Instagram'ga kuniga bitta Reels chiqaradi (rasmiy Instagram API, Instagram Login).
+"""📸 Instagram'ga kuniga bitta Reels chiqaradi (rasmiy Instagram API, Unified login).
   python3 scripts/instagram.py check     — kalit va akkauntni tekshiradi, hech narsa chiqarmaydi
   python3 scripts/instagram.py publish   — data/instagram.json navbatidagi birinchi so'z (faqat enabled: true bo'lsa; --force — qo'lda)
 Kalit: GitHub Secrets → IG_TOKEN. Kalit hech qachon chop etilmaydi."""
-import hashlib
 import json
 import os
 import subprocess
@@ -18,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "scripts"), os.path.join(ROOT, "tools", "reels")]
 from notify import notify  # noqa: E402
 
-API, F = "https://graph.instagram.com/v26.0", os.path.join(ROOT, "data", "instagram.json")
+API, F = "https://graph.facebook.com/v26.0", os.path.join(ROOT, "data", "instagram.json")
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
 MEDIA_BRANCH = "reels-media"   # Instagram videoni ochiq havoladan oladi; shu tarmoqda faqat oxirgi video turadi
 
@@ -88,15 +87,43 @@ def wait_ready(cid):
     raise IgError("Instagram 10 daqiqada videoni tayyorlamadi")
 
 
-def token_watch(d):
-    """Kalit 60 kun ishlaydi: 50-kundan boshlab adminga eslatadi. Kalitning o'zi emas, faqat qisqa izi (hash) saqlanadi."""
-    fp, now = hashlib.sha256(TOKEN.encode()).hexdigest()[:8], int(time.time())
-    if (d.get("token") or {}).get("fp") != fp:
-        d["token"] = {"fp": fp, "since": now}
-        return
-    left = 60 - (now - d["token"]["since"]) // 86400
-    if left <= 10:
-        notify(f"📸 Instagram kaliti taxminan {max(left, 0)} kundan keyin tugaydi. Meta sahifasidan yangisini olib, IG_TOKEN o'rniga qo'ying.", header="", link=False)
+def token_info():
+    try:
+        return call("GET", "debug_token", input_token=TOKEN).get("data") or {}
+    except IgError:
+        return {}
+
+
+def token_watch(info):
+    """Odatda bu kalit muddatsiz (expires_at = 0). Muddatli bo'lsa, oxirgi 10 kunda adminga eslatadi."""
+    end = info.get("expires_at") or 0
+    left = (end - time.time()) / 86400
+    if end and left <= 10:
+        notify(f"📸 Instagram kaliti taxminan {max(int(left), 0)} kundan keyin tugaydi. Meta sahifasidan yangisini olib, IG_TOKEN o'rniga qo'ying.", header="", link=False)
+
+
+def account(d, info):
+    """Kalit ulashgan akkauntlar ichidan data/instagram.json → username ni topadi (/me bu yerda Instagram emas, tizim foydalanuvchisi)."""
+    ids = [d["user_id"]] if d.get("user_id") else []
+    for s in info.get("granular_scopes") or []:
+        if s.get("scope", "").startswith("instagram"):
+            ids += s.get("target_ids") or []
+    try:
+        ids += [x["id"] for x in call("GET", "me/assigned_instagram_accounts", fields="id").get("data", [])]
+    except IgError:
+        pass
+    seen, err = [], None
+    for i in dict.fromkeys(ids):
+        try:
+            name = call("GET", i, fields="username").get("username")
+        except IgError as e:
+            err = e
+            continue
+        if name == d["username"]:
+            d["user_id"] = i
+            return i
+        seen.append(f"@{name}")
+    raise IgError(f"kalit @{d['username']} akkauntini ko'rmayapti" + (f" (ko'rinadiganlari: {', '.join(seen)})" if seen else "") + (f" — {err}" if err else ""))
 
 
 def publish(force=False):
@@ -110,18 +137,15 @@ def publish(force=False):
     with open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8") as fh:
         p = next(x for x in json.load(fh)["posts"] if x["id"] == item["id"])
     uz = item.get("uz") or M.short_uz(p["translation_uz"])
-    me = call("GET", "me", fields="user_id,username")
-    if me.get("username") != d["username"]:
-        raise IgError(f"kalit boshqa akkauntniki: @{me.get('username')}")
-    token_watch(d)
+    info = token_info(); uid = account(d, info); token_watch(info)
     with tempfile.TemporaryDirectory() as t:
         v = os.path.join(t, "reel.mp4"); M.build(p, v, uz=uz)
         url = host(v, f"{p['id']}.mp4")
-    c = call("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption(p, uz), share_to_feed="true",
+    c = call("POST", f"{uid}/media", media_type="REELS", video_url=url, caption=caption(p, uz), share_to_feed="true",
              is_ai_generated="true")   # rasm va ovoz AI yordamida yasalgan — halol belgilaymiz
     wait_ready(c["id"])
     try:
-        r = call("POST", f"{me['user_id']}/media_publish", creation_id=c["id"])
+        r = call("POST", f"{uid}/media_publish", creation_id=c["id"])
     except IgError:
         # javob yo'lda yo'qolgan bo'lishi mumkin: chiqib bo'lgan bo'lsa, ertaga takrorlamaymiz
         time.sleep(20)
@@ -145,8 +169,10 @@ def main(a):
         print("ℹ️ IG_TOKEN hali qo'yilmagan — Instagram ulanmagan"); return 0
     try:
         if "check" in a:
-            me = call("GET", "me", fields="user_id,username,account_type"); q = call("GET", f"{me['user_id']}/content_publishing_limit", fields="quota_usage,config")
-            print("✅ Ulandi:", me.get("username"), me.get("account_type"), "| limit:", json.dumps(q.get("data"))); return 0
+            info = token_info(); uid = account(load(), info); q = call("GET", f"{uid}/content_publishing_limit", fields="quota_usage,config")
+            need = {"instagram_basic", "instagram_content_publish"} - set(info.get("scopes") or [])
+            print("✅ Ulandi: @" + load()["username"], uid, "| muddat:", "cheksiz" if not info.get("expires_at") else time.strftime("%Y-%m-%d", time.gmtime(info["expires_at"])),
+                  "| yetishmagan ruxsat:", ", ".join(need) or "yo'q", "| limit:", json.dumps(q.get("data"))); return 0
         return publish("--force" in a)
     except IgError as e:
         print(f"::error::{e}"); notify(f"📸 Instagram xatosi: {e}"); return 1

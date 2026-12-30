@@ -90,8 +90,20 @@ def wait_ready(cid):
 def token_info():
     try:
         return call("GET", "debug_token", input_token=TOKEN).get("data") or {}
-    except IgError:
+    except IgError as e:
+        print("ℹ️ debug_token:", e)
         return {}
+
+
+def permissions(info):
+    """Berilgan ruxsatlar; bilib bo'lmasa — None."""
+    if info.get("scopes"):
+        return set(info["scopes"])
+    try:
+        return {x["permission"] for x in call("GET", "me/permissions").get("data", []) if x.get("status") == "granted"} or None
+    except IgError as e:
+        print("ℹ️ me/permissions:", e)
+        return None
 
 
 def token_watch(info):
@@ -170,9 +182,10 @@ def main(a):
     try:
         if "check" in a:
             info = token_info(); uid = account(load(), info); q = call("GET", f"{uid}/content_publishing_limit", fields="quota_usage,config")
-            need = {"instagram_basic", "instagram_content_publish"} - set(info.get("scopes") or [])
-            print("✅ Ulandi: @" + load()["username"], uid, "| muddat:", "cheksiz" if not info.get("expires_at") else time.strftime("%Y-%m-%d", time.gmtime(info["expires_at"])),
-                  "| yetishmagan ruxsat:", ", ".join(need) or "yo'q", "| limit:", json.dumps(q.get("data"))); return 0
+            got = permissions(info); need = {"instagram_basic", "instagram_content_publish"} - (got or set())
+            end = info.get("expires_at") if info else None
+            print("✅ Ulandi: @" + load()["username"], uid, "| muddat:", "noma'lum" if end is None else "cheksiz" if not end else time.strftime("%Y-%m-%d", time.gmtime(end)),
+                  "| yetishmagan ruxsat:", "noma'lum" if got is None else ", ".join(sorted(need)) or "yo'q", "| limit:", json.dumps(q.get("data"))); return 0
         return publish("--force" in a)
     except IgError as e:
         print(f"::error::{e}"); notify(f"📸 Instagram xatosi: {e}"); return 1

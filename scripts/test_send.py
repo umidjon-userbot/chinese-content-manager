@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """🧪 Postni kanalga chiqarmasdan, FAQAT adminga sinov uchun yuboradi — kanaldagidek: rasm + matn, audio, GIF, viktorina.
 Hech narsa «chiqdi» deb belgilanmaydi, post o'z vaqtida kanalga baribir chiqadi.
-Ishlatish: python3 scripts/test_send.py duoyin-01 [duoyin-02 …] [--audio]   (--audio — faqat ovozi)"""
+Ishlatish: python3 scripts/test_send.py duoyin-01 [duoyin-02 …] [--audio] [--music]   (--audio — faqat ovozi, --music — ovoz musiqa fayli ko'rinishida)"""
 import os
 import sys
 
@@ -12,6 +12,7 @@ from notify import admin_ids  # noqa: E402
 
 def main(argv):
     only_audio = "--audio" in argv
+    mode = "music" if "--music" in argv else None   # None — config.json dagi sozlama bo'yicha
     ids = [a for a in argv if a.strip() and not a.startswith("--")][:30]
     token = os.environ["TELEGRAM_BOT_TOKEN"].strip()
     P._TOKEN = token
@@ -37,7 +38,7 @@ def main(argv):
         except P.TgError as e:
             print(f"::error::{pid}: {P.redact(str(e))}"); bad += 1; continue
         print(f"✅ {pid}: adminga yuborildi")
-        extras = [("audio", P.send_audio)] + ([] if only_audio else [("GIF", P.send_stroke_gif), ("viktorina", P.send_farq_quiz)])
+        extras = [("audio", lambda *a: P.send_audio(*a, mode=mode))] + ([] if only_audio else [("GIF", P.send_stroke_gif), ("viktorina", P.send_farq_quiz)])
         for what, fn in extras:
             try:
                 print(f"   {what}: {'✅' if fn(token, chat, p, msg['message_id']) else '—'}")

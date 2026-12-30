@@ -11,6 +11,10 @@ on:
         description: "Faqat ovozi"
         type: boolean
         default: false
+      music:
+        description: "Ovoz musiqa fayli ko'rinishida (nomi va havolalari bilan)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -30,4 +34,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           IDS: ${{ inputs.ids }}
           AUDIO: ${{ inputs.audio && '--audio' || '' }}
-        run: python3 scripts/test_send.py $IDS $AUDIO
+          MUSIC: ${{ inputs.music && '--music' || '' }}
+        run: python3 scripts/test_send.py $IDS $AUDIO $MUSIC

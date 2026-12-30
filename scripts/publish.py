@@ -762,11 +762,76 @@ def render_audio(p, d):
     return out
 
 
-def send_audio(token, chat_id, p, reply_to):
-    """🔊 Post ostiga talaffuz audiosini (ovozli xabar) qo'shadi. Xato bo'lsa — post baribir chiqqan,
-    shuning uchun faqat ogohlantirish yoziladi. Edge TTS (bepul) + ffmpeg (OGG/Opus)."""
+# 🎵 Audio ko'rinishi (config.json → audio_style; js/buttons.js → DEFAULT_AUDIO bilan bir xil):
+#   mode: "voice" — ovozli xabar (to'lqinli), "music" — musiqa fayli: nomida kanal va so'z, tagida havolalar, muqovasida Doggy.
+DEFAULT_AUDIO = {"mode": "voice", "performer": "@xiaogou_hsk", "links": [
+    {"text": "Daily Chinese with Doggy 🐶", "url": "https://t.me/xiaogou_hsk"},
+    {"text": "🏹 Doggy o'yini", "url": "https://t.me/rest_osbot?start=doggy"}]}
+
+
+def audio_style():
+    c = config().get("audio_style")
+    return {**DEFAULT_AUDIO, **(c if isinstance(c, dict) else {})}
+
+
+def audio_title(p):
+    """Pleyerda ko'rinadigan nom: 爱护 (àihù)."""
+    title = str(post_title(p))
+    if p.get("type") == "dialog":
+        return f"《{title}》"
+    py = str(p.get("pinyin") or "").strip()
+    return f"{title} ({py})" if py and p.get("hanzi") else title
+
+
+def audio_caption(p, st, lead=""):
+    """Musiqa fayli tagidagi havolalar (HTML)."""
+    out = [esc(lead)] if lead else []
+    for x in st.get("links") or []:
+        text, url = str((x or {}).get("text") or "").strip(), str((x or {}).get("url") or "").strip()
+        if text and re.match(r"^https://\S+$", url):
+            href = url.replace("&", "&amp;").replace('"', "&quot;")
+            out.append(f'<a href="{href}">{esc(text[:64])}</a>')
+    return "\n\n".join(out)
+
+
+def make_music(p, a, d, st):
+    """Tayyor ovozdan MP3 (ichida nomi, ijrochisi va muqovasi bilan). Qaytaradi: (mp3, muqova yoki None, soniya)."""
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        return None
+    run = lambda *x, **k: subprocess.run(list(x), check=True, timeout=120, capture_output=True, text=True, **k)  # noqa: E731
+    cover = None
+    pic = next((x for x in (local_image(f"assets/doggy/raw/{p.get('id')}.jpg"), local_image(p.get("image")),
+                            local_image("assets/channel/avatar.jpg")) if x), None)
+    if pic:
+        cover = os.path.join(d, "cover.jpg")
+        try:
+            run(ffmpeg, "-y", "-loglevel", "error", "-i", pic, "-vf",
+                "scale=320:320:force_original_aspect_ratio=increase,crop=320:320", "-frames:v", "1", "-q:v", "4", cover)
+        except (subprocess.SubprocessError, OSError):
+            cover = None
+    lst, one = os.path.join(d, "list.txt"), os.path.join(d, "a.mp3")   # render_audio qoldirgan asl MP3 — sifat yo'qolmaydi
+    src = ["-f", "concat", "-safe", "0", "-i", lst] if os.path.exists(lst) else ["-i", one if os.path.exists(one) else a["path"]]
+    out = os.path.join(d, "music.mp3")
+    run(ffmpeg, "-y", "-loglevel", "error", *src, *(["-i", cover] if cover else []), "-map", "0:a", *(["-map", "1:v"] if cover else []),
+        "-c:a", "libmp3lame", "-b:a", "64k", *(["-c:v", "copy", "-disposition:v", "attached_pic"] if cover else []),
+        "-id3v2_version", "3", "-metadata", f"title={audio_title(p)}", "-metadata", f"artist={st['performer']}",
+        "-metadata", "album=Daily Chinese with Doggy", out)
+    sec = 0
+    if shutil.which("ffprobe"):
+        try:
+            sec = round(float(run("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out).stdout.strip() or 0))
+        except (subprocess.SubprocessError, OSError, ValueError):
+            pass
+    return out, cover, sec
+
+
+def send_audio(token, chat_id, p, reply_to, mode=None):
+    """🔊 Post ostiga talaffuz audiosini qo'shadi: ovozli xabar yoki nomi va havolalari bor musiqa fayli (audio_style).
+    Xato bo'lsa — post baribir chiqqan, shuning uchun faqat ogohlantirish yoziladi. Edge TTS (bepul) + ffmpeg."""
     if p.get("type") not in AUDIO_TYPES or config().get("audio_enabled") is False:
         return None
+    st = audio_style()
     with tempfile.TemporaryDirectory() as d:
         a = render_audio(p, d)
         if not a:
@@ -776,8 +841,26 @@ def send_audio(token, chat_id, p, reply_to):
             "disable_notification": "true",
             "reply_parameters": json.dumps({"message_id": reply_to, "allow_sending_without_reply": True}),
         }
-        with open(a["path"], "rb") as fh:
-            data = fh.read()
+        read = lambda f: open(f, "rb").read()  # noqa: E731
+        if (mode or st["mode"]) == "music":
+            m = None
+            try:
+                m = make_music(p, a, d, st)
+            except (subprocess.SubprocessError, OSError) as e:
+                log(f"::warning::{p.get('id')}: musiqa fayli yasalmadi, ovozli xabar yuboriladi: {str(getattr(e, 'stderr', '') or e)[:200]}")
+            if m:
+                mp3, cover, sec = m
+                files = {"audio": (re.sub(r'[\\/:*?"<>|\r\n]+', " ", f"{st['performer']} - {post_title(p)}").strip()[:80] + ".mp3", read(mp3), "audio/mpeg")}
+                if cover:
+                    files["thumb"] = ("cover.jpg", read(cover), "image/jpeg")
+                    payload["thumbnail"] = "attach://thumb"
+                if sec:
+                    payload["duration"] = sec
+                # Ohang seriyasida tinglash topshirig'i yo'qolmasin
+                lead = a["caption"] if p.get("type") == "ohang" else ""
+                return send_with_retry(token, "sendAudio", {**payload, "caption": audio_caption(p, st, lead), "parse_mode": "HTML",
+                                                            "title": audio_title(p), "performer": st["performer"]}, files=files)
+        data = read(a["path"])
         if a["kind"] == "voice":
             name = "dialog.ogg" if p.get("type") == "dialog" else "talaffuz.ogg"
             return send_with_retry(token, "sendVoice", payload, files={"voice": (name, data, "audio/ogg")})

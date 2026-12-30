@@ -2897,6 +2897,13 @@
       "hanzi": "大熊猫",
       "sent_at": "2026-12-30T09:08:25+05:00",
       "message_id": 1039
+    },
+    {
+      "id": "soha-01",
+      "type": "soha",
+      "hanzi": "🏥 Tibbiyot",
+      "sent_at": "2026-12-30T12:38:17+05:00",
+      "message_id": 1042
     }
   ]
 }

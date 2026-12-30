@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T02:54:21+05:00",
+  "generated_at": "2026-12-30T15:31:28+05:00",
   "days": {
     "2026-12-31": [
       {
@@ -87,20 +87,6 @@
     ],
     "2026-12-30": [
       {
-        "id": "hsk3-576",
-        "time": "09:00",
-        "at": "2026-12-30T09:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 大熊猫",
-        "image": "assets/images/hsk3-576.jpg"
-      },
-      {
-        "id": "soha-01",
-        "time": "12:30",
-        "at": "2026-12-30T12:30:00+05:00",
-        "label": "🧰 Sohaviy xitoy tili — 🏥 Tibbiyot",
-        "image": "assets/images/custom/soha-01.jpg"
-      },
-      {
         "id": "dlg-h1-06-1",
         "time": "16:00",
         "at": "2026-12-30T16:00:00+05:00",
@@ -156,7 +142,7 @@
       "type": "duoyin",
       "left": 24,
       "last": "21.06.2027",
-      "days": 173
+      "days": 172
     },
     {
       "name": "↔️ Antonim va sinonim",
@@ -210,9 +196,9 @@
     {
       "name": "🧰 Sohalar",
       "type": "soha",
-      "left": 24,
+      "left": 23,
       "last": "20.03.2027",
-      "days": 80
+      "days": 79
     },
     {
       "name": "📜 Tarix",
@@ -245,7 +231,7 @@
   ],
   "summary": {
     "date": "2026-12-30",
-    "sent": 0,
+    "sent": 2,
     "failed": [],
     "expired": [
       "2026-11-21-pm-grammar"

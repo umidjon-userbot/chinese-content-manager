@@ -16,7 +16,7 @@
    "media_id": "17874643335662858",
    "at": "2026-12-30T11:53:09Z",
    "link": "https://www.instagram.com/reel/DhklpLBx5Rx/",
-   "likes": 2,
+   "likes": 3,
    "comments": 0
   }
  ],
@@ -45,13 +45,25 @@
   "story": 3
  },
  "stats": {
-  "followers": 1,
-  "at": "2026-12-30T12:15:58Z",
+  "followers": 2,
+  "at": "2026-12-30T12:25:17Z",
   "history": [
    [
     "2026-12-30",
-    1
+    2
    ]
   ]
- }
+ },
+ "covers": [
+  {
+   "k": "hsk1",
+   "media_id": "18465526036192813",
+   "at": "2026-12-30T12:25:06Z"
+  },
+  {
+   "k": "hayvon",
+   "media_id": "18120691211188119",
+   "at": "2026-12-30T12:25:17Z"
+  }
+ ]
 }

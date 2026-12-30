@@ -2925,6 +2925,13 @@
       "hanzi": "打车",
       "sent_at": "2026-12-30T20:08:21+05:00",
       "message_id": 1055
+    },
+    {
+      "id": "bayram-01",
+      "type": "bayram",
+      "hanzi": "🎆 Xitoyda 1-yanvar: 元旦",
+      "sent_at": "2026-12-30T21:08:21+05:00",
+      "message_id": 1061
     }
   ]
 }

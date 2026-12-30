@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """🎬 So'z postidan Instagram Reels videosi (1080×1920, 12–15 soniya): Doggy rasmi, ovoz (Edge TTS, bepul), misol va kanal.
-Ishlatish: python3 tools/reels/make_reel.py hsk3-577 [--out reel.mp4] [--send] [--fake]
+Ishlatish: python3 tools/reels/make_reel.py hsk3-577 [--story] [--out reel.mp4] [--send] [--fake]
   --send — videoni Telegram'da FAQAT adminga yuboradi;  --fake — internetsiz sinov (ovoz o'rniga signal)."""
 import asyncio
 import json
@@ -125,10 +125,7 @@ def build(p, out, fake=False, uz=None):
     # Ovozlarni o'z vaqtiga qo'yamiz; so'z ochilganda yengil "pop"
     ff("-f", "lavfi", "-i", "sine=frequency=520:duration=0.14", "-af", "afade=t=out:st=0.01:d=0.13:curve=exp,volume=0.5", "-ar", "48000", "-ac", "1", f("pop.wav"))
     parts = [("hook.wav", hs), ("pop.wav", b), ("w1.wav", s1), ("w2.wav", s2), ("ex.wav", sx), ("pop.wav", d), ("end.wav", se)]
-    ins = [a for n, _ in parts for a in ("-i", f(n))]
-    flt = "".join(f"[{i}]adelay={round(at * 1000)}[a{i}];" for i, (_, at) in enumerate(parts))
-    flt += "".join(f"[a{i}]" for i in range(len(parts))) + f"amix=inputs={len(parts)}:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5:LRA=9,apad=whole_dur={end}[o]"
-    ff(*ins, "-filter_complex", flt, "-map", "[o]", "-ar", "48000", "-ac", "2", f("audio.wav"))
+    mix(parts, end, f)
     data = {"id": p["id"], "hanzi": p["hanzi"], "pinyin": p["pinyin"], "uz": uz, "ex_zh": ex["zh"], "ex_py": ex["pinyin"], "ex_uz": ex["uz"], "channel": "@xiaogou_hsk",
             "dog": "file://" + f("dog.png"), "mascot": "file://" + f("mascot.png"),
             "audio": f("audio.wav"), "chars": char_times(ex["zh"], marks, sx, x), "t": t}
@@ -140,6 +137,38 @@ def build(p, out, fake=False, uz=None):
     return data
 
 
+def mix(parts, end, f):
+    """[(fayl, soniya)] ovozlarni o'z vaqtiga qo'yib, bitta audio.wav qiladi."""
+    ins = [a for n, _ in parts for a in ("-i", f(n))]
+    flt = "".join(f"[{i}]adelay={round(at * 1000)}[a{i}];" for i, (_, at) in enumerate(parts))
+    flt += "".join(f"[a{i}]" for i in range(len(parts))) + f"amix=inputs={len(parts)}:normalize=0:duration=longest,loudnorm=I=-15:TP=-1.5:LRA=9,apad=whole_dur={end}[o]"
+    ff(*ins, "-filter_complex", flt, "-map", "[o]", "-ar", "48000", "-ac", "2", f("audio.wav"))
+
+
+def build_story(p, out, topic="", fake=False, uz=None):
+    """📱 Storis: ovozli so'z kartasi (so'z 2 marta, keyin misol), 6–9 soniya."""
+    tmp = os.path.join(HERE, "_tmp"); os.makedirs(tmp, exist_ok=True)
+    f = lambda n: os.path.join(tmp, n)  # noqa: E731
+    dog = os.path.join(ROOT, "assets", "doggy", "raw", f"{p['id']}.jpg"); ex = p["examples"][0]
+    if not os.path.exists(dog):
+        sys.exit(f"::error::{p['id']}: Doggy rasmi yo'q")
+    sticker(dog, f("dog.png"))
+    w1, _ = say(p["hanzi"] + "。", ZH, "-15%", f("w1.wav"), fake)
+    w2, _ = say(p["hanzi"] + "。", ZH, "-35%", f("w2.wav"), fake)
+    x, marks = say(ex["zh"], ZH, "-18%", f("ex.wav"), fake)
+    s1 = .5; s2 = s1 + w1 + .6; sx = s2 + w2 + .8; end = round(max(6, sx + x + 1.2), 2)
+    mix([("w1.wav", s1), ("w2.wav", s2), ("ex.wav", sx)], end, f)
+    data = {"page": "story.html", "id": p["id"], "level": f"HSK {p.get('hsk_level') or p['id'][3]}", "topic": topic, "hanzi": p["hanzi"], "pinyin": p["pinyin"],
+            "uz": uz or short_uz(p["translation_uz"]), "ex_zh": ex["zh"], "ex_py": ex["pinyin"], "ex_uz": ex["uz"], "channel": "t.me/xiaogou_hsk",
+            "dog": "file://" + f("dog.png"), "audio": f("audio.wav"), "chars": char_times(ex["zh"], marks, sx, x),
+            "t": {"w": [[s1, s1 + w1], [s2, s2 + w2]], "x": [[sx, sx + x]], "end": end}}
+    with open(f("story.json"), "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=1)
+    subprocess.run(["node", os.path.join(HERE, "render.js"), f("story.json"), out], check=True, timeout=900)
+    print(f"✅ storis {p['hanzi']}: {os.path.getsize(out) / 1e6:.1f} MB, {end} s")
+    return data
+
+
 def main(argv):
     a = [x for x in argv if not x.startswith("--")]
     out = os.path.abspath(argv[argv.index("--out") + 1]) if "--out" in argv else os.path.join(HERE, "_tmp", "reel.mp4")
@@ -148,7 +177,13 @@ def main(argv):
         p = next((x for x in json.load(fh)["posts"] if x["id"] == pid), None)
     if not p or not p.get("examples"):
         sys.exit(f"::error::{pid}: post yoki misol topilmadi")
-    build(p, out, "--fake" in argv)
+    with open(os.path.join(ROOT, "data", "instagram_pool.json"), encoding="utf-8") as fh:
+        pool = json.load(fh)
+    w = next((x for x in pool["words"] if x["id"] == pid), {}); story = "--story" in argv
+    if story:
+        build_story(p, out, pool["topics"].get(w.get("t"), ["", ""])[1], "--fake" in argv, w.get("uz"))
+    else:
+        build(p, out, "--fake" in argv, w.get("uz"))
     if "--send" in argv:
         import publish as P
         from notify import admin_ids
@@ -156,7 +191,7 @@ def main(argv):
         with open(out, "rb") as fh:
             data = fh.read()
         P.send_with_retry(os.environ["TELEGRAM_BOT_TOKEN"].strip(), "sendVideo",
-                          {"chat_id": chat, "caption": f"🎬 Namuna Reels · {p['hanzi']} — hech qayerga chiqmadi", "width": 1080, "height": 1920, "supports_streaming": "true"},
+                          {"chat_id": chat, "caption": f"🎬 Namuna {'storis' if story else 'Reels'} · {p['hanzi']} — hech qayerga chiqmadi", "width": 1080, "height": 1920, "supports_streaming": "true"},
                           files={"video": (f"reel-{pid}.mp4", data, "video/mp4")})
         print("📨 adminga yuborildi")
 

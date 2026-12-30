@@ -1,4 +1,4 @@
-name: 🎬 Namuna Reels (faqat adminga)
+name: 🎬 Namuna Reels yoki storis (faqat adminga)
 
 # So'z postidan 1080×1920 video yasab, Telegram'da FAQAT adminga yuboradi. Instagram'ga ham, kanalga ham chiqmaydi.
 on:
@@ -7,6 +7,11 @@ on:
       id:
         description: "HSK posti ID si, masalan hsk3-577"
         required: true
+      kind:
+        description: "reel yoki story"
+        type: choice
+        options: [reel, story]
+        default: reel
       send:
         description: "Adminga yuborish"
         type: boolean
@@ -34,7 +39,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ID: ${{ inputs.id }}
           SEND: ${{ inputs.send && '--send' || '' }}
-        run: python3 tools/reels/make_reel.py "$ID" --out "$RUNNER_TEMP/reel.mp4" $SEND
+          KIND: ${{ inputs.kind == 'story' && '--story' || '' }}
+        run: python3 tools/reels/make_reel.py "$ID" --out "$RUNNER_TEMP/reel.mp4" $SEND $KIND
       - uses: actions/upload-artifact@v4
         with:
           name: reel

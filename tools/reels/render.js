@@ -1,4 +1,4 @@
-// reel.html kadrlarini ketma-ket suratga olib, ffmpeg'ga uzatadi.  node render.js reel.json out.mp4 [--shots 0.5,3,...]
+// reel.html (yoki story.html) kadrlarini ketma-ket suratga olib, ffmpeg'ga uzatadi.  node render.js reel.json out.mp4 [--shots 0.5,3,...]
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
@@ -42,7 +42,7 @@ function align(zh, py) {
   const page = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', (m) => m.type() === 'error' && console.error('sahifa:', m.text()));
   page.on('pageerror', (e) => { console.error('sahifa xatosi:', e.message); process.exitCode = 1; });
-  await page.goto('file://' + path.join(__dirname, 'reel.html'));
+  await page.goto('file://' + path.join(__dirname, d.page || 'reel.html'));
   await page.evaluate((x) => window.setup(x), d);
   const shot = (t) => page.evaluate((x) => { window.seek(x); }, t).then(() => page.screenshot({ type: 'jpeg', quality: 93 }));
   const si = opt.indexOf('--shots');

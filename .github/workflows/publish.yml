@@ -21,6 +21,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write   # Instagram ishini ishga tushirish uchun
 
 concurrency:
   group: publish
@@ -88,6 +89,16 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python3 scripts/report.py
+
+      # 📸 Instagram: vaqti data/instagram.json da (Content Manager → Instagram). Vaqti kelgan bo'lsa, alohida ish chaqiriladi.
+      - name: Instagram vaqti keldimi?
+        if: ${{ !inputs.dry_run && !inputs.post_id }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          W=$(python3 scripts/instagram.py due); echo "Instagram: ${W:-hozircha yo'q}"
+          if [ -n "$W" ]; then gh workflow run instagram.yml --ref main -f mode=auto; fi
 
       - name: Natijani commit qilish
         id: commit

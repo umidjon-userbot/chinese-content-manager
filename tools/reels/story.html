@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- 📱 Storis kartasi (1080×1920): daraja va soha belgisi, so'z, pinyin, tarjima, Doggy, misol. Hammasi birinchi kadrdanoq ko'rinadi
+     (Highlights'da tez varaqlanadi), harakat faqat ovoz paytida. Instagram tepadan ~250, pastdan ~250 px ni yopadi. -->
+<link rel="stylesheet" href="node_modules/@fontsource/zcool-kuaile/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/fredoka/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/noto-sans-sc/700.css">
+<style>
+@font-face{font-family:"PY";font-weight:800;src:url(node_modules/@fontsource/nunito/files/nunito-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-024F,U+0300-036F,U+1E00-1EFF;}
+@font-face{font-family:"PY";font-weight:800;src:url(node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2) format("woff2");}
+:root { --red: #D7261E; --ink: #151515; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; background: var(--red); font-family: 'Fredoka', sans-serif; color: var(--ink); overflow: hidden; }
+#card { position: absolute; left: 44px; right: 44px; top: 216px; bottom: 226px; background: #fff; border-radius: 76px; }
+.abs { position: absolute; }
+.center { left: 40px; right: 40px; text-align: center; }
+#tags { top: 52px; left: 56px; right: 56px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 46px; line-height: 1; }
+#lv { background: var(--red); color: #fff; padding: 20px 34px 23px; border-radius: 50px; }
+#tp { color: #6b6b6b; }
+#han { top: 176px; font-family: 'ZCOOL KuaiLe'; color: var(--red); line-height: 1; white-space: nowrap; }
+#row { top: 500px; display: flex; gap: 30px; justify-content: center; align-items: center; }
+#plate { background: var(--red); color: #fff; font: 800 68px/1 'PY'; padding: 24px 44px 30px; border-radius: 54px 68px 50px 62px / 48px 56px 68px 50px; white-space: nowrap; }
+#uz { font-weight: 700; line-height: 1.02; white-space: nowrap; }
+#dog { left: 226px; top: 652px; width: 540px; height: 500px; transform-origin: 50% 100%; }
+#dog img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+.wave { width: 150px; height: 150px; top: 820px; visibility: hidden; }
+.wave path { fill: none; stroke: var(--red); stroke-width: 20; stroke-linecap: round; }
+#ex { left: 44px; right: 44px; bottom: 50px; text-align: center; }
+#zh { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 14px; row-gap: 6px; }
+.tok .p { font: 800 .44em/1.1 'PY'; color: #8a8a8a; white-space: nowrap; }
+.tok .z { font: 700 1em/1.15 'Noto Sans SC'; white-space: nowrap; }
+#suz { font-weight: 500; font-size: 42px; line-height: 1.16; color: #4a4a4a; margin-top: 14px; }
+#foot { left: 0; right: 0; bottom: 136px; text-align: center; color: #fff; font-weight: 600; font-size: 44px; line-height: 1; }
+</style></head>
+<body><div id="stage"><div id="card">
+  <div id="tags" class="abs"><span id="lv"></span><span id="tp"></span></div>
+  <div id="han" class="abs center"></div>
+  <div id="row" class="abs center"><div id="plate"></div><div id="uz"></div></div>
+  <svg id="w1" class="abs wave" style="left:60px" viewBox="0 0 100 100"><path d="M70 30 Q55 50 70 70"/><path d="M48 16 Q24 50 48 84"/></svg>
+  <svg id="w2" class="abs wave" style="right:60px" viewBox="0 0 100 100"><path d="M30 30 Q45 50 30 70"/><path d="M52 16 Q76 50 52 84"/></svg>
+  <div id="dog" class="abs"><img id="dogI"></div>
+  <div id="ex" class="abs"><div id="zh"></div><div id="suz"></div></div>
+</div><div id="foot" class="abs"></div></div>
+<script>
+const $ = (i) => document.getElementById(i);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+function fit(el, max, min, width) { let s = max; el.style.fontSize = s + 'px'; while (s > min && el.scrollWidth > width) { s -= 4; el.style.fontSize = s + 'px'; } }
+let D;
+window.setup = async (d) => {
+  D = d; $('lv').textContent = d.level; $('tp').textContent = d.topic || ''; $('foot').textContent = d.channel;
+  $('han').textContent = d.hanzi; const n = [...d.hanzi].length; fit($('han'), n <= 2 ? 300 : n === 3 ? 270 : 220, 110, 912);
+  $('plate').textContent = d.pinyin; const u = $('uz'); u.textContent = d.uz; u.style.fontSize = (d.uz.length <= 7 ? 88 : d.uz.length <= 12 ? 70 : d.uz.length <= 16 ? 56 : 46) + 'px';
+  await document.fonts.ready; const pl = $('plate'); let ps = 68; let us = parseFloat(u.style.fontSize);   // pinyin + tarjima bitta qatorga sig'sin
+  while (pl.offsetWidth + u.offsetWidth + 30 > 900 && us > 34) { ps -= 2; us -= 2; pl.style.fontSize = ps + 'px'; u.style.fontSize = us + 'px'; }
+  for (const k of d.tokens) { const e = document.createElement('div'); e.className = 'tok'; const p = document.createElement('div'); p.className = 'p'; p.textContent = k.py || '\u00a0'; const z = document.createElement('div'); z.className = 'z'; z.textContent = k.zh; e.append(p, z); k.el = e; $('zh').append(e); }
+  $('suz').textContent = d.ex_uz;
+  await new Promise((r) => { $('dogI').onload = r; $('dogI').onerror = () => r(console.error('rasm yo\'q')); $('dogI').src = d.dog; });
+  await document.fonts.ready;
+  let s = 76; do { $('zh').style.fontSize = s + 'px'; s -= 3; } while (s > 46 && $('zh').offsetHeight > 270);
+  const free = 1478 - 50 - $('ex').offsetHeight - 24;   // misolning tepasi — Doggy shu yergacha
+  $('dog').style.height = Math.min(620, free - 652) + 'px';
+};
+window.seek = (t) => {
+  const T = D.t; const speak = (l) => l.find(([a, b]) => t >= a && t < b); const w = speak(T.w); const talk = w || speak(T.x);
+  for (const [i, el] of [$('w1'), $('w2')].entries()) {
+    el.style.visibility = w ? 'visible' : 'hidden'; if (!w) continue;
+    const [a, b] = el.children; const c = ((t - w[0]) * 3) % 1; a.style.opacity = cl(c * 4); b.style.opacity = cl(c * 4 - 1.2); el.style.transform = `scale(${1 + .06 * Math.sin(t * 16 + i)})`;
+  }
+  $('plate').style.transform = w ? `scale(${1 + .06 * Math.sin(Math.PI * cl((t - w[0]) / (w[1] - w[0])))})` : 'none';
+  for (const k of D.tokens) {
+    const now = t >= k.s && t < k.e; k.el.lastChild.style.color = k.hit || now ? '#D7261E' : '#151515';
+    k.el.style.transform = now ? `translateY(${-8 * Math.sin(Math.PI * cl((t - k.s) / Math.max(.12, k.e - k.s)))}px)` : 'none';
+  }
+  const br = Math.sin(t * 3) * .008; const tk = talk ? Math.abs(Math.sin((t - talk[0]) * 9)) * .028 : 0;
+  $('dog').style.transform = `scale(${1 - tk * .4 + br * .4}, ${1 + tk + br}) rotate(${talk ? Math.sin((t - talk[0]) * 6) * 1.6 : 0}deg)`;
+};
+</script></body></html>

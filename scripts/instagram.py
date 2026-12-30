@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """📸 Instagram'ga kuniga bitta Reels chiqaradi (rasmiy Instagram API, Unified login).
-  python3 scripts/instagram.py check     — kalit va akkauntni tekshiradi, hech narsa chiqarmaydi
-  python3 scripts/instagram.py publish   — data/instagram.json navbatidagi birinchi so'z (faqat enabled: true bo'lsa; --force — qo'lda)
+  python3 scripts/instagram.py check             — kalit va akkauntni tekshiradi, hech narsa chiqarmaydi
+  python3 scripts/instagram.py due               — hozir nima chiqishi kerak: reel, story yoki bo'sh (tarmoqsiz)
+  python3 scripts/instagram.py auto              — vaqti kelganini chiqaradi (kuniga 1 Reels va storislar)
+  python3 scripts/instagram.py reel [id]         — hozir bitta Reels;  story [n] — hozir n ta storis
+Sozlama va holat: data/instagram.json, so'zlar: data/instagram_pool.json (js/instagram.js tartibi bilan bir xil bo'lsin).
 Kalit: GitHub Secrets → IG_TOKEN. Kalit hech qachon chop etilmaydi."""
 import calendar
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -19,6 +23,8 @@ sys.path[:0] = [os.path.join(ROOT, "scripts"), os.path.join(ROOT, "tools", "reel
 from notify import notify  # noqa: E402
 
 API, F = "https://graph.facebook.com/v26.0", os.path.join(ROOT, "data", "instagram.json")
+POOL_F, POSTS_F = os.path.join(ROOT, "data", "instagram_pool.json"), os.path.join(ROOT, "data", "posts.json")
+MAX_TRIES = 3   # xato bo'lsa, bir kunda shuncha marta qayta uriniladi
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
 MEDIA_BRANCH = "reels-media"   # Instagram videoni ochiq havoladan oladi; shu tarmoqda faqat oxirgi video turadi
 
@@ -139,60 +145,220 @@ def account(d, info):
     raise IgError(f"kalit @{d['username']} akkauntini ko'rmayapti" + (f" (ko'rinadiganlari: {', '.join(seen)})" if seen else "") + (f" — {err}" if err else ""))
 
 
-def publish(force=False):
-    d = load()
-    if not d.get("enabled") and not force:
-        print("⏸ data/instagram.json: enabled — false, hech narsa chiqarilmadi"); return 0
-    day = lambda s: time.strftime("%Y-%m-%d", time.gmtime(s + 5 * 3600))  # noqa: E731 — Toshkent kuni
-    if not force and d["posted"] and day(calendar.timegm(time.strptime(d["posted"][-1]["at"], "%Y-%m-%dT%H:%M:%SZ"))) == day(time.time()):
-        print("⏸ bugun bitta Reels chiqqan, navbat ertaga"); return 0
-    item = d["queue"][0] if d["queue"] else None
-    if not item:
-        notify("📸 Instagram navbati tugadi — yangi so'zlar qo'shish kerak."); return 0
-    import make_reel as M
-    with open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8") as fh:
-        p = next(x for x in json.load(fh)["posts"] if x["id"] == item["id"])
-    uz = item.get("uz") or M.short_uz(p["translation_uz"])
-    info = token_info(); uid = account(d, info); token_watch(info)
-    with tempfile.TemporaryDirectory() as t:
-        v = os.path.join(t, "reel.mp4"); M.build(p, v, uz=uz)
-        url = host(v, f"{p['id']}.mp4")
-    c = call("POST", f"{uid}/media", media_type="REELS", video_url=url, caption=caption(p, uz), share_to_feed="true",
-             is_ai_generated="true")   # rasm va ovoz AI yordamida yasalgan — halol belgilaymiz
+# ---------- Tanlash (js/instagram.js bilan bir xil) ----------
+def local(ts=None):
+    return time.gmtime((time.time() if ts is None else ts) + 5 * 3600)   # Toshkent
+
+
+def day_of(at):
+    return time.strftime("%Y-%m-%d", local(calendar.timegm(time.strptime(at, "%Y-%m-%dT%H:%M:%SZ"))))
+
+
+def read(f):
+    with open(f, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def usable(p):
+    """Tekshirilgan so'zlar tugasa — shu shartga mos boshqa HSK so'zlari o'zi davom etadi."""
+    ex = (p.get("examples") or [{}])[0].get("zh", "")
+    uz = short(p.get("translation_uz"))
+    return (re.match(r"hsk\d-", p["id"]) and p.get("status") != "Draft" and len(p["hanzi"]) <= 4 and p["hanzi"] in ex and 4 <= len(ex) <= 16
+            and 2 <= len(uz) <= 14 and len(uz.split()) <= 2 and not re.search(r"moq$|maslik$|…|\.\.\.", uz))
+
+
+def short(s):
+    return re.split(r"[,;/]", re.sub(r"\([^)]*\)", "", str(s or "")))[0].strip()
+
+
+def has_dog(i):
+    return os.path.exists(os.path.join(ROOT, "assets", "doggy", "raw", f"{i}.jpg"))
+
+
+def next_reel(d, pool, posts, day):
+    used = {x["id"] for x in d["posted"]} | set(d.get("skip") or [])
+    free = [w for w in pool["words"] if w["id"] not in used]
+    by = {w["id"]: w for w in pool["words"]}
+    pin = [w for w in free if w.get("on") == day]
+    if pin:
+        return pin[0]
+    for i in d.get("queue") or []:
+        if i not in used:
+            return by.get(i) or {"id": i}
+    for w in free:
+        if not w.get("on") or w["on"] < day:
+            return w
+    p = next((p for p in posts if p["id"] not in used and p["id"] not in by and p["id"] not in (pool.get("bad") or []) and usable(p) and has_dog(p["id"])), None)
+    return {"id": p["id"]} if p else None
+
+
+def next_stories(d, pool, n):
+    """Har kuni bitta soha: navbatdagi sohadan n ta so'z. Hammasi chiqib bo'lsa, aylanma qaytadan boshlanadi."""
+    skip, hist = set(d.get("skip") or []), d.get("stories") or []
+    cnt = {}
+    for x in hist:
+        cnt[x["id"]] = cnt.get(x["id"], 0) + 1
+    words = [w for w in pool["words"] if w["id"] not in skip]
+    if not words:
+        return []
+    m = min(cnt.get(w["id"], 0) for w in words)
+    keys = list(pool["topics"]); last = hist[-1].get("t") if hist else None
+    k = keys.index(last) + 1 if last in keys else 0
+    for t in keys[k:] + keys[:k]:
+        ws = [w for w in words if w["t"] == t and cnt.get(w["id"], 0) == m]
+        if ws:
+            return ws[:n]
+    return []
+
+
+def due(d, now=None):
+    n = local(now); day, hm = time.strftime("%Y-%m-%d", n), time.strftime("%H:%M", n)
+    tr = d.get("tries") or {}; tr = tr if tr.get("day") == day else {}
+    st = d.get("story") or {}
+    out = []
+    if st.get("enabled") and hm >= st.get("time", "12:00") and tr.get("story", 0) < MAX_TRIES and sum(day_of(x["at"]) == day for x in d.get("stories") or []) < int(st.get("count", 3)):
+        out.append("story")
+    if d.get("enabled") and hm >= d.get("time", "19:30") and tr.get("reel", 0) < MAX_TRIES and not any(day_of(x["at"]) == day for x in d["posted"]):
+        out.append("reel")
+    return out
+
+
+def tried(d, what):
+    day = time.strftime("%Y-%m-%d", local())
+    if (d.get("tries") or {}).get("day") != day:
+        d["tries"] = {"day": day}
+    d["tries"][what] = d["tries"].get(what, 0) + 1
+    save(d)
+
+
+# ---------- Chiqarish ----------
+def push_media(uid, **params):
+    """Konteyner → tayyor bo'lishini kutish → chiqarish. media id qaytaradi (javob yo'qolgan bo'lsa — bo'sh)."""
+    try:
+        c = call("POST", f"{uid}/media", is_ai_generated="true", **params)   # rasm va ovoz AI yordamida yasalgan — halol belgilaymiz
+    except IgError as e:
+        if "is_ai_generated" not in str(e):
+            raise
+        c = call("POST", f"{uid}/media", **params)
     wait_ready(c["id"])
     try:
-        r = call("POST", f"{uid}/media_publish", creation_id=c["id"])
+        return call("POST", f"{uid}/media_publish", creation_id=c["id"])["id"]
     except IgError:
-        # javob yo'lda yo'qolgan bo'lishi mumkin: chiqib bo'lgan bo'lsa, ertaga takrorlamaymiz
+        # javob yo'lda yo'qolgan bo'lishi mumkin: chiqib bo'lgan bo'lsa, takrorlamaymiz
         time.sleep(20)
         if call("GET", c["id"], fields="status_code").get("status_code") != "PUBLISHED":
             raise
-        r = {"id": ""}
-    d["queue"].pop(0); d["posted"].append({"id": p["id"], "media_id": r["id"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}); save(d)
+        return ""
+
+
+def now_iso():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def do_reel(d, uid, pid=None):
+    import make_reel as M
+    pool, posts = read(POOL_F), read(POSTS_F)["posts"]
+    w = ({"id": pid} if pid else None) or next_reel(d, pool, posts, time.strftime("%Y-%m-%d", local()))
+    if not w:
+        notify("📸 Instagram: chiqariladigan so'z qolmadi."); return
+    w = next((x for x in pool["words"] if x["id"] == w["id"]), w)
+    p = next(x for x in posts if x["id"] == w["id"]); uz = w.get("uz") or M.short_uz(p["translation_uz"])
+    with tempfile.TemporaryDirectory() as t:
+        v = os.path.join(t, "reel.mp4"); M.build(p, v, uz=uz); url = host(v, f"{p['id']}.mp4")
+    mid = push_media(uid, media_type="REELS", video_url=url, caption=caption(p, uz), share_to_feed="true")
+    d["queue"] = [i for i in d.get("queue") or [] if i != p["id"]]
+    d["posted"].append({"id": p["id"], "media_id": mid, "at": now_iso()}); save(d)
     try:
-        link = call("GET", r["id"], fields="permalink").get("permalink", "") if r["id"] else ""
+        link = call("GET", mid, fields="permalink").get("permalink", "") if mid else ""
     except IgError:
         link = ""
-    notify(f"📸 Instagram: {p['hanzi']} — {uz} chiqdi\n{link}", header="", link=False)
-    print("✅ chiqdi:", p["id"], link)
-    if len(d["queue"]) == 5:
-        notify("📸 Instagram navbatida 5 ta so'z qoldi.", header="", link=False)
-    return 0
+    if link:
+        d["posted"][-1]["link"] = link; save(d)
+    notify(f"📸 Instagram Reels: {p['hanzi']} — {uz} chiqdi\n{link}", header="", link=False); print("✅ Reels:", p["id"], link)
+
+
+def do_stories(d, uid, n):
+    import make_reel as M
+    pool, posts = read(POOL_F), {p["id"]: p for p in read(POSTS_F)["posts"]}
+    ws = next_stories(d, pool, n); done = []
+    for w in ws:
+        p = posts[w["id"]]; uz = w.get("uz") or M.short_uz(p["translation_uz"])
+        with tempfile.TemporaryDirectory() as t:
+            v = os.path.join(t, "story.mp4"); M.build_story(p, v, pool["topics"][w["t"]][1], uz=uz); url = host(v, f"story-{p['id']}.mp4")
+        mid = push_media(uid, media_type="STORIES", video_url=url)
+        d.setdefault("stories", []).append({"id": p["id"], "t": w["t"], "media_id": mid, "at": now_iso()}); save(d)
+        done.append(f"{p['hanzi']} — {uz}"); print("✅ storis:", p["id"], mid)
+    if done:
+        ic, name = pool["topics"][ws[0]["t"]]
+        notify(f"📱 Instagram storis chiqdi · {ic} {name}\n" + "\n".join(done), header="", link=False)
+
+
+def stats(d, uid):
+    """Obunachilar soni va oxirgi Reels'lar natijasi (dashboard uchun). Xato bo'lsa — e'tiborsiz."""
+    try:
+        me = call("GET", uid, fields="followers_count,media_count"); day = time.strftime("%Y-%m-%d", local())
+        s = d.setdefault("stats", {}); s["followers"], s["at"] = me.get("followers_count"), now_iso()
+        h = [x for x in s.get("history") or [] if x[0] != day] + [[day, me.get("followers_count")]]; s["history"] = h[-90:]
+        m = {x["id"]: x for x in call("GET", f"{uid}/media", fields="id,like_count,comments_count,permalink", limit=25).get("data", [])}
+        for x in d["posted"]:
+            y = m.get(x.get("media_id"))
+            if y:
+                x["likes"], x["comments"], x["link"] = y.get("like_count", 0), y.get("comments_count", 0), y.get("permalink", x.get("link", ""))
+        save(d)
+    except (IgError, KeyError) as e:
+        print("ℹ️ statistika:", e)
+
+
+def merge(run_file):
+    """Ish vaqtida dashboard'dan sozlama o'zgargan bo'lsa, ikkalasi ham saqlanadi: sozlamalar — hozirgi fayldan, natijalar — shu yurishdan."""
+    d, r = load(), read(run_file)
+    for k in ("posted", "stories"):
+        old = {(x["id"], x["at"]): x for x in d.get(k) or []}
+        d[k] = sorted(({**x, **{q: v for q, v in old.pop((x["id"], x["at"]), {}).items() if q == "hl"}} for x in r.get(k) or []), key=lambda x: x["at"])
+        d[k] = sorted(d[k] + list(old.values()), key=lambda x: x["at"])
+    for k in ("stats", "tries", "user_id"):
+        if k in r:
+            d[k] = r[k]
+    done = {x["id"] for x in d["posted"]}
+    d["queue"] = [i for i in d.get("queue") or [] if i not in done]
+    save(d)
 
 
 def main(a):
+    if a[:1] == ["merge"]:
+        merge(a[1]); return 0
+    cmd = a[0] if a else "check"; arg = a[1] if len(a) > 1 else ""
+    d = load()
+    if cmd == "due":
+        print(" ".join(due(d))); return 0
     if not TOKEN:
         print("ℹ️ IG_TOKEN hali qo'yilmagan — Instagram ulanmagan"); return 0
+    code = 0
     try:
-        if "check" in a:
-            info = token_info(); uid = account(load(), info); q = call("GET", f"{uid}/content_publishing_limit", fields="quota_usage,config")
+        info = token_info(); uid = account(d, info)
+        if cmd == "check":
+            q = call("GET", f"{uid}/content_publishing_limit", fields="quota_usage,config")
             got = permissions(info); need = {"instagram_basic", "instagram_content_publish"} - (got or set())
             end = info.get("expires_at") if info else None
-            print("✅ Ulandi: @" + load()["username"], uid, "| muddat:", "noma'lum" if end is None else "cheksiz" if not end else time.strftime("%Y-%m-%d", time.gmtime(end)),
+            print("✅ Ulandi: @" + d["username"], uid, "| muddat:", "noma'lum" if end is None else "cheksiz" if not end else time.strftime("%Y-%m-%d", time.gmtime(end)),
                   "| yetishmagan ruxsat:", "noma'lum" if got is None else ", ".join(sorted(need)) or "yo'q", "| limit:", json.dumps(q.get("data"))); return 0
-        return publish("--force" in a)
+        token_watch(info)
     except IgError as e:
-        print(f"::error::{e}"); notify(f"📸 Instagram xatosi: {e}"); return 1
+        print(f"::error::{e}"); notify(f"📸 Instagram xatosi: {e}")
+        for w in due(d):
+            tried(d, w)
+        return 1
+    for w in due(d) if cmd == "auto" else [cmd] if cmd in ("reel", "story") else []:
+        try:
+            if w == "reel":
+                do_reel(d, uid, arg if cmd == "reel" and re.fullmatch(r"hsk\d-\d+", arg) else None)
+            else:
+                day = time.strftime("%Y-%m-%d", local()); have = sum(day_of(x["at"]) == day for x in d.get("stories") or [])
+                do_stories(d, uid, int(arg) if arg.isdigit() else int((d.get("story") or {}).get("count", 3)) - (have if cmd == "auto" else 0))
+        except IgError as e:
+            code = 1; tried(d, w); print(f"::error::{w}: {e}"); notify(f"📸 Instagram ({'Reels' if w == 'reel' else 'storis'}) xatosi: {e}")
+    stats(d, uid)
+    return code
 
 
 if __name__ == "__main__":

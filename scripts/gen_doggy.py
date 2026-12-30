@@ -250,6 +250,7 @@ def main():
     scenes = json.load(open(scenes_path, encoding="utf-8")) if os.path.exists(scenes_path) else {}
     out = os.path.join(ROOT, "assets", "doggy", "raw"); os.makedirs(out, exist_ok=True)
     done = fail = 0
+    bad = []
     limit_hit = False
     poll_out = False
     by = {"cloudflare": 0, "pollinations": 0}
@@ -291,7 +292,7 @@ def main():
         if data is None and (limit_hit or not use_cf) and (poll_out or not use_poll):
             break   # ikkala bepul limit ham tugadi — bu xato emas
         if data is None:
-            fail += 1; print(f"::warning::{pid}: {err}")
+            fail += 1; bad.append(pid); print(f"::warning::{pid}: {err}")
             continue
         open(path, "wb").write(data); done += 1; by[who] += 1
         print(f"✅ {pid} [{who}]: {scene[:60]}")
@@ -305,7 +306,7 @@ def main():
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             from notify import notify
-            why = f"{fail} ta rasmda xato"
+            why = f"{fail} ta rasmda xato ({', '.join(bad[:5])}{' …' if fail > 5 else ''})"
             notify(f"Doggy rasmlari: {done} ta tayyor, {why}. Qolganlari keyingi safar.")
         except Exception:  # noqa
             pass

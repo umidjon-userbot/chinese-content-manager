@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T03:03:37+05:00",
+  "updated_at": "2026-12-30T11:42:05+05:00",
   "posts": [
     {
       "id": "2026-11-21-am-vocabulary",
@@ -116850,6 +116850,6406 @@
       "status": "Scheduled",
       "created_at": "2026-12-21T00:37:53+05:00",
       "updated_at": "2026-12-28T16:43:39+05:00"
+    },
+    {
+      "id": "hsk6-3601",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 1/1800",
+      "hanzi": "岸",
+      "pinyin": "àn",
+      "translation_uz": "qirg'oq, sohil",
+      "explanation_uz": "Ot. 海岸 — dengiz sohili; 上岸 — qirg'oqqa chiqmoq.",
+      "examples": [
+        {
+          "zh": "小船慢慢靠岸了。",
+          "pinyin": "Xiǎochuán mànmàn kào àn le.",
+          "uz": "Qayiq sekin qirg'oqqa yaqinlashdi."
+        },
+        {
+          "zh": "河岸上有很多树。",
+          "pinyin": "Hé'àn shang yǒu hěn duō shù.",
+          "uz": "Daryo bo'yida daraxt ko'p."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-11T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3602",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 2/1800",
+      "hanzi": "案例",
+      "pinyin": "ànlì",
+      "translation_uz": "misol, amaliy holat",
+      "explanation_uz": "Ot. Tahlil qilinadigan aniq voqea. 成功案例 — muvaffaqiyatli misol.",
+      "examples": [
+        {
+          "zh": "老师给我们讲了一个案例。",
+          "pinyin": "Lǎoshī gěi wǒmen jiǎngle yí ge ànlì.",
+          "uz": "O'qituvchi bizga bir amaliy misolni tushuntirdi."
+        },
+        {
+          "zh": "这个案例很有代表性。",
+          "pinyin": "Zhège ànlì hěn yǒu dàibiǎoxìng.",
+          "uz": "Bu misol juda namunali."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-11T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3603",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 3/1800",
+      "hanzi": "按摩",
+      "pinyin": "ànmó",
+      "translation_uz": "massaj qilmoq",
+      "explanation_uz": "Fe'l. 做按摩 — massaj qildirmoq.",
+      "examples": [
+        {
+          "zh": "妈妈给爷爷按摩肩膀。",
+          "pinyin": "Māma gěi yéye ànmó jiānbǎng.",
+          "uz": "Onam bobomning yelkasini massaj qilyapti."
+        },
+        {
+          "zh": "按摩以后，我舒服多了。",
+          "pinyin": "Ànmó yǐhòu, wǒ shūfu duō le.",
+          "uz": "Massajdan keyin ancha yengil tortdim."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-11T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3604",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 4/1800",
+      "hanzi": "暗示",
+      "pinyin": "ànshì",
+      "translation_uz": "ishora qilmoq, sha'ma qilmoq",
+      "explanation_uz": "Fe'l. Ochiq aytmay, bilvosita bildirish.",
+      "examples": [
+        {
+          "zh": "他用眼神暗示我别说话。",
+          "pinyin": "Tā yòng yǎnshén ànshì wǒ bié shuōhuà.",
+          "uz": "U ko'zi bilan menga gapirma deb ishora qildi."
+        },
+        {
+          "zh": "她暗示自己想要一束花。",
+          "pinyin": "Tā ànshì zìjǐ xiǎng yào yí shù huā.",
+          "uz": "U gul olishni istayotganini sha'ma qildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-11T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3605",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 5/1800",
+      "hanzi": "昂贵",
+      "pinyin": "ángguì",
+      "translation_uz": "qimmat",
+      "explanation_uz": "Sifat. 便宜 ning aksi, yozma uslubda. 价格昂贵 — narxi qimmat.",
+      "examples": [
+        {
+          "zh": "这块手表非常昂贵。",
+          "pinyin": "Zhè kuài shǒubiǎo fēicháng ángguì.",
+          "uz": "Bu soat juda qimmat."
+        },
+        {
+          "zh": "住院费用十分昂贵。",
+          "pinyin": "Zhùyuàn fèiyòng shífēn ángguì.",
+          "uz": "Kasalxonada yotish xarajati juda qimmat."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-11T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3606",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 6/1800",
+      "hanzi": "白白",
+      "pinyin": "báibái",
+      "translation_uz": "bekorga, behuda",
+      "explanation_uz": "Ravish. Natijasiz qilingan ish haqida.",
+      "examples": [
+        {
+          "zh": "我白白等了两个小时。",
+          "pinyin": "Wǒ báibái děngle liǎng ge xiǎoshí.",
+          "uz": "Ikki soat bekorga kutdim."
+        },
+        {
+          "zh": "别让时间白白过去。",
+          "pinyin": "Bié ràng shíjiān báibái guòqù.",
+          "uz": "Vaqt behuda o'tib ketmasin."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-11T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3607",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 7/1800",
+      "hanzi": "白领",
+      "pinyin": "báilǐng",
+      "translation_uz": "ofis xodimi",
+      "explanation_uz": "Ot. So'zma-so'z «oq yoqa». Idorada ishlaydigan xodim.",
+      "examples": [
+        {
+          "zh": "她是一家公司的白领。",
+          "pinyin": "Tā shì yì jiā gōngsī de báilǐng.",
+          "uz": "U bir kompaniyada ofis xodimi."
+        },
+        {
+          "zh": "很多白领中午点外卖。",
+          "pinyin": "Hěn duō báilǐng zhōngwǔ diǎn wàimài.",
+          "uz": "Ko'p ofis xodimlari tushlikka ovqat buyurtma qiladi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-12T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3608",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 8/1800",
+      "hanzi": "摆",
+      "pinyin": "bǎi",
+      "translation_uz": "qo'ymoq, terib qo'ymoq",
+      "explanation_uz": "Fe'l. 摆桌子 — dasturxon tuzatmoq.",
+      "examples": [
+        {
+          "zh": "桌子上摆着一盘水果。",
+          "pinyin": "Zhuōzi shang bǎizhe yì pán shuǐguǒ.",
+          "uz": "Stolda bir lagan meva turibdi."
+        },
+        {
+          "zh": "请把椅子摆好。",
+          "pinyin": "Qǐng bǎ yǐzi bǎi hǎo.",
+          "uz": "Stullarni terib qo'ying."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-12T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3609",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 9/1800",
+      "hanzi": "摆放",
+      "pinyin": "bǎifàng",
+      "translation_uz": "joylashtirmoq, terib qo'ymoq",
+      "explanation_uz": "Fe'l. 摆放整齐 — tartibli terilgan.",
+      "examples": [
+        {
+          "zh": "书架上的书摆放得很整齐。",
+          "pinyin": "Shūjià shang de shū bǎifàng de hěn zhěngqí.",
+          "uz": "Javondagi kitoblar tartibli terilgan."
+        },
+        {
+          "zh": "请不要在门口摆放东西。",
+          "pinyin": "Qǐng búyào zài ménkǒu bǎifàng dōngxi.",
+          "uz": "Iltimos, eshik oldiga narsa qo'ymang."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-12T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3610",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 10/1800",
+      "hanzi": "百分点",
+      "pinyin": "bǎifēndiǎn",
+      "translation_uz": "foiz punkti",
+      "explanation_uz": "Ot. Foizlar farqini o'lchash birligi.",
+      "examples": [
+        {
+          "zh": "增长率提高了两个百分点。",
+          "pinyin": "Zēngzhǎnglǜ tígāole liǎng ge bǎifēndiǎn.",
+          "uz": "O'sish sur'ati ikki foiz punktiga oshdi."
+        },
+        {
+          "zh": "价格下降了一个百分点。",
+          "pinyin": "Jiàgé xiàjiàngle yí ge bǎifēndiǎn.",
+          "uz": "Narx bir foiz punktiga tushdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-12T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3611",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 11/1800",
+      "hanzi": "百货",
+      "pinyin": "bǎihuò",
+      "translation_uz": "turli xil mollar",
+      "explanation_uz": "Ot. 百货商店 — univermag.",
+      "examples": [
+        {
+          "zh": "这家百货商店有五层楼。",
+          "pinyin": "Zhè jiā bǎihuò shāngdiàn yǒu wǔ céng lóu.",
+          "uz": "Bu univermag besh qavatli."
+        },
+        {
+          "zh": "我们去百货大楼买衣服。",
+          "pinyin": "Wǒmen qù bǎihuò dàlóu mǎi yīfu.",
+          "uz": "Kiyim olgani univermagga boramiz."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-12T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3612",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 12/1800",
+      "hanzi": "摆脱",
+      "pinyin": "bǎituō",
+      "translation_uz": "qutulmoq, xalos bo'lmoq",
+      "explanation_uz": "Fe'l. 摆脱困难 — qiyinchilikdan qutulmoq.",
+      "examples": [
+        {
+          "zh": "他终于摆脱了坏习惯。",
+          "pinyin": "Tā zhōngyú bǎituōle huài xíguàn.",
+          "uz": "U nihoyat yomon odatdan qutuldi."
+        },
+        {
+          "zh": "我们要想办法摆脱困境。",
+          "pinyin": "Wǒmen yào xiǎng bànfǎ bǎituō kùnjìng.",
+          "uz": "Qiyin ahvoldan chiqish yo'lini topishimiz kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-12T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3613",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 13/1800",
+      "hanzi": "败",
+      "pinyin": "bài",
+      "translation_uz": "yengilmoq, mag'lub bo'lmoq",
+      "explanation_uz": "Fe'l. 胜 ning aksi. 打败 — yengmoq.",
+      "examples": [
+        {
+          "zh": "这场比赛我们败了。",
+          "pinyin": "Zhè chǎng bǐsài wǒmen bài le.",
+          "uz": "Bu musobaqada yutqazdik."
+        },
+        {
+          "zh": "他从来没败过。",
+          "pinyin": "Tā cónglái méi bàiguo.",
+          "uz": "U hech qachon yengilmagan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-13T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3614",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 14/1800",
+      "hanzi": "拜访",
+      "pinyin": "bàifǎng",
+      "translation_uz": "tashrif buyurmoq",
+      "explanation_uz": "Fe'l. Hurmat bilan borib ko'rish. 拜访老师 — ustozni ziyorat qilmoq.",
+      "examples": [
+        {
+          "zh": "周末我去拜访了王老师。",
+          "pinyin": "Zhōumò wǒ qù bàifǎngle Wáng lǎoshī.",
+          "uz": "Dam olish kuni Van ustozni ko'rgani bordim."
+        },
+        {
+          "zh": "我想明天下午去拜访您。",
+          "pinyin": "Wǒ xiǎng míngtiān xiàwǔ qù bàifǎng nín.",
+          "uz": "Ertaga tushdan keyin sizni ziyorat qilmoqchiman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-13T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3615",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 15/1800",
+      "hanzi": "拜年",
+      "pinyin": "bàinián",
+      "translation_uz": "Bahor bayrami bilan qutlamoq",
+      "explanation_uz": "Fe'l. 给爷爷拜年 — bobomni bayram bilan qutlamoq.",
+      "examples": [
+        {
+          "zh": "孩子们去给爷爷奶奶拜年。",
+          "pinyin": "Háizimen qù gěi yéye nǎinai bàinián.",
+          "uz": "Bolalar bobo-buvisini bayram bilan qutlagani ketishdi."
+        },
+        {
+          "zh": "我给您拜年了，新年快乐！",
+          "pinyin": "Wǒ gěi nín bàinián le, xīnnián kuàilè!",
+          "uz": "Sizni bayram bilan tabriklayman, yangi yil muborak!"
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-13T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3616",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 16/1800",
+      "hanzi": "版",
+      "pinyin": "bǎn",
+      "translation_uz": "nashr; versiya",
+      "explanation_uz": "Ot, sanoq so'zi. 第二版 — ikkinchi nashr.",
+      "examples": [
+        {
+          "zh": "这本书已经出了第三版。",
+          "pinyin": "Zhè běn shū yǐjīng chūle dì-sān bǎn.",
+          "uz": "Bu kitobning uchinchi nashri chiqdi."
+        },
+        {
+          "zh": "我想买最新版的词典。",
+          "pinyin": "Wǒ xiǎng mǎi zuì xīn bǎn de cídiǎn.",
+          "uz": "Lug'atning eng yangi nashrini olmoqchiman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-13T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3617",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 17/1800",
+      "hanzi": "版本",
+      "pinyin": "bǎnběn",
+      "translation_uz": "versiya, nusxa",
+      "explanation_uz": "Ot. 新版本 — yangi versiya.",
+      "examples": [
+        {
+          "zh": "这个软件有新版本了。",
+          "pinyin": "Zhège ruǎnjiàn yǒu xīn bǎnběn le.",
+          "uz": "Bu dasturning yangi versiyasi chiqdi."
+        },
+        {
+          "zh": "这个故事有很多版本。",
+          "pinyin": "Zhège gùshi yǒu hěn duō bǎnběn.",
+          "uz": "Bu hikoyaning ko'p varianti bor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-13T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3618",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 18/1800",
+      "hanzi": "伴随",
+      "pinyin": "bànsuí",
+      "translation_uz": "hamroh bo'lmoq, birga kelmoq",
+      "explanation_uz": "Fe'l. 伴随着 — bilan birga.",
+      "examples": [
+        {
+          "zh": "音乐伴随着我长大。",
+          "pinyin": "Yīnyuè bànsuízhe wǒ zhǎngdà.",
+          "uz": "Men musiqa bilan ulg'ayganman."
+        },
+        {
+          "zh": "大风伴随着大雨。",
+          "pinyin": "Dàfēng bànsuízhe dàyǔ.",
+          "uz": "Kuchli shamol jala bilan birga keldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-13T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3619",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 19/1800",
+      "hanzi": "扮演",
+      "pinyin": "bànyǎn",
+      "translation_uz": "rol o'ynamoq",
+      "explanation_uz": "Fe'l. 扮演角色 — rolni ijro etmoq.",
+      "examples": [
+        {
+          "zh": "他在电影里扮演医生。",
+          "pinyin": "Tā zài diànyǐng li bànyǎn yīshēng.",
+          "uz": "U filmda shifokor rolini o'ynaydi."
+        },
+        {
+          "zh": "你想扮演谁？",
+          "pinyin": "Nǐ xiǎng bànyǎn shéi?",
+          "uz": "Kimning rolini o'ynamoqchisan?"
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-14T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3620",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 20/1800",
+      "hanzi": "榜样",
+      "pinyin": "bǎngyàng",
+      "translation_uz": "namuna, o'rnak",
+      "explanation_uz": "Ot. 学习的榜样 — o'rnak olinadigan kishi.",
+      "examples": [
+        {
+          "zh": "她是我们学习的榜样。",
+          "pinyin": "Tā shì wǒmen xuéxí de bǎngyàng.",
+          "uz": "U biz uchun o'rnak."
+        },
+        {
+          "zh": "父母要给孩子做好榜样。",
+          "pinyin": "Fùmǔ yào gěi háizi zuò hǎo bǎngyàng.",
+          "uz": "Ota-ona bolaga yaxshi namuna bo'lishi kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-14T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3621",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 21/1800",
+      "hanzi": "棒球",
+      "pinyin": "bàngqiú",
+      "translation_uz": "beysbol",
+      "explanation_uz": "Ot. 打棒球 — beysbol o'ynamoq.",
+      "examples": [
+        {
+          "zh": "他从小就喜欢打棒球。",
+          "pinyin": "Tā cóngxiǎo jiù xǐhuan dǎ bàngqiú.",
+          "uz": "U bolaligidan beysbol o'ynashni yoqtiradi."
+        },
+        {
+          "zh": "棒球比赛几点开始？",
+          "pinyin": "Bàngqiú bǐsài jǐ diǎn kāishǐ?",
+          "uz": "Beysbol o'yini soat nechada boshlanadi?"
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-14T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3622",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 22/1800",
+      "hanzi": "保管",
+      "pinyin": "bǎoguǎn",
+      "translation_uz": "saqlab turmoq",
+      "explanation_uz": "Fe'l. Omonat narsani asrash. 保管行李 — yukni saqlamoq.",
+      "examples": [
+        {
+          "zh": "请帮我保管一下钥匙。",
+          "pinyin": "Qǐng bāng wǒ bǎoguǎn yíxià yàoshi.",
+          "uz": "Kalitimni saqlab turing."
+        },
+        {
+          "zh": "贵重物品请自己保管。",
+          "pinyin": "Guìzhòng wùpǐn qǐng zìjǐ bǎoguǎn.",
+          "uz": "Qimmatbaho buyumlaringizni o'zingiz saqlang."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-14T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3623",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 23/1800",
+      "hanzi": "保健",
+      "pinyin": "bǎojiàn",
+      "translation_uz": "sog'liqni saqlash",
+      "explanation_uz": "Fe'l. 保健品 — sog'liq uchun qo'shimchalar.",
+      "examples": [
+        {
+          "zh": "老年人要注意保健。",
+          "pinyin": "Lǎoniánrén yào zhùyì bǎojiàn.",
+          "uz": "Keksalar sog'lig'iga e'tibor berishi kerak."
+        },
+        {
+          "zh": "散步是很好的保健方法。",
+          "pinyin": "Sànbù shì hěn hǎo de bǎojiàn fāngfǎ.",
+          "uz": "Sayr qilish — sog'liqni saqlashning yaxshi usuli."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-14T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3624",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 24/1800",
+      "hanzi": "保暖",
+      "pinyin": "bǎonuǎn",
+      "translation_uz": "issiq saqlamoq",
+      "explanation_uz": "Fe'l. Tanani sovuqdan asrash. 保暖内衣 — issiq ichki kiyim.",
+      "examples": [
+        {
+          "zh": "冬天要注意保暖。",
+          "pinyin": "Dōngtiān yào zhùyì bǎonuǎn.",
+          "uz": "Qishda issiq kiyinish kerak."
+        },
+        {
+          "zh": "这件大衣很保暖。",
+          "pinyin": "Zhè jiàn dàyī hěn bǎonuǎn.",
+          "uz": "Bu palto juda issiq saqlaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-14T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3625",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 25/1800",
+      "hanzi": "保修",
+      "pinyin": "bǎoxiū",
+      "translation_uz": "kafolatli ta'mirlash",
+      "explanation_uz": "Fe'l. 保修期 — kafolat muddati.",
+      "examples": [
+        {
+          "zh": "这台电脑保修两年。",
+          "pinyin": "Zhè tái diànnǎo bǎoxiū liǎng nián.",
+          "uz": "Bu kompyuterga ikki yil kafolat beriladi."
+        },
+        {
+          "zh": "手机还在保修期内。",
+          "pinyin": "Shǒujī hái zài bǎoxiūqī nèi.",
+          "uz": "Telefonning kafolat muddati hali tugamagan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-15T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3626",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 26/1800",
+      "hanzi": "保障",
+      "pinyin": "bǎozhàng",
+      "translation_uz": "ta'minlamoq, kafolatlamoq; kafolat",
+      "explanation_uz": "Fe'l/ot. 保障安全 — xavfsizlikni ta'minlamoq.",
+      "examples": [
+        {
+          "zh": "我们要保障大家的安全。",
+          "pinyin": "Wǒmen yào bǎozhàng dàjiā de ānquán.",
+          "uz": "Hammaning xavfsizligini ta'minlashimiz kerak."
+        },
+        {
+          "zh": "健康是幸福的保障。",
+          "pinyin": "Jiànkāng shì xìngfú de bǎozhàng.",
+          "uz": "Sog'liq — baxt garovi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-15T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3627",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 27/1800",
+      "hanzi": "爆",
+      "pinyin": "bào",
+      "translation_uz": "portlamoq, yorilmoq",
+      "explanation_uz": "Fe'l. 爆米花 — popkorn; 爆胎 — shina yorilmoq.",
+      "examples": [
+        {
+          "zh": "气球突然爆了。",
+          "pinyin": "Qìqiú tūrán bào le.",
+          "uz": "Shar birdan yorilib ketdi."
+        },
+        {
+          "zh": "自行车的轮胎爆了。",
+          "pinyin": "Zìxíngchē de lúntāi bào le.",
+          "uz": "Velosiped shinasi yorildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-15T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3628",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 28/1800",
+      "hanzi": "爆发",
+      "pinyin": "bàofā",
+      "translation_uz": "otilmoq; avj olmoq",
+      "explanation_uz": "Fe'l. 火山爆发 — vulqon otilishi.",
+      "examples": [
+        {
+          "zh": "那座火山去年爆发了。",
+          "pinyin": "Nà zuò huǒshān qùnián bàofā le.",
+          "uz": "O'sha vulqon o'tgan yili otildi."
+        },
+        {
+          "zh": "两国之间爆发了战争。",
+          "pinyin": "Liǎng guó zhījiān bàofāle zhànzhēng.",
+          "uz": "Ikki davlat o'rtasida urush boshlandi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-15T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3629",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 29/1800",
+      "hanzi": "报刊",
+      "pinyin": "bàokān",
+      "translation_uz": "gazeta va jurnallar",
+      "explanation_uz": "Ot. 报纸 va 期刊 ning umumiy nomi.",
+      "examples": [
+        {
+          "zh": "图书馆里有很多报刊。",
+          "pinyin": "Túshūguǎn li yǒu hěn duō bàokān.",
+          "uz": "Kutubxonada gazeta-jurnallar ko'p."
+        },
+        {
+          "zh": "爷爷每天看报刊。",
+          "pinyin": "Yéye měi tiān kàn bàokān.",
+          "uz": "Bobom har kuni gazeta-jurnal o'qiydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-15T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3630",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 30/1800",
+      "hanzi": "暴力",
+      "pinyin": "bàolì",
+      "translation_uz": "zo'ravonlik",
+      "explanation_uz": "Ot. 反对暴力 — zo'ravonlikka qarshi.",
+      "examples": [
+        {
+          "zh": "暴力不能解决问题。",
+          "pinyin": "Bàolì bù néng jiějué wèntí.",
+          "uz": "Zo'ravonlik muammoni hal qilmaydi."
+        },
+        {
+          "zh": "这部电影有暴力内容。",
+          "pinyin": "Zhè bù diànyǐng yǒu bàolì nèiróng.",
+          "uz": "Bu filmda zo'ravonlik sahnalari bor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-15T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3631",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 31/1800",
+      "hanzi": "暴露",
+      "pinyin": "bàolù",
+      "translation_uz": "oshkor bo'lmoq, fosh qilmoq",
+      "explanation_uz": "Fe'l. 暴露问题 — muammoni ochib bermoq.",
+      "examples": [
+        {
+          "zh": "这件事暴露了他的缺点。",
+          "pinyin": "Zhè jiàn shì bàolùle tā de quēdiǎn.",
+          "uz": "Bu ish uning kamchiligini ochib berdi."
+        },
+        {
+          "zh": "别暴露我们的秘密。",
+          "pinyin": "Bié bàolù wǒmen de mìmì.",
+          "uz": "Sirimizni fosh qilma."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-16T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3632",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 32/1800",
+      "hanzi": "报社",
+      "pinyin": "bàoshè",
+      "translation_uz": "gazeta tahririyati",
+      "explanation_uz": "Ot. 在报社工作 — tahririyatda ishlamoq.",
+      "examples": [
+        {
+          "zh": "我姐姐在报社当记者。",
+          "pinyin": "Wǒ jiějie zài bàoshè dāng jìzhě.",
+          "uz": "Opam gazetada muxbir bo'lib ishlaydi."
+        },
+        {
+          "zh": "报社就在银行旁边。",
+          "pinyin": "Bàoshè jiù zài yínháng pángbiān.",
+          "uz": "Tahririyat bankning yonida."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-16T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3633",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 33/1800",
+      "hanzi": "爆炸",
+      "pinyin": "bàozhà",
+      "translation_uz": "portlamoq",
+      "explanation_uz": "Fe'l. 发生爆炸 — portlash yuz bermoq.",
+      "examples": [
+        {
+          "zh": "工厂发生了爆炸。",
+          "pinyin": "Gōngchǎng fāshēngle bàozhà.",
+          "uz": "Zavodda portlash yuz berdi."
+        },
+        {
+          "zh": "这种气体很容易爆炸。",
+          "pinyin": "Zhè zhǒng qìtǐ hěn róngyì bàozhà.",
+          "uz": "Bunday gaz oson portlaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-16T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3634",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 34/1800",
+      "hanzi": "悲观",
+      "pinyin": "bēiguān",
+      "translation_uz": "umidsiz, pessimist",
+      "explanation_uz": "Sifat. 乐观 ning aksi.",
+      "examples": [
+        {
+          "zh": "别这么悲观，会好的。",
+          "pinyin": "Bié zhème bēiguān, huì hǎo de.",
+          "uz": "Bunchalik umidsiz bo'lma, yaxshi bo'ladi."
+        },
+        {
+          "zh": "他对未来很悲观。",
+          "pinyin": "Tā duì wèilái hěn bēiguān.",
+          "uz": "U kelajakka umidsiz qaraydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-16T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3635",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 35/1800",
+      "hanzi": "悲剧",
+      "pinyin": "bēijù",
+      "translation_uz": "fojia",
+      "explanation_uz": "Ot. 喜剧 ning aksi.",
+      "examples": [
+        {
+          "zh": "这是一场悲剧。",
+          "pinyin": "Zhè shì yì chǎng bēijù.",
+          "uz": "Bu — bir fojia."
+        },
+        {
+          "zh": "我不喜欢看悲剧。",
+          "pinyin": "Wǒ bù xǐhuan kàn bēijù.",
+          "uz": "Fojiali asarlarni ko'rishni yoqtirmayman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-16T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3636",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 36/1800",
+      "hanzi": "悲伤",
+      "pinyin": "bēishāng",
+      "translation_uz": "qayg'uli, g'amgin",
+      "explanation_uz": "Sifat. 悲伤的消息 — qayg'uli xabar.",
+      "examples": [
+        {
+          "zh": "听到这个消息，他很悲伤。",
+          "pinyin": "Tīngdào zhège xiāoxi, tā hěn bēishāng.",
+          "uz": "Bu xabarni eshitib, u qayg'uga botdi."
+        },
+        {
+          "zh": "这首歌有点儿悲伤。",
+          "pinyin": "Zhè shǒu gē yǒudiǎnr bēishāng.",
+          "uz": "Bu qo'shiq biroz g'amgin."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-16T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3637",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 37/1800",
+      "hanzi": "北极",
+      "pinyin": "běijí",
+      "translation_uz": "Shimoliy qutb",
+      "explanation_uz": "Ot. 北极熊 — oq ayiq.",
+      "examples": [
+        {
+          "zh": "北极非常冷。",
+          "pinyin": "Běijí fēicháng lěng.",
+          "uz": "Shimoliy qutb juda sovuq."
+        },
+        {
+          "zh": "北极熊生活在北极。",
+          "pinyin": "Běijíxióng shēnghuó zài Běijí.",
+          "uz": "Oq ayiq Shimoliy qutbda yashaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-17T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3638",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 38/1800",
+      "hanzi": "北美洲",
+      "pinyin": "Běiměizhōu",
+      "translation_uz": "Shimoliy Amerika",
+      "explanation_uz": "Atoqli ot. 南美洲 — Janubiy Amerika.",
+      "examples": [
+        {
+          "zh": "加拿大在北美洲。",
+          "pinyin": "Jiānádà zài Běiměizhōu.",
+          "uz": "Kanada Shimoliy Amerikada joylashgan."
+        },
+        {
+          "zh": "我想去北美洲旅行。",
+          "pinyin": "Wǒ xiǎng qù Běiměizhōu lǚxíng.",
+          "uz": "Shimoliy Amerikaga sayohat qilmoqchiman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-17T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3639",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 39/1800",
+      "hanzi": "被动",
+      "pinyin": "bèidòng",
+      "translation_uz": "passiv, tashabbussiz",
+      "explanation_uz": "Sifat. 主动 ning aksi.",
+      "examples": [
+        {
+          "zh": "学习不能太被动。",
+          "pinyin": "Xuéxí bù néng tài bèidòng.",
+          "uz": "O'qishda passiv bo'lish mumkin emas."
+        },
+        {
+          "zh": "我们现在的情况很被动。",
+          "pinyin": "Wǒmen xiànzài de qíngkuàng hěn bèidòng.",
+          "uz": "Hozir ahvolimiz boshqalarga bog'liq."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-17T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3640",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 40/1800",
+      "hanzi": "被迫",
+      "pinyin": "bèipò",
+      "translation_uz": "majbur bo'lmoq",
+      "explanation_uz": "Fe'l. Keyin fe'l keladi: 被迫离开 — majburan ketmoq.",
+      "examples": [
+        {
+          "zh": "因为下雨，比赛被迫取消。",
+          "pinyin": "Yīnwèi xià yǔ, bǐsài bèipò qǔxiāo.",
+          "uz": "Yomg'ir tufayli o'yin majburan bekor qilindi."
+        },
+        {
+          "zh": "他被迫离开了家乡。",
+          "pinyin": "Tā bèipò líkāile jiāxiāng.",
+          "uz": "U ona yurtini tark etishga majbur bo'ldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-17T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3641",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 41/1800",
+      "hanzi": "背心",
+      "pinyin": "bèixīn",
+      "translation_uz": "yengsiz kofta, mayka",
+      "explanation_uz": "Ot. 穿背心 — mayka kiymoq.",
+      "examples": [
+        {
+          "zh": "天气太热，他只穿了一件背心。",
+          "pinyin": "Tiānqì tài rè, tā zhǐ chuānle yí jiàn bèixīn.",
+          "uz": "Havo juda issiq, u faqat mayka kiygan."
+        },
+        {
+          "zh": "这件红背心是奶奶织的。",
+          "pinyin": "Zhè jiàn hóng bèixīn shì nǎinai zhī de.",
+          "uz": "Bu qizil yengsiz koftani buvim to'qigan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-17T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3642",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 42/1800",
+      "hanzi": "备用",
+      "pinyin": "bèiyòng",
+      "translation_uz": "zaxira, ehtiyot uchun",
+      "explanation_uz": "Fe'l. 备用钥匙 — zaxira kalit.",
+      "examples": [
+        {
+          "zh": "车里有一个备用轮胎。",
+          "pinyin": "Chē li yǒu yí ge bèiyòng lúntāi.",
+          "uz": "Mashinada zaxira g'ildirak bor."
+        },
+        {
+          "zh": "我有一把备用钥匙。",
+          "pinyin": "Wǒ yǒu yì bǎ bèiyòng yàoshi.",
+          "uz": "Menda zaxira kalit bor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-17T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3643",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 43/1800",
+      "hanzi": "倍增",
+      "pinyin": "bèizēng",
+      "translation_uz": "bir necha barobar oshmoq",
+      "explanation_uz": "Fe'l. 信心倍增 — ishonch bir necha bor ortmoq.",
+      "examples": [
+        {
+          "zh": "老师的话让我信心倍增。",
+          "pinyin": "Lǎoshī de huà ràng wǒ xìnxīn bèizēng.",
+          "uz": "Ustozning gapi ishonchimni bir necha bor oshirdi."
+        },
+        {
+          "zh": "今年的客人倍增。",
+          "pinyin": "Jīnnián de kèrén bèizēng.",
+          "uz": "Bu yil mehmonlar bir necha barobar ko'paydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-18T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3644",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 44/1800",
+      "hanzi": "奔跑",
+      "pinyin": "bēnpǎo",
+      "translation_uz": "yugurmoq, chopmoq",
+      "explanation_uz": "Fe'l. Tez va erkin yugurish.",
+      "examples": [
+        {
+          "zh": "马在草原上奔跑。",
+          "pinyin": "Mǎ zài cǎoyuán shang bēnpǎo.",
+          "uz": "Otlar yaylovda chopib yuribdi."
+        },
+        {
+          "zh": "孩子们在操场上奔跑。",
+          "pinyin": "Háizimen zài cāochǎng shang bēnpǎo.",
+          "uz": "Bolalar sport maydonida yugurishyapti."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-18T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3645",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 45/1800",
+      "hanzi": "本能",
+      "pinyin": "běnnéng",
+      "translation_uz": "instinkt; beixtiyor",
+      "explanation_uz": "Ot/ravish. 本能的反应 — instinktiv harakat.",
+      "examples": [
+        {
+          "zh": "保护孩子是母亲的本能。",
+          "pinyin": "Bǎohù háizi shì mǔqīn de běnnéng.",
+          "uz": "Bolani himoya qilish — onaning instinkti."
+        },
+        {
+          "zh": "他本能地往后退了一步。",
+          "pinyin": "Tā běnnéng de wǎng hòu tuìle yí bù.",
+          "uz": "U beixtiyor bir qadam orqaga chekindi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-18T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3646",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 46/1800",
+      "hanzi": "本身",
+      "pinyin": "běnshēn",
+      "translation_uz": "o'zi, aslida",
+      "explanation_uz": "Olmosh. Narsaning o'ziga urg'u beradi.",
+      "examples": [
+        {
+          "zh": "问题本身并不难。",
+          "pinyin": "Wèntí běnshēn bìng bù nán.",
+          "uz": "Masalaning o'zi qiyin emas."
+        },
+        {
+          "zh": "学习本身就很有意思。",
+          "pinyin": "Xuéxí běnshēn jiù hěn yǒu yìsi.",
+          "uz": "O'qishning o'zi qiziq."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-18T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3647",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 47/1800",
+      "hanzi": "本土",
+      "pinyin": "běntǔ",
+      "translation_uz": "mahalliy, ona yurt",
+      "explanation_uz": "Ot. 本土文化 — mahalliy madaniyat.",
+      "examples": [
+        {
+          "zh": "这是一个本土品牌。",
+          "pinyin": "Zhè shì yí ge běntǔ pǐnpái.",
+          "uz": "Bu — mahalliy brend."
+        },
+        {
+          "zh": "我们学校有很多本土教师。",
+          "pinyin": "Wǒmen xuéxiào yǒu hěn duō běntǔ jiàoshī.",
+          "uz": "Maktabimizda mahalliy o'qituvchilar ko'p."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-18T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3648",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 48/1800",
+      "hanzi": "逼",
+      "pinyin": "bī",
+      "translation_uz": "majburlamoq",
+      "explanation_uz": "Fe'l. 逼我说 — meni gapirishga majburlamoq.",
+      "examples": [
+        {
+          "zh": "别逼孩子吃饭。",
+          "pinyin": "Bié bī háizi chī fàn.",
+          "uz": "Bolani ovqatlanishga majburlama."
+        },
+        {
+          "zh": "没有人逼你来。",
+          "pinyin": "Méiyǒu rén bī nǐ lái.",
+          "uz": "Seni hech kim kelishga majburlamagan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-18T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3649",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 49/1800",
+      "hanzi": "比方",
+      "pinyin": "bǐfang",
+      "translation_uz": "masalan; aytaylik",
+      "explanation_uz": "Fe'l. 打个比方 — bir misol keltiraylik.",
+      "examples": [
+        {
+          "zh": "我给你打个比方。",
+          "pinyin": "Wǒ gěi nǐ dǎ ge bǐfang.",
+          "uz": "Senga bir misol keltiray."
+        },
+        {
+          "zh": "比方说，你可以先学拼音。",
+          "pinyin": "Bǐfang shuō, nǐ kěyǐ xiān xué pīnyīn.",
+          "uz": "Masalan, avval pinyin o'rgansang bo'ladi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-19T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3650",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 50/1800",
+      "hanzi": "比重",
+      "pinyin": "bǐzhòng",
+      "translation_uz": "ulush, salmoq",
+      "explanation_uz": "Ot. 占的比重 — egallagan ulushi.",
+      "examples": [
+        {
+          "zh": "房租在支出中占很大比重。",
+          "pinyin": "Fángzū zài zhīchū zhōng zhàn hěn dà bǐzhòng.",
+          "uz": "Xarajatda uy ijarasi katta ulushni egallaydi."
+        },
+        {
+          "zh": "年轻人的比重在增加。",
+          "pinyin": "Niánqīngrén de bǐzhòng zài zēngjiā.",
+          "uz": "Yoshlar ulushi oshyapti."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-19T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3651",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 51/1800",
+      "hanzi": "闭",
+      "pinyin": "bì",
+      "translation_uz": "yopmoq",
+      "explanation_uz": "Fe'l. 闭眼 — ko'z yummoq; 闭嘴 — jim bo'lmoq.",
+      "examples": [
+        {
+          "zh": "请闭上眼睛。",
+          "pinyin": "Qǐng bìshang yǎnjing.",
+          "uz": "Ko'zingizni yuming."
+        },
+        {
+          "zh": "商店已经闭门了。",
+          "pinyin": "Shāngdiàn yǐjīng bì mén le.",
+          "uz": "Do'kon allaqachon yopilgan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-19T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3652",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 52/1800",
+      "hanzi": "避",
+      "pinyin": "bì",
+      "translation_uz": "qochmoq, panalamoq",
+      "explanation_uz": "Fe'l. 避雨 — yomg'irdan panalamoq.",
+      "examples": [
+        {
+          "zh": "我们在树下避雨。",
+          "pinyin": "Wǒmen zài shù xià bì yǔ.",
+          "uz": "Daraxt tagida yomg'irdan panalandik."
+        },
+        {
+          "zh": "他总是避着我。",
+          "pinyin": "Tā zǒngshì bìzhe wǒ.",
+          "uz": "U doim mendan qochib yuradi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-19T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3653",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 53/1800",
+      "hanzi": "必修",
+      "pinyin": "bìxiū",
+      "translation_uz": "majburiy (fan)",
+      "explanation_uz": "Sifat. 选修 ning aksi. 必修课 — majburiy fan.",
+      "examples": [
+        {
+          "zh": "汉语是我们的必修课。",
+          "pinyin": "Hànyǔ shì wǒmen de bìxiūkè.",
+          "uz": "Xitoy tili — majburiy fanimiz."
+        },
+        {
+          "zh": "这门课是必修的吗？",
+          "pinyin": "Zhè mén kè shì bìxiū de ma?",
+          "uz": "Bu fan majburiymi?"
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-19T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3654",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 54/1800",
+      "hanzi": "编",
+      "pinyin": "biān",
+      "translation_uz": "tuzmoq; to'qimoq",
+      "explanation_uz": "Fe'l. 编书 — kitob tuzmoq; 编故事 — hikoya to'qimoq.",
+      "examples": [
+        {
+          "zh": "老师编了一本教材。",
+          "pinyin": "Lǎoshī biānle yì běn jiàocái.",
+          "uz": "O'qituvchi darslik tuzdi."
+        },
+        {
+          "zh": "她会编篮子。",
+          "pinyin": "Tā huì biān lánzi.",
+          "uz": "U savat to'qiy oladi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-19T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3655",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 55/1800",
+      "hanzi": "编辑",
+      "pinyin": "biānjí",
+      "translation_uz": "tahrirlamoq; muharrir",
+      "explanation_uz": "Fe'l/ot. 编辑文章 — maqolani tahrirlamoq.",
+      "examples": [
+        {
+          "zh": "我正在编辑这段视频。",
+          "pinyin": "Wǒ zhèngzài biānjí zhè duàn shìpín.",
+          "uz": "Bu videoni montaj qilyapman."
+        },
+        {
+          "zh": "她是杂志社的编辑。",
+          "pinyin": "Tā shì zázhìshè de biānjí.",
+          "uz": "U jurnal muharriri."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-20T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3656",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 56/1800",
+      "hanzi": "编写",
+      "pinyin": "biānxiě",
+      "translation_uz": "yozib tuzmoq",
+      "explanation_uz": "Fe'l. 编写教材 — darslik yozmoq.",
+      "examples": [
+        {
+          "zh": "他们编写了一本词典。",
+          "pinyin": "Tāmen biānxiěle yì běn cídiǎn.",
+          "uz": "Ular lug'at tuzishdi."
+        },
+        {
+          "zh": "编写教材需要很长时间。",
+          "pinyin": "Biānxiě jiàocái xūyào hěn cháng shíjiān.",
+          "uz": "Darslik yozishga ko'p vaqt ketadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-20T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3657",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 57/1800",
+      "hanzi": "遍地",
+      "pinyin": "biàndì",
+      "translation_uz": "hamma yoqda",
+      "explanation_uz": "Ravish. Yer yuzini qoplagan narsa haqida.",
+      "examples": [
+        {
+          "zh": "秋天，树下遍地都是叶子。",
+          "pinyin": "Qiūtiān, shù xià biàndì dōu shì yèzi.",
+          "uz": "Kuzda daraxt tagi butunlay bargga to'ladi."
+        },
+        {
+          "zh": "春天遍地是花。",
+          "pinyin": "Chūntiān biàndì shì huā.",
+          "uz": "Bahorda hamma yoq gul."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-20T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3658",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 58/1800",
+      "hanzi": "便捷",
+      "pinyin": "biànjié",
+      "translation_uz": "qulay va tez",
+      "explanation_uz": "Sifat. 交通便捷 — transport qulay.",
+      "examples": [
+        {
+          "zh": "这里的交通很便捷。",
+          "pinyin": "Zhèlǐ de jiāotōng hěn biànjié.",
+          "uz": "Bu yerda transport juda qulay."
+        },
+        {
+          "zh": "手机支付非常便捷。",
+          "pinyin": "Shǒujī zhīfù fēicháng biànjié.",
+          "uz": "Telefon orqali to'lash juda qulay."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-20T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3659",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 59/1800",
+      "hanzi": "变质",
+      "pinyin": "biànzhì",
+      "translation_uz": "aynimoq, buzilmoq",
+      "explanation_uz": "Fe'l. Asosan ovqat haqida.",
+      "examples": [
+        {
+          "zh": "牛奶变质了，别喝。",
+          "pinyin": "Niúnǎi biànzhì le, bié hē.",
+          "uz": "Sut aynib qolibdi, ichma."
+        },
+        {
+          "zh": "夏天食物容易变质。",
+          "pinyin": "Xiàtiān shíwù róngyì biànzhì.",
+          "uz": "Yozda ovqat tez buziladi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-20T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3660",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 60/1800",
+      "hanzi": "兵",
+      "pinyin": "bīng",
+      "translation_uz": "askar",
+      "explanation_uz": "Ot. 当兵 — askarlikka bormoq.",
+      "examples": [
+        {
+          "zh": "他哥哥去当兵了。",
+          "pinyin": "Tā gēge qù dāng bīng le.",
+          "uz": "Uning akasi armiyaga ketdi."
+        },
+        {
+          "zh": "这个兵才十九岁。",
+          "pinyin": "Zhège bīng cái shíjiǔ suì.",
+          "uz": "Bu askar endi o'n to'qqiz yoshda."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-20T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3661",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 61/1800",
+      "hanzi": "病毒",
+      "pinyin": "bìngdú",
+      "translation_uz": "virus",
+      "explanation_uz": "Ot. 电脑病毒 — kompyuter virusi.",
+      "examples": [
+        {
+          "zh": "戴口罩可以防病毒。",
+          "pinyin": "Dài kǒuzhào kěyǐ fáng bìngdú.",
+          "uz": "Niqob virusdan saqlaydi."
+        },
+        {
+          "zh": "我的电脑有病毒了。",
+          "pinyin": "Wǒ de diànnǎo yǒu bìngdú le.",
+          "uz": "Kompyuterimga virus tushibdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-21T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3662",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 62/1800",
+      "hanzi": "播",
+      "pinyin": "bō",
+      "translation_uz": "efirga uzatmoq",
+      "explanation_uz": "Fe'l. 播新闻 — yangiliklar bermoq.",
+      "examples": [
+        {
+          "zh": "电视上正在播新闻。",
+          "pinyin": "Diànshì shang zhèngzài bō xīnwén.",
+          "uz": "Televizorda yangiliklar ketyapti."
+        },
+        {
+          "zh": "这部电视剧几点播？",
+          "pinyin": "Zhè bù diànshìjù jǐ diǎn bō?",
+          "uz": "Bu serial soat nechada beriladi?"
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-21T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3663",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 63/1800",
+      "hanzi": "播种",
+      "pinyin": "bōzhǒng",
+      "translation_uz": "urug' ekmoq",
+      "explanation_uz": "Fe'l. 播种机 — ekish mashinasi.",
+      "examples": [
+        {
+          "zh": "农民在春天播种。",
+          "pinyin": "Nóngmín zài chūntiān bōzhǒng.",
+          "uz": "Dehqonlar bahorda urug' ekadi."
+        },
+        {
+          "zh": "现在是播种的季节。",
+          "pinyin": "Xiànzài shì bōzhǒng de jìjié.",
+          "uz": "Hozir ekish mavsumi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-21T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3664",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 64/1800",
+      "hanzi": "博览会",
+      "pinyin": "bólǎnhuì",
+      "translation_uz": "katta ko'rgazma, yarmarka",
+      "explanation_uz": "Ot. 世界博览会 — butunjahon ko'rgazmasi.",
+      "examples": [
+        {
+          "zh": "我们去参观了图书博览会。",
+          "pinyin": "Wǒmen qù cānguānle túshū bólǎnhuì.",
+          "uz": "Kitob ko'rgazmasiga bordik."
+        },
+        {
+          "zh": "博览会下周开幕。",
+          "pinyin": "Bólǎnhuì xià zhōu kāimù.",
+          "uz": "Ko'rgazma kelasi hafta ochiladi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-21T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3665",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 65/1800",
+      "hanzi": "薄弱",
+      "pinyin": "bóruò",
+      "translation_uz": "zaif, bo'sh",
+      "explanation_uz": "Sifat. 薄弱环节 — zaif bo'g'in.",
+      "examples": [
+        {
+          "zh": "听力是我的薄弱环节。",
+          "pinyin": "Tīnglì shì wǒ de bóruò huánjié.",
+          "uz": "Tinglab tushunish — mening zaif tomonim."
+        },
+        {
+          "zh": "他的基础比较薄弱。",
+          "pinyin": "Tā de jīchǔ bǐjiào bóruò.",
+          "uz": "Uning poydevori ancha bo'sh."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-21T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3666",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 66/1800",
+      "hanzi": "脖子",
+      "pinyin": "bózi",
+      "translation_uz": "bo'yin",
+      "explanation_uz": "Ot. 长脖子 — uzun bo'yin.",
+      "examples": [
+        {
+          "zh": "长颈鹿的脖子很长。",
+          "pinyin": "Chángjǐnglù de bózi hěn cháng.",
+          "uz": "Jirafaning bo'yni juda uzun."
+        },
+        {
+          "zh": "我脖子有点儿疼。",
+          "pinyin": "Wǒ bózi yǒudiǎnr téng.",
+          "uz": "Bo'ynim biroz og'riyapti."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-21T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3667",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 67/1800",
+      "hanzi": "不耐烦",
+      "pinyin": "bú nàifán",
+      "translation_uz": "sabrsiz, toqati toq",
+      "explanation_uz": "Ibora. 显得不耐烦 — toqatsiz ko'rinmoq.",
+      "examples": [
+        {
+          "zh": "他等得不耐烦了。",
+          "pinyin": "Tā děng de bú nàifán le.",
+          "uz": "U kutaverib toqati toq bo'ldi."
+        },
+        {
+          "zh": "别对老人不耐烦。",
+          "pinyin": "Bié duì lǎorén bú nàifán.",
+          "uz": "Keksalarga sabrsizlik qilma."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-22T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3668",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 68/1800",
+      "hanzi": "不顾",
+      "pinyin": "búgù",
+      "translation_uz": "qaramasdan, e'tibor bermay",
+      "explanation_uz": "Fe'l. 不顾危险 — xavfga qaramay.",
+      "examples": [
+        {
+          "zh": "他不顾危险，跳下去救人。",
+          "pinyin": "Tā búgù wēixiǎn, tiào xiàqù jiù rén.",
+          "uz": "U xavfga qaramay, odam qutqargani suvga sakradi."
+        },
+        {
+          "zh": "她不顾大家反对，辞职了。",
+          "pinyin": "Tā búgù dàjiā fǎnduì, cízhí le.",
+          "uz": "U hamma qarshi bo'lsa ham ishdan ketdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-22T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3669",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 69/1800",
+      "hanzi": "不料",
+      "pinyin": "búliào",
+      "translation_uz": "kutilmaganda",
+      "explanation_uz": "Bog'lovchi. Ikkinchi gap boshida keladi.",
+      "examples": [
+        {
+          "zh": "我想去爬山，不料下雨了。",
+          "pinyin": "Wǒ xiǎng qù pá shān, búliào xià yǔ le.",
+          "uz": "Toqqa chiqmoqchi edim, kutilmaganda yomg'ir yog'di."
+        },
+        {
+          "zh": "他早早出门，不料还是迟到了。",
+          "pinyin": "Tā zǎozǎo chūmén, búliào háishi chídào le.",
+          "uz": "U erta chiqdi, lekin kutilmaganda baribir kechikdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-22T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3670",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 70/1800",
+      "hanzi": "不适",
+      "pinyin": "búshì",
+      "translation_uz": "betob; mos emas",
+      "explanation_uz": "Sifat. 身体不适 — tobi yo'q.",
+      "examples": [
+        {
+          "zh": "她今天身体不适，请假了。",
+          "pinyin": "Tā jīntiān shēntǐ búshì, qǐngjià le.",
+          "uz": "Bugun uning tobi yo'q, javob so'radi."
+        },
+        {
+          "zh": "如有不适，请马上看医生。",
+          "pinyin": "Rú yǒu búshì, qǐng mǎshàng kàn yīshēng.",
+          "uz": "O'zingizni yomon his qilsangiz, darhol shifokorga boring."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-22T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3671",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 71/1800",
+      "hanzi": "不至于",
+      "pinyin": "búzhìyú",
+      "translation_uz": "u darajaga yetmaydi",
+      "explanation_uz": "Fe'l. Yomon natijagacha bormasligini bildiradi.",
+      "examples": [
+        {
+          "zh": "他不至于这么生气吧？",
+          "pinyin": "Tā búzhìyú zhème shēngqì ba?",
+          "uz": "U bunchalik jahl qilmasa kerak?"
+        },
+        {
+          "zh": "早点儿出发，就不至于迟到。",
+          "pinyin": "Zǎo diǎnr chūfā, jiù búzhìyú chídào.",
+          "uz": "Ertaroq chiqilsa, kechikishgacha bormaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-22T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3672",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 72/1800",
+      "hanzi": "补",
+      "pinyin": "bǔ",
+      "translation_uz": "yamamoq; to'ldirmoq",
+      "explanation_uz": "Fe'l. 补衣服 — kiyim yamamoq; 补水 — suv yetkazmoq.",
+      "examples": [
+        {
+          "zh": "奶奶在补衣服。",
+          "pinyin": "Nǎinai zài bǔ yīfu.",
+          "uz": "Buvim kiyim yamayapti."
+        },
+        {
+          "zh": "我得补一下昨天的作业。",
+          "pinyin": "Wǒ děi bǔ yíxià zuótiān de zuòyè.",
+          "uz": "Kechagi uy vazifasini qilib qo'yishim kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-22T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3673",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 73/1800",
+      "hanzi": "捕",
+      "pinyin": "bǔ",
+      "translation_uz": "tutmoq, ovlamoq",
+      "explanation_uz": "Fe'l. 捕鱼 — baliq tutmoq.",
+      "examples": [
+        {
+          "zh": "渔民每天出海捕鱼。",
+          "pinyin": "Yúmín měi tiān chū hǎi bǔ yú.",
+          "uz": "Baliqchilar har kuni dengizga baliq tutgani chiqadi."
+        },
+        {
+          "zh": "猫会捕老鼠。",
+          "pinyin": "Māo huì bǔ lǎoshǔ.",
+          "uz": "Mushuk sichqon tutadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-23T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3674",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 74/1800",
+      "hanzi": "补偿",
+      "pinyin": "bǔcháng",
+      "translation_uz": "qoplamoq, tovon to'lamoq",
+      "explanation_uz": "Fe'l. 补偿损失 — zararni qoplamoq.",
+      "examples": [
+        {
+          "zh": "公司补偿了我们的损失。",
+          "pinyin": "Gōngsī bǔchángle wǒmen de sǔnshī.",
+          "uz": "Kompaniya zararimizni qopladi."
+        },
+        {
+          "zh": "我想好好补偿你。",
+          "pinyin": "Wǒ xiǎng hǎohǎo bǔcháng nǐ.",
+          "uz": "Senga buning o'rnini to'ldirmoqchiman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-23T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3675",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 75/1800",
+      "hanzi": "补课",
+      "pinyin": "bǔkè",
+      "translation_uz": "qoldirilgan darsni o'tmoq",
+      "explanation_uz": "Fe'l. 给学生补课 — o'quvchiga qo'shimcha dars o'tmoq.",
+      "examples": [
+        {
+          "zh": "周六老师给我们补课。",
+          "pinyin": "Zhōuliù lǎoshī gěi wǒmen bǔkè.",
+          "uz": "Shanba kuni ustoz bizga qoldirilgan darsni o'tadi."
+        },
+        {
+          "zh": "他生病了，需要补课。",
+          "pinyin": "Tā shēngbìng le, xūyào bǔkè.",
+          "uz": "U kasal edi, darsni to'ldirishi kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-23T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3676",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 76/1800",
+      "hanzi": "补贴",
+      "pinyin": "bǔtiē",
+      "translation_uz": "yordam puli, subsidiya",
+      "explanation_uz": "Ot/fe'l. 住房补贴 — uy-joy uchun yordam puli.",
+      "examples": [
+        {
+          "zh": "公司每个月有交通补贴。",
+          "pinyin": "Gōngsī měi ge yuè yǒu jiāotōng bǔtiē.",
+          "uz": "Kompaniya har oy yo'lkira puli beradi."
+        },
+        {
+          "zh": "政府给农民发补贴。",
+          "pinyin": "Zhèngfǔ gěi nóngmín fā bǔtiē.",
+          "uz": "Hukumat dehqonlarga subsidiya beradi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-23T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3677",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 77/1800",
+      "hanzi": "补习",
+      "pinyin": "bǔxí",
+      "translation_uz": "qo'shimcha dars olmoq",
+      "explanation_uz": "Fe'l. 补习班 — qo'shimcha kurs.",
+      "examples": [
+        {
+          "zh": "他每周补习两次数学。",
+          "pinyin": "Tā měi zhōu bǔxí liǎng cì shùxué.",
+          "uz": "U haftada ikki marta matematikadan qo'shimcha dars oladi."
+        },
+        {
+          "zh": "我在补习班学汉语。",
+          "pinyin": "Wǒ zài bǔxíbān xué Hànyǔ.",
+          "uz": "Kursda xitoy tilini o'rganyapman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-23T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3678",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 78/1800",
+      "hanzi": "布",
+      "pinyin": "bù",
+      "translation_uz": "mato",
+      "explanation_uz": "Ot. 一块布 — bir bo'lak mato.",
+      "examples": [
+        {
+          "zh": "她买了三米布。",
+          "pinyin": "Tā mǎile sān mǐ bù.",
+          "uz": "U uch metr mato oldi."
+        },
+        {
+          "zh": "用布把桌子擦干净。",
+          "pinyin": "Yòng bù bǎ zhuōzi cā gānjìng.",
+          "uz": "Stolni latta bilan art."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-23T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3679",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 79/1800",
+      "hanzi": "不安",
+      "pinyin": "bù'ān",
+      "translation_uz": "bezovta, notinch",
+      "explanation_uz": "Sifat. 感到不安 — bezovta bo'lmoq.",
+      "examples": [
+        {
+          "zh": "他心里很不安。",
+          "pinyin": "Tā xīnli hěn bù'ān.",
+          "uz": "Uning ko'ngli notinch."
+        },
+        {
+          "zh": "等成绩的时候，我非常不安。",
+          "pinyin": "Děng chéngjì de shíhou, wǒ fēicháng bù'ān.",
+          "uz": "Natijani kutayotganda juda bezovta bo'ldim."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-24T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3680",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 80/1800",
+      "hanzi": "不曾",
+      "pinyin": "bùcéng",
+      "translation_uz": "hech qachon ...magan",
+      "explanation_uz": "Ravish. 从未 ga yaqin, yozma uslub.",
+      "examples": [
+        {
+          "zh": "我不曾见过他。",
+          "pinyin": "Wǒ bùcéng jiànguo tā.",
+          "uz": "Men uni hech ko'rmaganman."
+        },
+        {
+          "zh": "他不曾忘记自己的家乡。",
+          "pinyin": "Tā bùcéng wàngjì zìjǐ de jiāxiāng.",
+          "uz": "U ona yurtini hech unutmagan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-24T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3681",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 81/1800",
+      "hanzi": "不成",
+      "pinyin": "bùchéng",
+      "translation_uz": "bo'lmaydi; nahotki",
+      "explanation_uz": "Fe'l/yuklama. Gap oxirida «nahotki» ma'nosini beradi.",
+      "examples": [
+        {
+          "zh": "没有你可不成。",
+          "pinyin": "Méiyǒu nǐ kě bùchéng.",
+          "uz": "Sensiz bo'lmaydi."
+        },
+        {
+          "zh": "难道你怕我不成？",
+          "pinyin": "Nándào nǐ pà wǒ bùchéng?",
+          "uz": "Nahotki mendan qo'rqsang?"
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-24T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3682",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 82/1800",
+      "hanzi": "不得",
+      "pinyin": "bùdé",
+      "translation_uz": "mumkin emas",
+      "explanation_uz": "Fe'l. Rasmiy taqiqda: 不得吸烟 — chekish mumkin emas.",
+      "examples": [
+        {
+          "zh": "考试时不得使用手机。",
+          "pinyin": "Kǎoshì shí bùdé shǐyòng shǒujī.",
+          "uz": "Imtihonda telefon ishlatish mumkin emas."
+        },
+        {
+          "zh": "非工作人员不得进入。",
+          "pinyin": "Fēi gōngzuò rényuán bùdé jìnrù.",
+          "uz": "Xodim bo'lmaganlarga kirish mumkin emas."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-24T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3683",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 83/1800",
+      "hanzi": "部队",
+      "pinyin": "bùduì",
+      "translation_uz": "qo'shin, armiya",
+      "explanation_uz": "Ot. 部队生活 — armiya hayoti.",
+      "examples": [
+        {
+          "zh": "他在部队当了五年兵。",
+          "pinyin": "Tā zài bùduì dāngle wǔ nián bīng.",
+          "uz": "U armiyada besh yil xizmat qildi."
+        },
+        {
+          "zh": "部队帮助村民修路。",
+          "pinyin": "Bùduì bāngzhù cūnmín xiū lù.",
+          "uz": "Armiya qishloq aholisiga yo'l qurishda yordam berdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-24T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3684",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 84/1800",
+      "hanzi": "不禁",
+      "pinyin": "bùjīn",
+      "translation_uz": "beixtiyor, o'zini tutolmay",
+      "explanation_uz": "Ravish. 不禁笑了 — beixtiyor kulib yubordi.",
+      "examples": [
+        {
+          "zh": "听到这里，她不禁哭了。",
+          "pinyin": "Tīngdào zhèlǐ, tā bùjīn kū le.",
+          "uz": "Shu yerini eshitib, u beixtiyor yig'lab yubordi."
+        },
+        {
+          "zh": "看到孩子，他不禁笑了。",
+          "pinyin": "Kàndào háizi, tā bùjīn xiào le.",
+          "uz": "Bolani ko'rib, u beixtiyor kulib yubordi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-24T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3685",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 85/1800",
+      "hanzi": "不时",
+      "pinyin": "bùshí",
+      "translation_uz": "vaqti-vaqti bilan",
+      "explanation_uz": "Ravish. 不时地 — onda-sonda, tez-tez.",
+      "examples": [
+        {
+          "zh": "他不时看看手表。",
+          "pinyin": "Tā bùshí kànkan shǒubiǎo.",
+          "uz": "U vaqti-vaqti bilan soatiga qarab qo'yadi."
+        },
+        {
+          "zh": "外面不时传来笑声。",
+          "pinyin": "Wàimiàn bùshí chuánlái xiàoshēng.",
+          "uz": "Tashqaridan vaqti-vaqti bilan kulgi eshitiladi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-25T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3686",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 86/1800",
+      "hanzi": "部位",
+      "pinyin": "bùwèi",
+      "translation_uz": "qism, a'zo (tana)",
+      "explanation_uz": "Ot. 身体部位 — tana a'zolari.",
+      "examples": [
+        {
+          "zh": "你身体哪个部位疼？",
+          "pinyin": "Nǐ shēntǐ nǎge bùwèi téng?",
+          "uz": "Tanangizning qaysi joyi og'riyapti?"
+        },
+        {
+          "zh": "这个部位不能碰水。",
+          "pinyin": "Zhège bùwèi bù néng pèng shuǐ.",
+          "uz": "Bu joyga suv tegmasin."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-25T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3687",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 87/1800",
+      "hanzi": "不许",
+      "pinyin": "bùxǔ",
+      "translation_uz": "ruxsat yo'q, bo'lmaydi",
+      "explanation_uz": "Fe'l. 不准 bilan bir xil.",
+      "examples": [
+        {
+          "zh": "这里不许停车。",
+          "pinyin": "Zhèlǐ bùxǔ tíngchē.",
+          "uz": "Bu yerda mashina qo'yish mumkin emas."
+        },
+        {
+          "zh": "妈妈不许我晚睡。",
+          "pinyin": "Māma bùxǔ wǒ wǎn shuì.",
+          "uz": "Onam kech yotishimga ruxsat bermaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-25T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3688",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 88/1800",
+      "hanzi": "不宜",
+      "pinyin": "bùyí",
+      "translation_uz": "yaramaydi, mos emas",
+      "explanation_uz": "Fe'l. Yozma uslub: 不宜饮酒 — ichish yaramaydi.",
+      "examples": [
+        {
+          "zh": "饭后不宜马上运动。",
+          "pinyin": "Fàn hòu bùyí mǎshàng yùndòng.",
+          "uz": "Ovqatdan keyin darhol mashq qilish yaramaydi."
+        },
+        {
+          "zh": "这部电影儿童不宜。",
+          "pinyin": "Zhè bù diànyǐng értóng bùyí.",
+          "uz": "Bu film bolalarga mos emas."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-25T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3689",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 89/1800",
+      "hanzi": "不已",
+      "pinyin": "bùyǐ",
+      "translation_uz": "to'xtovsiz, cheksiz",
+      "explanation_uz": "Fe'l. Boshqa fe'ldan keyin: 激动不已 — hayajoni bosilmaslik.",
+      "examples": [
+        {
+          "zh": "大家激动不已。",
+          "pinyin": "Dàjiā jīdòng bùyǐ.",
+          "uz": "Hammaning hayajoni bosilmasdi."
+        },
+        {
+          "zh": "他对这件事后悔不已。",
+          "pinyin": "Tā duì zhè jiàn shì hòuhuǐ bùyǐ.",
+          "uz": "U bu ishdan cheksiz pushaymon bo'ldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-25T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3690",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 90/1800",
+      "hanzi": "布置",
+      "pinyin": "bùzhì",
+      "translation_uz": "bezatmoq; topshiriq bermoq",
+      "explanation_uz": "Fe'l. 布置房间 — xonani bezatmoq; 布置作业 — vazifa bermoq.",
+      "examples": [
+        {
+          "zh": "我们一起布置教室吧。",
+          "pinyin": "Wǒmen yìqǐ bùzhì jiàoshì ba.",
+          "uz": "Keling, sinfni birga bezatamiz."
+        },
+        {
+          "zh": "老师布置了很多作业。",
+          "pinyin": "Lǎoshī bùzhìle hěn duō zuòyè.",
+          "uz": "Ustoz ko'p uy vazifasi berdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-25T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3691",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 91/1800",
+      "hanzi": "不止",
+      "pinyin": "bùzhǐ",
+      "translation_uz": "...dan ko'p; nafaqat",
+      "explanation_uz": "Fe'l/ravish. 不止一次 — bir marta emas.",
+      "examples": [
+        {
+          "zh": "我不止一次去过那里。",
+          "pinyin": "Wǒ bùzhǐ yí cì qùguo nàlǐ.",
+          "uz": "U yerga bir necha marta borganman."
+        },
+        {
+          "zh": "来的人不止一百个。",
+          "pinyin": "Lái de rén bùzhǐ yìbǎi ge.",
+          "uz": "Kelganlar yuztadan ko'p."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-26T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3692",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 92/1800",
+      "hanzi": "步骤",
+      "pinyin": "bùzhòu",
+      "translation_uz": "qadam, bosqich",
+      "explanation_uz": "Ot. 第一个步骤 — birinchi qadam.",
+      "examples": [
+        {
+          "zh": "做这道菜有三个步骤。",
+          "pinyin": "Zuò zhè dào cài yǒu sān ge bùzhòu.",
+          "uz": "Bu taomni tayyorlash uch bosqichdan iborat."
+        },
+        {
+          "zh": "请按步骤来。",
+          "pinyin": "Qǐng àn bùzhòu lái.",
+          "uz": "Tartib bilan qiling."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-26T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3693",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 93/1800",
+      "hanzi": "猜测",
+      "pinyin": "cāicè",
+      "translation_uz": "taxmin qilmoq",
+      "explanation_uz": "Fe'l. 随便猜测 — shunchaki taxmin qilmoq.",
+      "examples": [
+        {
+          "zh": "这只是我的猜测。",
+          "pinyin": "Zhè zhǐshì wǒ de cāicè.",
+          "uz": "Bu shunchaki mening taxminim."
+        },
+        {
+          "zh": "大家都在猜测结果。",
+          "pinyin": "Dàjiā dōu zài cāicè jiéguǒ.",
+          "uz": "Hamma natijani taxmin qilyapti."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-26T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3694",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 94/1800",
+      "hanzi": "财产",
+      "pinyin": "cáichǎn",
+      "translation_uz": "mol-mulk",
+      "explanation_uz": "Ot. 个人财产 — shaxsiy mulk.",
+      "examples": [
+        {
+          "zh": "这座房子是他的财产。",
+          "pinyin": "Zhè zuò fángzi shì tā de cáichǎn.",
+          "uz": "Bu uy — uning mulki."
+        },
+        {
+          "zh": "我们要保护公共财产。",
+          "pinyin": "Wǒmen yào bǎohù gōnggòng cáichǎn.",
+          "uz": "Jamoat mulkini asrashimiz kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-26T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3695",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 95/1800",
+      "hanzi": "财富",
+      "pinyin": "cáifù",
+      "translation_uz": "boylik",
+      "explanation_uz": "Ot. 精神财富 — ma'naviy boylik.",
+      "examples": [
+        {
+          "zh": "知识就是财富。",
+          "pinyin": "Zhīshi jiù shì cáifù.",
+          "uz": "Bilim — boylik."
+        },
+        {
+          "zh": "健康是最大的财富。",
+          "pinyin": "Jiànkāng shì zuì dà de cáifù.",
+          "uz": "Sog'liq — eng katta boylik."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-26T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3696",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 96/1800",
+      "hanzi": "才华",
+      "pinyin": "cáihuá",
+      "translation_uz": "iste'dod",
+      "explanation_uz": "Ot. 有才华 — iste'dodli.",
+      "examples": [
+        {
+          "zh": "她是个很有才华的作家。",
+          "pinyin": "Tā shì ge hěn yǒu cáihuá de zuòjiā.",
+          "uz": "U juda iste'dodli yozuvchi."
+        },
+        {
+          "zh": "他的音乐才华让人佩服。",
+          "pinyin": "Tā de yīnyuè cáihuá ràng rén pèifú.",
+          "uz": "Uning musiqiy iste'dodi havas qilarli."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-26T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3697",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 97/1800",
+      "hanzi": "才能",
+      "pinyin": "cáinéng",
+      "translation_uz": "qobiliyat",
+      "explanation_uz": "Ot. 组织才能 — tashkilotchilik qobiliyati.",
+      "examples": [
+        {
+          "zh": "他有领导才能。",
+          "pinyin": "Tā yǒu lǐngdǎo cáinéng.",
+          "uz": "Unda rahbarlik qobiliyati bor."
+        },
+        {
+          "zh": "每个人都有自己的才能。",
+          "pinyin": "Měi ge rén dōu yǒu zìjǐ de cáinéng.",
+          "uz": "Har kimning o'z qobiliyati bor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-27T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3698",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 98/1800",
+      "hanzi": "财务",
+      "pinyin": "cáiwù",
+      "translation_uz": "moliya ishlari",
+      "explanation_uz": "Ot. 财务部 — moliya bo'limi.",
+      "examples": [
+        {
+          "zh": "她在公司负责财务。",
+          "pinyin": "Tā zài gōngsī fùzé cáiwù.",
+          "uz": "U kompaniyada moliyaga mas'ul."
+        },
+        {
+          "zh": "请把发票交给财务部。",
+          "pinyin": "Qǐng bǎ fāpiào jiāo gěi cáiwùbù.",
+          "uz": "Chekni moliya bo'limiga topshiring."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-27T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3699",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 99/1800",
+      "hanzi": "财物",
+      "pinyin": "cáiwù",
+      "translation_uz": "mol-mulk, buyumlar",
+      "explanation_uz": "Ot. Pul va narsalar. 财务 (moliya) bilan adashtirmang.",
+      "examples": [
+        {
+          "zh": "请保管好自己的财物。",
+          "pinyin": "Qǐng bǎoguǎn hǎo zìjǐ de cáiwù.",
+          "uz": "Buyumlaringizga ehtiyot bo'ling."
+        },
+        {
+          "zh": "他把捡到的财物还给了失主。",
+          "pinyin": "Tā bǎ jiǎndào de cáiwù huán gěile shīzhǔ.",
+          "uz": "U topib olgan narsalarini egasiga qaytardi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-27T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3700",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 100/1800",
+      "hanzi": "材质",
+      "pinyin": "cáizhì",
+      "translation_uz": "material, xomashyo turi",
+      "explanation_uz": "Ot. 材质好 — materiali sifatli.",
+      "examples": [
+        {
+          "zh": "这件衣服是什么材质的？",
+          "pinyin": "Zhè jiàn yīfu shì shénme cáizhì de?",
+          "uz": "Bu kiyim qanday materialdan?"
+        },
+        {
+          "zh": "这个包的材质很好。",
+          "pinyin": "Zhège bāo de cáizhì hěn hǎo.",
+          "uz": "Bu sumkaning materiali sifatli."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-27T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3701",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 101/1800",
+      "hanzi": "踩",
+      "pinyin": "cǎi",
+      "translation_uz": "bosmoq, oyoq qo'ymoq",
+      "explanation_uz": "Fe'l. 踩到脚 — oyog'ini bosib olmoq.",
+      "examples": [
+        {
+          "zh": "对不起，我踩到你的脚了。",
+          "pinyin": "Duìbuqǐ, wǒ cǎidào nǐ de jiǎo le.",
+          "uz": "Kechirasiz, oyog'ingizni bosib oldim."
+        },
+        {
+          "zh": "别踩草地。",
+          "pinyin": "Bié cǎi cǎodì.",
+          "uz": "Maysani bosma."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-27T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3702",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 102/1800",
+      "hanzi": "采购",
+      "pinyin": "cǎigòu",
+      "translation_uz": "xarid qilmoq (ko'p miqdorda)",
+      "explanation_uz": "Fe'l/ot. 采购员 — xarid bo'yicha xodim.",
+      "examples": [
+        {
+          "zh": "妈妈去超市采购年货。",
+          "pinyin": "Māma qù chāoshì cǎigòu niánhuò.",
+          "uz": "Onam supermarketga bayram xaridiga ketdi."
+        },
+        {
+          "zh": "公司采购了一批电脑。",
+          "pinyin": "Gōngsī cǎigòule yì pī diànnǎo.",
+          "uz": "Kompaniya bir partiya kompyuter xarid qildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-27T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3703",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 103/1800",
+      "hanzi": "彩虹",
+      "pinyin": "cǎihóng",
+      "translation_uz": "kamalak",
+      "explanation_uz": "Ot. 一道彩虹 — bitta kamalak.",
+      "examples": [
+        {
+          "zh": "雨后天上出现了彩虹。",
+          "pinyin": "Yǔ hòu tiānshàng chūxiànle cǎihóng.",
+          "uz": "Yomg'irdan keyin osmonda kamalak paydo bo'ldi."
+        },
+        {
+          "zh": "彩虹有七种颜色。",
+          "pinyin": "Cǎihóng yǒu qī zhǒng yánsè.",
+          "uz": "Kamalak yetti rangli."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-28T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3704",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 104/1800",
+      "hanzi": "采集",
+      "pinyin": "cǎijí",
+      "translation_uz": "yig'moq, to'plamoq",
+      "explanation_uz": "Fe'l. 采集标本 — namuna yig'moq.",
+      "examples": [
+        {
+          "zh": "孩子们在公园采集树叶。",
+          "pinyin": "Háizimen zài gōngyuán cǎijí shùyè.",
+          "uz": "Bolalar bog'da barg yig'yapti."
+        },
+        {
+          "zh": "他们正在采集数据。",
+          "pinyin": "Tāmen zhèngzài cǎijí shùjù.",
+          "uz": "Ular ma'lumot to'plashyapti."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-28T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3705",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 105/1800",
+      "hanzi": "采纳",
+      "pinyin": "cǎinà",
+      "translation_uz": "qabul qilmoq (fikr, taklif)",
+      "explanation_uz": "Fe'l. 采纳意见 — fikrni qabul qilmoq.",
+      "examples": [
+        {
+          "zh": "经理采纳了我的建议。",
+          "pinyin": "Jīnglǐ cǎinàle wǒ de jiànyì.",
+          "uz": "Menejer taklifimni qabul qildi."
+        },
+        {
+          "zh": "这个办法被大家采纳了。",
+          "pinyin": "Zhège bànfǎ bèi dàjiā cǎinà le.",
+          "uz": "Bu usul hammaga ma'qul bo'ldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-28T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3706",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 106/1800",
+      "hanzi": "彩票",
+      "pinyin": "cǎipiào",
+      "translation_uz": "lotereya chiptasi",
+      "explanation_uz": "Ot. 买彩票 — lotereya olmoq.",
+      "examples": [
+        {
+          "zh": "他买彩票中了奖。",
+          "pinyin": "Tā mǎi cǎipiào zhòngle jiǎng.",
+          "uz": "U lotereyadan yutib oldi."
+        },
+        {
+          "zh": "我从来不买彩票。",
+          "pinyin": "Wǒ cónglái bù mǎi cǎipiào.",
+          "uz": "Men hech qachon lotereya olmayman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-28T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3707",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 107/1800",
+      "hanzi": "参展",
+      "pinyin": "cānzhǎn",
+      "translation_uz": "ko'rgazmada qatnashmoq",
+      "explanation_uz": "Fe'l. 参展商 — ko'rgazma ishtirokchisi.",
+      "examples": [
+        {
+          "zh": "今年有两百家公司参展。",
+          "pinyin": "Jīnnián yǒu liǎngbǎi jiā gōngsī cānzhǎn.",
+          "uz": "Bu yil ko'rgazmada ikki yuzta kompaniya qatnashadi."
+        },
+        {
+          "zh": "他的画也参展了。",
+          "pinyin": "Tā de huà yě cānzhǎn le.",
+          "uz": "Uning rasmi ham ko'rgazmaga qo'yildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-28T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3708",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 108/1800",
+      "hanzi": "残疾",
+      "pinyin": "cánjí",
+      "translation_uz": "nogironlik",
+      "explanation_uz": "Ot. 残疾人 — nogironligi bor kishi.",
+      "examples": [
+        {
+          "zh": "这个座位是给残疾人的。",
+          "pinyin": "Zhège zuòwèi shì gěi cánjírén de.",
+          "uz": "Bu joy nogironligi bor kishilar uchun."
+        },
+        {
+          "zh": "他虽然有残疾，但是很坚强。",
+          "pinyin": "Tā suīrán yǒu cánjí, dànshì hěn jiānqiáng.",
+          "uz": "Nogironligi bo'lsa ham, u juda irodali."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-28T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3709",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 109/1800",
+      "hanzi": "仓库",
+      "pinyin": "cāngkù",
+      "translation_uz": "ombor",
+      "explanation_uz": "Ot. 仓库管理员 — omborchi.",
+      "examples": [
+        {
+          "zh": "货物都放在仓库里。",
+          "pinyin": "Huòwù dōu fàng zài cāngkù li.",
+          "uz": "Mollarning hammasi omborda."
+        },
+        {
+          "zh": "这个仓库很大。",
+          "pinyin": "Zhège cāngkù hěn dà.",
+          "uz": "Bu ombor juda katta."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-29T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3710",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 110/1800",
+      "hanzi": "草原",
+      "pinyin": "cǎoyuán",
+      "translation_uz": "yaylov, dasht",
+      "explanation_uz": "Ot. 大草原 — bepoyon dasht.",
+      "examples": [
+        {
+          "zh": "草原上有很多羊。",
+          "pinyin": "Cǎoyuán shang yǒu hěn duō yáng.",
+          "uz": "Yaylovda qo'y ko'p."
+        },
+        {
+          "zh": "我们在草原上骑马。",
+          "pinyin": "Wǒmen zài cǎoyuán shang qí mǎ.",
+          "uz": "Yaylovda ot mindik."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-29T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3711",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 111/1800",
+      "hanzi": "侧",
+      "pinyin": "cè",
+      "translation_uz": "yon, tomon",
+      "explanation_uz": "Ot/fe'l. 两侧 — ikki yon; 左侧 — chap tomon.",
+      "examples": [
+        {
+          "zh": "路的两侧都是商店。",
+          "pinyin": "Lù de liǎng cè dōu shì shāngdiàn.",
+          "uz": "Yo'lning ikki tomoni do'kon."
+        },
+        {
+          "zh": "请在右侧排队。",
+          "pinyin": "Qǐng zài yòu cè páiduì.",
+          "uz": "O'ng tomonda navbatga turing."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-29T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3712",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 112/1800",
+      "hanzi": "策划",
+      "pinyin": "cèhuà",
+      "translation_uz": "rejalashtirmoq, tashkil qilmoq",
+      "explanation_uz": "Fe'l. 策划活动 — tadbir rejalashtirmoq.",
+      "examples": [
+        {
+          "zh": "这次活动是谁策划的？",
+          "pinyin": "Zhè cì huódòng shì shéi cèhuà de?",
+          "uz": "Bu tadbirni kim rejalashtirgan?"
+        },
+        {
+          "zh": "我们在策划一场晚会。",
+          "pinyin": "Wǒmen zài cèhuà yì chǎng wǎnhuì.",
+          "uz": "Bir kecha tashkil qilishni rejalashtiryapmiz."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-29T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3713",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 113/1800",
+      "hanzi": "测量",
+      "pinyin": "cèliáng",
+      "translation_uz": "o'lchamoq",
+      "explanation_uz": "Fe'l. 测量体温 — harorat o'lchamoq.",
+      "examples": [
+        {
+          "zh": "护士给我测量了血压。",
+          "pinyin": "Hùshi gěi wǒ cèliángle xuèyā.",
+          "uz": "Hamshira qon bosimimni o'lchadi."
+        },
+        {
+          "zh": "请测量一下房间的面积。",
+          "pinyin": "Qǐng cèliáng yíxià fángjiān de miànjī.",
+          "uz": "Xonaning maydonini o'lchang."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-29T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3714",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 114/1800",
+      "hanzi": "策略",
+      "pinyin": "cèlüè",
+      "translation_uz": "strategiya",
+      "explanation_uz": "Ot. 学习策略 — o'qish strategiyasi.",
+      "examples": [
+        {
+          "zh": "我们要改变策略。",
+          "pinyin": "Wǒmen yào gǎibiàn cèlüè.",
+          "uz": "Strategiyani o'zgartirishimiz kerak."
+        },
+        {
+          "zh": "这个策略很有效。",
+          "pinyin": "Zhège cèlüè hěn yǒuxiào.",
+          "uz": "Bu strategiya juda samarali."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-29T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3715",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 115/1800",
+      "hanzi": "层次",
+      "pinyin": "céngcì",
+      "translation_uz": "daraja, qatlam",
+      "explanation_uz": "Ot. 层次分明 — tuzilishi aniq.",
+      "examples": [
+        {
+          "zh": "这篇文章层次很清楚。",
+          "pinyin": "Zhè piān wénzhāng céngcì hěn qīngchu.",
+          "uz": "Bu maqolaning tuzilishi aniq."
+        },
+        {
+          "zh": "不同层次的学生都来了。",
+          "pinyin": "Bùtóng céngcì de xuésheng dōu lái le.",
+          "uz": "Turli darajadagi o'quvchilar keldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-30T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3716",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 116/1800",
+      "hanzi": "层面",
+      "pinyin": "céngmiàn",
+      "translation_uz": "jihat, daraja",
+      "explanation_uz": "Ot. 社会层面 — jamiyat miqyosida.",
+      "examples": [
+        {
+          "zh": "这个问题有很多层面。",
+          "pinyin": "Zhège wèntí yǒu hěn duō céngmiàn.",
+          "uz": "Bu masalaning ko'p jihati bor."
+        },
+        {
+          "zh": "我们要从文化层面去理解。",
+          "pinyin": "Wǒmen yào cóng wénhuà céngmiàn qù lǐjiě.",
+          "uz": "Buni madaniyat nuqtayi nazaridan tushunish kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-30T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3717",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 117/1800",
+      "hanzi": "叉",
+      "pinyin": "chā",
+      "translation_uz": "vilka; sanchmoq",
+      "explanation_uz": "Ot/fe'l. 刀叉 — pichoq va vilka.",
+      "examples": [
+        {
+          "zh": "请给我一把叉子。",
+          "pinyin": "Qǐng gěi wǒ yì bǎ chāzi.",
+          "uz": "Menga vilka bering."
+        },
+        {
+          "zh": "他用叉子叉了一块肉。",
+          "pinyin": "Tā yòng chāzi chāle yí kuài ròu.",
+          "uz": "U vilka bilan bir bo'lak go'sht oldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-30T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3718",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 118/1800",
+      "hanzi": "差异",
+      "pinyin": "chāyì",
+      "translation_uz": "farq, tafovut",
+      "explanation_uz": "Ot. 文化差异 — madaniy farq.",
+      "examples": [
+        {
+          "zh": "两国的文化有差异。",
+          "pinyin": "Liǎng guó de wénhuà yǒu chāyì.",
+          "uz": "Ikki mamlakat madaniyatida farq bor."
+        },
+        {
+          "zh": "他们的看法差异很大。",
+          "pinyin": "Tāmen de kànfǎ chāyì hěn dà.",
+          "uz": "Ularning fikri juda farq qiladi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-30T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3719",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 119/1800",
+      "hanzi": "插座",
+      "pinyin": "chāzuò",
+      "translation_uz": "rozetka",
+      "explanation_uz": "Ot. 插头 — vilka (elektr).",
+      "examples": [
+        {
+          "zh": "墙上有两个插座。",
+          "pinyin": "Qiáng shang yǒu liǎng ge chāzuò.",
+          "uz": "Devorda ikkita rozetka bor."
+        },
+        {
+          "zh": "这个插座坏了。",
+          "pinyin": "Zhège chāzuò huài le.",
+          "uz": "Bu rozetka buzilgan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-30T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3720",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 120/1800",
+      "hanzi": "查询",
+      "pinyin": "cháxún",
+      "translation_uz": "so'ramoq, qidirib topmoq",
+      "explanation_uz": "Fe'l. 查询成绩 — natijani ko'rmoq.",
+      "examples": [
+        {
+          "zh": "你可以在网上查询成绩。",
+          "pinyin": "Nǐ kěyǐ zài wǎngshàng cháxún chéngjì.",
+          "uz": "Natijani internetda ko'rishing mumkin."
+        },
+        {
+          "zh": "我想查询一下航班信息。",
+          "pinyin": "Wǒ xiǎng cháxún yíxià hángbān xìnxī.",
+          "uz": "Reys haqida ma'lumot olmoqchiman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-30T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3721",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 121/1800",
+      "hanzi": "拆除",
+      "pinyin": "chāichú",
+      "translation_uz": "buzmoq, olib tashlamoq",
+      "explanation_uz": "Fe'l. 拆除旧楼 — eski binoni buzmoq.",
+      "examples": [
+        {
+          "zh": "这座旧楼要拆除了。",
+          "pinyin": "Zhè zuò jiù lóu yào chāichú le.",
+          "uz": "Bu eski bino buziladi."
+        },
+        {
+          "zh": "他们拆除了广告牌。",
+          "pinyin": "Tāmen chāichúle guǎnggàopái.",
+          "uz": "Ular reklama taxtasini olib tashlashdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-31T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3722",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 122/1800",
+      "hanzi": "产出",
+      "pinyin": "chǎnchū",
+      "translation_uz": "ishlab chiqarmoq; mahsulot",
+      "explanation_uz": "Fe'l. 投入 — sarf; 产出 — natija.",
+      "examples": [
+        {
+          "zh": "这块地产出了很多水果。",
+          "pinyin": "Zhè kuài dì chǎnchūle hěn duō shuǐguǒ.",
+          "uz": "Bu yer ko'p meva berdi."
+        },
+        {
+          "zh": "投入多，产出也多。",
+          "pinyin": "Tóurù duō, chǎnchū yě duō.",
+          "uz": "Qancha ko'p sarflansa, shuncha ko'p natija chiqadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-31T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3723",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 123/1800",
+      "hanzi": "产地",
+      "pinyin": "chǎndì",
+      "translation_uz": "ishlab chiqarilgan joy",
+      "explanation_uz": "Ot. 茶叶的产地 — choy yetishtiriladigan joy.",
+      "examples": [
+        {
+          "zh": "这种茶的产地是哪儿？",
+          "pinyin": "Zhè zhǒng chá de chǎndì shì nǎr?",
+          "uz": "Bu choy qayerda yetishtiriladi?"
+        },
+        {
+          "zh": "这里是葡萄的主要产地。",
+          "pinyin": "Zhèlǐ shì pútao de zhǔyào chǎndì.",
+          "uz": "Bu yer — uzum yetishtiriladigan asosiy joy."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-31T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3724",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 124/1800",
+      "hanzi": "肠",
+      "pinyin": "cháng",
+      "translation_uz": "ichak",
+      "explanation_uz": "Ot. 香肠 — kolbasa; 肠胃 — oshqozon-ichak.",
+      "examples": [
+        {
+          "zh": "多吃蔬菜对肠胃好。",
+          "pinyin": "Duō chī shūcài duì chángwèi hǎo.",
+          "uz": "Sabzavot ko'p yeyish oshqozon-ichakka foydali."
+        },
+        {
+          "zh": "他的肠胃不太好。",
+          "pinyin": "Tā de chángwèi bú tài hǎo.",
+          "uz": "Uning oshqozon-ichagi yaxshi ishlamaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-31T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3725",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 125/1800",
+      "hanzi": "长短",
+      "pinyin": "chángduǎn",
+      "translation_uz": "uzunlik, uzun-qisqaligi",
+      "explanation_uz": "Ot. Ikki zid so'zdan yasalgan.",
+      "examples": [
+        {
+          "zh": "这条裤子长短正好。",
+          "pinyin": "Zhè tiáo kùzi chángduǎn zhènghǎo.",
+          "uz": "Bu shimning uzunligi ayni keladi."
+        },
+        {
+          "zh": "两根绳子长短不一样。",
+          "pinyin": "Liǎng gēn shéngzi chángduǎn bù yíyàng.",
+          "uz": "Ikki arqonning uzunligi har xil."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-31T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3726",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 126/1800",
+      "hanzi": "常规",
+      "pinyin": "chángguī",
+      "translation_uz": "odatdagi, muntazam",
+      "explanation_uz": "Sifat/ot. 常规检查 — odatdagi tekshiruv.",
+      "examples": [
+        {
+          "zh": "这只是常规检查，别担心。",
+          "pinyin": "Zhè zhǐshì chángguī jiǎnchá, bié dānxīn.",
+          "uz": "Bu oddiy tekshiruv, xavotir olma."
+        },
+        {
+          "zh": "我们按常规办事。",
+          "pinyin": "Wǒmen àn chángguī bànshì.",
+          "uz": "Odatdagi tartib bo'yicha ishlaymiz."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-05-31T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3727",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 127/1800",
+      "hanzi": "常年",
+      "pinyin": "chángnián",
+      "translation_uz": "yil bo'yi, yillab",
+      "explanation_uz": "Ravish. 常年在外 — yillab uydan uzoqda.",
+      "examples": [
+        {
+          "zh": "山顶上常年有雪。",
+          "pinyin": "Shāndǐng shang chángnián yǒu xuě.",
+          "uz": "Tog' cho'qqisida yil bo'yi qor bor."
+        },
+        {
+          "zh": "他常年在国外工作。",
+          "pinyin": "Tā chángnián zài guówài gōngzuò.",
+          "uz": "U yillab chet elda ishlaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-01T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3728",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 128/1800",
+      "hanzi": "长寿",
+      "pinyin": "chángshòu",
+      "translation_uz": "uzoq umr ko'rgan",
+      "explanation_uz": "Sifat. 健康长寿 — sog'lik va uzoq umr.",
+      "examples": [
+        {
+          "zh": "祝爷爷健康长寿！",
+          "pinyin": "Zhù yéye jiànkāng chángshòu!",
+          "uz": "Bobojonga sog'lik va uzoq umr tilayman!"
+        },
+        {
+          "zh": "这个村子的人都很长寿。",
+          "pinyin": "Zhège cūnzi de rén dōu hěn chángshòu.",
+          "uz": "Bu qishloq odamlari uzoq umr ko'radi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-01T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3729",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 129/1800",
+      "hanzi": "常温",
+      "pinyin": "chángwēn",
+      "translation_uz": "xona harorati",
+      "explanation_uz": "Ot. 常温保存 — xona haroratida saqlash.",
+      "examples": [
+        {
+          "zh": "这种牛奶可以常温保存。",
+          "pinyin": "Zhè zhǒng niúnǎi kěyǐ chángwēn bǎocún.",
+          "uz": "Bu sutni xona haroratida saqlasa bo'ladi."
+        },
+        {
+          "zh": "我喜欢喝常温的水。",
+          "pinyin": "Wǒ xǐhuan hē chángwēn de shuǐ.",
+          "uz": "Men sovuq bo'lmagan suvni yaxshi ko'raman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-01T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3730",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 130/1800",
+      "hanzi": "场次",
+      "pinyin": "chǎngcì",
+      "translation_uz": "seans, o'yin (soni)",
+      "explanation_uz": "Ot. Kino, konsert, o'yin martasi.",
+      "examples": [
+        {
+          "zh": "这部电影今天有几个场次？",
+          "pinyin": "Zhè bù diànyǐng jīntiān yǒu jǐ ge chǎngcì?",
+          "uz": "Bu filmning bugun nechta seansi bor?"
+        },
+        {
+          "zh": "晚上的场次已经卖完了。",
+          "pinyin": "Wǎnshang de chǎngcì yǐjīng màiwán le.",
+          "uz": "Kechki seans chiptalari sotilib bo'ldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-01T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3731",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 131/1800",
+      "hanzi": "场地",
+      "pinyin": "chǎngdì",
+      "translation_uz": "maydon, joy",
+      "explanation_uz": "Ot. 运动场地 — sport maydoni.",
+      "examples": [
+        {
+          "zh": "我们需要一个更大的场地。",
+          "pinyin": "Wǒmen xūyào yí ge gèng dà de chǎngdì.",
+          "uz": "Bizga kattaroq joy kerak."
+        },
+        {
+          "zh": "比赛场地准备好了。",
+          "pinyin": "Bǐsài chǎngdì zhǔnbèi hǎo le.",
+          "uz": "Musobaqa maydoni tayyor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-01T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3732",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 132/1800",
+      "hanzi": "场馆",
+      "pinyin": "chǎngguǎn",
+      "translation_uz": "sport yoki ko'rgazma binosi",
+      "explanation_uz": "Ot. 体育场馆 — sport inshooti.",
+      "examples": [
+        {
+          "zh": "这个场馆能坐五千人。",
+          "pinyin": "Zhège chǎngguǎn néng zuò wǔqiān rén.",
+          "uz": "Bu bino besh ming kishini sig'diradi."
+        },
+        {
+          "zh": "城市里新建了三座场馆。",
+          "pinyin": "Chéngshì li xīn jiànle sān zuò chǎngguǎn.",
+          "uz": "Shaharda uchta yangi sport binosi qurildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-01T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3733",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 133/1800",
+      "hanzi": "场合",
+      "pinyin": "chǎnghé",
+      "translation_uz": "vaziyat, holat, joy",
+      "explanation_uz": "Ot. 正式场合 — rasmiy joy.",
+      "examples": [
+        {
+          "zh": "在正式场合要穿西装。",
+          "pinyin": "Zài zhèngshì chǎnghé yào chuān xīzhuāng.",
+          "uz": "Rasmiy joyda kostyum kiyish kerak."
+        },
+        {
+          "zh": "这种话要看场合说。",
+          "pinyin": "Zhè zhǒng huà yào kàn chǎnghé shuō.",
+          "uz": "Bunday gapni vaziyatga qarab aytish kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-02T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3734",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 134/1800",
+      "hanzi": "厂家",
+      "pinyin": "chǎngjiā",
+      "translation_uz": "ishlab chiqaruvchi zavod",
+      "explanation_uz": "Ot. 厂家直销 — zavoddan to'g'ridan-to'g'ri sotuv.",
+      "examples": [
+        {
+          "zh": "我们直接从厂家进货。",
+          "pinyin": "Wǒmen zhíjiē cóng chǎngjiā jìnhuò.",
+          "uz": "Molni to'g'ridan-to'g'ri zavoddan olamiz."
+        },
+        {
+          "zh": "质量问题可以找厂家。",
+          "pinyin": "Zhìliàng wèntí kěyǐ zhǎo chǎngjiā.",
+          "uz": "Sifat bo'yicha zavodga murojaat qilsa bo'ladi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-02T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3735",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 135/1800",
+      "hanzi": "场景",
+      "pinyin": "chǎngjǐng",
+      "translation_uz": "sahna, manzara",
+      "explanation_uz": "Ot. 生活场景 — hayotiy manzara.",
+      "examples": [
+        {
+          "zh": "这个场景让我很感动。",
+          "pinyin": "Zhège chǎngjǐng ràng wǒ hěn gǎndòng.",
+          "uz": "Bu manzara meni ta'sirlantirdi."
+        },
+        {
+          "zh": "电影的第一个场景在火车站。",
+          "pinyin": "Diànyǐng de dì-yī ge chǎngjǐng zài huǒchēzhàn.",
+          "uz": "Filmning birinchi sahnasi vokzalda."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-02T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3736",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 136/1800",
+      "hanzi": "场面",
+      "pinyin": "chǎngmiàn",
+      "translation_uz": "manzara, holat",
+      "explanation_uz": "Ot. 场面热烈 — jo'shqin manzara.",
+      "examples": [
+        {
+          "zh": "婚礼的场面非常热闹。",
+          "pinyin": "Hūnlǐ de chǎngmiàn fēicháng rènao.",
+          "uz": "To'y juda gavjum o'tdi."
+        },
+        {
+          "zh": "我没见过这么大的场面。",
+          "pinyin": "Wǒ méi jiànguo zhème dà de chǎngmiàn.",
+          "uz": "Bunday katta marosimni ko'rmaganman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-02T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3737",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 137/1800",
+      "hanzi": "厂商",
+      "pinyin": "chǎngshāng",
+      "translation_uz": "ishlab chiqaruvchi, firma",
+      "explanation_uz": "Ot. 手机厂商 — telefon ishlab chiqaruvchi.",
+      "examples": [
+        {
+          "zh": "很多厂商参加了展览。",
+          "pinyin": "Hěn duō chǎngshāng cānjiāle zhǎnlǎn.",
+          "uz": "Ko'rgazmada ko'p firma qatnashdi."
+        },
+        {
+          "zh": "这家厂商很有名。",
+          "pinyin": "Zhè jiā chǎngshāng hěn yǒumíng.",
+          "uz": "Bu firma mashhur."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-02T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3738",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 138/1800",
+      "hanzi": "畅通",
+      "pinyin": "chàngtōng",
+      "translation_uz": "ochiq, to'siqsiz (yo'l, aloqa)",
+      "explanation_uz": "Sifat. 道路畅通 — yo'l ochiq.",
+      "examples": [
+        {
+          "zh": "今天路上很畅通。",
+          "pinyin": "Jīntiān lùshang hěn chàngtōng.",
+          "uz": "Bugun yo'lda tirbandlik yo'q."
+        },
+        {
+          "zh": "请保持电话畅通。",
+          "pinyin": "Qǐng bǎochí diànhuà chàngtōng.",
+          "uz": "Telefoningiz ulanadigan bo'lsin."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-02T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3739",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 139/1800",
+      "hanzi": "畅销",
+      "pinyin": "chàngxiāo",
+      "translation_uz": "yaxshi sotiladigan",
+      "explanation_uz": "Fe'l. 畅销书 — bestseller.",
+      "examples": [
+        {
+          "zh": "这本小说非常畅销。",
+          "pinyin": "Zhè běn xiǎoshuō fēicháng chàngxiāo.",
+          "uz": "Bu roman juda yaxshi sotilyapti."
+        },
+        {
+          "zh": "他写了一本畅销书。",
+          "pinyin": "Tā xiěle yì běn chàngxiāoshū.",
+          "uz": "U bestseller kitob yozdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-03T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3740",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 140/1800",
+      "hanzi": "抄",
+      "pinyin": "chāo",
+      "translation_uz": "ko'chirib yozmoq",
+      "explanation_uz": "Fe'l. 抄作业 — vazifani ko'chirmoq.",
+      "examples": [
+        {
+          "zh": "请把生词抄五遍。",
+          "pinyin": "Qǐng bǎ shēngcí chāo wǔ biàn.",
+          "uz": "Yangi so'zlarni besh marta ko'chirib yozing."
+        },
+        {
+          "zh": "别抄别人的作业。",
+          "pinyin": "Bié chāo biéren de zuòyè.",
+          "uz": "Boshqaning vazifasini ko'chirma."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-03T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3741",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 141/1800",
+      "hanzi": "超越",
+      "pinyin": "chāoyuè",
+      "translation_uz": "o'zib ketmoq, oshib o'tmoq",
+      "explanation_uz": "Fe'l. 超越自己 — o'zini yengib o'tmoq.",
+      "examples": [
+        {
+          "zh": "他超越了所有的对手。",
+          "pinyin": "Tā chāoyuèle suǒyǒu de duìshǒu.",
+          "uz": "U barcha raqiblaridan o'zib ketdi."
+        },
+        {
+          "zh": "我想超越昨天的自己。",
+          "pinyin": "Wǒ xiǎng chāoyuè zuótiān de zìjǐ.",
+          "uz": "Kechagi o'zimdan yaxshiroq bo'lmoqchiman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-03T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3742",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 142/1800",
+      "hanzi": "朝代",
+      "pinyin": "cháodài",
+      "translation_uz": "sulola",
+      "explanation_uz": "Ot. 唐朝, 明朝 kabi davrlar.",
+      "examples": [
+        {
+          "zh": "唐朝是中国有名的朝代。",
+          "pinyin": "Tángcháo shì Zhōngguó yǒumíng de cháodài.",
+          "uz": "Tan — Xitoyning mashhur sulolasi."
+        },
+        {
+          "zh": "中国历史上有很多朝代。",
+          "pinyin": "Zhōngguó lìshǐ shang yǒu hěn duō cháodài.",
+          "uz": "Xitoy tarixida ko'p sulola bo'lgan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-03T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3743",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 143/1800",
+      "hanzi": "潮流",
+      "pinyin": "cháoliú",
+      "translation_uz": "oqim, moda",
+      "explanation_uz": "Ot. 时尚潮流 — moda oqimi.",
+      "examples": [
+        {
+          "zh": "年轻人喜欢跟着潮流走。",
+          "pinyin": "Niánqīngrén xǐhuan gēnzhe cháoliú zǒu.",
+          "uz": "Yoshlar modaga ergashishni yoqtiradi."
+        },
+        {
+          "zh": "网上学习成了一种潮流。",
+          "pinyin": "Wǎngshàng xuéxí chéngle yì zhǒng cháoliú.",
+          "uz": "Onlayn o'qish urfga aylandi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-03T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3744",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 144/1800",
+      "hanzi": "潮湿",
+      "pinyin": "cháoshī",
+      "translation_uz": "nam, zax",
+      "explanation_uz": "Sifat. 干燥 ning aksi.",
+      "examples": [
+        {
+          "zh": "南方的夏天又热又潮湿。",
+          "pinyin": "Nánfāng de xiàtiān yòu rè yòu cháoshī.",
+          "uz": "Janubning yozi ham issiq, ham nam."
+        },
+        {
+          "zh": "这个房间太潮湿了。",
+          "pinyin": "Zhège fángjiān tài cháoshī le.",
+          "uz": "Bu xona juda zax."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-03T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3745",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 145/1800",
+      "hanzi": "嘲笑",
+      "pinyin": "cháoxiào",
+      "translation_uz": "masxara qilmoq",
+      "explanation_uz": "Fe'l. 被人嘲笑 — masxara bo'lmoq.",
+      "examples": [
+        {
+          "zh": "不要嘲笑别人的错误。",
+          "pinyin": "Búyào cháoxiào biéren de cuòwù.",
+          "uz": "Boshqalarning xatosini masxara qilma."
+        },
+        {
+          "zh": "他不怕别人嘲笑。",
+          "pinyin": "Tā bú pà biéren cháoxiào.",
+          "uz": "U boshqalar kulishidan qo'rqmaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-04T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3746",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 146/1800",
+      "hanzi": "炒股",
+      "pinyin": "chǎogǔ",
+      "translation_uz": "birjada o'ynamoq, aksiya savdosi",
+      "explanation_uz": "Fe'l. 股票 — aksiya.",
+      "examples": [
+        {
+          "zh": "他爸爸天天在家炒股。",
+          "pinyin": "Tā bàba tiāntiān zài jiā chǎogǔ.",
+          "uz": "Uning otasi har kuni uyda aksiya savdosi bilan shug'ullanadi."
+        },
+        {
+          "zh": "炒股有很大的风险。",
+          "pinyin": "Chǎogǔ yǒu hěn dà de fēngxiǎn.",
+          "uz": "Aksiya savdosida xavf katta."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-04T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3747",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 147/1800",
+      "hanzi": "吵架",
+      "pinyin": "chǎojià",
+      "translation_uz": "janjallashmoq, urishmoq",
+      "explanation_uz": "Fe'l. 跟他吵架 — u bilan urishmoq.",
+      "examples": [
+        {
+          "zh": "他们俩又吵架了。",
+          "pinyin": "Tāmen liǎ yòu chǎojià le.",
+          "uz": "Ikkovi yana urishib qoldi."
+        },
+        {
+          "zh": "别为小事吵架。",
+          "pinyin": "Bié wèi xiǎoshì chǎojià.",
+          "uz": "Arzimagan narsaga janjallashma."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-04T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3748",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 148/1800",
+      "hanzi": "撤回",
+      "pinyin": "chèhuí",
+      "translation_uz": "qaytarib olmoq",
+      "explanation_uz": "Fe'l. 撤回消息 — xabarni qaytarib olmoq.",
+      "examples": [
+        {
+          "zh": "他撤回了一条消息。",
+          "pinyin": "Tā chèhuíle yì tiáo xiāoxi.",
+          "uz": "U bitta xabarni qaytarib oldi."
+        },
+        {
+          "zh": "公司撤回了这个决定。",
+          "pinyin": "Gōngsī chèhuíle zhège juédìng.",
+          "uz": "Kompaniya bu qarorini qaytarib oldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-04T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3749",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 149/1800",
+      "hanzi": "撤销",
+      "pinyin": "chèxiāo",
+      "translation_uz": "bekor qilmoq",
+      "explanation_uz": "Fe'l. 撤销决定 — qarorni bekor qilmoq.",
+      "examples": [
+        {
+          "zh": "学校撤销了对他的处分。",
+          "pinyin": "Xuéxiào chèxiāole duì tā de chǔfèn.",
+          "uz": "Maktab unga berilgan jazoni bekor qildi."
+        },
+        {
+          "zh": "这个决定不能撤销。",
+          "pinyin": "Zhège juédìng bù néng chèxiāo.",
+          "uz": "Bu qarorni bekor qilib bo'lmaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-04T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3750",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 150/1800",
+      "hanzi": "沉重",
+      "pinyin": "chénzhòng",
+      "translation_uz": "og'ir (yuk, kayfiyat)",
+      "explanation_uz": "Sifat. 心情沉重 — ko'ngli g'ash.",
+      "examples": [
+        {
+          "zh": "他的书包很沉重。",
+          "pinyin": "Tā de shūbāo hěn chénzhòng.",
+          "uz": "Uning sumkasi juda og'ir."
+        },
+        {
+          "zh": "听了这件事，大家心情沉重。",
+          "pinyin": "Tīngle zhè jiàn shì, dàjiā xīnqíng chénzhòng.",
+          "uz": "Buni eshitib, hammaning ko'ngli cho'kdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-04T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3751",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 151/1800",
+      "hanzi": "趁",
+      "pinyin": "chèn",
+      "translation_uz": "fursatdan foydalanib",
+      "explanation_uz": "Predlog. 趁热吃 — issig'ida yemoq.",
+      "examples": [
+        {
+          "zh": "趁热吃吧。",
+          "pinyin": "Chèn rè chī ba.",
+          "uz": "Issig'ida yeng."
+        },
+        {
+          "zh": "趁年轻，多学点儿东西。",
+          "pinyin": "Chèn niánqīng, duō xué diǎnr dōngxi.",
+          "uz": "Yoshligingda ko'proq narsa o'rgan."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-05T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3752",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 152/1800",
+      "hanzi": "撑",
+      "pinyin": "chēng",
+      "translation_uz": "tiramoq; (soyabon) ochmoq",
+      "explanation_uz": "Fe'l. 撑伞 — soyabon ochmoq; 吃撑了 — to'yib ketmoq.",
+      "examples": [
+        {
+          "zh": "下雨了，快撑伞。",
+          "pinyin": "Xià yǔ le, kuài chēng sǎn.",
+          "uz": "Yomg'ir yog'di, tezroq soyabon och."
+        },
+        {
+          "zh": "我吃撑了，走不动了。",
+          "pinyin": "Wǒ chīchēng le, zǒu bu dòng le.",
+          "uz": "Shunaqa to'yib ketdimki, yurolmayapman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-05T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3753",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 153/1800",
+      "hanzi": "称号",
+      "pinyin": "chēnghào",
+      "translation_uz": "unvon",
+      "explanation_uz": "Ot. 获得称号 — unvon olmoq.",
+      "examples": [
+        {
+          "zh": "她获得了“优秀教师”的称号。",
+          "pinyin": "Tā huòdéle \"yōuxiù jiàoshī\" de chēnghào.",
+          "uz": "U «a'lochi o'qituvchi» unvonini oldi."
+        },
+        {
+          "zh": "他有世界冠军的称号。",
+          "pinyin": "Tā yǒu shìjiè guànjūn de chēnghào.",
+          "uz": "Uning jahon chempioni unvoni bor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-05T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3754",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 154/1800",
+      "hanzi": "称呼",
+      "pinyin": "chēnghu",
+      "translation_uz": "murojaat qilmoq; murojaat shakli",
+      "explanation_uz": "Fe'l/ot. 怎么称呼您？ — ismingiz nima?",
+      "examples": [
+        {
+          "zh": "请问，怎么称呼您？",
+          "pinyin": "Qǐngwèn, zěnme chēnghu nín?",
+          "uz": "Kechirasiz, sizga qanday murojaat qilay?"
+        },
+        {
+          "zh": "“师傅”是一种常见的称呼。",
+          "pinyin": "\"Shīfu\" shì yì zhǒng chángjiàn de chēnghu.",
+          "uz": "«Shifu» — keng tarqalgan murojaat shakli."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-05T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3755",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 155/1800",
+      "hanzi": "称作",
+      "pinyin": "chēngzuò",
+      "translation_uz": "deb atamoq",
+      "explanation_uz": "Fe'l. 被称作 — deb ataladi.",
+      "examples": [
+        {
+          "zh": "这种花被称作“花中之王”。",
+          "pinyin": "Zhè zhǒng huā bèi chēngzuò \"huā zhōng zhī wáng\".",
+          "uz": "Bu gul «gullar shohi» deb ataladi."
+        },
+        {
+          "zh": "人们把他称作“小诗人”。",
+          "pinyin": "Rénmen bǎ tā chēngzuò \"xiǎo shīrén\".",
+          "uz": "Uni «kichik shoir» deb atashadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-05T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3756",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 156/1800",
+      "hanzi": "成",
+      "pinyin": "chéng",
+      "translation_uz": "o'ndan bir ulush, 10 foiz",
+      "explanation_uz": "Sanoq so'zi. 八成 — 80 foiz.",
+      "examples": [
+        {
+          "zh": "这件事有八成的希望。",
+          "pinyin": "Zhè jiàn shì yǒu bā chéng de xīwàng.",
+          "uz": "Bu ishda sakson foiz umid bor."
+        },
+        {
+          "zh": "今年的产量增加了两成。",
+          "pinyin": "Jīnnián de chǎnliàng zēngjiāle liǎng chéng.",
+          "uz": "Bu yil hosil yigirma foizga oshdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-05T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3757",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 157/1800",
+      "hanzi": "乘",
+      "pinyin": "chéng",
+      "translation_uz": "minmoq, (transportga) chiqmoq",
+      "explanation_uz": "Fe'l. 坐 ning rasmiy shakli. 乘飞机 — samolyotda uchmoq.",
+      "examples": [
+        {
+          "zh": "我们乘地铁去机场。",
+          "pinyin": "Wǒmen chéng dìtiě qù jīchǎng.",
+          "uz": "Aeroportga metroda boramiz."
+        },
+        {
+          "zh": "请乘电梯到五楼。",
+          "pinyin": "Qǐng chéng diàntī dào wǔ lóu.",
+          "uz": "Liftda beshinchi qavatga chiqing."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-06T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3758",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 158/1800",
+      "hanzi": "盛",
+      "pinyin": "chéng",
+      "translation_uz": "solmoq (idishga)",
+      "explanation_uz": "Fe'l. 盛饭 — ovqat suzmoq. Boshqa o'qilishi: shèng.",
+      "examples": [
+        {
+          "zh": "妈妈给我盛了一碗汤。",
+          "pinyin": "Māma gěi wǒ chéngle yì wǎn tāng.",
+          "uz": "Onam menga bir kosa sho'rva suzib berdi."
+        },
+        {
+          "zh": "这个瓶子能盛两升水。",
+          "pinyin": "Zhège píngzi néng chéng liǎng shēng shuǐ.",
+          "uz": "Bu idishga ikki litr suv sig'adi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-06T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3759",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 159/1800",
+      "hanzi": "承办",
+      "pinyin": "chéngbàn",
+      "translation_uz": "o'tkazishni zimmasiga olmoq",
+      "explanation_uz": "Fe'l. 承办比赛 — musobaqani o'tkazmoq.",
+      "examples": [
+        {
+          "zh": "这次会议由我们学校承办。",
+          "pinyin": "Zhè cì huìyì yóu wǒmen xuéxiào chéngbàn.",
+          "uz": "Bu yig'ilishni maktabimiz o'tkazadi."
+        },
+        {
+          "zh": "这家公司承办了演唱会。",
+          "pinyin": "Zhè jiā gōngsī chéngbànle yǎnchànghuì.",
+          "uz": "Konsertni shu kompaniya tashkil qildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-06T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3760",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 160/1800",
+      "hanzi": "惩罚",
+      "pinyin": "chéngfá",
+      "translation_uz": "jazolamoq; jazo",
+      "explanation_uz": "Fe'l. 受到惩罚 — jazo olmoq.",
+      "examples": [
+        {
+          "zh": "做错事会受到惩罚。",
+          "pinyin": "Zuòcuò shì huì shòudào chéngfá.",
+          "uz": "Xato ish qilgan jazo oladi."
+        },
+        {
+          "zh": "老师没有惩罚他。",
+          "pinyin": "Lǎoshī méiyǒu chéngfá tā.",
+          "uz": "O'qituvchi uni jazolamadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-06T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3761",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 161/1800",
+      "hanzi": "成交",
+      "pinyin": "chéngjiāo",
+      "translation_uz": "bitim tuzmoq, savdo pishmoq",
+      "explanation_uz": "Fe'l. 成交价 — kelishilgan narx.",
+      "examples": [
+        {
+          "zh": "一百块，成交！",
+          "pinyin": "Yìbǎi kuài, chéngjiāo!",
+          "uz": "Yuz yuan, kelishdik!"
+        },
+        {
+          "zh": "这套房子昨天成交了。",
+          "pinyin": "Zhè tào fángzi zuótiān chéngjiāo le.",
+          "uz": "Bu uy kecha sotildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-06T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3762",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 162/1800",
+      "hanzi": "承诺",
+      "pinyin": "chéngnuò",
+      "translation_uz": "va'da bermoq; va'da",
+      "explanation_uz": "Fe'l/ot. 做出承诺 — va'da bermoq.",
+      "examples": [
+        {
+          "zh": "他承诺明天一定来。",
+          "pinyin": "Tā chéngnuò míngtiān yídìng lái.",
+          "uz": "U ertaga albatta kelishga va'da berdi."
+        },
+        {
+          "zh": "我们要遵守自己的承诺。",
+          "pinyin": "Wǒmen yào zūnshǒu zìjǐ de chéngnuò.",
+          "uz": "Va'damizga amal qilishimiz kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-06T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3763",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 163/1800",
+      "hanzi": "成千上万",
+      "pinyin": "chéngqiān-shàngwàn",
+      "translation_uz": "minglab, son-sanoqsiz",
+      "explanation_uz": "Ibora. Ot oldidan 的 bilan keladi.",
+      "examples": [
+        {
+          "zh": "成千上万的人来看比赛。",
+          "pinyin": "Chéngqiān-shàngwàn de rén lái kàn bǐsài.",
+          "uz": "O'yinni ko'rgani minglab odam keldi."
+        },
+        {
+          "zh": "天上有成千上万颗星星。",
+          "pinyin": "Tiānshàng yǒu chéngqiān-shàngwàn kē xīngxing.",
+          "uz": "Osmonda son-sanoqsiz yulduz bor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-07T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3764",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 164/1800",
+      "hanzi": "呈现",
+      "pinyin": "chéngxiàn",
+      "translation_uz": "namoyon bo'lmoq",
+      "explanation_uz": "Fe'l. 呈现出 — ko'rinish bermoq.",
+      "examples": [
+        {
+          "zh": "秋天的树林呈现出金黄色。",
+          "pinyin": "Qiūtiān de shùlín chéngxiàn chū jīnhuángsè.",
+          "uz": "Kuzgi o'rmon tilla rangga kiradi."
+        },
+        {
+          "zh": "城市呈现出新的面貌。",
+          "pinyin": "Chéngshì chéngxiàn chū xīn de miànmào.",
+          "uz": "Shahar yangi qiyofa kasb etdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-07T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3765",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 165/1800",
+      "hanzi": "成效",
+      "pinyin": "chéngxiào",
+      "translation_uz": "natija, samara",
+      "explanation_uz": "Ot. 取得成效 — samara bermoq.",
+      "examples": [
+        {
+          "zh": "这个方法很有成效。",
+          "pinyin": "Zhège fāngfǎ hěn yǒu chéngxiào.",
+          "uz": "Bu usul juda samarali."
+        },
+        {
+          "zh": "我们的努力取得了成效。",
+          "pinyin": "Wǒmen de nǔlì qǔdéle chéngxiào.",
+          "uz": "Harakatimiz samara berdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-07T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3766",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 166/1800",
+      "hanzi": "诚信",
+      "pinyin": "chéngxìn",
+      "translation_uz": "halol, ishonchli",
+      "explanation_uz": "Sifat/ot. 诚信做人 — halol yashamoq.",
+      "examples": [
+        {
+          "zh": "做生意要讲诚信。",
+          "pinyin": "Zuò shēngyi yào jiǎng chéngxìn.",
+          "uz": "Savdoda halollik kerak."
+        },
+        {
+          "zh": "他是一个诚信的人。",
+          "pinyin": "Tā shì yí ge chéngxìn de rén.",
+          "uz": "U halol odam."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-07T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3767",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 167/1800",
+      "hanzi": "成语",
+      "pinyin": "chéngyǔ",
+      "translation_uz": "chengyu, turg'un ibora",
+      "explanation_uz": "Ot. Odatda to'rt ieroglifli ibora.",
+      "examples": [
+        {
+          "zh": "每个成语都有一个故事。",
+          "pinyin": "Měi ge chéngyǔ dōu yǒu yí ge gùshi.",
+          "uz": "Har bir chengyuning hikoyasi bor."
+        },
+        {
+          "zh": "他学了很多成语。",
+          "pinyin": "Tā xuéle hěn duō chéngyǔ.",
+          "uz": "U ko'p chengyu o'rgandi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-07T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3768",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 168/1800",
+      "hanzi": "城镇",
+      "pinyin": "chéngzhèn",
+      "translation_uz": "shahar va shaharcha",
+      "explanation_uz": "Ot. 农村 ning aksi.",
+      "examples": [
+        {
+          "zh": "很多年轻人去城镇工作。",
+          "pinyin": "Hěn duō niánqīngrén qù chéngzhèn gōngzuò.",
+          "uz": "Ko'p yoshlar shaharga ishlagani ketadi."
+        },
+        {
+          "zh": "这个小城镇很安静。",
+          "pinyin": "Zhège xiǎo chéngzhèn hěn ānjìng.",
+          "uz": "Bu shaharcha juda tinch."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-07T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3769",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 169/1800",
+      "hanzi": "持久",
+      "pinyin": "chíjiǔ",
+      "translation_uz": "uzoq davom etadigan",
+      "explanation_uz": "Sifat. 持久的友谊 — uzoq davom etgan do'stlik.",
+      "examples": [
+        {
+          "zh": "这种香味很持久。",
+          "pinyin": "Zhè zhǒng xiāngwèi hěn chíjiǔ.",
+          "uz": "Bu hid uzoq saqlanadi."
+        },
+        {
+          "zh": "他们的友谊很持久。",
+          "pinyin": "Tāmen de yǒuyì hěn chíjiǔ.",
+          "uz": "Ularning do'stligi uzoq davom etdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-08T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3770",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 170/1800",
+      "hanzi": "持有",
+      "pinyin": "chíyǒu",
+      "translation_uz": "egalik qilmoq, yonida bo'lmoq",
+      "explanation_uz": "Fe'l. 持有护照 — pasporti bo'lmoq.",
+      "examples": [
+        {
+          "zh": "他持有中国护照。",
+          "pinyin": "Tā chíyǒu Zhōngguó hùzhào.",
+          "uz": "Uning Xitoy pasporti bor."
+        },
+        {
+          "zh": "请持有门票的人进来。",
+          "pinyin": "Qǐng chíyǒu ménpiào de rén jìnlái.",
+          "uz": "Chiptasi borlar kirsin."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-08T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3771",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 171/1800",
+      "hanzi": "尺",
+      "pinyin": "chǐ",
+      "translation_uz": "chi (⅓ metr); chizg'ich",
+      "explanation_uz": "Sanoq so'zi/ot. 尺子 — chizg'ich.",
+      "examples": [
+        {
+          "zh": "这块布有六尺长。",
+          "pinyin": "Zhè kuài bù yǒu liù chǐ cháng.",
+          "uz": "Bu matoning uzunligi olti chi."
+        },
+        {
+          "zh": "借我一把尺子。",
+          "pinyin": "Jiè wǒ yì bǎ chǐzi.",
+          "uz": "Chizg'ichingni berib tur."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-08T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3772",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 172/1800",
+      "hanzi": "尺寸",
+      "pinyin": "chǐcùn",
+      "translation_uz": "o'lcham, razmer",
+      "explanation_uz": "Ot. 尺寸合适 — o'lchami mos.",
+      "examples": [
+        {
+          "zh": "这张床的尺寸是多少？",
+          "pinyin": "Zhè zhāng chuáng de chǐcùn shì duōshao?",
+          "uz": "Bu karavotning o'lchami qancha?"
+        },
+        {
+          "zh": "这件衣服尺寸不合适。",
+          "pinyin": "Zhè jiàn yīfu chǐcùn bù héshì.",
+          "uz": "Bu kiyimning o'lchami to'g'ri kelmaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-08T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3773",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 173/1800",
+      "hanzi": "冲动",
+      "pinyin": "chōngdòng",
+      "translation_uz": "jahl ustida, o'ylamasdan",
+      "explanation_uz": "Ot/sifat. 一时冲动 — bir lahzalik hissiyot.",
+      "examples": [
+        {
+          "zh": "别冲动，先想一想。",
+          "pinyin": "Bié chōngdòng, xiān xiǎng yi xiǎng.",
+          "uz": "Shoshma, avval o'ylab ko'r."
+        },
+        {
+          "zh": "他一时冲动，买了很多东西。",
+          "pinyin": "Tā yìshí chōngdòng, mǎile hěn duō dōngxi.",
+          "uz": "U hissiyotga berilib, ko'p narsa olib qo'ydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-08T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3774",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 174/1800",
+      "hanzi": "冲击",
+      "pinyin": "chōngjī",
+      "translation_uz": "zarba bermoq, urilmoq",
+      "explanation_uz": "Fe'l. 受到冲击 — zarba yemoq.",
+      "examples": [
+        {
+          "zh": "海浪冲击着岩石。",
+          "pinyin": "Hǎilàng chōngjīzhe yánshí.",
+          "uz": "To'lqinlar qoyaga urilyapti."
+        },
+        {
+          "zh": "这件事对他冲击很大。",
+          "pinyin": "Zhè jiàn shì duì tā chōngjī hěn dà.",
+          "uz": "Bu voqea unga qattiq ta'sir qildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-08T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3775",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 175/1800",
+      "hanzi": "充实",
+      "pinyin": "chōngshí",
+      "translation_uz": "mazmunli; boyitmoq",
+      "explanation_uz": "Sifat/fe'l. 生活充实 — hayoti mazmunli.",
+      "examples": [
+        {
+          "zh": "我的大学生活很充实。",
+          "pinyin": "Wǒ de dàxué shēnghuó hěn chōngshí.",
+          "uz": "Talabalik hayotim mazmunli o'tyapti."
+        },
+        {
+          "zh": "读书可以充实自己。",
+          "pinyin": "Dúshū kěyǐ chōngshí zìjǐ.",
+          "uz": "Kitob o'qish insonni boyitadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-09T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3776",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 176/1800",
+      "hanzi": "冲突",
+      "pinyin": "chōngtū",
+      "translation_uz": "to'qnashuv, nizo",
+      "explanation_uz": "Fe'l/ot. 时间冲突 — vaqti to'g'ri kelib qolmoq.",
+      "examples": [
+        {
+          "zh": "这两节课时间冲突。",
+          "pinyin": "Zhè liǎng jié kè shíjiān chōngtū.",
+          "uz": "Bu ikki dars bir vaqtga to'g'ri kelib qolgan."
+        },
+        {
+          "zh": "他们之间发生了冲突。",
+          "pinyin": "Tāmen zhījiān fāshēngle chōngtū.",
+          "uz": "Ular o'rtasida nizo chiqdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-09T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3777",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 177/1800",
+      "hanzi": "崇拜",
+      "pinyin": "chóngbài",
+      "translation_uz": "sig'inmoq, qoyil qolmoq",
+      "explanation_uz": "Fe'l. 崇拜英雄 — qahramonga havas qilmoq.",
+      "examples": [
+        {
+          "zh": "我从小就崇拜他。",
+          "pinyin": "Wǒ cóngxiǎo jiù chóngbài tā.",
+          "uz": "Bolaligimdan unga havas qilaman."
+        },
+        {
+          "zh": "他是很多人崇拜的偶像。",
+          "pinyin": "Tā shì hěn duō rén chóngbài de ǒuxiàng.",
+          "uz": "U ko'pchilik sevgan yulduz."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-09T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3778",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 178/1800",
+      "hanzi": "重建",
+      "pinyin": "chóngjiàn",
+      "translation_uz": "qayta qurmoq",
+      "explanation_uz": "Fe'l. 重 bu yerda chóng o'qiladi.",
+      "examples": [
+        {
+          "zh": "地震后，他们重建了家园。",
+          "pinyin": "Dìzhèn hòu, tāmen chóngjiànle jiāyuán.",
+          "uz": "Zilziladan keyin uylarini qayta qurishdi."
+        },
+        {
+          "zh": "这座桥正在重建。",
+          "pinyin": "Zhè zuò qiáo zhèngzài chóngjiàn.",
+          "uz": "Bu ko'prik qayta qurilyapti."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-09T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3779",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 179/1800",
+      "hanzi": "冲",
+      "pinyin": "chòng",
+      "translation_uz": "...ga qarab",
+      "explanation_uz": "Predlog/fe'l. 4-ohang: chòng. 冲我笑 — menga qarab kulmoq.",
+      "examples": [
+        {
+          "zh": "她冲我笑了笑。",
+          "pinyin": "Tā chòng wǒ xiàole xiào.",
+          "uz": "U menga qarab jilmayib qo'ydi."
+        },
+        {
+          "zh": "别冲我喊。",
+          "pinyin": "Bié chòng wǒ hǎn.",
+          "uz": "Menga baqirma."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-09T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3780",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 180/1800",
+      "hanzi": "抽奖",
+      "pinyin": "chōujiǎng",
+      "translation_uz": "yutuqli o'yinda qatnashmoq",
+      "explanation_uz": "Fe'l. 抽奖活动 — yutuqli o'yin.",
+      "examples": [
+        {
+          "zh": "晚会上有抽奖活动。",
+          "pinyin": "Wǎnhuì shang yǒu chōujiǎng huódòng.",
+          "uz": "Kechada yutuqli o'yin bo'ladi."
+        },
+        {
+          "zh": "我抽奖抽到了一部手机。",
+          "pinyin": "Wǒ chōujiǎng chōudàole yí bù shǒujī.",
+          "uz": "Yutuqli o'yinda telefon yutib oldim."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-09T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3781",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 181/1800",
+      "hanzi": "抽象",
+      "pinyin": "chōuxiàng",
+      "translation_uz": "mavhum",
+      "explanation_uz": "Sifat. 具体 ning aksi. 抽象画 — abstrakt rasm.",
+      "examples": [
+        {
+          "zh": "这个概念太抽象了。",
+          "pinyin": "Zhège gàiniàn tài chōuxiàng le.",
+          "uz": "Bu tushuncha juda mavhum."
+        },
+        {
+          "zh": "我看不懂抽象画。",
+          "pinyin": "Wǒ kàn bu dǒng chōuxiànghuà.",
+          "uz": "Abstrakt rasmlarni tushunmayman."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-10T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3782",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 182/1800",
+      "hanzi": "愁",
+      "pinyin": "chóu",
+      "translation_uz": "tashvishlanmoq, g'am yemoq",
+      "explanation_uz": "Fe'l. 发愁 — tashvishga tushmoq.",
+      "examples": [
+        {
+          "zh": "别愁，会有办法的。",
+          "pinyin": "Bié chóu, huì yǒu bànfǎ de.",
+          "uz": "G'am yema, yo'li topiladi."
+        },
+        {
+          "zh": "他正在为学费发愁。",
+          "pinyin": "Tā zhèngzài wèi xuéfèi fāchóu.",
+          "uz": "U kontrakt puli uchun tashvishlanyapti."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-10T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3783",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 183/1800",
+      "hanzi": "筹备",
+      "pinyin": "chóubèi",
+      "translation_uz": "tayyorgarlik ko'rmoq",
+      "explanation_uz": "Fe'l. 筹备婚礼 — to'yga tayyorlanmoq.",
+      "examples": [
+        {
+          "zh": "他们正在筹备婚礼。",
+          "pinyin": "Tāmen zhèngzài chóubèi hūnlǐ.",
+          "uz": "Ular to'yga tayyorgarlik ko'rishyapti."
+        },
+        {
+          "zh": "晚会筹备了一个月。",
+          "pinyin": "Wǎnhuì chóubèile yí ge yuè.",
+          "uz": "Kechaga bir oy tayyorgarlik ko'rildi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-10T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3784",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 184/1800",
+      "hanzi": "初步",
+      "pinyin": "chūbù",
+      "translation_uz": "dastlabki",
+      "explanation_uz": "Sifat. 初步计划 — dastlabki reja.",
+      "examples": [
+        {
+          "zh": "这只是初步的计划。",
+          "pinyin": "Zhè zhǐshì chūbù de jìhuà.",
+          "uz": "Bu hali dastlabki reja."
+        },
+        {
+          "zh": "我们有了初步的了解。",
+          "pinyin": "Wǒmen yǒule chūbù de liǎojiě.",
+          "uz": "Dastlabki tushunchaga ega bo'ldik."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-10T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3785",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 185/1800",
+      "hanzi": "出场",
+      "pinyin": "chūchǎng",
+      "translation_uz": "sahnaga (maydonga) chiqmoq",
+      "explanation_uz": "Fe'l. 演员出场 — aktyor sahnaga chiqadi.",
+      "examples": [
+        {
+          "zh": "主角终于出场了。",
+          "pinyin": "Zhǔjué zhōngyú chūchǎng le.",
+          "uz": "Bosh qahramon nihoyat sahnaga chiqdi."
+        },
+        {
+          "zh": "他今天没有出场比赛。",
+          "pinyin": "Tā jīntiān méiyǒu chūchǎng bǐsài.",
+          "uz": "U bugun maydonga tushmadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-10T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3786",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 186/1800",
+      "hanzi": "初等",
+      "pinyin": "chūděng",
+      "translation_uz": "boshlang'ich",
+      "explanation_uz": "Sifat. 初等教育 — boshlang'ich ta'lim.",
+      "examples": [
+        {
+          "zh": "这是初等汉语课本。",
+          "pinyin": "Zhè shì chūděng Hànyǔ kèběn.",
+          "uz": "Bu — boshlang'ich xitoy tili darsligi."
+        },
+        {
+          "zh": "初等教育非常重要。",
+          "pinyin": "Chūděng jiàoyù fēicháng zhòngyào.",
+          "uz": "Boshlang'ich ta'lim juda muhim."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-10T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3787",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 187/1800",
+      "hanzi": "出境",
+      "pinyin": "chūjìng",
+      "translation_uz": "chegaradan chiqmoq",
+      "explanation_uz": "Fe'l. 入境 ning aksi.",
+      "examples": [
+        {
+          "zh": "出境要带护照。",
+          "pinyin": "Chūjìng yào dài hùzhào.",
+          "uz": "Chegaradan chiqish uchun pasport kerak."
+        },
+        {
+          "zh": "他昨天已经出境了。",
+          "pinyin": "Tā zuótiān yǐjīng chūjìng le.",
+          "uz": "U kecha mamlakatdan chiqib ketdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-11T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3788",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 188/1800",
+      "hanzi": "出力",
+      "pinyin": "chūlì",
+      "translation_uz": "kuch sarflamoq, yordam bermoq",
+      "explanation_uz": "Fe'l. 出钱出力 — puli va kuchi bilan yordam bermoq.",
+      "examples": [
+        {
+          "zh": "这件事他出了不少力。",
+          "pinyin": "Zhè jiàn shì tā chūle bù shǎo lì.",
+          "uz": "Bu ishga u ko'p kuch sarfladi."
+        },
+        {
+          "zh": "大家都愿意出力。",
+          "pinyin": "Dàjiā dōu yuànyì chūlì.",
+          "uz": "Hamma yordam berishga tayyor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-11T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3789",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 189/1800",
+      "hanzi": "出名",
+      "pinyin": "chūmíng",
+      "translation_uz": "mashhur",
+      "explanation_uz": "Sifat. 有名 ga yaqin.",
+      "examples": [
+        {
+          "zh": "这里的面条很出名。",
+          "pinyin": "Zhèlǐ de miàntiáo hěn chūmíng.",
+          "uz": "Bu yerning lag'moni mashhur."
+        },
+        {
+          "zh": "他因为这首歌出名了。",
+          "pinyin": "Tā yīnwèi zhè shǒu gē chūmíng le.",
+          "uz": "U shu qo'shiq bilan mashhur bo'ldi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-11T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3790",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 190/1800",
+      "hanzi": "出入",
+      "pinyin": "chūrù",
+      "translation_uz": "kirish-chiqish",
+      "explanation_uz": "Ot/fe'l. 出入口 — kirish-chiqish joyi.",
+      "examples": [
+        {
+          "zh": "这里是出入口，别停车。",
+          "pinyin": "Zhèlǐ shì chūrùkǒu, bié tíngchē.",
+          "uz": "Bu yer kirish-chiqish joyi, mashina qo'yma."
+        },
+        {
+          "zh": "学生出入校园要刷卡。",
+          "pinyin": "Xuésheng chūrù xiàoyuán yào shuākǎ.",
+          "uz": "O'quvchilar kirib-chiqishda karta bosadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-11T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3791",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 191/1800",
+      "hanzi": "出示",
+      "pinyin": "chūshì",
+      "translation_uz": "ko'rsatmoq (hujjat)",
+      "explanation_uz": "Fe'l. 出示证件 — hujjat ko'rsatmoq.",
+      "examples": [
+        {
+          "zh": "请出示您的护照。",
+          "pinyin": "Qǐng chūshì nín de hùzhào.",
+          "uz": "Pasportingizni ko'rsating."
+        },
+        {
+          "zh": "进门要出示学生证。",
+          "pinyin": "Jìnmén yào chūshì xuéshēngzhèng.",
+          "uz": "Kirishda talabalik guvohnomasini ko'rsatish kerak."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-11T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3792",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 192/1800",
+      "hanzi": "出游",
+      "pinyin": "chūyóu",
+      "translation_uz": "sayohatga chiqmoq",
+      "explanation_uz": "Fe'l. 春天出游 — bahorda sayrga chiqmoq.",
+      "examples": [
+        {
+          "zh": "周末很多人出游。",
+          "pinyin": "Zhōumò hěn duō rén chūyóu.",
+          "uz": "Dam olish kuni ko'p odam sayrga chiqadi."
+        },
+        {
+          "zh": "我们全家一起出游。",
+          "pinyin": "Wǒmen quán jiā yìqǐ chūyóu.",
+          "uz": "Butun oila birga sayohatga chiqamiz."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-11T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3793",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 193/1800",
+      "hanzi": "出于",
+      "pinyin": "chūyú",
+      "translation_uz": "...tufayli, ...dan kelib chiqib",
+      "explanation_uz": "Fe'l. Sabab yoki niyatni bildiradi.",
+      "examples": [
+        {
+          "zh": "他出于好心帮了我。",
+          "pinyin": "Tā chūyú hǎoxīn bāngle wǒ.",
+          "uz": "U yaxshi niyat bilan menga yordam berdi."
+        },
+        {
+          "zh": "出于礼貌，我没有拒绝。",
+          "pinyin": "Chūyú lǐmào, wǒ méiyǒu jùjué.",
+          "uz": "Odob yuzasidan rad etmadim."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-12T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3794",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 194/1800",
+      "hanzi": "除",
+      "pinyin": "chú",
+      "translation_uz": "olib tashlamoq; ...dan tashqari",
+      "explanation_uz": "Fe'l/predlog. 除了 bilan yaqin.",
+      "examples": [
+        {
+          "zh": "除他以外，大家都来了。",
+          "pinyin": "Chú tā yǐwài, dàjiā dōu lái le.",
+          "uz": "Undan tashqari hamma keldi."
+        },
+        {
+          "zh": "十除以二等于五。",
+          "pinyin": "Shí chúyǐ èr děngyú wǔ.",
+          "uz": "O'n bo'lingan ikki — besh."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-12T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3795",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 195/1800",
+      "hanzi": "除非",
+      "pinyin": "chúfēi",
+      "translation_uz": "faqat ... bo'lsagina, ...masa",
+      "explanation_uz": "Bog'lovchi. Yagona shartni bildiradi.",
+      "examples": [
+        {
+          "zh": "除非下雨，我每天都跑步。",
+          "pinyin": "Chúfēi xià yǔ, wǒ měi tiān dōu pǎobù.",
+          "uz": "Yomg'ir yog'masa, har kuni yuguraman."
+        },
+        {
+          "zh": "除非你去，否则我不去。",
+          "pinyin": "Chúfēi nǐ qù, fǒuzé wǒ bú qù.",
+          "uz": "Sen borsanggina boraman, bo'lmasa yo'q."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-12T14:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3796",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 196/1800",
+      "hanzi": "储存",
+      "pinyin": "chǔcún",
+      "translation_uz": "saqlamoq, jamg'armoq",
+      "explanation_uz": "Fe'l. 储存食物 — oziq-ovqat saqlamoq.",
+      "examples": [
+        {
+          "zh": "这些照片储存在电脑里。",
+          "pinyin": "Zhèxiē zhàopiàn chǔcún zài diànnǎo li.",
+          "uz": "Bu rasmlar kompyuterda saqlanadi."
+        },
+        {
+          "zh": "动物们为冬天储存食物。",
+          "pinyin": "Dòngwùmen wèi dōngtiān chǔcún shíwù.",
+          "uz": "Hayvonlar qish uchun ovqat jamg'aradi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-12T15:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3797",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 197/1800",
+      "hanzi": "处罚",
+      "pinyin": "chǔfá",
+      "translation_uz": "jazo bermoq; jazo",
+      "explanation_uz": "Fe'l. 处罚决定 — jazo haqidagi qaror.",
+      "examples": [
+        {
+          "zh": "他违反规定，受到了处罚。",
+          "pinyin": "Tā wéifǎn guīdìng, shòudàole chǔfá.",
+          "uz": "U qoidani buzib, jazo oldi."
+        },
+        {
+          "zh": "酒后开车会被处罚。",
+          "pinyin": "Jiǔ hòu kāichē huì bèi chǔfá.",
+          "uz": "Ichib mashina haydagan jazolanadi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-12T18:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3798",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 198/1800",
+      "hanzi": "储蓄",
+      "pinyin": "chǔxù",
+      "translation_uz": "jamg'armoq; jamg'arma",
+      "explanation_uz": "Fe'l/ot. 储蓄银行 — jamg'arma banki.",
+      "examples": [
+        {
+          "zh": "他把工资的一半储蓄起来。",
+          "pinyin": "Tā bǎ gōngzī de yíbàn chǔxù qǐlái.",
+          "uz": "U maoshining yarmini jamg'aradi."
+        },
+        {
+          "zh": "她有储蓄的习惯。",
+          "pinyin": "Tā yǒu chǔxù de xíguàn.",
+          "uz": "Uning pul jamg'arish odati bor."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-12T19:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3799",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 199/1800",
+      "hanzi": "处处",
+      "pinyin": "chùchù",
+      "translation_uz": "hamma joyda, har tomonlama",
+      "explanation_uz": "Ravish. 到处 ga yaqin.",
+      "examples": [
+        {
+          "zh": "春天处处是鲜花。",
+          "pinyin": "Chūntiān chùchù shì xiānhuā.",
+          "uz": "Bahorda hamma joy gul."
+        },
+        {
+          "zh": "妈妈处处为我着想。",
+          "pinyin": "Māma chùchù wèi wǒ zhuóxiǎng.",
+          "uz": "Onam har ishda meni o'ylaydi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-13T10:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
+    },
+    {
+      "id": "hsk6-3800",
+      "type": "hsk",
+      "title_zh": "HSK 6 词汇 · 200/1800",
+      "hanzi": "穿过",
+      "pinyin": "chuānguò",
+      "translation_uz": "kesib o'tmoq, orasidan o'tmoq",
+      "explanation_uz": "Fe'l. 穿过马路 — ko'chani kesib o'tmoq.",
+      "examples": [
+        {
+          "zh": "穿过公园就到学校了。",
+          "pinyin": "Chuānguò gōngyuán jiù dào xuéxiào le.",
+          "uz": "Bog'dan o'tsangiz, maktabga yetasiz."
+        },
+        {
+          "zh": "火车穿过了一座大山。",
+          "pinyin": "Huǒchē chuānguòle yí zuò dà shān.",
+          "uz": "Poyezd katta tog' ichidan o'tdi."
+        }
+      ],
+      "emoji": "📔",
+      "hsk_level": 6,
+      "tags": [
+        "HSK6"
+      ],
+      "text_override": null,
+      "image": null,
+      "scheduled_at": "2028-06-13T12:00:00+05:00",
+      "status": "Scheduled",
+      "created_at": "2026-12-30T11:42:05+05:00",
+      "updated_at": "2026-12-30T11:42:05+05:00"
     }
   ]
 }

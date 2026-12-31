@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- 🔤 Pinyin jadvali (kanal uchun). Chizish: node tools/cards/render_pinyin.js <chiqish.jpg>
+     Bosh va oxirgi tovushlar HSK Xotira'dagi jadval (hsk-xotira/js/jadval.js) bilan bir xil. -->
+<link rel="stylesheet" href="../reels/node_modules/@fontsource/zcool-kuaile/400.css">
+<link rel="stylesheet" href="../reels/node_modules/@fontsource/fredoka/500.css">
+<link rel="stylesheet" href="../reels/node_modules/@fontsource/fredoka/600.css">
+<link rel="stylesheet" href="../reels/node_modules/@fontsource/fredoka/700.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; background: #fff; overflow: hidden; }
+:root { --red: #D7261E; --ink: #151515; --gr: #6d6d75; --ln: #e6e6ea; }
+.card { position: relative; width: 1080px; height: 1350px; padding: 0 40px; font-family: 'Fredoka', sans-serif; color: var(--ink); }
+.top { position: relative; margin: 0 -40px; height: 218px; background: var(--red); color: #fff; padding: 38px 48px 0; }
+.top h1 { font: 700 88px/1 'Fredoka'; letter-spacing: -.5px; }
+.top p { font: 500 35px/1.2 'Fredoka'; margin-top: 16px; }
+.top .han { font: 400 74px/1 'ZCOOL KuaiLe'; margin-left: 18px; }
+.top img { position: absolute; right: 44px; top: 18px; height: 238px; }
+.tones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 34px 0 26px; }
+.tone { position: relative; border: 4px solid var(--ln); border-radius: 26px; height: 128px; display: flex; align-items: center; justify-content: center; gap: 12px; padding-left: 20px; }
+.tone u { position: absolute; left: 14px; top: 12px; font: 600 24px/1 'Fredoka'; color: var(--gr); text-decoration: none; }
+.tone q { quotes: none; position: relative; } .tone q::before, .tone q::after { content: none; }
+.tone q svg { position: absolute; left: 50%; top: 3px; width: 36px; height: 20px; margin-left: -18px; }
+.tone q path { stroke: var(--ink); stroke-width: 8.5; }
+.tone > svg { width: 54px; height: 54px; }
+.tone path { fill: none; stroke: var(--red); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.tone b { font: 700 56px/1 'Fredoka'; display: block; }
+.tone span { font: 500 24px/1 'Fredoka'; color: var(--gr); display: block; margin-top: 8px; white-space: nowrap; }
+.tone i { font: 400 27px/1 'ZCOOL KuaiLe'; color: var(--ink); }
+.two { display: grid; grid-template-columns: 466px 1fr; gap: 26px; }
+h2 { font: 700 34px/1 'Fredoka'; margin-bottom: 14px; white-space: nowrap; }
+h2 i { font: 400 32px/1 'ZCOOL KuaiLe'; color: var(--red); margin-left: 6px; }
+.ini { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 112px; gap: 7px; }
+.ini div { background: #f5f5f7; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ini div b { font: 700 54px/1 'Fredoka'; }
+.ini div span { font: 500 27px/1 'Fredoka'; color: var(--gr); margin-top: 5px; }
+.ini div.puf { background: var(--red); color: #fff; } .ini div.puf span { color: #fff; }
+.ini div.no { background: none; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; border: 4px solid var(--ln); border-radius: 24px; overflow: hidden; }
+td { height: 50px; text-align: center; font: 600 36px/1 'Fredoka'; border-top: 3px solid var(--ln); border-left: 3px solid var(--ln); white-space: nowrap; }
+tr:first-child td { border-top: 0; background: var(--ink); color: #fff; } td:first-child { border-left: 0; }
+td small { font: 500 23px/1 'Fredoka'; color: var(--gr); margin-left: 7px; } tr:first-child td small { color: #cfcfd6; }
+.note { display: flex; gap: 34px; align-items: center; margin-top: 22px; font: 500 28px/1.2 'Fredoka'; }
+.note s { display: inline-block; width: 34px; height: 34px; border-radius: 10px; background: var(--red); vertical-align: -7px; margin-right: 10px; }
+.note.n2 { margin-top: 14px; justify-content: space-between; } .note b { font-weight: 600; }
+.note em { font-style: normal; color: var(--gr); }
+.foot { position: absolute; left: 0; right: 0; bottom: 22px; text-align: center; font: 500 26px/1 'Fredoka'; color: #8b8b93; }
+</style></head>
+<body><div class="card">
+  <div class="top"><h1>Pinyin jadvali<span class="han">拼音表</span></h1><p>Bosh tovush + oxirgi tovush + ohang = bo'g'in</p><img src="mascot_glasses_oq.png"></div>
+  <div class="tones" id="tones"></div>
+  <div class="two">
+    <div><h2>Bosh tovushlar <i>声母</i></h2><div class="ini" id="ini"></div></div>
+    <div><h2>Oxirgi tovushlar <i>韵母</i></h2><table id="fin"></table></div>
+  </div>
+  <div class="note"><span><s></s>havo puflab aytiladi</span><em>Kichik yozuv: taxminiy o'qilishi</em></div>
+  <div class="note n2"><span><b>Bosh tovush bo'lmasa:</b> i = yi · u = wu · ü = yu</span><span><b>-i:</b> zhi, shi, zi dagi i</span></div>
+  <div class="foot">Daily Chinese with Doggy · @xiaogou_hsk</div>
+</div>
+<script>
+const TONES = [['mā', '妈', 'ona', 'M8 16 H54'], ['má', '麻', 'kanop', 'M10 50 L52 12'], ['mǎ', '马', 'ot', 'M8 22 L28 50 L54 12'], ['mà', '骂', "so'kmoq", 'M10 12 L52 50']];
+// [harf, taxminiy o'qilishi, havo puflanadimi] — o'qilishi tools/cards/talaffuz.js dagidek
+const INI = [
+  [['b', 'b'], ['p', 'p', 1], ['m', 'm'], ['f', 'f']],
+  [['d', 'd'], ['t', 't', 1], ['n', 'n'], ['l', 'l']],
+  [['g', 'g'], ['k', 'k', 1], ['h', 'x'], null],
+  [['j', 'dj'], ['q', 'ch', 1], ['x', 'sh'], null],
+  [['zh', 'j'], ['ch', 'ch', 1], ['sh', 'sh'], ['r', 'r']],
+  [['z', 'dz'], ['c', 'ts', 1], ['s', 's'], null]];
+const FIN = [
+  ['-i', 'i', 'u', 'ü'], ['a', 'ia', 'ua', ''], ['o', '', 'uo', ''], ['e', 'ie', '', 'üe'], ['ai', '', 'uai', ''], ['ei', '', 'ui|uey', ''],
+  ['ao', 'iao', '', ''], ['ou', 'iu|iou', '', ''], ['an', 'ian|yen', 'uan', 'üan'], ['en', 'in', 'un|uen', 'ün'],
+  ['ang', 'iang', 'uang', ''], ['eng', 'ing', 'ueng', ''], ['ong', 'iong', '', ''], ['er', '', '', '']];
+const el = (t, h, c) => { const e = document.createElement(t); if (c) e.className = c; e.innerHTML = h; return e; };
+TONES.forEach(([p, h, u, d], i) => document.getElementById('tones').append(el('div', `<u>${i + 1}</u><svg viewBox="0 0 62 62"><path d="${d}"/></svg><div><b>${p.replace('ǎ', '<q>a<svg viewBox="0 0 36 20"><path d="M6 5 L18 13 L30 5"/></svg></q>')}</b><span><i>${h}</i> ${u}</span></div>`, 'tone')));
+INI.flat().forEach((x) => document.getElementById('ini').append(x ? el('div', `<b>${x[0]}</b>${x[1] === x[0] ? '' : `<span>${x[1]}</span>`}`, x[2] ? 'puf' : '') : el('div', '', 'no')));
+FIN.forEach((r) => document.getElementById('fin').append(el('tr', r.map((x) => { const [a, b] = x.split('|'); return `<td>${a}${b ? `<small>${b}</small>` : ''}</td>`; }).join(''))));
+</script></body></html>

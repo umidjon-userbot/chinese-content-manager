@@ -34,6 +34,10 @@ class IgError(Exception):
     pass
 
 
+class Blocked(IgError):
+    """Meta ilovani chekladi («API access blocked», 200): qayta urinish foydasiz, sababi Meta panelida ko'rinadi."""
+
+
 def call(method, path, **params):
     data = urllib.parse.urlencode(params).encode()
     url = f"{API}/{path}" + ("?" + data.decode() if method == "GET" and params else "")
@@ -45,6 +49,11 @@ def call(method, path, **params):
         try:
             x = json.load(e).get("error", {})
             msg = f"{x.get('code')} {x.get('error_user_msg') or x.get('message')}"
+            if x.get("code") == 200 and "blocked" in str(x.get("message")).lower():
+                more = {k: x[k] for k in ("message", "type", "error_subcode", "error_user_title", "error_user_msg", "fbtrace_id") if x.get(k)}
+                raise Blocked(json.dumps(more, ensure_ascii=False).replace(TOKEN, "***")) from None
+        except Blocked:
+            raise
         except Exception:  # noqa
             msg = f"HTTP {e.code}"
         raise IgError(msg.replace(TOKEN, "***")) from None
@@ -136,6 +145,8 @@ def account(d, info):
     for i in dict.fromkeys(ids):
         try:
             name = call("GET", i, fields="username").get("username")
+        except Blocked:
+            raise
         except IgError as e:
             err = e
             continue
@@ -326,6 +337,19 @@ def stats(d, uid):
         print("ℹ️ statistika:", e)
 
 
+def on_block(d, e, cmd):
+    """Bugun boshqa urinilmaydi, ertaga storis vaqtida bir marta qayta tekshiriladi. Xabar: birinchi kuni, keyin haftada bir."""
+    print(f"::error::Meta ilovani chekladi: {e}")
+    day = time.strftime("%Y-%m-%d", local()); since = (d.get("blocked") or {}).get("since")
+    if cmd == "check":
+        return
+    n = (calendar.timegm(time.strptime(day, "%Y-%m-%d")) - calendar.timegm(time.strptime(since, "%Y-%m-%d"))) // 86400 if since else 0
+    if not since or (n and n % 7 == 0):
+        notify("📸 Instagram to'xtab turibdi: Meta ilovani chekladi (API access blocked).\nSababi Meta panelida yoziladi: developers.facebook.com → My Apps → Doggy Content Publisher.\nHar kuni bir marta o'zim tekshiraman, ochilsa xabar beraman.")
+    d["blocked"] = {"since": since or day, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "error": str(e)[:300]}
+    d["tries"] = {"day": day, "story": MAX_TRIES, "reel": MAX_TRIES}
+
+
 def merge(run_file):
     """Ish vaqtida dashboard'dan sozlama o'zgargan bo'lsa, ikkalasi ham saqlanadi: sozlamalar — hozirgi fayldan, natijalar — shu yurishdan."""
     d, r = load(), read(run_file)
@@ -336,6 +360,9 @@ def merge(run_file):
     for k in ("stats", "tries", "user_id"):
         if k in r:
             d[k] = r[k]
+    d.pop("blocked", None)
+    if r.get("blocked"):
+        d["blocked"] = r["blocked"]
     done = {x["id"] for x in d["posted"]}
     d["queue"] = [i for i in d.get("queue") or [] if i not in done]
     save(d)
@@ -353,6 +380,8 @@ def main(a):
     code = 0
     try:
         info = token_info(); uid = account(d, info)
+        if cmd != "check" and d.pop("blocked", None):
+            notify("✅ Instagram yana ishlayapti: Meta cheklovni olib tashladi, postlar o'z vaqtida chiqadi.")
         if cmd == "check":
             q = call("GET", f"{uid}/content_publishing_limit", fields="quota_usage,config")
             got = permissions(info); need = {"instagram_basic", "instagram_content_publish"} - (got or set())
@@ -360,11 +389,13 @@ def main(a):
             print("✅ Ulandi: @" + d["username"], uid, "| muddat:", "noma'lum" if end is None else "cheksiz" if not end else time.strftime("%Y-%m-%d", time.gmtime(end)),
                   "| yetishmagan ruxsat:", "noma'lum" if got is None else ", ".join(sorted(need)) or "yo'q", "| limit:", json.dumps(q.get("data"))); return 0
         token_watch(info)
+    except Blocked as e:
+        on_block(d, e, cmd); save(d); return 1
     except IgError as e:
         print(f"::error::{e}"); notify(f"📸 Instagram xatosi: {e}")
         for w in due(d):
             tried(d, w)
-        return 1
+        save(d); return 1
     if cmd == "cover":
         try:
             for k in arg.split(","):

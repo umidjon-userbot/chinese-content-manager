@@ -78,7 +78,9 @@
       "id": "q-pinyin-jadval-kanal",
       "to": "channel",
       "at": "2026-12-31T09:22:07+00:00",
-      "created_at": "2026-12-31T09:22:07+00:00"
+      "created_at": "2026-12-31T09:22:07+00:00",
+      "sent_at": "2026-12-31T09:22:46+00:00",
+      "link": "https://t.me/xiaogou_hsk/1071"
     }
   ]
 }

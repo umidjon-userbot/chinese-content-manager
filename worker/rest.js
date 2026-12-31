@@ -3274,6 +3274,7 @@ const WATCH_SITES = [['Laoshi Zhuli sayti', 'https://darsliklar.github.io/laoshi
   ['Kanal sayti (kontent menejer)', 'https://umidjon-userbot.github.io/chinese-content-manager/']];
 async function healthProblems(env) {
   const P = {};   // kalit → izoh
+  const okRuns = new Set(); Object.defineProperty(P, 'okRuns', { value: okRuns });   // oxirgi yurishi muvaffaqiyatli workflow'lar (kalitlar ro'yxatiga kirmaydi)
   // 1) HSK Xotira avtomatikasi (Supabase cron, xabarlar navbati)
   if (env.HSKX_SERVICE_KEY) {
     try {
@@ -3310,7 +3311,12 @@ async function healthProblems(env) {
         const runs = ((await r.json()).workflow_runs || []).filter((x) => x.status === 'completed');
         const byName = {};
         for (const x of runs) (byName[x.name] = byName[x.name] || []).push(x);
+        // Meta ilovani cheklagan bo'lsa, xabarni scripts/instagram.py o'zi beradi (blok va ochilgani) — bu yerda takrorlanmaydi
+        let igBlock = false;
+        try { const g = await fetch(`https://raw.githubusercontent.com/${GH_REPO}/main/data/instagram.json`, { cf: { cacheTtl: 0 } }); igBlock = g.ok && !!(await g.json()).blocked; } catch (e) { /* e'tiborsiz */ }
         for (const [n, xs] of Object.entries(byName)) {
+          if (igBlock && /Instagram/.test(n)) continue;
+          if (xs[0].conclusion === 'success') okRuns.add(`gh:${n}`);
           const last = xs.slice(0, 2);
           if (last.length === 2 && last.every((x) => x.conclusion === 'failure') && Date.now() - new Date(last[0].created_at) < 6 * 3600e3)
             P[`gh:${n}`] = `GitHub: «${n}» oxirgi 2 marta xato bilan tugadi`;
@@ -3337,11 +3343,12 @@ async function healthWatch(env) {
   const keys = Object.keys(P), seen = new Set(st.seen || []), alerted = new Set(st.alerted || []);
   const fresh = keys.filter((k) => seen.has(k) && !alerted.has(k));           // 2-marta ketma-ket — haqiqiy muammo
   const fixed = [...alerted].filter((k) => !P[k]);
+  const said = fixed.filter((k) => !k.startsWith('gh:') || P.okRuns.has(k));   // xato shunchaki eskirgan bo'lsa, «tiklandi» deyilmaydi
   const nowAlerted = keys.filter((k) => alerted.has(k) || fresh.includes(k));
-  if (fresh.length || fixed.length) {
+  if (fresh.length || said.length) {
     const lines = [];
     if (fresh.length) lines.push('🚨 <b>Nosozlik</b>\n\n' + fresh.map((k) => '• ' + esc(P[k])).join('\n'));
-    if (fixed.length) lines.push('✅ <b>Tiklandi</b> — endi ishlayapti:\n\n' + fixed.map((k) => '• ' + esc(st.text && st.text[k] ? st.text[k] : k)).join('\n'));
+    if (said.length) lines.push('✅ <b>Tiklandi</b> — endi ishlayapti:\n\n' + said.map((k) => '• ' + esc(st.text && st.text[k] ? st.text[k] : k)).join('\n'));
     for (const c of await adminChats(env)) await tg(env, 'sendMessage', { chat_id: c, parse_mode: 'HTML', text: lines.join('\n\n') });
   }
   const next = { seen: keys, alerted: nowAlerted, text: Object.fromEntries(nowAlerted.map((k) => [k, P[k]])) };

@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-31T23:08:10+05:00",
+  "last_run": "2027-01-01T00:10:25+05:00",
   "ok": true,
   "dry_run": false,
   "secrets_ok": true,
@@ -7,11 +7,11 @@
   "bot_username": "alreadytookbot",
   "channel_ok": true,
   "channel_title": "Daily Chinese with Doggy 🐶",
-  "sent": [],
-  "failed": [],
-  "expired": [
-    "2026-11-21-pm-grammar"
+  "sent": [
+    "bayram-03"
   ],
+  "failed": [],
+  "expired": [],
   "message": "",
-  "last_sent_at": "2026-12-31T20:09:17+05:00"
+  "last_sent_at": "2027-01-01T00:10:27+05:00"
 }

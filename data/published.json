@@ -2967,6 +2967,13 @@
       "hanzi": "大衣",
       "sent_at": "2026-12-31T18:08:28+05:00",
       "message_id": 1078
+    },
+    {
+      "id": "bayram-02",
+      "type": "bayram",
+      "hanzi": "🥳 Yangi yil kechasi: 跨年",
+      "sent_at": "2026-12-31T20:09:17+05:00",
+      "message_id": 1084
     }
   ]
 }

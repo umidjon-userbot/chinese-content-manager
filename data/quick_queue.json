@@ -62,6 +62,23 @@
       "to": "admin",
       "created_at": "2026-12-31T09:12:32+00:00",
       "sent_at": "2026-12-31T09:13:31+00:00"
+    },
+    {
+      "text": "🔤 <b>Pinyin jadvali</b> · 拼音表\n\nXitoycha o'qish shundan boshlanadi. Chapdan bosh tovushni, o'ngdan oxirgi tovushni olasiz va ohang qo'yasiz:\n\n<b>m + a + 3-ohang = mǎ</b> (马, ot)\n\n🔴 Qizil harflarda havo puflanadi: <b>p, t, k, q, ch, c</b>. Kaftingizni og'zingizga yaqin tuting: «pà» desangiz havo seziladi, «bà» desangiz deyarli sezilmaydi.\n\n🎧 Mashq sahifasida 400 ta bo'g'in bor. Bosing, 4 ohangda eshiting, keyin «Topish o'yini»da o'zingizni sinang. Kod shart emas:\n👉 <a href=\"https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#jadval\">Pinyin mashq sahifasi</a>\n\n📌 Rasmni saqlab qo'ying, kerak bo'ladi.",
+      "images": [
+        "assets/quick/pinyin-jadvali.jpg"
+      ],
+      "buttons": [
+        {
+          "text": "🔤 Pinyin mashq qilamiz",
+          "url": "https://darsliklar.github.io/laoshi-zhuli/hsk-xotira/#jadval"
+        }
+      ],
+      "silent": false,
+      "id": "q-pinyin-jadval-kanal",
+      "to": "channel",
+      "at": "2026-12-31T09:22:07+00:00",
+      "created_at": "2026-12-31T09:22:07+00:00"
     }
   ]
 }

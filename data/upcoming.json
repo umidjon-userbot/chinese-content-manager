@@ -1,14 +1,7 @@
 {
-  "generated_at": "2027-01-01T02:29:07+05:00",
+  "generated_at": "2027-01-01T15:54:08+05:00",
   "days": {
     "2027-01-01": [
-      {
-        "id": "hsk1-147",
-        "time": "09:00",
-        "at": "2027-01-01T09:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 你好",
-        "image": "assets/images/hsk1-147.jpg"
-      },
       {
         "id": "dlg-h1-06-3",
         "time": "16:00",
@@ -150,7 +143,7 @@
       "type": "duoyin",
       "left": 24,
       "last": "21.06.2027",
-      "days": 171
+      "days": 170
     },
     {
       "name": "↔️ Antonim va sinonim",
@@ -206,7 +199,7 @@
       "type": "soha",
       "left": 23,
       "last": "20.03.2027",
-      "days": 78
+      "days": 77
     },
     {
       "name": "📜 Tarix",
@@ -239,8 +232,10 @@
   ],
   "summary": {
     "date": "2027-01-01",
-    "sent": 1,
+    "sent": 2,
     "failed": [],
-    "expired": []
+    "expired": [
+      "2026-11-21-pm-grammar"
+    ]
   }
 }

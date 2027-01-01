@@ -10483,9 +10483,12 @@
       "text_override": null,
       "image": "assets/images/hsk1-147.jpg",
       "scheduled_at": "2027-01-01T09:00:00+05:00",
-      "status": "Scheduled",
+      "status": "Published",
       "created_at": "2026-11-21T00:00:13+05:00",
-      "updated_at": "2026-12-27T03:03:37+05:00"
+      "updated_at": "2026-12-27T03:03:37+05:00",
+      "published_at": "2027-01-01T09:08:22+05:00",
+      "message_id": 1093,
+      "status_updated_at": "2027-01-01T09:08:21+05:00"
     },
     {
       "id": "hsk2-440",

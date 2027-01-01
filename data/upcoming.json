@@ -1,34 +1,6 @@
 {
-  "generated_at": "2027-01-01T15:54:08+05:00",
+  "generated_at": "2027-01-02T02:46:44+05:00",
   "days": {
-    "2027-01-01": [
-      {
-        "id": "dlg-h1-06-3",
-        "time": "16:00",
-        "at": "2027-01-01T16:00:00+05:00",
-        "label": "💬 Kunlik dialog — 你的手机号是多少？"
-      },
-      {
-        "id": "xato-02",
-        "time": "16:30",
-        "at": "2027-01-01T16:30:00+05:00",
-        "label": "❌ O'zbeklar ko'p qiladigan xato — Fe'l gap oxirida emas"
-      },
-      {
-        "id": "hsk2-440",
-        "time": "18:00",
-        "at": "2027-01-01T18:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 疼",
-        "image": "assets/images/hsk2-440.jpg"
-      },
-      {
-        "id": "kino-03",
-        "time": "20:00",
-        "at": "2027-01-01T20:00:00+05:00",
-        "label": "🎬 Kinodan bir ibora — 《流浪地球》",
-        "image": "assets/images/kino/kino-03.jpg"
-      }
-    ],
     "2027-01-02": [
       {
         "id": "hsk3-578",
@@ -114,6 +86,48 @@
         "label": "🧧 Bayramlar — 📝 Yangi yil rejalari: 新年计划",
         "image": "assets/images/custom/bayram-04.jpg"
       }
+    ],
+    "2027-01-04": [
+      {
+        "id": "hsk2-442",
+        "time": "09:00",
+        "at": "2027-01-04T09:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 题",
+        "image": "assets/images/hsk2-442.jpg"
+      },
+      {
+        "id": "hsk3-580",
+        "time": "13:00",
+        "at": "2027-01-04T13:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 蛋糕",
+        "image": "assets/images/hsk3-580.jpg"
+      },
+      {
+        "id": "dlg-h1-07-3",
+        "time": "16:00",
+        "at": "2027-01-04T16:00:00+05:00",
+        "label": "💬 Kunlik dialog — 我晚上六点半下班"
+      },
+      {
+        "id": "xato-03",
+        "time": "16:30",
+        "at": "2027-01-04T16:30:00+05:00",
+        "label": "❌ O'zbeklar ko'p qiladigan xato — \"Qayerda\" fe'ldan oldin"
+      },
+      {
+        "id": "hsk1-150",
+        "time": "18:00",
+        "at": "2027-01-04T18:00:00+05:00",
+        "label": "🎯 HSK so'zlari — 您",
+        "image": "assets/images/hsk1-150.jpg"
+      },
+      {
+        "id": "vaziyat-03",
+        "time": "20:00",
+        "at": "2027-01-04T20:00:00+05:00",
+        "label": "🗣 Vaziyatli iboralar — 在商店",
+        "image": "assets/images/vaziyat/vaziyat-03.jpg"
+      }
     ]
   },
   "reserve": [
@@ -122,21 +136,21 @@
       "type": "bayram",
       "left": 11,
       "last": "20.02.2027",
-      "days": 50
+      "days": 49
     },
     {
       "name": "🔤 Ieroglif kaliti",
       "type": "bushou",
       "left": 7,
       "last": "30.03.2027",
-      "days": 88
+      "days": 87
     },
     {
       "name": "💬 Kunlik dialog",
       "type": "dialog",
-      "left": 126,
+      "left": 125,
       "last": "06.05.2027",
-      "days": 125
+      "days": 124
     },
     {
       "name": "🔀 Bitta ieroglif, ikki o'qilish",
@@ -150,49 +164,49 @@
       "type": "fanyi",
       "left": 7,
       "last": "05.04.2027",
-      "days": 94
+      "days": 93
     },
     {
       "name": "🤔 Farqi nima?",
       "type": "farq",
       "left": 25,
       "last": "28.03.2027",
-      "days": 86
+      "days": 85
     },
     {
       "name": "🎬 Kinodan bir ibora",
       "type": "kino",
-      "left": 22,
+      "left": 21,
       "last": "16.03.2027",
-      "days": 74
+      "days": 73
     },
     {
       "name": "🐶 Doggy komiksi",
       "type": "komiks",
       "left": 15,
       "last": "03.04.2027",
-      "days": 92
+      "days": 91
     },
     {
       "name": "📏 O'lchov so'zlari",
       "type": "liangci",
       "left": 7,
       "last": "02.04.2027",
-      "days": 91
+      "days": 90
     },
     {
       "name": "🧠 Ieroglif hikoyasi",
       "type": "mnemonika",
       "left": 7,
       "last": "08.04.2027",
-      "days": 97
+      "days": 96
     },
     {
       "name": "🎧 Ohang mashqi",
       "type": "ohang",
       "left": 33,
       "last": "02.05.2027",
-      "days": 121
+      "days": 120
     },
     {
       "name": "🧰 Sohalar",
@@ -206,33 +220,33 @@
       "type": "tarix",
       "left": 10,
       "last": "24.04.2027",
-      "days": 113
+      "days": 112
     },
     {
       "name": "🗣 Vaziyatli iboralar",
       "type": "vaziyat",
       "left": 22,
       "last": "17.03.2027",
-      "days": 75
+      "days": 74
     },
     {
       "name": "❌ O'zbeklar ko'p qiladigan xato",
       "type": "xato",
-      "left": 9,
+      "left": 8,
       "last": "26.02.2027",
-      "days": 56
+      "days": 55
     },
     {
       "name": "🀄 Bir ieroglif, ko'p so'z",
       "type": "yizi",
       "left": 7,
       "last": "06.04.2027",
-      "days": 95
+      "days": 94
     }
   ],
   "summary": {
-    "date": "2027-01-01",
-    "sent": 2,
+    "date": "2027-01-02",
+    "sent": 0,
     "failed": [],
     "expired": [
       "2026-11-21-pm-grammar"

@@ -1,28 +1,7 @@
 {
-  "generated_at": "2027-01-02T02:46:44+05:00",
+  "generated_at": "2027-01-02T15:09:38+05:00",
   "days": {
     "2027-01-02": [
-      {
-        "id": "hsk3-578",
-        "time": "09:00",
-        "at": "2027-01-02T09:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 带",
-        "image": "assets/images/hsk3-578.jpg"
-      },
-      {
-        "id": "soha-02",
-        "time": "12:30",
-        "at": "2027-01-02T12:30:00+05:00",
-        "label": "🧰 Sohaviy xitoy tili — 🧳 Turizm",
-        "image": "assets/images/custom/soha-02.jpg"
-      },
-      {
-        "id": "hsk4-1020",
-        "time": "13:00",
-        "at": "2027-01-02T13:00:00+05:00",
-        "label": "🎯 HSK so'zlari — 背",
-        "image": "assets/images/hsk4-1020.jpg"
-      },
       {
         "id": "dlg-h1-07-1",
         "time": "16:00",
@@ -157,7 +136,7 @@
       "type": "duoyin",
       "left": 24,
       "last": "21.06.2027",
-      "days": 170
+      "days": 169
     },
     {
       "name": "↔️ Antonim va sinonim",
@@ -211,9 +190,9 @@
     {
       "name": "🧰 Sohalar",
       "type": "soha",
-      "left": 23,
+      "left": 22,
       "last": "20.03.2027",
-      "days": 77
+      "days": 76
     },
     {
       "name": "📜 Tarix",
@@ -246,7 +225,7 @@
   ],
   "summary": {
     "date": "2027-01-02",
-    "sent": 0,
+    "sent": 3,
     "failed": [],
     "expired": [
       "2026-11-21-pm-grammar"
